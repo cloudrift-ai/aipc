@@ -144,8 +144,8 @@
   "electrical": {
     "fan_load_12v_w": 7.68,
     "controller_load_5v_w": 5.0,
-    "supply_minimum_12v_w": 18.0,
-    "supply_minimum_5v_w": 7.5,
+    "supply_minimum_12v_w": 24.0,
+    "supply_minimum_5v_w": 10.0,
     "fans_per_controller_output": 4,
     "output_current_a": 0.32,
     "output_limit_a": 2.0

@@ -18,6 +18,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [aquacomputer-temperature-sensor-70cm](purchased/aquacomputer-temperature-sensor-70cm/README.md) | Aqua Computer temperature sensor 70 cm (art. 53026) | [rack](../rack/parts/aquacomputer-temperature-sensor-70cm.md) |
 | [asetek-tr4-bracket](purchased/asetek-tr4-bracket/README.md) | Asetek TR4/SP3 mounting bracket for round-pump AIOs | [aipc](../aipc/parts/asetek-tr4-bracket.md) |
 | [asrock-arc-pro-b60-creator](purchased/asrock-arc-pro-b60-creator/README.md) | ASRock Intel Arc Pro B60 Creator 24 GB (B60 CT 24G) | [gpulab](../gpulab/parts/asrock-arc-pro-b60-creator.md) |
+| [coolerguys-12v-5v-2a-molex](purchased/coolerguys-12v-5v-2a-molex/README.md) | Coolerguys 100-240V AC to 12V & 5V DC power supply with 4-pin Molex (2A) | [rack](../rack/parts/coolerguys-12v-5v-2a-molex.md) |
 | [corsair-cmp64gx5m4b6400c32](purchased/corsair-cmp64gx5m4b6400c32/README.md) | Corsair CMP64GX5M4B6400C32 DDR5 kit, 4 x 16 GB | [aipc](../aipc/parts/corsair-cmp64gx5m4b6400c32.md) |
 | [corsair-h115i](purchased/corsair-h115i/README.md) | Corsair Hydro H115i 280 mm AIO (reused) | [aipc](../aipc/parts/corsair-h115i.md) |
 | [corsair-hx1200i](purchased/corsair-hx1200i/README.md) | Corsair HX1200i PSU | [aipc](../aipc/parts/corsair-hx1200i.md) |
@@ -28,7 +29,6 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [demciflex-200mm-round](purchased/demciflex-200mm-round/README.md) | DEMCiflex 200 mm round dust filter | [rack](../rack/parts/demciflex-200mm-round.md) |
 | [fasteners](purchased/fasteners/README.md) | Shelf and component fasteners (metric and UNC screws, washers, nuts) | [aipc](../aipc/parts/fasteners.md), [gpulab](../gpulab/parts/fasteners.md), [rack](../rack/parts/fasteners.md) |
 | [flex-duct-6in](purchased/flex-duct-6in/README.md) | 6 in wire-supported flexible duct, uninsulated | [aipc](../aipc/parts/flex-duct-6in.md) |
-| [generic-12v-5v-molex-adapter](purchased/generic-12v-5v-molex-adapter/README.md) | Generic 12 V + 5 V desktop adapter with a 4-pin Molex plug (not chosen) | [rack](../rack/parts/generic-12v-5v-molex-adapter.md) |
 | [gigabyte-x870e-aorus-pro](purchased/gigabyte-x870e-aorus-pro/README.md) | Gigabyte X870E AORUS PRO (ATX) | [aipc](../aipc/parts/gigabyte-x870e-aorus-pro.md) |
 | [hammond-rsus1931bk1](purchased/hammond-rsus1931bk1/README.md) | Hammond RSUS1931BK1 solid sliding shelf with factory slides | [aipc](../aipc/parts/hammond-rsus1931bk1.md), [gpulab](../gpulab/parts/hammond-rsus1931bk1.md) |
 | [huananzhi-h12d-8d](purchased/huananzhi-h12d-8d/README.md) | HUANANZHI H12D-8D motherboard with BMC | [aipc](../aipc/parts/huananzhi-h12d-8d.md), [gpulab](../gpulab/parts/huananzhi-h12d-8d.md) |

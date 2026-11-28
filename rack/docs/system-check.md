@@ -21,12 +21,12 @@ These parts have not been chosen, so nothing that depends on them can be checked
 | BLOCKED | value | `panel-sheet-edge` | u-channel-edge-trim needs sheet steel cutout edge; provider value unknown (grip range must cover the panel steel thickness) |
 | provisional | value | `cabinet-fan-opening` | noctua-nf-a20-pwm needs 200 mm fan, 154 mm hole pitch; provided by rack-cabinet (cutout plus four screw holes in a cabinet panel) |
 | provisional | count | `cabinet-fan-opening` | need 8 x cabinet-fan-opening=200 mm fan, 154 mm hole pitch, have 8 |
-| provisional | budget | `dc-12v` | load 7.7 W of 18.0 W x derate 0.8 = 14.4 W (43% of rating) |
-| provisional | budget | `dc-5v` | load 5.0 W of 7.5 W x derate 0.8 = 6.0 W (67% of rating) |
+| provisional | budget | `dc-12v` | load 7.7 W of 24.0 W x derate 0.8 = 19.2 W (32% of rating) |
+| provisional | budget | `dc-5v` | load 5.0 W of 10.0 W x derate 0.8 = 8.0 W (50% of rating) |
 | provisional | value | `fan-header-4pin` | noctua-4pin-y-cable needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable |
 | provisional | value | `fan-header-4pin` | noctua-nf-a20-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable |
 | provisional | count | `fan-header-4pin` | need 14 x fan-header-4pin=12 v 4-pin pwm, have 16 |
-| provisional | value | `molex-4pin-power` | aquacomputer-quadro needs 12 V + 5 V, 4-pin Molex (HDD) plug; provided by generic-12v-5v-molex-adapter (manual 5.2: pin 1 +12 V, pins 2-3 GND, pin 4 +5 V; the fans take their 12 V through the outputs) |
+| provisional | value | `molex-4pin-power` | aquacomputer-quadro needs 12 V + 5 V, 4-pin Molex (HDD) plug; provided by coolerguys-12v-5v-2a-molex (manual 5.2: pin 1 +12 V, pins 2-3 GND, pin 4 +5 V; the fans take their 12 V through the outputs) |
 | provisional | count | `molex-4pin-power` | need 1 x molex-4pin-power=12 v + 5 v, 4-pin molex (hdd) plug, have 1 |
 | provisional | value | `rack-standard` | ubiquiti-uacc-pro-max-16-rm needs EIA-310 19 in; provided by rack-cabinet |
 | provisional | count | `rack-units` | need 1 x rack-units, have 11 |
@@ -54,9 +54,9 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 
 ## Datasheets
 
+- **coolerguys-12v-5v-2a-molex**: no datasheet recorded. the seller publishes only a listing; no manufacturer datasheet or UL file number found
 - **demciflex-200mm-round**: no datasheet recorded. DEMCiflex publishes no drawing or specification sheet; only retailer listings describe it.
 - **fasteners**: no datasheet recorded. Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks.
-- **generic-12v-5v-molex-adapter**: no datasheet recorded. generic part, no make or model chosen yet
 - **noctua-4pin-y-cable**: no datasheet recorded. accessory in the fan box; Noctua lists it in the NF-A20 PWM scope of delivery only
 - **silicone-gasket-2mm**: no datasheet recorded. Generic sheet.
 - **u-channel-edge-trim**: no datasheet recorded. Generic push-on PVC or EPDM edge trim; the grip range is chosen once the panel steel is measured.
@@ -70,8 +70,8 @@ Dimensions not backed by a datasheet, standard or measurement, by part:
 
 - aquacomputer-quadro: 1 assumed, 6 datasheet
 - aquacomputer-temperature-sensor-70cm: 3 allowance, 1 assumed, 1 listing
+- coolerguys-12v-5v-2a-molex: 3 allowance, 1 assumed, 3 listing, 1 unknown
 - demciflex-200mm-round: 1 listing, 2 unknown
-- generic-12v-5v-molex-adapter: 4 allowance, 1 assumed
 - noctua-4pin-y-cable: 1 assumed
 - noctua-na-fg1-20: 2 datasheet, 4 unknown
 - rack-cabinet: 1 assumed, 10 datasheet, 3 listing, 1 photo-estimate, 5 unknown

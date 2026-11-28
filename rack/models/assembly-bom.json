@@ -27,6 +27,19 @@
         "exhaust_sensor"
       ]
     },
+    "coolerguys-12v-5v-2a-molex": {
+      "name": "Coolerguys 100-240V AC to 12V & 5V DC power supply with 4-pin Molex (2A)",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 1,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "fan_psu"
+      ]
+    },
     "demciflex-200mm-round": {
       "name": "DEMCiflex 200 mm round dust filter",
       "category": "purchased",
@@ -48,19 +61,6 @@
       "covered_by": null,
       "not_modeled": "screw size and length wait for the measured panel steel and fan hole",
       "instance_names": []
-    },
-    "generic-12v-5v-molex-adapter": {
-      "name": "Generic 12 V + 5 V desktop adapter with a 4-pin Molex plug (not chosen)",
-      "category": "purchased",
-      "quantity": 1,
-      "state": "modeled",
-      "instances": 1,
-      "expected_instances": 1,
-      "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
-        "fan_psu"
-      ]
     },
     "mains-power": {
       "name": "Mains circuit, UPS and PDU (not specified)",

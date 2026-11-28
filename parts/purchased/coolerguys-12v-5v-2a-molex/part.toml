@@ -1,0 +1,68 @@
+id = "coolerguys-12v-5v-2a-molex"
+name = "Coolerguys 100-240V AC to 12V & 5V DC power supply with 4-pin Molex (2A)"
+category = "purchased"
+evidence = "listing"
+notes = """
+Chosen 2026-11-28 (owner: a generic adapter over a Mean Well GP50A13D, since the
+load is small). Desktop brick: 100-240 VAC in on a US 2-prong (Type A) plug, 12 V 2 A
+and 5 V 2 A out on a 4-pin Molex (HDD) plug that fits the QUADRO's power connector.
+The seller states UL and RoHS; other listings add CE and FCC. No UL file number or
+datasheet found: check the label for the UL mark when it arrives.
+A buyer review measured about 10.9 V on the 12 V rail at a 1 A load. The fans draw
+0.64 A at most and the NF-A20 needs 11 V to start, so measure the 12 V pin with all
+eight fans at 100% during setup; replace the adapter below about 11.5 V.
+The plug needs a NEMA 5-15 outlet, or a C14-to-NEMA 5-15R adapter cord on a C13 PDU.
+Check the Molex pin order with a meter before connecting (1 +12 V, 2-3 GND, 4 +5 V).
+"""
+no_datasheet_reason = "the seller publishes only a listing; no manufacturer datasheet or UL file number found"
+
+[links]
+product = "https://www.coolerguys.com/products/100-240v-ac-to-12-5v-dc-4pin-molex-adapter"
+
+[model]
+source = "constructed"
+notes = "Case envelope from an allowance; dimensions are not published."
+
+[dims]
+input_current = { value = 1.5, unit = "A", evidence = "listing", source = "seller listing: input 100-240 VAC, 1.5 A max, 50/60 Hz" }
+output_current_12v = { value = 2.0, unit = "A", evidence = "listing", source = "seller listing: 12 VDC 2 A" }
+output_current_5v = { value = 2.0, unit = "A", evidence = "listing", source = "seller listing: 5 VDC 2 A" }
+length = { value = 110.0, evidence = "allowance", note = "not published; measure the bought unit" }
+width = { value = 55.0, evidence = "allowance", note = "not published; measure the bought unit" }
+height = { value = 35.0, evidence = "allowance", note = "not published; measure the bought unit" }
+output_cable_length = { value = "", evidence = "unknown", note = "not published" }
+mass = { value = 0.25, unit = "kg", evidence = "assumed" }
+
+[[provides]]
+type = "dc-12v"
+capacity = 24.0
+unit = "W"
+derate = 0.8
+evidence = "listing"
+note = "12 V x 2 A; a review reports the rail sagging to about 10.9 V at 1 A"
+
+[[provides]]
+type = "dc-5v"
+capacity = 10.0
+unit = "W"
+derate = 0.8
+evidence = "listing"
+note = "5 V x 2 A"
+
+[[provides]]
+type = "molex-4pin-power"
+value = "12 V + 5 V, 4-pin Molex (HDD) plug"
+count = 1
+
+[[requires]]
+type = "ac-power"
+load = 17.0
+unit = "W"
+evidence = "allowance"
+note = "about 12.7 W out (8 fans at 0.96 W plus 5 W for the QUADRO) at an assumed 75% efficiency"
+
+[[requires]]
+type = "ac-outlet-nema-5-15"
+count = 1
+optional = true
+note = "US 2-prong plug; on a C13 PDU use a C14-to-NEMA 5-15R adapter cord"

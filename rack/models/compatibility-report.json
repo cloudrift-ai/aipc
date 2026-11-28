@@ -21,11 +21,11 @@
       "status": "BLOCKED",
       "detail": "load 42.0 W; capacity unknown",
       "contributors": [
-        "generic-12v-5v-molex-adapter",
+        "coolerguys-12v-5v-2a-molex",
         "ubiquiti-usw-pro-max-16"
       ],
       "weak_evidence": [
-        "generic-12v-5v-molex-adapter:ac-power(allowance)",
+        "coolerguys-12v-5v-2a-molex:ac-power(allowance)",
         "mains-power:ac-power(unknown)"
       ]
     },
@@ -115,16 +115,16 @@
       ],
       "requirers": [],
       "providers": [
-        "generic-12v-5v-molex-adapter"
+        "coolerguys-12v-5v-2a-molex"
       ],
       "rule": "budget",
       "status": "PROVISIONAL",
-      "detail": "load 7.7 W of 18.0 W x derate 0.8 = 14.4 W (43% of rating)",
+      "detail": "load 7.7 W of 24.0 W x derate 0.8 = 19.2 W (32% of rating)",
       "contributors": [
         "noctua-nf-a20-pwm"
       ],
       "weak_evidence": [
-        "generic-12v-5v-molex-adapter:dc-12v(allowance)"
+        "coolerguys-12v-5v-2a-molex:dc-12v(listing)"
       ]
     },
     {
@@ -134,17 +134,17 @@
       ],
       "requirers": [],
       "providers": [
-        "generic-12v-5v-molex-adapter"
+        "coolerguys-12v-5v-2a-molex"
       ],
       "rule": "budget",
       "status": "PROVISIONAL",
-      "detail": "load 5.0 W of 7.5 W x derate 0.8 = 6.0 W (67% of rating)",
+      "detail": "load 5.0 W of 10.0 W x derate 0.8 = 8.0 W (50% of rating)",
       "contributors": [
         "aquacomputer-quadro"
       ],
       "weak_evidence": [
         "aquacomputer-quadro:dc-5v(review)",
-        "generic-12v-5v-molex-adapter:dc-5v(allowance)"
+        "coolerguys-12v-5v-2a-molex:dc-5v(listing)"
       ]
     },
     {
@@ -216,14 +216,14 @@
         "aquacomputer-quadro"
       ],
       "providers": [
-        "generic-12v-5v-molex-adapter"
+        "coolerguys-12v-5v-2a-molex"
       ],
       "rule": "value",
       "status": "PROVISIONAL",
-      "detail": "aquacomputer-quadro needs 12 V + 5 V, 4-pin Molex (HDD) plug; provided by generic-12v-5v-molex-adapter",
+      "detail": "aquacomputer-quadro needs 12 V + 5 V, 4-pin Molex (HDD) plug; provided by coolerguys-12v-5v-2a-molex",
       "note": "manual 5.2: pin 1 +12 V, pins 2-3 GND, pin 4 +5 V; the fans take their 12 V through the outputs",
       "weak_evidence": [
-        "generic-12v-5v-molex-adapter:molex-4pin-power(unknown)"
+        "coolerguys-12v-5v-2a-molex:molex-4pin-power(listing)"
       ]
     },
     {
@@ -235,13 +235,13 @@
         "aquacomputer-quadro"
       ],
       "providers": [
-        "generic-12v-5v-molex-adapter"
+        "coolerguys-12v-5v-2a-molex"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
       "detail": "need 1 x molex-4pin-power=12 v + 5 v, 4-pin molex (hdd) plug, have 1",
       "weak_evidence": [
-        "generic-12v-5v-molex-adapter:molex-4pin-power(unknown)"
+        "coolerguys-12v-5v-2a-molex:molex-4pin-power(listing)"
       ]
     },
     {
@@ -467,6 +467,11 @@
   "renders": [],
   "datasheets": [
     {
+      "part": "coolerguys-12v-5v-2a-molex",
+      "status": "BLOCKED",
+      "detail": "the seller publishes only a listing; no manufacturer datasheet or UL file number found"
+    },
+    {
       "part": "demciflex-200mm-round",
       "status": "BLOCKED",
       "detail": "DEMCiflex publishes no drawing or specification sheet; only retailer listings describe it."
@@ -475,11 +480,6 @@
       "part": "fasteners",
       "status": "BLOCKED",
       "detail": "Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks."
-    },
-    {
-      "part": "generic-12v-5v-molex-adapter",
-      "status": "BLOCKED",
-      "detail": "generic part, no make or model chosen yet"
     },
     {
       "part": "noctua-4pin-y-cable",
@@ -532,13 +532,15 @@
       "allowance": 3,
       "assumed": 1
     },
+    "coolerguys-12v-5v-2a-molex": {
+      "listing": 3,
+      "allowance": 3,
+      "unknown": 1,
+      "assumed": 1
+    },
     "demciflex-200mm-round": {
       "listing": 1,
       "unknown": 2
-    },
-    "generic-12v-5v-molex-adapter": {
-      "allowance": 4,
-      "assumed": 1
     },
     "noctua-4pin-y-cable": {
       "assumed": 1

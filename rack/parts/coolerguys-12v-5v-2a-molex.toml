@@ -1,6 +1,6 @@
-part = "purchased/generic-12v-5v-molex-adapter"
+part = "purchased/coolerguys-12v-5v-2a-molex"
 role = "12 V and 5 V for the QUADRO and, through it, the fans; plugged into the rack PDU"
-status = "candidate"
+status = "selected"
 quantity = 1
 systems = ["rack"]
 

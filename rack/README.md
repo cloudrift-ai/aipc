@@ -19,7 +19,7 @@ Eight 200 mm Noctua NF-A20 PWM fans move air through the SysRacks SP 12.900 acou
 | [Aqua Computer QUADRO](parts/aquacomputer-quadro.md) | 1 | Fan controller: one output per bank, curves on the exhaust temperature |
 | [Aqua Computer temperature sensor 70 cm](parts/aquacomputer-temperature-sensor-70cm.md) | 1 | Exhaust air temperature; included with the QUADRO |
 | [Noctua 4-pin Y-cable](parts/noctua-4pin-y-cable.md) | 6 | Three per bank to fan each output out to four fans; included with the fans |
-| [Generic 12 V + 5 V Molex adapter](parts/generic-12v-5v-molex-adapter.md) | 1 | Candidate: powers the QUADRO and the fans; at least 12 V 1.5 A and 5 V 1.5 A |
+| [Coolerguys 12 V + 5 V 2 A Molex adapter](parts/coolerguys-12v-5v-2a-molex.md) | 1 | Powers the QUADRO and the fans; US 2-prong plug |
 | [Fan and sensor cabling](parts/rack-fan-harness.md) | 1 | One 4-pin extension to the floor bank, and a USB header adapter for setup |
 | [UniFi Pro Max 16](parts/ubiquiti-usw-pro-max-16.md) | 1 | Rack switch: AIPC onboard 2.5GbE and BMC, 10G SFP+ uplink to the home network |
 | [UACC-Pro-Max-16-RM](parts/ubiquiti-uacc-pro-max-16-rm.md) | 1 | 1U rack kit for the half-width switch |

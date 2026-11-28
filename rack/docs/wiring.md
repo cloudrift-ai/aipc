@@ -1,6 +1,6 @@
 # Fan controller wiring
 
-The controller is an [Aqua Computer QUADRO](../parts/aquacomputer-quadro.md) powered by a [generic 12 V + 5 V adapter](../parts/generic-12v-5v-molex-adapter.md). Both sit on the inner top under the lid, in front of the exhaust bank. Every connection plugs in; nothing is crimped or soldered. **Status: design, not bought or tested.**
+The controller is an [Aqua Computer QUADRO](../parts/aquacomputer-quadro.md) powered by a [Coolerguys 12 V + 5 V 2 A adapter](../parts/coolerguys-12v-5v-2a-molex.md) with a 4-pin Molex plug. Both sit on the inner top under the lid, in front of the exhaust bank. Every connection plugs in; nothing is crimped or soldered. **Status: design, not bought or tested.**
 
 ## Connections
 
@@ -29,7 +29,7 @@ QUADRO USB (9-pin header) ── header-to-USB-A adapter ── Windows laptop, 
 
 ## Setup (once)
 
-1. Before connecting the QUADRO, check the adapter's Molex plug with a meter: +12 V on pin 1, +5 V on pin 4.
+1. Before connecting the QUADRO, check the adapter's Molex plug with a meter: +12 V on pin 1, +5 V on pin 4. Check its label for the UL mark the seller claims.
 2. On a Windows 10 or newer laptop, install aquasuite (it needs internet to activate). Connect the QUADRO's USB header through the header-to-USB-A adapter and power the QUADRO from its adapter.
 3. In aquasuite, under the QUADRO's fans:
    - **Fan 1 (exhaust):** curve controller on temperature sensor 1, 25% at 30 °C rising to 100% at 38 °C.
@@ -38,6 +38,7 @@ QUADRO USB (9-pin header) ── header-to-USB-A adapter ── Windows laptop, 
    - Fans 3 and 4: off.
 4. Save the settings into the device (the disk symbol in aquasuite), unplug USB and power-cycle the QUADRO. Check that the fans settle to the curve on their own.
 5. Unplug the sensor with the fans running and note what the outputs do. The manual doesn't say. If they slow down, raise the minimum power.
+6. Set both outputs to 100% for a moment and measure the 12 V pin on the Molex plug with all eight fans running. A buyer measured this adapter's 12 V at about 10.9 V under a 1 A load, and the NF-A20 needs 11 V to start; replace the adapter if it reads under about 11.5 V.
 
 ## Behaviour if something fails
 

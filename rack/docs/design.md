@@ -103,7 +103,7 @@ Hardware and setup: [wiring.md](wiring.md).
   - Intake (output 2): the same curve 5 points higher (30% to 100%), to keep slight positive pressure so dust comes in only through the filtered intake.
   - "Minimum power" 25% with "Hold minimum power" on, so the fans never stop. The NF-A20 never drops below about 310 rpm anyway.
   - Full speed at 38 °C, not 42 °C as before, because the QUADRO is rated to 40 °C ambient and sits in exhaust air under the lid.
-- **Supply:** a generic 12 V + 5 V adapter with a 4-pin Molex plug (the owner chose generic over a Mean Well GP50A13D). About 7.7 W of fans on 12 V and the QUADRO on 5 V; buy one rated at least 12 V 1.5 A and 5 V 1.5 A.
+- **Supply:** a [Coolerguys 12 V + 5 V 2 A adapter](../parts/coolerguys-12v-5v-2a-molex.md) with a 4-pin Molex plug that fits the QUADRO directly, chosen 2026-11-28 (the owner preferred a generic adapter to a Mean Well GP50A13D for this small load). About 7.7 W of fans on 12 V and the QUADRO on 5 V, against 2 A per rail. The seller claims UL; there is no datasheet.
 - **Given up:** stall alarms (one fan per bank reports rpm through the Y-cables, and nothing watches it), monitoring and remote changes. Changing a curve means plugging in the setup laptop.
 
 ## Fit in this cabinet
@@ -142,7 +142,7 @@ A [UniFi Pro Max 16](../parts/ubiquiti-usw-pro-max-16.md) in its 1U [UACC-Pro-Ma
 - **The shelf blocks the floor intake.** The Hammond deck (422.7 mm wide) covers most of the 450 mm rail opening, so air from the floor fans has to rise around its edges and its front. Check how the shelf sits over the floor bank before cutting.
 - **QUADRO ambient:** it is rated 10–40 °C and sits in the lid plenum, which carries exhaust air. With full speed at 38 °C exhaust that should hold, but measure the plenum air at full load. If it passes about 38 °C, move the QUADRO and adapter into intake air (for example inside the front of the cabinet) and lengthen the exhaust run instead.
 - **Sensor failure:** the QUADRO manual doesn't say what the outputs do if the sensor is unplugged or fails. Test it during commissioning by unplugging the sensor with the curves active. If the fans slow down, the safer setting is a higher minimum power.
-- **Supply:** the generic adapter is not chosen. Check its Molex pin order with a meter before first connecting it (pin 1 +12 V, pins 2–3 GND, pin 4 +5 V).
+- **Supply:** the Coolerguys adapter has no datasheet, and a buyer measured its 12 V rail at about 10.9 V under 1 A. Measure it under the full fan load during setup ([wiring.md](wiring.md#setup-once), step 6), and check the Molex pin order and the UL mark first. Its mains side is a US 2-prong plug: it needs a NEMA 5-15 outlet, or a C14-to-NEMA 5-15R cord on a C13 PDU.
 - **Sensor placement:** about 60 mm below the front edge of the exhaust bank, in the airstream, not touching metal; its lead runs up through a cable hole or the fan opening's edge to the QUADRO. Confirm it reads the real exhaust air once installed.
 - **Mains supply:** the fan adapter needs a PDU outlet (its plug depends on the unit bought), and the switch adapter one more outlet. `ac-power` is BLOCKED because the rack's mains is not specified.
 - **Not built:** the QUADRO and adapter mounting, and the cable lengths.
