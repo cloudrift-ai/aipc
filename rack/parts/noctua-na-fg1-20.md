@@ -23,6 +23,4 @@ Two NA-FG1-20 Sx5 sets give ten grills (two spare), or four Sx2 sets give exactl
 | --- | --- | --- | --- |
 | provisional | value | `fan-guard-mount` | noctua-na-fg1-20 needs 200 mm fan; provided by thermaltake-ct200-pwm |
 | provisional | count | `fan-guard-mount` | need 8 x fan-guard-mount=200 mm fan, have 8 |
-| provisional | value | `steel-grill-face` | demciflex-200mm-round needs 200 mm; provided by noctua-na-fg1-20 |
-| provisional | count | `steel-grill-face` | need 4 x steel-grill-face=200 mm, have 8 |
 

@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "summary": {
     "BLOCKED": 15,
-    "PROVISIONAL": 14,
+    "PROVISIONAL": 12,
     "PASS": 5
   },
   "lint": [],
@@ -259,43 +259,6 @@
       ]
     },
     {
-      "type": "steel-grill-face",
-      "systems": [
-        "rack"
-      ],
-      "requirers": [
-        "demciflex-200mm-round"
-      ],
-      "providers": [
-        "noctua-na-fg1-20"
-      ],
-      "rule": "value",
-      "status": "PROVISIONAL",
-      "detail": "demciflex-200mm-round needs 200 mm; provided by noctua-na-fg1-20",
-      "note": "magnetic rim on the steel grill over the fan inlet",
-      "weak_evidence": [
-        "demciflex-200mm-round:steel-grill-face(listing)"
-      ]
-    },
-    {
-      "type": "steel-grill-face",
-      "systems": [
-        "rack"
-      ],
-      "requirers": [
-        "demciflex-200mm-round"
-      ],
-      "providers": [
-        "noctua-na-fg1-20"
-      ],
-      "rule": "count",
-      "status": "PROVISIONAL",
-      "detail": "need 4 x steel-grill-face=200 mm, have 8",
-      "weak_evidence": [
-        "demciflex-200mm-round:steel-grill-face(listing)"
-      ]
-    },
-    {
       "type": "switch-rack-kit",
       "systems": [
         "rack"
@@ -435,11 +398,6 @@
       "detail": "not in the assembly: mains cord"
     },
     {
-      "part": "demciflex-200mm-round",
-      "status": "BLOCKED",
-      "detail": "not in the assembly: thickness not published; adds to the grill stack under the floor"
-    },
-    {
       "part": "eaton-5px3000irt2ug2",
       "status": "BLOCKED",
       "detail": "not in the assembly: U position in the cabinet not chosen yet; 2U, 438 x 603 x 85.5 mm, 31.7 kg"
@@ -483,6 +441,11 @@
       "part": "ubiquiti-usw-pro-max-16",
       "status": "BLOCKED",
       "detail": "not in the assembly: U position in the cabinet not chosen yet; 1U, half-width case 325.1 x 160 x 43.7 mm in the UACC-Pro-Max-16-RM kit"
+    },
+    {
+      "part": "woanger-pvc-dust-mesh-sheet",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: thin mesh clamped between each intake fan and its guard"
     }
   ],
   "renders": [],
@@ -501,11 +464,6 @@
       "part": "coolerguys-12v-5v-2a-molex",
       "status": "BLOCKED",
       "detail": "the seller publishes only a listing; no manufacturer datasheet or UL file number found"
-    },
-    {
-      "part": "demciflex-200mm-round",
-      "status": "BLOCKED",
-      "detail": "DEMCiflex publishes no drawing or specification sheet; only retailer listings describe it."
     },
     {
       "part": "eaton-5px3000irt2ug2",
@@ -566,6 +524,11 @@
       "part": "ubiquiti-uacc-pro-max-16-rm",
       "status": "BLOCKED",
       "detail": "Ubiquiti publishes only a store listing for the kit; no drawing or tech specs page was found (2026-11-27)."
+    },
+    {
+      "part": "woanger-pvc-dust-mesh-sheet",
+      "status": "BLOCKED",
+      "detail": "generic mesh sold with retailer listings only"
     }
   ],
   "weak_evidence_dims": {
@@ -589,10 +552,6 @@
     "coolerguys-12v-5v-2a-molex": {
       "listing": 8,
       "assumed": 1
-    },
-    "demciflex-200mm-round": {
-      "listing": 1,
-      "unknown": 2
     },
     "noctua-na-fg1-20": {
       "datasheet": 2,
@@ -624,6 +583,10 @@
       "unknown": 1
     },
     "ubiquiti-uacc-pro-max-16-rm": {
+      "unknown": 1
+    },
+    "woanger-pvc-dust-mesh-sheet": {
+      "listing": 3,
       "unknown": 1
     }
   },

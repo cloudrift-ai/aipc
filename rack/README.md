@@ -12,7 +12,7 @@ Eight 200 mm Thermaltake CT200 PWM fans move air through the SysRacks SP 12.900 
 | --- | --- | --- |
 | [Thermaltake CT200 PWM](parts/thermaltake-ct200-pwm.md) | 8 | Two 2 × 2 banks, intake and exhaust, daisy-chained per bank |
 | [Noctua NA-FG1-20](parts/noctua-na-fg1-20.md) | 8 | Steel wire guard on each fan's open side (two Sx5 sets or four Sx2 sets) |
-| [DEMCiflex 200 mm round filter](parts/demciflex-200mm-round.md) | 4 | Candidate: dust filter on each intake fan's guard, under the floor |
+| [PVC dust mesh sheet](parts/woanger-pvc-dust-mesh-sheet.md) | 1 | Candidate: cut four squares, one clamped between each intake fan and its guard |
 | [2 mm silicone foam gasket sheet](parts/silicone-gasket-2mm.md) | 8 | Seal between each fan frame and its panel, rotor opening cut out |
 | [U-channel edge trim](parts/u-channel-edge-trim.md) | about 5 m | Covers the cut edge of the eight openings; grip range once the steel is measured |
 | [Fasteners](parts/fasteners.md) | 32 + spares | Fan-to-panel screws; size and length once the steel and fan hole are measured |

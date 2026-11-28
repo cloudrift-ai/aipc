@@ -28,7 +28,6 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [cpayne-cp0120-mcio-host-adapter](purchased/cpayne-cp0120-mcio-host-adapter/README.md) | C-Payne CP-0120 MCIO PCIe gen5 Host Adapter x16 (passive) | [gpulab](../gpulab/parts/cpayne-cp0120-mcio-host-adapter.md) |
 | [cpayne-cp0231-mcio-device-adapter](purchased/cpayne-cp0231-mcio-device-adapter/README.md) | C-Payne CP-0231 MCIO PCIe gen5 Device Adapter x8/x16 (BOTTOM) | [gpulab](../gpulab/parts/cpayne-cp0231-mcio-device-adapter.md) |
 | [cpayne-mcio-8i-cable-0p75m](purchased/cpayne-mcio-8i-cable-0p75m/README.md) | C-Payne MCIO 8i to MCIO 8i cable, 0.75 m, 85 ohm (305-CAB-MCIO/MCIO-8i-P0.75M-11-85) | [gpulab](../gpulab/parts/cpayne-mcio-8i-cable-0p75m.md) |
-| [demciflex-200mm-round](purchased/demciflex-200mm-round/README.md) | DEMCiflex 200 mm round dust filter | [rack](../rack/parts/demciflex-200mm-round.md) |
 | [eaton-5px3000irt2ug2](purchased/eaton-5px3000irt2ug2/README.md) | Eaton 5PX 3000i RT2U G2 UPS (5PX3000IRT2UG2), 3000 VA / 3000 W, 230 V | [aipc](../aipc/parts/eaton-5px3000irt2ug2.md), [rack](../rack/parts/eaton-5px3000irt2ug2.md) |
 | [fasteners](purchased/fasteners/README.md) | Shelf and component fasteners (metric and UNC screws, washers, nuts) | [aipc](../aipc/parts/fasteners.md), [gpulab](../gpulab/parts/fasteners.md), [rack](../rack/parts/fasteners.md) |
 | [flex-duct-6in](purchased/flex-duct-6in/README.md) | 6 in wire-supported flexible duct, uninsulated | [aipc](../aipc/parts/flex-duct-6in.md) |
@@ -71,6 +70,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [ubiquiti-usw-pro-max-16](purchased/ubiquiti-usw-pro-max-16/README.md) | Ubiquiti UniFi Pro Max 16 (USW-Pro-Max-16), 16-port managed switch | [rack](../rack/parts/ubiquiti-usw-pro-max-16.md) |
 | [v100-eps-power-adapter](purchased/v100-eps-power-adapter/README.md) | Dual PCIe 8-pin to CPU/EPS 8-pin GPU adapter (030-0571-000 compatible) | none |
 | [v100-tail-support](purchased/v100-tail-support/README.md) | M4 F/F 20 mm metal spacer with 4 mm silicone pad | [aipc](../aipc/parts/v100-tail-support.md) |
+| [woanger-pvc-dust-mesh-sheet](purchased/woanger-pvc-dust-mesh-sheet/README.md) | Woanger DIY PC dust filter mesh sheet, PVC, 1000 x 300 mm, cut to size | [rack](../rack/parts/woanger-pvc-dust-mesh-sheet.md) |
 | [wurth-970140324](purchased/wurth-970140324/README.md) | Wurth 970140324 M3 F/F standoff, 14 mm, SW5.5 | [aipc](../aipc/parts/wurth-970140324.md), [gpulab](../gpulab/parts/wurth-970140324.md) |
 | [zotac-rtx-5090-solid](purchased/zotac-rtx-5090-solid/README.md) | Zotac Gaming GeForce RTX 5090 Solid 32 GB | [aipc](../aipc/parts/zotac-rtx-5090-solid.md), [gpulab](../gpulab/parts/zotac-rtx-5090-solid.md) |
 

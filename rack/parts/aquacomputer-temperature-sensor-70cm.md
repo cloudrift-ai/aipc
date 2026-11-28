@@ -11,7 +11,7 @@ Library spec: [parts/purchased/aquacomputer-temperature-sensor-70cm](../../parts
 | Quantity | 1 |
 | Systems | rack |
 
-The one included with the QUADRO; nothing extra to buy. In the exhaust airstream about 60 mm before the exhaust bank, not touching metal.
+The one included with the QUADRO; nothing extra to buy. Inside the cabinet, about 60 mm below the inner top and 30 mm ahead of the exhaust bank, through a drilled hole (grommet or putty); not touching metal.
 
 ![Part in the assembly](../models/renders/parts/aquacomputer-temperature-sensor-70cm.png)
 

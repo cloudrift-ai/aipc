@@ -1,0 +1,25 @@
+id = "woanger-pvc-dust-mesh-sheet"
+name = "Woanger DIY PC dust filter mesh sheet, PVC, 1000 x 300 mm, cut to size"
+category = "purchased"
+evidence = "listing"
+notes = """
+PVC mesh with about 0.8 mm (0.03 in) holes, sold with magnetic strips; cuts with
+scissors or a knife and straight edge. Also sold as a 4-pack. The seller claims it
+doesn't restrict airflow; no measured pressure drop is published, so measure the
+airflow with the mesh in place. The magnetic strips can't hold to round guard wires:
+in this build each square is clamped between a fan and its guard.
+"""
+no_datasheet_reason = "generic mesh sold with retailer listings only"
+
+[links]
+product = "https://www.desertcart.com.ar/products/650204936-woanger-1-pcs-1000-x-300-mm-diy-pc-case"
+four_pack = "https://www.newegg.com/p/10M-00R0-001C5"
+
+[model]
+source = "constructed"
+
+[dims]
+length = { value = 1000.0, evidence = "listing", source = "listing: 1000 x 300 mm" }
+width = { value = 300.0, evidence = "listing", source = "listing: 1000 x 300 mm" }
+hole_size = { value = 0.8, evidence = "listing", source = "listing: 0.03 in holes" }
+mass = { value = "", unit = "kg", evidence = "unknown" }

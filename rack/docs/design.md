@@ -76,17 +76,17 @@ Each fan mounts the same way in both banks, from the panel outward:
 1. **Panel steel** with the round opening, its edge covered with [U-channel edge trim](../parts/u-channel-edge-trim.md).
 2. **[Gasket](../parts/silicone-gasket-2mm.md):** a 200 × 200 mm (or 195 × 195 mm), 2 mm silicone foam sheet with the rotor opening cut out. It seals the frame to the panel and stops frame buzz on the steel. The CAD models it, and both banks sit 2 mm further from their panels.
 3. **Fan,** held by four screws through the panel and gasket into the frame's corner holes on the panel side ([fasteners](../parts/fasteners.md)). Length = steel + 2 mm + engagement in the frame. Size to the fan's hole.
-4. **[Noctua NA-FG1-20](../parts/noctua-na-fg1-20.md) wire guard** on the open face, with its own screws, or with its push-pins for a 5 mm offset. On the intake bank that is the underside; on the exhaust bank it is the cabin side, where it keeps cables out of the rotors.
-5. **Intake only: [DEMCiflex 200 mm round filter](../parts/demciflex-200mm-round.md)** (candidate) on the steel guard, so it pulls off from below for cleaning. DEMCiflex filters are magnetic, but the round 200 mm listings don't say so. Check that it holds on the round wires before relying on it; otherwise clamp the mesh between the fan and the guard.
+4. **Intake only: a square of [PVC dust mesh](../parts/woanger-pvc-dust-mesh-sheet.md)** (candidate), about 210 × 210 mm cut from one 1000 × 300 mm sheet, laid over the fan's open face and clamped by the guard. Magnetic filters can't hold to the guard's round wires, and under the floor the only steel is on the far side of the fan. Vacuum it in place from below; unscrew the guard to wash or replace it.
+5. **[Noctua NA-FG1-20](../parts/noctua-na-fg1-20.md) wire guard** on the open face, with its own screws, or with its push-pins for a 5 mm offset. On the intake bank that is the underside; on the exhaust bank it is the cabin side, where it keeps cables out of the rotors.
 
-The guard's outer size, wire depth and hole pattern, and the filter's thickness, aren't published, so neither is in the CAD yet. Both add to the intake stack under the floor (see [Fit in this cabinet](#fit-in-this-cabinet)). The filter also adds pressure drop on top of the 0.5 derate: measure the airflow with the filters fitted.
+The guard's outer size, wire depth and hole pattern aren't published, so it isn't in the CAD yet; it adds to the intake stack under the floor (see [Fit in this cabinet](#fit-in-this-cabinet)). The mesh adds pressure drop on top of the 0.5 derate: measure the airflow with it fitted.
 
 ### Where to buy
 
 | Part | Buy | Notes |
 | --- | --- | --- |
 | Noctua NA-FG1-20 | Noctua's store, Amazon, Newegg | Two Sx5 sets (10 guards, list EUR 29.90 each) or four Sx2 sets (exactly 8, list EUR 19.90 each) |
-| DEMCiflex 200 mm round | DEMCiflex's store, Amazon, PC retailers | 4 needed. The square 200 mm model is discontinued at several retailers |
+| PVC dust mesh sheet (Woanger 1000 × 300 mm or similar) | Newegg, Amazon, marketplaces | One sheet, about 0.8 mm holes; cut four squares |
 | 2 mm silicone foam sheet | McMaster-Carr, Amazon | 8 pieces of at least 200 × 200 mm, or one larger sheet cut to size |
 | U-channel edge trim | McMaster-Carr, Amazon, auto parts stores | About 5 m. Choose the grip range after measuring the steel |
 | Fan screws | McMaster-Carr, Bolt Depot, hardware store | 32 plus spares, after measuring the steel and the fan hole |
@@ -97,7 +97,7 @@ Hardware and setup: [wiring.md](wiring.md).
 
 - **Controller:** an [Aqua Computer QUADRO](../parts/aquacomputer-quadro.md), chosen 2026-11-27. It runs its fan curves on its own once configured, with no network, no firmware to maintain and no hand-built board. It replaced an ESP32 design (ESPHome, a hand-wired carrier board, per-fan stall alarms and Ethernet monitoring) because the owner wants simple temperature-based control and doesn't need alarms or monitoring.
 - **Two outputs, one per bank.** Output 1 drives the exhaust bank and output 2 the intake bank, four fans each daisy-chained on the CT200s' own leads. Four CT200s draw 0.64 A, against 2 A per output.
-- **One sensor.** Both curves follow the exhaust temperature from the sensor included with the QUADRO. A curve on the intake-to-exhaust rise would need aquasuite running on a PC, so it is dropped; the exhaust temperature alone tracks the load.
+- **One sensor.** Both curves follow the exhaust temperature from the sensor included with the QUADRO, hung inside the cabinet just ahead of the exhaust bank through a drilled hole; the QUADRO sits in the lid space above. A curve on the intake-to-exhaust rise would need aquasuite running on a PC, so it is dropped; the exhaust temperature alone tracks the load.
 - **Curves** (16 points each, set in aquasuite, stored in the QUADRO):
   - Exhaust (output 1): 25% at 30 °C or below, rising to 100% at 38 °C.
   - Intake (output 2): the same curve 5 points higher (30% to 100%), to keep slight positive pressure so dust comes in only through the filtered intake.
@@ -167,7 +167,7 @@ An [Eaton 5PX 3000i RT2U G2](../parts/eaton-5px3000irt2ug2.md) UPS feeds everyth
 - **QUADRO ambient:** it is rated 10–40 °C and sits in the lid plenum, which carries exhaust air. With full speed at 38 °C exhaust that should hold, but measure the plenum air at full load. If it passes about 38 °C, move the QUADRO and adapter into intake air (for example inside the front of the cabinet) and lengthen the exhaust run instead.
 - **Sensor failure:** the QUADRO manual doesn't say what the outputs do if the sensor is unplugged or fails. Test it during commissioning by unplugging the sensor with the curves active. If the fans slow down, the safer setting is a higher minimum power.
 - **Supply:** the Coolerguys adapter has no datasheet, and a buyer measured its 12 V rail at about 10.9 V under 1 A. Measure it under the full fan load during setup ([wiring.md](wiring.md#setup-once), step 6), and check the Molex pin order and the UL mark first. Its cord detaches from a C8 inlet: the US cord in the box for 120 V, a C14-to-C7 cord at 240 V.
-- **Sensor placement:** about 60 mm below the front edge of the exhaust bank, in the airstream, not touching metal; its lead runs up through a cable hole or the fan opening's edge to the QUADRO. Confirm it reads the real exhaust air once installed.
+- **Sensor placement:** inside the cabinet, hanging about 60 mm below the inner top, 30 mm ahead of the exhaust bank's front edge, where the air converges on the exhaust fans; not touching metal. Its lead goes up through a hole drilled in the inner top (on the centre line, 425 mm behind the outer front face on the current layout) and over the top to the QUADRO in the lid space: about 520 mm of the 70 cm lead with routing slack. Size the hole to pass the 2-pin plug and fit a grommet or seal it with putty, so the lid space doesn't leak back into the cabinet. Confirm it reads the real exhaust air once installed.
 - **UPS position (240 V stage):** 31.7 kg wants a low U, but directly over the floor intake bank it would block most of the intake air, as the AIPC shelf partly does. Choose its U with the shelf and switch once the interior is measured.
 - **Circuits:** record the 120 V circuit and the rack power strip's rating now; for the 240 V stage, the 230–240 V, 16 A circuit and its outlet, checked against the UPS input cord's plug.
 - **AIPC on the UPS (240 V stage):** the budget passes only with the MI50 caps (about 2,227 W of 2,400 W, plus the rack's 42 W). Measure the real draw under combined GPU load before relying on it.

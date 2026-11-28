@@ -152,7 +152,11 @@
   },
   "cabling_estimate_mm": {
     "evidence": "allowance: straight runs from the QUADRO plus 20%, before the cabinet is measured",
-    "exhaust_sensor_run": 618,
+    "exhaust_sensor_run": 520,
+    "exhaust_sensor_hole_mm": [
+      0.0,
+      425.0
+    ],
     "exhaust_sensor_lead": 700.0,
     "intake_extension_run": 1007,
     "intake_cabling": 1500.0,

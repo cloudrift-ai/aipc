@@ -1,0 +1,14 @@
+part = "purchased/woanger-pvc-dust-mesh-sheet"
+role = "dust filter for the intake bank: four squares cut from one sheet, each clamped between a fan and its guard"
+status = "candidate"
+quantity = 1
+systems = ["rack"]
+notes = """
+One 1000 x 300 mm sheet gives four squares of about 210 x 210 mm with room to spare.
+Intake bank only. Vacuum in place from below; unscrew a guard to wash or replace a
+square. Chosen 2026-11-28 over four DEMCiflex round filters, whose magnets couldn't
+hold to the guard wires.
+"""
+
+[assembly]
+not_modeled = "thin mesh clamped between each intake fan and its guard"

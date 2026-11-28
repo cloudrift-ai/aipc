@@ -14,7 +14,8 @@ QUADRO Fan 2 ── 900 mm PWM cable ── 60 cm NA-SEC3 extension (down a rear
                                         └── intake fan 1 ═ fan 2 ═ fan 3 ═ fan 4
 QUADRO Fan 3, Fan 4: spare
 
-QUADRO temperature input 1 ── exhaust sensor (included, 70 cm lead)
+QUADRO temperature input 1 ── exhaust sensor (included, 70 cm lead), through a hole drilled in the inner top,
+                               hanging inside the cabinet just ahead of the exhaust bank
 QUADRO USB (5-pin miniature) ── Aqua Computer 53213 cable (USB-A, 2 m) ── Windows laptop, for setup only
 ```
 

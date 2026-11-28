@@ -13,7 +13,6 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [aquacomputer-usb-cable-53213](aquacomputer-usb-cable-53213.md) | 1 | selected | rack | - | one-time QUADRO setup from a Windows laptop |
 | [cablesandkits-c2200072](cablesandkits-c2200072.md) | 1 | planned | rack | - | 240 V stage: UPS C13 outlet to the Coolerguys fan adapter's C8 inlet |
 | [coolerguys-12v-5v-2a-molex](coolerguys-12v-5v-2a-molex.md) | 1 | selected | rack | provisional | 12 V and 5 V for the QUADRO and, through it, the fans; plugged into the rack PDU |
-| [demciflex-200mm-round](demciflex-200mm-round.md) | 4 | candidate | rack | provisional | dust filter on each intake fan's grill, under the floor; pulls off from below for cleaning |
 | [eaton-5px3000irt2ug2](eaton-5px3000irt2ug2.md) | 1 | planned | rack | - | 240 V stage: UPS for everything in the rack (AIPC, the switch and the fan controller) |
 | [fasteners](fasteners.md) | 1 | candidate | rack | - | fan-to-panel screws (four per fan, 32 in all) plus spares |
 | [mains-power](mains-power.md) | 1 | unspecified | rack | BLOCKED | 120 V wall outlet and the owner's rack power strip (current stage) |
@@ -26,6 +25,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [u-channel-edge-trim](u-channel-edge-trim.md) | 1 | candidate | rack | BLOCKED | edge trim around the eight cut fan openings |
 | [ubiquiti-uacc-pro-max-16-rm](ubiquiti-uacc-pro-max-16-rm.md) | 1 | selected | rack | provisional | 1U rack kit for the Pro Max 16 switch |
 | [ubiquiti-usw-pro-max-16](ubiquiti-usw-pro-max-16.md) | 1 | selected | rack | provisional | rack network switch: AIPC onboard Ethernet and BMC, 10G SFP+ uplink to the home UniFi network |
+| [woanger-pvc-dust-mesh-sheet](woanger-pvc-dust-mesh-sheet.md) | 1 | candidate | rack | - | dust filter for the intake bank: four squares cut from one sheet, each clamped between a fan and its guard |
 
 ## Fabricated
 

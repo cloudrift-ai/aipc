@@ -47,7 +47,8 @@ FAN_GAP = 5.0  # between adjacent frames in a bank, room for the anti-vibration 
 BANK = 2  # fans per row and per column
 BANK_MARGIN = 20.0  # bank edge from the inside of the front or rear wall
 LID_PLATE = 3.0  # outer lid sheet; the rest of the lid thickness is the exhaust plenum
-SENSOR_OFFSET = 60.0  # sensor tip distance below the exhaust bank, in the airstream
+SENSOR_OFFSET = 60.0  # sensor tip distance below the inner top, in the airstream
+SENSOR_AHEAD = 30.0  # sensor and its drilled hole ahead of the exhaust bank's front edge
 FAN_MOUNT_HOLE = 4.5  # illustrative; the frame hole diameter is not published
 ROTOR_CUT = SIZE - 10.0  # illustrative rotor area and panel cutout; the bore diameter is not published
 HUB = 80.0  # illustrative hub
@@ -135,9 +136,12 @@ for n, (u, v) in enumerate(bank_centres(), start=1):
 for name in [k for k in solids if "_gasket_" in k]:
     colors[name] = cq.Color(0.75, 0.2, 0.2)
 
-# Exhaust sensor: hanging in the exhaust stream below the front edge of the exhaust bank.
+# Exhaust sensor: inside the cabinet, hanging from a hole drilled in the inner top just ahead of the
+# exhaust bank, where the air converges on the exhaust fans. Its lead runs over the inner top, in the
+# lid space, to the QUADRO.
 st_l, st_w, st_t = SENSOR.dim("tip_length"), SENSOR.dim("tip_width"), SENSOR.dim("tip_thickness")
-sensor_xyz = (0.0, exhaust_y - bank_span / 2 + 20.0, top_underside - GASKET - DEPTH - SENSOR_OFFSET - st_l)
+sensor_hole = (0.0, exhaust_y - bank_span / 2 - SENSOR_AHEAD)
+sensor_xyz = (sensor_hole[0], sensor_hole[1], top_underside - SENSOR_OFFSET - st_l)
 solids["exhaust_sensor"] = cq.Workplane("XY").box(st_w, st_t, st_l, centered=(True, True, False)).translate(sensor_xyz)
 colors["exhaust_sensor"] = cq.Color(0.8, 0.8, 0.82)
 
@@ -158,7 +162,7 @@ for name in ("fan_controller", "fan_psu"):
 
 # Cable reach, as straight runs plus 20% for routing (estimates for the harness, not checks of real routes).
 ctrl_port = (ctrl_x0 + cl / 2, ctrl_y0 + cw_, top_surface)
-sensor_run = 1.2 * (abs(ctrl_port[0] - sensor_xyz[0]) + abs(ctrl_port[1] - sensor_xyz[1]) + abs(ctrl_port[2] - sensor_xyz[2] - st_l))
+sensor_run = 1.2 * (abs(ctrl_port[0] - sensor_hole[0]) + abs(ctrl_port[1] - sensor_hole[1]) + (top_surface - sensor_xyz[2] - st_l))
 assert sensor_run <= SENSOR.dim("cable_length"), ("exhaust sensor lead too short", round(sensor_run), SENSOR.dim("cable_length"))
 intake_run = 1.2 * (abs(ctrl_port[0]) + abs(ctrl_port[1] - intake_y) + (top_surface + GASKET + DEPTH))
 fan_cable = FAN.dim("pwm_cable_length")  # the PWM cable in each fan box, controller to the first fan
@@ -237,6 +241,7 @@ report = {
     "cabling_estimate_mm": {
         "evidence": "allowance: straight runs from the QUADRO plus 20%, before the cabinet is measured",
         "exhaust_sensor_run": round(sensor_run),
+        "exhaust_sensor_hole_mm": [round(sensor_hole[0], 1), round(sensor_hole[1], 1)],
         "exhaust_sensor_lead": SENSOR.dim("cable_length"),
         "intake_extension_run": round(intake_run),
         "intake_cabling": extension_run,
