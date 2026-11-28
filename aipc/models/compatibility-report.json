@@ -1,8 +1,8 @@
 {
   "date": "2026-11-28",
   "summary": {
-    "BLOCKED": 19,
-    "PROVISIONAL": 57,
+    "BLOCKED": 20,
+    "PROVISIONAL": 59,
     "PASS": 13
   },
   "lint": [],
@@ -24,28 +24,6 @@
       "detail": "need 1 x 12v-2x6, have None",
       "weak_evidence": [
         "corsair-hx1200i:12v-2x6(assumed)"
-      ]
-    },
-    {
-      "type": "ac-power",
-      "systems": [
-        "rack"
-      ],
-      "requirers": [],
-      "providers": [
-        "mains-power"
-      ],
-      "rule": "budget",
-      "status": "BLOCKED",
-      "detail": "load 2531.0 W; capacity unknown",
-      "contributors": [
-        "corsair-hx1200i",
-        "rosewill-hercules-1600"
-      ],
-      "weak_evidence": [
-        "corsair-hx1200i:ac-power(allowance)",
-        "mains-power:ac-power(unknown)",
-        "rosewill-hercules-1600:ac-power(allowance)"
       ]
     },
     {
@@ -103,6 +81,25 @@
       "note": "HX1200i rear face at Y811.9 (24.5 mm past the deck) behind the rear rail plane at Y711.2 (28 in rail distance) plus 35 mm reserve; the side radiator ends at Y805.4; more at shorter rail distances",
       "weak_evidence": [
         "system:cabinet-rear-clearance(allowance)"
+      ]
+    },
+    {
+      "type": "mains-circuit",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "eaton-5px3000irt2ug2"
+      ],
+      "providers": [
+        "mains-power"
+      ],
+      "rule": "value",
+      "status": "BLOCKED",
+      "detail": "eaton-5px3000irt2ug2 needs 230-240 V, 16 A, outlet for the C20 input cord; provider value unknown",
+      "note": "input C20, 16 A; the cord in the box sets the wall plug",
+      "weak_evidence": [
+        "mains-power:mains-circuit(unknown)"
       ]
     },
     {
@@ -251,6 +248,27 @@
       "detail": "need 1 x usb2-header, have None",
       "weak_evidence": [
         "huananzhi-h12d-8d:usb2-header(listing)"
+      ]
+    },
+    {
+      "type": "ac-power",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [],
+      "providers": [
+        "eaton-5px3000irt2ug2"
+      ],
+      "rule": "budget",
+      "status": "PROVISIONAL",
+      "detail": "load 2227.0 W of 3000.0 W x derate 0.8 = 2400.0 W (74% of rating); relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2760.0 W",
+      "contributors": [
+        "corsair-hx1200i",
+        "rosewill-hercules-1600"
+      ],
+      "weak_evidence": [
+        "corsair-hx1200i:ac-power(allowance)",
+        "rosewill-hercules-1600:ac-power(allowance)"
       ]
     },
     {
@@ -798,6 +816,24 @@
       "detail": "need 2 x m2-slot=m.2 2280 nvme, have 4",
       "weak_evidence": [
         "gigabyte-x870e-aorus-pro:m2-slot(assumed)"
+      ]
+    },
+    {
+      "type": "mains-circuit",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "eaton-5px3000irt2ug2"
+      ],
+      "providers": [
+        "mains-power"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 1 x mains-circuit=230-240 v, 16 a, outlet for the c20 input cord, have 1",
+      "weak_evidence": [
+        "mains-power:mains-circuit(unknown)"
       ]
     },
     {
@@ -1565,6 +1601,7 @@
         "rack"
       ],
       "requirers": [
+        "eaton-5px3000irt2ug2",
         "system"
       ],
       "providers": [
@@ -1572,7 +1609,7 @@
       ],
       "rule": "count",
       "status": "PASS",
-      "detail": "need 6 x rack-units, have 11",
+      "detail": "need 8 x rack-units, have 11",
       "weak_evidence": []
     },
     {
@@ -1625,6 +1662,11 @@
       "detail": "not in the assembly: X870E DIMM socket positions not surveyed; model them before trusting pump and hose clearance"
     },
     {
+      "part": "eaton-5px3000irt2ug2",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: U position in the cabinet not chosen yet; 2U, 438 x 603 x 85.5 mm, 31.7 kg"
+    },
+    {
       "part": "fan-power-harness",
       "status": "BLOCKED",
       "detail": "not in the assembly: flexible wiring; route along the hood clear of the fan rotor"
@@ -1632,7 +1674,7 @@
     {
       "part": "mains-power",
       "status": "BLOCKED",
-      "detail": "not in the assembly: outside the shelf; supply not specified"
+      "detail": "not in the assembly: building wiring, outside the cabinet"
     },
     {
       "part": "samsung-990-pro-4tb",
@@ -1706,6 +1748,16 @@
       "part": "corsair-hx1200i",
       "status": "BLOCKED",
       "detail": "Revision not recorded: the 2017 HX1200i (CP-9020070, 200 mm) has no 12V-2x6 cable; the 2023 ATX 3.x unit (CP-9020281) has one. Record the label and add its spec sheet."
+    },
+    {
+      "part": "eaton-5px3000irt2ug2",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/d7994f4a55864a9d9bbd06a5abd5a3fb/eaton-5px-3000-rt2u-g2-ups-230v-data-sheet-1 (run make datasheets)"
+    },
+    {
+      "part": "eaton-5px3000irt2ug2",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-5px-g2-ups/5px-g2-resources--na/eaton-5px-g2-guide-specification.pdf (run make datasheets)"
     },
     {
       "part": "fasteners",

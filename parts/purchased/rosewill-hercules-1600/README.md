@@ -52,5 +52,5 @@ did not ship with the unit.
 - provides `peripheral-12v` count 6 (review) — 4-pin Molex on modular cables (review lists 6 / 2)
 - provides `sata-power` count 16 (review)
 - requires `psu-restraint` value ATX 150 x 86 face count 1 (review)
-- requires `ac-power` load 1522 W (allowance) — Berserk DC peak 1370 W / ~0.9 efficiency
+- requires `ac-power` load 1751 W (allowance) — Berserk uncapped DC peak 1576 W (four MI50s) / ~0.9 efficiency
 

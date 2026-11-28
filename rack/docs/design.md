@@ -131,7 +131,7 @@ A [UniFi Pro Max 16](../parts/ubiquiti-usw-pro-max-16.md) in its 1U [UACC-Pro-Ma
 An [Eaton 5PX 3000i RT2U G2](../parts/eaton-5px3000irt2ug2.md) UPS feeds everything in the rack (chosen 2026-11-28 as a candidate; the owner asked for a 3000 VA, 240 V unit). It is a 2U line-interactive unit rated 3000 VA and 3000 W, with a C20 input (16 A) and 8 × C13 plus 2 × C19 outlets.
 
 - **Circuit:** one 230–240 V circuit of 16 A or more, with an outlet for the UPS's input cord. Nothing else in the rack plugs into the wall.
-- **Load:** the cooling (about 17 W) and the switch (25 W) are trivial. AIPC declares about 2.5 kW at full load from its PSU ratings, which together with the rack is about 86% of the UPS's 3000 W, above the usual 80% for continuous load. AIPC's own heat estimate is about 1.3 kW, so the real draw should sit well inside it; the AIPC build still points at an unspecified supply and doesn't check against the UPS.
+- **Load:** the cooling (about 17 W) and the switch (25 W) are trivial. AIPC's power check now runs against the UPS: with the 180 W MI50 power caps its declared load is about 2,227 W, inside the 2,400 W continuous rating (uncapped, about 2,760 W, it would not be).
 - **Outlets:** Berserk's and Kenshin's PSUs take C13 cords (10 A each, enough at 230 V for either PSU). The fan adapter needs a C14-to-NEMA 5-15R cord for its US plug. The switch adapter's plug isn't published.
 - **Rack space:** 2U, 603 mm deep, rack kit included. With AIPC's 6U and the switch's 1U, 2U of the 11U stay free.
 - **Heat:** about 60 W at full load (98% efficient), less at the expected load.
@@ -157,5 +157,5 @@ An [Eaton 5PX 3000i RT2U G2](../parts/eaton-5px3000irt2ug2.md) UPS feeds everyth
 - **Sensor placement:** about 60 mm below the front edge of the exhaust bank, in the airstream, not touching metal; its lead runs up through a cable hole or the fan opening's edge to the QUADRO. Confirm it reads the real exhaust air once installed.
 - **UPS position:** 31.7 kg wants a low U, but directly over the floor intake bank it would block most of the intake air, as the AIPC shelf partly does. Choose its U with the shelf and switch once the interior is measured.
 - **UPS circuit:** the 230–240 V, 16 A circuit and its outlet aren't recorded, so the `mains-circuit` check is blocked. Check the input cord's plug in the box against that outlet.
-- **AIPC on the UPS:** AIPC's declared full load is about 86% of the UPS. Measure the real draw under combined GPU load before relying on it; the AIPC build still lists its supply as unspecified.
+- **AIPC on the UPS:** the budget passes only with the MI50 caps (about 2,227 W of 2,400 W, plus the rack's 42 W). Measure the real draw under combined GPU load before relying on it.
 - **Not built:** the QUADRO and adapter mounting, and the cable lengths.

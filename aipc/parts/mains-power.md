@@ -6,22 +6,28 @@ Library spec: [parts/purchased/mains-power](../../parts/purchased/mains-power/RE
 
 | | |
 | --- | --- |
-| Role | AC supply for both PSUs |
+| Role | the 230-240 V circuit that feeds the rack UPS |
 | Status | unspecified |
 | Quantity | 1 |
 | Systems | rack |
 
-Both systems at full load draw about 2.5 kW from the wall, more than one
-15 A / 120 V circuit carries continuously (1.44 kW). Record the circuit(s),
-UPS and PDU ratings and outlet types (C13/C19) here.
+Both PSUs plug into the rack UPS (eaton-5px3000irt2ug2), which needs one 230-240 V
+circuit of 16 A or more with an outlet for its C20 input cord. Record the circuit
+here once known.
+
+## Changes for this build
+
+- provides `ac-power`: removed
+- provides `mains-circuit`: sets count 1 — voltage, breaker rating and outlet not recorded yet
 
 ## Assembly
 
-- **not in the assembly**: outside the shelf; supply not specified
+- **not in the assembly**: building wiring, outside the cabinet
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `ac-power` | load 2531.0 W; capacity unknown |
+| BLOCKED | value | `mains-circuit` | eaton-5px3000irt2ug2 needs 230-240 V, 16 A, outlet for the C20 input cord; provider value unknown |
+| provisional | count | `mains-circuit` | need 1 x mains-circuit=230-240 v, 16 a, outlet for the c20 input cord, have 1 |
 

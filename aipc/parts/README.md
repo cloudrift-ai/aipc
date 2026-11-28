@@ -17,6 +17,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [corsair-cmp64gx5m4b6400c32](corsair-cmp64gx5m4b6400c32.md) | 1 | owned | kenshin | provisional | Kenshin memory |
 | [corsair-h115i](corsair-h115i.md) | 1 | owned | berserk | provisional | Berserk CPU cooler, front of shelf |
 | [corsair-hx1200i](corsair-hx1200i.md) | 1 | owned | kenshin | BLOCKED | Kenshin PSU |
+| [eaton-5px3000irt2ug2](eaton-5px3000irt2ug2.md) | 1 | candidate | rack | BLOCKED | UPS for both PSUs, shared with the rest of the rack (see rack/parts/eaton-5px3000irt2ug2.toml) |
 | [fasteners](fasteners.md) | 1 | candidate | berserk, kenshin, shelf | - | 45 shelf joints plus radiator, fan, flange and roof screws |
 | [flex-duct-6in](flex-duct-6in.md) | 1 | candidate | berserk | provisional | GPU exhaust to cabinet ceiling |
 | [gigabyte-x870e-aorus-pro](gigabyte-x870e-aorus-pro.md) | 1 | owned | kenshin | provisional | Kenshin motherboard |
@@ -25,7 +26,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [keystone-1451b](keystone-1451b.md) | 17 | selected | berserk, kenshin | provisional | motherboard standoffs |
 | [lian-li-ga2-lite-360](lian-li-ga2-lite-360.md) | 1 | owned | kenshin | provisional | Kenshin CPU cooler, rear of shelf |
 | [linkreal-lrfc6911n](linkreal-lrfc6911n.md) | 1 | selected | berserk | provisional | Berserk NIC slot: takes an H12D-8D SFF-8643 PCIe x4 port and provides an x16 slot for the ConnectX; lies flat in the printed berserk_nic_holder beside Kenshin's side AIO |
-| [mains-power](mains-power.md) | 1 | unspecified | rack | BLOCKED | AC supply for both PSUs |
+| [mains-power](mains-power.md) | 1 | unspecified | rack | BLOCKED | the 230-240 V circuit that feeds the rack UPS |
 | [mcmaster-53185k52](mcmaster-53185k52.md) | 2 | selected | berserk | - | duct clamps |
 | [micron-3400-2tb](micron-3400-2tb.md) | 2 | owned | berserk | provisional | Berserk model storage, two of the three RAID 0 members |
 | [micron-3500-2tb](micron-3500-2tb.md) | 1 | owned | berserk | provisional | Berserk model storage, one of the three RAID 0 members |

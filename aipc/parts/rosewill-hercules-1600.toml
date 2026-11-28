@@ -4,5 +4,10 @@ status = "owned"
 quantity = 1
 systems = ["berserk"]
 
+[[requires]]
+type = "ac-power"
+load_limited = 1218.0
+note = "Berserk DC budget with the 180 W MI50 caps, 1096 W / ~0.9 efficiency; the rack UPS budget relies on the caps (uncapped: 1751 W)"
+
 [assembly]
 match = ["^Berserk_owned_Hercules_1600W_PSU$"]

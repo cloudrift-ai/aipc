@@ -72,8 +72,8 @@ count = 1
 
 [[requires]]
 type = "ac-power"
-load = 1522.0
+load = 1751.0
 unit = "W"
 systems = ["rack"]
 evidence = "allowance"
-note = "Berserk DC peak 1370 W / ~0.9 efficiency"
+note = "Berserk uncapped DC peak 1576 W (four MI50s) / ~0.9 efficiency"
