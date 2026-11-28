@@ -5,7 +5,7 @@ The controller is an [Aqua Computer QUADRO](../parts/aquacomputer-quadro.md) pow
 ## Connections
 
 ```text
-UPS C13 outlet ── C14-to-NEMA 5-15R cord ── 12 V + 5 V adapter ──4-pin Molex──► QUADRO "Power supply"
+UPS C13 outlet ── mains cord (not chosen) ── 12 V + 5 V adapter ──4-pin Molex──► QUADRO "Power supply"
 
 QUADRO Fan 1 ── Y ─┬─ Y ─┬─ exhaust fan 1
                    │     └─ exhaust fan 2

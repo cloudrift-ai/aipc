@@ -7,13 +7,20 @@
 | ID | `ac-power-cords` |
 | Category | purchased |
 
+IEC jumper cords from the rack UPS (eaton-5px3000irt2ug2), which has C13 outlets
+(they take a C14 plug) and ships two IEC-IEC cords. Kenshin's HX1200i needs a C13
+end that is low-profile or exits downward to clear the shelf; buy that one. Berserk's
+Hercules 1600 inlet type is not recorded: a C14 inlet takes one of the UPS's own
+cords, a C20 inlet would need a C19 outlet and a C20-C19 cord. Both PSUs run at the
+UPS's 230 V; check each label says 100-240 V (or 200-240 V).
+
 ![Part views](render.png)
 
 ## Used in
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/ac-power-cords.md) | 2 | candidate | PSU mains cords |
+| [aipc](../../../aipc/parts/ac-power-cords.md) | 2 | candidate | PSU mains cords from the rack UPS |
 
 ## Model
 
@@ -23,5 +30,5 @@
 
 ## Datasheets
 
-- None recorded. Not selected. HX1200i wants a low-profile or down-exit C13; match the Hercules inlet and the UPS outlet (possibly C19).
+- None recorded. Generic IEC cords; the low-profile C13-C14 cord for Kenshin is not chosen.
 

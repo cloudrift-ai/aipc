@@ -8,7 +8,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 
 | Part | Qty | Status | Systems | Worst check | Role |
 | --- | ---: | --- | --- | --- | --- |
-| [ac-power-cords](ac-power-cords.md) | 2 | candidate | berserk, kenshin | - | PSU mains cords |
+| [ac-power-cords](ac-power-cords.md) | 2 | candidate | berserk, kenshin | - | PSU mains cords from the rack UPS |
 | [amd-epyc-7702p](amd-epyc-7702p.md) | 1 | owned | berserk | provisional | Berserk CPU |
 | [amd-instinct-mi50-32gb](amd-instinct-mi50-32gb.md) | 4 | selected | berserk | BLOCKED | Berserk GPUs (passive, ducted) |
 | [amd-ryzen-9-9950x3d](amd-ryzen-9-9950x3d.md) | 1 | owned | kenshin | pass | Kenshin CPU |

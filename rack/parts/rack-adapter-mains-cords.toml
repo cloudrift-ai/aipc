@@ -1,0 +1,9 @@
+part = "purchased/rack-adapter-mains-cords"
+role = "connect the fan adapter and the switch adapter to UPS C13 outlets"
+status = "unspecified"
+quantity = 2
+systems = ["rack"]
+
+[assembly]
+not_modeled = "mains cords; plug types not known yet"
+count_check = false

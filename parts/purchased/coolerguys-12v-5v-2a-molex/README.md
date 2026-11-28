@@ -16,7 +16,9 @@ datasheet found: check the label for the UL mark when it arrives.
 A buyer review measured about 10.9 V on the 12 V rail at a 1 A load. The fans draw
 0.64 A at most and the NF-A20 needs 11 V to start, so measure the 12 V pin with all
 eight fans at 100% during setup; replace the adapter below about 11.5 V.
-The plug needs a NEMA 5-15 outlet, or a C14-to-NEMA 5-15R adapter cord on a C13 PDU.
+Ships with a US 2-prong plug on a 60 in lead (a UK cord is offered as an option, so
+the cord may detach). On the rack's 230 V UPS it needs a 250 V-rated cord to a C13
+outlet; a C14-to-NEMA 5-15R adapter is rated only 125 V.
 Check the Molex pin order with a meter before connecting (1 +12 V, 2-3 GND, 4 +5 V).
 
 ![Part views](render.png)
@@ -56,5 +58,5 @@ Check the Molex pin order with a meter before connecting (1 +12 V, 2-3 GND, 4 +5
 - provides `dc-5v` capacity 10 W (listing) — 5 V x 2 A
 - provides `molex-4pin-power` value 12 V + 5 V, 4-pin Molex (HDD) plug count 1 (listing)
 - requires `ac-power` load 17 W (allowance) — about 12.7 W out (8 fans at 0.96 W plus 5 W for the QUADRO) at an assumed 75% efficiency
-- requires `ac-outlet-nema-5-15` count 1 (listing) — US 2-prong plug; on a C13 PDU use a C14-to-NEMA 5-15R adapter cord
+- requires `ac-outlet-nema-5-15` count 1 (listing) — US 2-prong plug as shipped; see notes for the 230 V UPS
 

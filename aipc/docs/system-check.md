@@ -116,7 +116,7 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 
 ## Datasheets
 
-- **ac-power-cords**: no datasheet recorded. Not selected. HX1200i wants a low-profile or down-exit C13; match the Hercules inlet and the UPS outlet (possibly C19).
+- **ac-power-cords**: no datasheet recorded. Generic IEC cords; the low-profile C13-C14 cord for Kenshin is not chosen.
 - **asetek-tr4-bracket**: no datasheet recorded. Not yet sourced. Record the product and confirm it lists the original H115i pump before buying.
 - **corsair-cmp64gx5m4b6400c32**: no datasheet recorded. Add Corsair's product page for this kit.
 - **corsair-h115i**: no datasheet recorded. Reused unit; exact revision not recorded. Add the Corsair spec sheet for that revision.

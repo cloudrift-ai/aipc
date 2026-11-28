@@ -20,6 +20,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [noctua-na-fg1-20](noctua-na-fg1-20.md) | 8 | selected | rack | provisional | wire guard on the open side of every fan: below the intake bank, below the exhaust bank inside the cabinet |
 | [noctua-na-sec3](noctua-na-sec3.md) | 1 | selected | rack | provisional | carry QUADRO output 2 down to the intake bank under the floor |
 | [noctua-nf-a20-pwm](noctua-nf-a20-pwm.md) | 8 | selected | rack | BLOCKED | cabinet fans: four intake low at the front, four exhaust at the top rear or roof |
+| [rack-adapter-mains-cords](rack-adapter-mains-cords.md) | 2 | unspecified | rack | - | connect the fan adapter and the switch adapter to UPS C13 outlets |
 | [rack-cabinet](rack-cabinet.md) | 1 | selected | rack | BLOCKED | acoustic cabinet: exhaust fans replace the stock roof fans, intake fans under the floor, controller and supply under the lid |
 | [silicone-gasket-2mm](silicone-gasket-2mm.md) | 8 | candidate | rack | - | seal between each fan frame and its cabinet panel: a 200 x 200 mm sheet with the rotor opening cut out |
 | [u-channel-edge-trim](u-channel-edge-trim.md) | 1 | candidate | rack | BLOCKED | edge trim around the eight cut fan openings |

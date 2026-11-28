@@ -1,5 +1,5 @@
 part = "purchased/ac-power-cords"
-role = "PSU mains cords"
+role = "PSU mains cords from the rack UPS"
 status = "candidate"
 quantity = 2
 systems = ["berserk", "kenshin"]

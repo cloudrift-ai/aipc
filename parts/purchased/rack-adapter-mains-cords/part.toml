@@ -1,0 +1,21 @@
+id = "rack-adapter-mains-cords"
+name = "Mains cords from the rack UPS to the small adapters (not chosen)"
+category = "purchased"
+evidence = "unknown"
+notes = """
+The rack UPS has 230-240 V C13 outlets. Two small adapters need a cord from one:
+
+- Fan adapter (coolerguys-12v-5v-2a-molex): 100-240 V input, so 230 V is fine, but
+  it ships with a US 2-prong plug on a 60 in lead; a seller offers a UK cord option,
+  which suggests the cord may be detachable. If it is, use a C14-to-(its inlet) cord
+  rated 250 V. If the US plug is fixed, a C14-to-NEMA 5-15R adapter fits, but those
+  are rated 125 V; feeding one from 230 V is outside its rating. Then prefer a fan
+  supply with an IEC inlet.
+- Switch adapter (UniFi Pro Max 16, 5 V 5 A USB-C): Ubiquiti doesn't publish its
+  input rating or plug. Read the brick's label: if it is 100-240 V with a detachable
+  cord, a C14-to-(its inlet) cord.
+"""
+no_datasheet_reason = "not chosen; depends on the plugs of the two adapters once in hand"
+
+[model]
+source = "constructed"

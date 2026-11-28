@@ -5,8 +5,9 @@ evidence = "datasheet"
 notes = """
 Line-interactive, sine-wave output, output power factor 1 (3000 W at 3000 VA, unlike
 the older 5PX3000IRT2U at 2700 W). 230 V default, selectable 200/208/220/230/240 V;
-input range 150-294 V. Input on a C20 inlet (16 A) with a 1.8 m input cord in the
-box; outputs 8 x C13 and 2 x C19. 2U rack or tower, rack-mounting kit included,
+input range 150-294 V; not for 120 V mains. Input on a C20 inlet (16 A) with a 1.8 m
+input cord in the box (its wall plug depends on the region); outputs 8 x C13 and
+2 x C19, with two IEC-IEC output cords in the box. 2U rack or tower, rack-mounting kit included,
 603 mm deep, 31.7 kg. Six 12 V / 9 Ah lead-acid batteries, user replaceable;
 extended battery modules can be added. 98% efficiency at full load (about 60 W of
 heat at 3 kW). Ambient 0-40 C, batteries best at 25 C or below.

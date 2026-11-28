@@ -1712,7 +1712,7 @@
     {
       "part": "ac-power-cords",
       "status": "BLOCKED",
-      "detail": "Not selected. HX1200i wants a low-profile or down-exit C13; match the Hercules inlet and the UPS outlet (possibly C19)."
+      "detail": "Generic IEC cords; the low-profile C13-C14 cord for Kenshin is not chosen."
     },
     {
       "part": "amd-epyc-7702p",

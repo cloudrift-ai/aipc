@@ -6,7 +6,7 @@ Library spec: [parts/purchased/ac-power-cords](../../parts/purchased/ac-power-co
 
 | | |
 | --- | --- |
-| Role | PSU mains cords |
+| Role | PSU mains cords from the rack UPS |
 | Status | candidate |
 | Quantity | 2 |
 | Systems | berserk, kenshin |

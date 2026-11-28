@@ -148,6 +148,17 @@
         "intake_fan_4"
       ]
     },
+    "rack-adapter-mains-cords": {
+      "name": "Mains cords from the rack UPS to the small adapters (not chosen)",
+      "category": "purchased",
+      "quantity": 2,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": null,
+      "covered_by": null,
+      "not_modeled": "mains cords; plug types not known yet",
+      "instance_names": []
+    },
     "rack-cabinet": {
       "name": "SysRacks SP 12.900 12U soundproof cabinet (600 x 900)",
       "category": "purchased",

@@ -1,7 +1,7 @@
 {
   "date": "2026-11-28",
   "summary": {
-    "BLOCKED": 14,
+    "BLOCKED": 15,
     "PROVISIONAL": 18,
     "PASS": 4
   },
@@ -526,6 +526,11 @@
       "detail": "not in the assembly: flexible cable along a rear corner post"
     },
     {
+      "part": "rack-adapter-mains-cords",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: mains cords; plug types not known yet"
+    },
+    {
       "part": "rack-fan-harness",
       "status": "BLOCKED",
       "detail": "not in the assembly: flexible cabling; lengths depend on the cabinet, which is not identified"
@@ -676,6 +681,7 @@
     }
   },
   "unspecified_parts": [
-    "mains-power"
+    "mains-power",
+    "rack-adapter-mains-cords"
   ]
 }

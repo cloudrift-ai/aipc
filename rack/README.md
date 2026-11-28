@@ -26,6 +26,7 @@ Eight 200 mm Noctua NF-A20 PWM fans move air through the SysRacks SP 12.900 acou
 | [UniFi Pro Max 16](parts/ubiquiti-usw-pro-max-16.md) | 1 | Rack switch: AIPC onboard 2.5GbE and BMC, 10G SFP+ uplink to the home network |
 | [UACC-Pro-Max-16-RM](parts/ubiquiti-uacc-pro-max-16-rm.md) | 1 | 1U rack kit for the half-width switch |
 | [Eaton 5PX 3000i RT2U G2](parts/eaton-5px3000irt2ug2.md) | 1 | Candidate: 3000 VA / 3000 W, 230 V, 2U UPS for everything in the rack (8 × C13, 2 × C19) |
+| [Adapter mains cords](parts/rack-adapter-mains-cords.md) | 2 | Not chosen: UPS C13 outlets to the fan adapter and the switch adapter; depends on their plugs |
 | [SysRacks SP 12.900](parts/rack-cabinet.md) | 1 | 11U acoustic cabinet, 600 × 900 mm; takes eight cutouts (four in the inner top, four in the floor) |
 
 ## Docs
