@@ -536,7 +536,7 @@
       "instances": 0,
       "expected_instances": 1,
       "covered_by": null,
-      "not_modeled": "building wiring, outside the cabinet",
+      "not_modeled": "outside the shelf; supply not specified",
       "instance_names": []
     },
     "mcmaster-53185k52": {

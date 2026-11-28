@@ -6,7 +6,7 @@ Library spec: [parts/purchased/ac-power-cords](../../parts/purchased/ac-power-co
 
 | | |
 | --- | --- |
-| Role | PSU mains cords from the rack UPS |
+| Role | PSU mains cords: to the 120 V power strip now, from the rack UPS at 240 V |
 | Status | candidate |
 | Quantity | 2 |
 | Systems | berserk, kenshin |

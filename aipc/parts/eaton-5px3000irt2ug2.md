@@ -6,8 +6,8 @@ Library spec: [parts/purchased/eaton-5px3000irt2ug2](../../parts/purchased/eaton
 
 | | |
 | --- | --- |
-| Role | UPS for both PSUs, shared with the rest of the rack (see rack/parts/eaton-5px3000irt2ug2.toml) |
-| Status | candidate |
+| Role | 240 V stage: UPS for both PSUs, shared with the rack (see rack/parts/eaton-5px3000irt2ug2.toml) |
+| Status | planned |
 | Quantity | 1 |
 | Systems | rack |
 
@@ -18,13 +18,4 @@ The rack's switch and fan controller share it (about 42 W).
 ## Assembly
 
 - **not in the assembly**: U position in the cabinet not chosen yet; 2U, 438 x 603 x 85.5 mm, 31.7 kg
-
-## Compatibility checks
-
-| Status | Rule | Interface | Detail |
-| --- | --- | --- | --- |
-| BLOCKED | value | `mains-circuit` | eaton-5px3000irt2ug2 needs 230-240 V, 16 A, outlet for the C20 input cord; provider value unknown |
-| provisional | budget | `ac-power` | load 2227.0 W of 3000.0 W x derate 0.8 = 2400.0 W (74% of rating); relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2760.0 W |
-| provisional | count | `mains-circuit` | need 1 x mains-circuit=230-240 v, 16 a, outlet for the c20 input cord, have 1 |
-| pass | count | `rack-units` | need 8 x rack-units, have 11 |
 

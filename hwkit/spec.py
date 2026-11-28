@@ -6,7 +6,7 @@ and evidence. A build uses a part through ``<build>/parts/<id>.toml``::
 
     part = "purchased/<id>"          # the library spec it references
     role = "what it does in this build"
-    status = "selected"
+    status = "selected"              # "planned": kept for a later stage, left out of checks
     quantity = 2
     systems = ["node"]
     notes = "build-specific notes"    # optional
@@ -40,7 +40,11 @@ from . import paths
 STRONG_EVIDENCE = ("measured", "datasheet", "standard")
 WEAK_EVIDENCE = ("listing", "review", "photo-estimate", "allowance", "assumed")
 EVIDENCE = STRONG_EVIDENCE + WEAK_EVIDENCE + ("unknown",)
-STATUSES = ("owned", "ordered", "selected", "candidate", "unspecified", "design")
+STATUSES = ("owned", "ordered", "selected", "candidate", "unspecified", "design", "planned")
+# A "planned" part belongs to a later stage of the build (for example a 240 V power setup that
+# replaces the current 120 V one). It stays in the parts list but takes no part in the
+# compatibility checks, so the current and the later configuration never mix.
+PLANNED = "planned"
 LIBRARY_FIELDS = ("id", "name", "category")
 USAGE_FIELDS = ("part", "role", "status", "quantity", "systems")  # required in a build's <id>.toml
 USAGE_SCALARS = ("role", "status", "quantity", "systems", "on_shelf")  # usage values that override the library

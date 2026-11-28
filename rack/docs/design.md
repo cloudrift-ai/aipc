@@ -128,11 +128,22 @@ A [UniFi Pro Max 16](../parts/ubiquiti-usw-pro-max-16.md) in its 1U [UACC-Pro-Ma
 
 ## Power
 
-An [Eaton 5PX 3000i RT2U G2](../parts/eaton-5px3000irt2ug2.md) UPS feeds everything in the rack (chosen 2026-11-28 as a candidate; the owner asked for a 3000 VA, 240 V unit). It is a 2U line-interactive unit rated 3000 VA and 3000 W, with a C20 input (16 A) and 8 × C13 plus 2 × C19 outlets.
+Power comes in two stages (owner, 2026-11-28). Parts for the later stage are marked *planned* in the parts list and are left out of `make check` until then.
 
-- **Circuit:** one 230–240 V circuit of 16 A or more, with an outlet for the UPS's input cord. Nothing else in the rack plugs into the wall.
-- **Load:** the cooling (about 17 W) and the switch (25 W) are trivial. AIPC's power check now runs against the UPS: with the 180 W MI50 power caps its declared load is about 2,227 W, inside the 2,400 W continuous rating (uncapped, about 2,760 W, it would not be).
-- **Outlets and cords:** the UPS is 230–240 V only (150–294 V input). Berserk's and Kenshin's PSUs each take a C14-to-C13 cord from a C13 outlet (10 A each, enough at 230 V); the UPS ships two, and Kenshin's HX1200i needs a low-profile or down-exit C13 end ([ac-power-cords](../../aipc/parts/ac-power-cords.md)). The fan adapter and the switch adapter need cords that aren't chosen yet ([rack-adapter-mains-cords](../parts/rack-adapter-mains-cords.md)): the fan adapter ships with a US 2-prong plug, and a C14-to-NEMA 5-15R adapter is rated only 125 V.
+### 120 V, now
+
+Everything plugs straight into a 120 V outlet through the owner's generic rack-mounted power strip. There is no UPS. The strip's rating and the circuit aren't recorded yet ([mains-power](../parts/mains-power.md)), so the power checks stay blocked.
+
+- **Cooling and switch:** the [Coolerguys fan adapter](../parts/coolerguys-12v-5v-2a-molex.md) (about 17 W) and the switch adapter (25 W) plug into the strip; the Coolerguys's US 2-prong plug fits as shipped.
+- **AIPC:** both PSUs on ordinary C13-to-NEMA 5-15P cords ([ac-power-cords](../../aipc/parts/ac-power-cords.md)). With the 180 W MI50 caps they declare about 2.2 kW from the wall, more than a 15 A circuit (1.44 kW continuous) or a 20 A one (1.92 kW) carries. That's fine while building and testing; both machines under full GPU load need two circuits, or the 240 V stage.
+
+### 240 V, after the build is complete
+
+An [Eaton 5PX 3000i RT2U G2](../parts/eaton-5px3000irt2ug2.md) UPS feeds everything in the rack. It is a 2U line-interactive unit rated 3000 VA and 3000 W, with a C20 input (16 A) and 8 × C13 plus 2 × C19 outlets.
+
+- **Circuit:** one 230–240 V circuit of 16 A or more, with an outlet for the UPS's input cord. The UPS is 230–240 V only (150–294 V input).
+- **Load:** AIPC with the 180 W MI50 caps declares about 2,227 W, inside the UPS's 2,400 W continuous rating (uncapped, about 2,760 W, it would not be); the cooling and switch add about 42 W.
+- **Cords:** the PSUs take C14-to-C13 cords from C13 outlets (the UPS ships two; Kenshin's needs a low-profile or down-exit C13 end). The fan supply and the switch adapter need 250 V cords that aren't chosen yet ([rack-adapter-mains-cords](../parts/rack-adapter-mains-cords.md)). The Coolerguys's fixed US plug doesn't suit 230 V C13 outlets: unless its cord detaches, the 240 V stage needs a fan supply with an IEC inlet.
 - **Rack space:** 2U, 603 mm deep, rack kit included. With AIPC's 6U and the switch's 1U, 2U of the 11U stay free.
 - **Heat:** about 60 W at full load (98% efficient), less at the expected load.
 - **Runtime:** short at multi-kilowatt loads on the six internal 9 Ah batteries; enough to shut down cleanly, not to ride out long outages.
@@ -153,9 +164,9 @@ An [Eaton 5PX 3000i RT2U G2](../parts/eaton-5px3000irt2ug2.md) UPS feeds everyth
 - **The shelf blocks the floor intake.** The Hammond deck (422.7 mm wide) covers most of the 450 mm rail opening, so air from the floor fans has to rise around its edges and its front. Check how the shelf sits over the floor bank before cutting.
 - **QUADRO ambient:** it is rated 10–40 °C and sits in the lid plenum, which carries exhaust air. With full speed at 38 °C exhaust that should hold, but measure the plenum air at full load. If it passes about 38 °C, move the QUADRO and adapter into intake air (for example inside the front of the cabinet) and lengthen the exhaust run instead.
 - **Sensor failure:** the QUADRO manual doesn't say what the outputs do if the sensor is unplugged or fails. Test it during commissioning by unplugging the sensor with the curves active. If the fans slow down, the safer setting is a higher minimum power.
-- **Supply:** the Coolerguys adapter has no datasheet, and a buyer measured its 12 V rail at about 10.9 V under 1 A. Measure it under the full fan load during setup ([wiring.md](wiring.md#setup-once), step 6), and check the Molex pin order and the UL mark first. Its mains side is a US 2-prong plug on a 60 in lead, while the UPS outlets are 230 V C13: check whether the cord detaches, and if it doesn't, replace the adapter with one that has an IEC inlet rather than use a 125 V NEMA adapter cord on 230 V.
+- **Supply:** the Coolerguys adapter has no datasheet, and a buyer measured its 12 V rail at about 10.9 V under 1 A. Measure it under the full fan load during setup ([wiring.md](wiring.md#setup-once), step 6), and check the Molex pin order and the UL mark first. Its US 2-prong plug suits the 120 V stage. For the 240 V stage, check whether the cord detaches; if it doesn't, use a fan supply with an IEC inlet rather than a 125 V NEMA adapter cord on 230 V.
 - **Sensor placement:** about 60 mm below the front edge of the exhaust bank, in the airstream, not touching metal; its lead runs up through a cable hole or the fan opening's edge to the QUADRO. Confirm it reads the real exhaust air once installed.
-- **UPS position:** 31.7 kg wants a low U, but directly over the floor intake bank it would block most of the intake air, as the AIPC shelf partly does. Choose its U with the shelf and switch once the interior is measured.
-- **UPS circuit:** the 230–240 V, 16 A circuit and its outlet aren't recorded, so the `mains-circuit` check is blocked. Check the input cord's plug in the box against that outlet.
-- **AIPC on the UPS:** the budget passes only with the MI50 caps (about 2,227 W of 2,400 W, plus the rack's 42 W). Measure the real draw under combined GPU load before relying on it.
+- **UPS position (240 V stage):** 31.7 kg wants a low U, but directly over the floor intake bank it would block most of the intake air, as the AIPC shelf partly does. Choose its U with the shelf and switch once the interior is measured.
+- **Circuits:** record the 120 V circuit and the rack power strip's rating now; for the 240 V stage, the 230–240 V, 16 A circuit and its outlet, checked against the UPS input cord's plug.
+- **AIPC on the UPS (240 V stage):** the budget passes only with the MI50 caps (about 2,227 W of 2,400 W, plus the rack's 42 W). Measure the real draw under combined GPU load before relying on it.
 - **Not built:** the QUADRO and adapter mounting, and the cable lengths.

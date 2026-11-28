@@ -85,3 +85,13 @@ def test_shared_part_is_one_spec_with_per_build_usage():
     users = spec.library_users()
     assert users["zotac-rtx-5090-solid"] == ["aipc", "gpulab"]
     assert spec.get("zotac-rtx-5090-solid").owns_model  # aipc is the first build that uses it
+
+
+def test_planned_parts_are_left_out_of_checks(monkeypatch):
+    parts = spec.load_all()
+    pick = next(pid for pid, p in parts.items() if p.provides)
+    parts[pick].data["status"] = spec.PLANNED
+    monkeypatch.setattr(spec, "load_all", lambda: parts)
+    for c in compat.run_checks():
+        named = c.get("providers", []) + c.get("requirers", []) + c.get("contributors", [])
+        assert pick not in named, c

@@ -1,6 +1,6 @@
 part = "purchased/eaton-5px3000irt2ug2"
-role = "UPS for both PSUs, shared with the rest of the rack (see rack/parts/eaton-5px3000irt2ug2.toml)"
-status = "candidate"
+role = "240 V stage: UPS for both PSUs, shared with the rack (see rack/parts/eaton-5px3000irt2ug2.toml)"
+status = "planned"
 quantity = 1
 systems = ["rack"]
 on_shelf = false

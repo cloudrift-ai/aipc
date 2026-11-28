@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-27",
+  "date": "2026-11-28",
   "summary": {
     "BLOCKED": 8,
     "PROVISIONAL": 17,
@@ -955,5 +955,6 @@
   },
   "unspecified_parts": [
     "mains-power"
-  ]
+  ],
+  "planned_parts": []
 }

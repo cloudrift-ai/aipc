@@ -92,10 +92,11 @@ def gather():
             weak[p.id] = dict(counts)
 
     unspecified = [p.id for p in parts.values() if p.status == "unspecified"]
-    return parts, lint, checks, bom, coverage, renders, datasheets, weak, unspecified
+    planned = [p.id for p in parts.values() if p.status == spec.PLANNED]
+    return parts, lint, checks, bom, coverage, renders, datasheets, weak, unspecified, planned
 
 
-def write_reports(parts, lint, checks, bom, coverage, renders, datasheets, weak, unspecified):
+def write_reports(parts, lint, checks, bom, coverage, renders, datasheets, weak, unspecified, planned=()):
     summary = Counter(c["status"] for c in checks + coverage)
     report = {
         "date": date.today().isoformat(),
@@ -108,6 +109,7 @@ def write_reports(parts, lint, checks, bom, coverage, renders, datasheets, weak,
         "datasheets": datasheets,
         "weak_evidence_dims": weak,
         "unspecified_parts": unspecified,
+        "planned_parts": list(planned),
     }
     (paths.MODELS / "compatibility-report.json").write_text(json.dumps(report, indent=2) + "\n")
 
@@ -134,6 +136,9 @@ def write_reports(parts, lint, checks, bom, coverage, renders, datasheets, weak,
     if unspecified:
         L += ["## Unspecified parts", "", "These parts have not been chosen, so nothing that depends on them can be checked:", ""]
         L += [f"- [{pid}](../parts/{pid}.md): {parts[pid].role}" for pid in unspecified] + [""]
+    if planned:
+        L += ["## Planned parts", "", "These parts belong to a later stage of the build and are left out of the checks below:", ""]
+        L += [f"- [{pid}](../parts/{pid}.md): {parts[pid].role}" for pid in planned] + [""]
     L += ["## Compatibility", "", "| Status | Rule | Interface | Detail |", "| --- | --- | --- | --- |"]
     for c in checks:
         detail = c["detail"].replace("|", "/")

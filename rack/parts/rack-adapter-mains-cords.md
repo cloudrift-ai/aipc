@@ -6,8 +6,8 @@ Library spec: [parts/purchased/rack-adapter-mains-cords](../../parts/purchased/r
 
 | | |
 | --- | --- |
-| Role | connect the fan adapter and the switch adapter to UPS C13 outlets |
-| Status | unspecified |
+| Role | 240 V stage: connect the fan supply and the switch adapter to UPS C13 outlets |
+| Status | planned |
 | Quantity | 2 |
 | Systems | rack |
 

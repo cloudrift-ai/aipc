@@ -6,26 +6,23 @@ Library spec: [parts/purchased/mains-power](../../parts/purchased/mains-power/RE
 
 | | |
 | --- | --- |
-| Role | the 230-240 V circuit that feeds the UPS |
+| Role | 120 V wall outlet and the owner's rack power strip (current stage) |
 | Status | unspecified |
 | Quantity | 1 |
 | Systems | rack |
 
-One 230-240 V circuit, 16 A or more, with an outlet for the UPS's C20 input cord. Everything else in the rack plugs into the UPS.
-
-## Changes for this build
-
-- provides `ac-power`: removed
-- provides `mains-circuit`: sets count 1 — voltage, breaker rating and outlet not recorded yet
+Current stage: everything plugs straight into a 120 V outlet through the owner's
+generic rack-mounted power strip; no UPS. Record the strip's rating and outlet count
+and the circuit's breaker here. Later stage: a 230-240 V circuit feeding the
+planned Eaton UPS (eaton-5px3000irt2ug2).
 
 ## Assembly
 
-- **not in the assembly**: building wiring, outside the cabinet
+- **not in the assembly**: building wiring and the owner's power strip; rating not recorded
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | value | `mains-circuit` | eaton-5px3000irt2ug2 needs 230-240 V, 16 A, outlet for the C20 input cord; provider value unknown |
-| provisional | count | `mains-circuit` | need 1 x mains-circuit=230-240 v, 16 a, outlet for the c20 input cord, have 1 |
+| BLOCKED | budget | `ac-power` | load 42.0 W; capacity unknown |
 

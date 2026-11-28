@@ -1,6 +1,6 @@
 part = "purchased/rack-adapter-mains-cords"
-role = "connect the fan adapter and the switch adapter to UPS C13 outlets"
-status = "unspecified"
+role = "240 V stage: connect the fan supply and the switch adapter to UPS C13 outlets"
+status = "planned"
 quantity = 2
 systems = ["rack"]
 

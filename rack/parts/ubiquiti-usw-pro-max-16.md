@@ -26,7 +26,7 @@ load. U position not chosen yet.
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| provisional | budget | `ac-power` | load 42.0 W of 3000.0 W x derate 0.8 = 2400.0 W (1% of rating) |
+| BLOCKED | budget | `ac-power` | load 42.0 W; capacity unknown |
 | provisional | value | `switch-rack-kit` | ubiquiti-usw-pro-max-16 needs UACC-Pro-Max-16-RM; provided by ubiquiti-uacc-pro-max-16-rm |
 | provisional | count | `switch-rack-kit` | need 1 x switch-rack-kit=uacc-pro-max-16-rm, have 1 |
 

@@ -6,28 +6,25 @@ Library spec: [parts/purchased/mains-power](../../parts/purchased/mains-power/RE
 
 | | |
 | --- | --- |
-| Role | the 230-240 V circuit that feeds the rack UPS |
+| Role | AC supply for both PSUs: 120 V outlet and rack power strip now, the rack UPS later |
 | Status | unspecified |
 | Quantity | 1 |
 | Systems | rack |
 
-Both PSUs plug into the rack UPS (eaton-5px3000irt2ug2), which needs one 230-240 V
-circuit of 16 A or more with an outlet for its C20 input cord. Record the circuit
-here once known.
-
-## Changes for this build
-
-- provides `ac-power`: removed
-- provides `mains-circuit`: sets count 1 — voltage, breaker rating and outlet not recorded yet
+Current stage: 120 V straight from the outlet through the owner's rack power strip,
+no UPS. With the MI50 caps the PSUs declare about 2.2 kW from the wall, more than
+one 15 A circuit (1.44 kW continuous) or 20 A circuit (1.92 kW continuous) carries;
+fine while building and testing, but not both machines at full load on one circuit.
+Later stage: the planned 230-240 V Eaton UPS (eaton-5px3000irt2ug2). Record the
+circuit and strip ratings here.
 
 ## Assembly
 
-- **not in the assembly**: building wiring, outside the cabinet
+- **not in the assembly**: outside the shelf; supply not specified
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | value | `mains-circuit` | eaton-5px3000irt2ug2 needs 230-240 V, 16 A, outlet for the C20 input cord; provider value unknown |
-| provisional | count | `mains-circuit` | need 1 x mains-circuit=230-240 v, 16 a, outlet for the c20 input cord, have 1 |
+| BLOCKED | budget | `ac-power` | load 2227.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2760.0 W |
 

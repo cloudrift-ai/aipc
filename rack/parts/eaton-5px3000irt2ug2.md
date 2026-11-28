@@ -6,25 +6,17 @@ Library spec: [parts/purchased/eaton-5px3000irt2ug2](../../parts/purchased/eaton
 
 | | |
 | --- | --- |
-| Role | UPS for everything in the rack: AIPC, the switch and the fan controller |
-| Status | candidate |
+| Role | 240 V stage: UPS for everything in the rack (AIPC, the switch and the fan controller) |
+| Status | planned |
 | Quantity | 1 |
 | Systems | rack |
 
-Chosen 2026-11-28 (owner asked for a 3000 VA, 240 V UPS). Takes 2U of the 11U;
+Chosen 2026-11-28 for the 240 V stage, after the build is complete (owner); the
+rack runs on 120 V without a UPS until then. Takes 2U of the 11U;
 with AIPC's 6U and the switch's 1U, 2U stay free. Mount it where it doesn't sit
 directly over the floor intake bank, as low as that allows for its 31.7 kg.
 
 ## Assembly
 
 - **not in the assembly**: U position in the cabinet not chosen yet; 2U, 438 x 603 x 85.5 mm, 31.7 kg
-
-## Compatibility checks
-
-| Status | Rule | Interface | Detail |
-| --- | --- | --- | --- |
-| BLOCKED | value | `mains-circuit` | eaton-5px3000irt2ug2 needs 230-240 V, 16 A, outlet for the C20 input cord; provider value unknown |
-| provisional | budget | `ac-power` | load 42.0 W of 3000.0 W x derate 0.8 = 2400.0 W (1% of rating) |
-| provisional | count | `mains-circuit` | need 1 x mains-circuit=230-240 v, 16 a, outlet for the c20 input cord, have 1 |
-| provisional | count | `rack-units` | need 3 x rack-units, have 11 |
 

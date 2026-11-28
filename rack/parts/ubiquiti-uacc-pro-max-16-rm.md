@@ -20,7 +20,7 @@ Library spec: [parts/purchased/ubiquiti-uacc-pro-max-16-rm](../../parts/purchase
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
 | provisional | value | `rack-standard` | ubiquiti-uacc-pro-max-16-rm needs EIA-310 19 in; provided by rack-cabinet |
-| provisional | count | `rack-units` | need 3 x rack-units, have 11 |
+| provisional | count | `rack-units` | need 1 x rack-units, have 11 |
 | provisional | value | `switch-rack-kit` | ubiquiti-usw-pro-max-16 needs UACC-Pro-Max-16-RM; provided by ubiquiti-uacc-pro-max-16-rm |
 | provisional | count | `switch-rack-kit` | need 1 x switch-rack-kit=uacc-pro-max-16-rm, have 1 |
 

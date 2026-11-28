@@ -14,9 +14,9 @@ and PDU ratings and outlet types it needs in its own parts/mains-power.toml.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/mains-power.md) | 1 | unspecified | the 230-240 V circuit that feeds the rack UPS |
+| [aipc](../../../aipc/parts/mains-power.md) | 1 | unspecified | AC supply for both PSUs: 120 V outlet and rack power strip now, the rack UPS later |
 | [gpulab](../../../gpulab/parts/mains-power.md) | 1 | unspecified | AC supply for the 3000 W PSU |
-| [rack](../../../rack/parts/mains-power.md) | 1 | unspecified | the 230-240 V circuit that feeds the UPS |
+| [rack](../../../rack/parts/mains-power.md) | 1 | unspecified | 120 V wall outlet and the owner's rack power strip (current stage) |
 
 ## Model
 

@@ -92,7 +92,7 @@
       "instances": 0,
       "expected_instances": 1,
       "covered_by": null,
-      "not_modeled": "building wiring, outside the cabinet",
+      "not_modeled": "building wiring and the owner's power strip; rating not recorded",
       "instance_names": []
     },
     "noctua-4pin-y-cable": {

@@ -23,7 +23,7 @@ The rack UPS has 230-240 V C13 outlets. Two small adapters need a cord from one:
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/rack-adapter-mains-cords.md) | 2 | unspecified | connect the fan adapter and the switch adapter to UPS C13 outlets |
+| [rack](../../../rack/parts/rack-adapter-mains-cords.md) | 2 | planned | 240 V stage: connect the fan supply and the switch adapter to UPS C13 outlets |
 
 ## Model
 

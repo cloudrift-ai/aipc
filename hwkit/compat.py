@@ -103,7 +103,7 @@ def _pseudo_items(parts):
 
 
 def run_checks() -> list[dict]:
-    parts = spec.load_all()
+    parts = {pid: p for pid, p in spec.load_all().items() if p.status != spec.PLANNED}
     provides = [i for p in parts.values() for i in p.provides]
     requires = [i for p in parts.values() for i in p.requires]
     extra_r, extra_p = _pseudo_items(parts)

@@ -2,12 +2,33 @@
   "date": "2026-11-28",
   "summary": {
     "BLOCKED": 15,
-    "PROVISIONAL": 18,
+    "PROVISIONAL": 16,
     "PASS": 4
   },
   "lint": [],
   "assembly_errors": [],
   "checks": [
+    {
+      "type": "ac-power",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [],
+      "providers": [
+        "mains-power"
+      ],
+      "rule": "budget",
+      "status": "BLOCKED",
+      "detail": "load 42.0 W; capacity unknown",
+      "contributors": [
+        "coolerguys-12v-5v-2a-molex",
+        "ubiquiti-usw-pro-max-16"
+      ],
+      "weak_evidence": [
+        "coolerguys-12v-5v-2a-molex:ac-power(allowance)",
+        "mains-power:ac-power(unknown)"
+      ]
+    },
     {
       "type": "cabinet-heat-removal",
       "systems": [
@@ -31,25 +52,6 @@
       ]
     },
     {
-      "type": "mains-circuit",
-      "systems": [
-        "rack"
-      ],
-      "requirers": [
-        "eaton-5px3000irt2ug2"
-      ],
-      "providers": [
-        "mains-power"
-      ],
-      "rule": "value",
-      "status": "BLOCKED",
-      "detail": "eaton-5px3000irt2ug2 needs 230-240 V, 16 A, outlet for the C20 input cord; provider value unknown",
-      "note": "input C20, 16 A; the cord in the box sets the wall plug",
-      "weak_evidence": [
-        "mains-power:mains-circuit(unknown)"
-      ]
-    },
-    {
       "type": "panel-sheet-edge",
       "systems": [
         "rack"
@@ -67,26 +69,6 @@
       "weak_evidence": [
         "rack-cabinet:panel-sheet-edge(unknown)",
         "u-channel-edge-trim:panel-sheet-edge(allowance)"
-      ]
-    },
-    {
-      "type": "ac-power",
-      "systems": [
-        "rack"
-      ],
-      "requirers": [],
-      "providers": [
-        "eaton-5px3000irt2ug2"
-      ],
-      "rule": "budget",
-      "status": "PROVISIONAL",
-      "detail": "load 42.0 W of 3000.0 W x derate 0.8 = 2400.0 W (1% of rating)",
-      "contributors": [
-        "coolerguys-12v-5v-2a-molex",
-        "ubiquiti-usw-pro-max-16"
-      ],
-      "weak_evidence": [
-        "coolerguys-12v-5v-2a-molex:ac-power(allowance)"
       ]
     },
     {
@@ -251,24 +233,6 @@
       ]
     },
     {
-      "type": "mains-circuit",
-      "systems": [
-        "rack"
-      ],
-      "requirers": [
-        "eaton-5px3000irt2ug2"
-      ],
-      "providers": [
-        "mains-power"
-      ],
-      "rule": "count",
-      "status": "PROVISIONAL",
-      "detail": "need 1 x mains-circuit=230-240 v, 16 a, outlet for the c20 input cord, have 1",
-      "weak_evidence": [
-        "mains-power:mains-circuit(unknown)"
-      ]
-    },
-    {
       "type": "molex-4pin-power",
       "systems": [
         "rack"
@@ -330,7 +294,6 @@
         "rack"
       ],
       "requirers": [
-        "eaton-5px3000irt2ug2",
         "ubiquiti-uacc-pro-max-16-rm"
       ],
       "providers": [
@@ -338,7 +301,7 @@
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 3 x rack-units, have 11",
+      "detail": "need 1 x rack-units, have 11",
       "weak_evidence": [
         "ubiquiti-uacc-pro-max-16-rm:rack-units(listing)"
       ]
@@ -508,7 +471,7 @@
     {
       "part": "mains-power",
       "status": "BLOCKED",
-      "detail": "not in the assembly: building wiring, outside the cabinet"
+      "detail": "not in the assembly: building wiring and the owner's power strip; rating not recorded"
     },
     {
       "part": "noctua-4pin-y-cable",
@@ -609,6 +572,11 @@
       "detail": "not fetched locally: https://noctua.at/pub/media/blfa_files/infosheet/noctua_nf_a_20_pwm_datasheet_en_web.pdf (run make datasheets)"
     },
     {
+      "part": "rack-adapter-mains-cords",
+      "status": "BLOCKED",
+      "detail": "not chosen; depends on the plugs of the two adapters once in hand"
+    },
+    {
       "part": "silicone-gasket-2mm",
       "status": "BLOCKED",
       "detail": "Generic sheet."
@@ -681,7 +649,10 @@
     }
   },
   "unspecified_parts": [
-    "mains-power",
+    "mains-power"
+  ],
+  "planned_parts": [
+    "eaton-5px3000irt2ug2",
     "rack-adapter-mains-cords"
   ]
 }

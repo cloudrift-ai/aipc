@@ -13,14 +13,14 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [aquacomputer-usb-cable-53213](aquacomputer-usb-cable-53213.md) | 1 | selected | rack | - | one-time QUADRO setup from a Windows laptop |
 | [coolerguys-12v-5v-2a-molex](coolerguys-12v-5v-2a-molex.md) | 1 | selected | rack | provisional | 12 V and 5 V for the QUADRO and, through it, the fans; plugged into the rack PDU |
 | [demciflex-200mm-round](demciflex-200mm-round.md) | 4 | candidate | rack | provisional | dust filter on each intake fan's grill, under the floor; pulls off from below for cleaning |
-| [eaton-5px3000irt2ug2](eaton-5px3000irt2ug2.md) | 1 | candidate | rack | BLOCKED | UPS for everything in the rack: AIPC, the switch and the fan controller |
+| [eaton-5px3000irt2ug2](eaton-5px3000irt2ug2.md) | 1 | planned | rack | - | 240 V stage: UPS for everything in the rack (AIPC, the switch and the fan controller) |
 | [fasteners](fasteners.md) | 1 | candidate | rack | - | fan-to-panel screws (four per fan, 32 in all) plus spares |
-| [mains-power](mains-power.md) | 1 | unspecified | rack | BLOCKED | the 230-240 V circuit that feeds the UPS |
+| [mains-power](mains-power.md) | 1 | unspecified | rack | BLOCKED | 120 V wall outlet and the owner's rack power strip (current stage) |
 | [noctua-4pin-y-cable](noctua-4pin-y-cable.md) | 6 | selected | rack | provisional | split each QUADRO channel to the four fans of its bank |
 | [noctua-na-fg1-20](noctua-na-fg1-20.md) | 8 | selected | rack | provisional | wire guard on the open side of every fan: below the intake bank, below the exhaust bank inside the cabinet |
 | [noctua-na-sec3](noctua-na-sec3.md) | 1 | selected | rack | provisional | carry QUADRO output 2 down to the intake bank under the floor |
 | [noctua-nf-a20-pwm](noctua-nf-a20-pwm.md) | 8 | selected | rack | BLOCKED | cabinet fans: four intake low at the front, four exhaust at the top rear or roof |
-| [rack-adapter-mains-cords](rack-adapter-mains-cords.md) | 2 | unspecified | rack | - | connect the fan adapter and the switch adapter to UPS C13 outlets |
+| [rack-adapter-mains-cords](rack-adapter-mains-cords.md) | 2 | planned | rack | - | 240 V stage: connect the fan supply and the switch adapter to UPS C13 outlets |
 | [rack-cabinet](rack-cabinet.md) | 1 | selected | rack | BLOCKED | acoustic cabinet: exhaust fans replace the stock roof fans, intake fans under the floor, controller and supply under the lid |
 | [silicone-gasket-2mm](silicone-gasket-2mm.md) | 8 | candidate | rack | - | seal between each fan frame and its cabinet panel: a 200 x 200 mm sheet with the rotor opening cut out |
 | [u-channel-edge-trim](u-channel-edge-trim.md) | 1 | candidate | rack | BLOCKED | edge trim around the eight cut fan openings |

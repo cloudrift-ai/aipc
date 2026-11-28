@@ -25,8 +25,8 @@ Library spec: [parts/purchased/rosewill-hercules-1600](../../parts/purchased/ros
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
+| BLOCKED | budget | `ac-power` | load 2227.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2760.0 W |
 | BLOCKED | budget | `shelf-load` | load 18.2 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
-| provisional | budget | `ac-power` | load 2227.0 W of 3000.0 W x derate 0.8 = 2400.0 W (74% of rating); relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2760.0 W |
 | provisional | count | `atx-24pin` | need 1 x atx-24pin, have 1 |
 | provisional | budget | `dc-power` | load 1096.0 W of 1600.0 W x derate 0.8 = 1280.0 W (68% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1576.0 W |
 | provisional | budget | `dc-power` | load 23.2 W of 2800.0 W x derate 0.8 = 2240.0 W (1% of rating) |
