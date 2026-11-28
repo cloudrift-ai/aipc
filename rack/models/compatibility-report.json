@@ -1,34 +1,13 @@
 {
   "date": "2026-11-28",
   "summary": {
-    "BLOCKED": 12,
-    "PROVISIONAL": 16,
+    "BLOCKED": 13,
+    "PROVISIONAL": 18,
     "PASS": 4
   },
   "lint": [],
   "assembly_errors": [],
   "checks": [
-    {
-      "type": "ac-power",
-      "systems": [
-        "rack"
-      ],
-      "requirers": [],
-      "providers": [
-        "mains-power"
-      ],
-      "rule": "budget",
-      "status": "BLOCKED",
-      "detail": "load 42.0 W; capacity unknown",
-      "contributors": [
-        "coolerguys-12v-5v-2a-molex",
-        "ubiquiti-usw-pro-max-16"
-      ],
-      "weak_evidence": [
-        "coolerguys-12v-5v-2a-molex:ac-power(allowance)",
-        "mains-power:ac-power(unknown)"
-      ]
-    },
     {
       "type": "cabinet-heat-removal",
       "systems": [
@@ -52,6 +31,25 @@
       ]
     },
     {
+      "type": "mains-circuit",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "eaton-5px3000irt2ug2"
+      ],
+      "providers": [
+        "mains-power"
+      ],
+      "rule": "value",
+      "status": "BLOCKED",
+      "detail": "eaton-5px3000irt2ug2 needs 230-240 V, 16 A, outlet for the C20 input cord; provider value unknown",
+      "note": "input C20, 16 A; the cord in the box sets the wall plug",
+      "weak_evidence": [
+        "mains-power:mains-circuit(unknown)"
+      ]
+    },
+    {
       "type": "panel-sheet-edge",
       "systems": [
         "rack"
@@ -69,6 +67,26 @@
       "weak_evidence": [
         "rack-cabinet:panel-sheet-edge(unknown)",
         "u-channel-edge-trim:panel-sheet-edge(allowance)"
+      ]
+    },
+    {
+      "type": "ac-power",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [],
+      "providers": [
+        "eaton-5px3000irt2ug2"
+      ],
+      "rule": "budget",
+      "status": "PROVISIONAL",
+      "detail": "load 42.0 W of 3000.0 W x derate 0.8 = 2400.0 W (1% of rating)",
+      "contributors": [
+        "coolerguys-12v-5v-2a-molex",
+        "ubiquiti-usw-pro-max-16"
+      ],
+      "weak_evidence": [
+        "coolerguys-12v-5v-2a-molex:ac-power(allowance)"
       ]
     },
     {
@@ -233,6 +251,24 @@
       ]
     },
     {
+      "type": "mains-circuit",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "eaton-5px3000irt2ug2"
+      ],
+      "providers": [
+        "mains-power"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 1 x mains-circuit=230-240 v, 16 a, outlet for the c20 input cord, have 1",
+      "weak_evidence": [
+        "mains-power:mains-circuit(unknown)"
+      ]
+    },
+    {
       "type": "molex-4pin-power",
       "systems": [
         "rack"
@@ -294,6 +330,7 @@
         "rack"
       ],
       "requirers": [
+        "eaton-5px3000irt2ug2",
         "ubiquiti-uacc-pro-max-16-rm"
       ],
       "providers": [
@@ -301,7 +338,7 @@
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 1 x rack-units, have 11",
+      "detail": "need 3 x rack-units, have 11",
       "weak_evidence": [
         "ubiquiti-uacc-pro-max-16-rm:rack-units(listing)"
       ]
@@ -454,6 +491,11 @@
       "detail": "not in the assembly: thickness not published; adds to the grill stack under the floor"
     },
     {
+      "part": "eaton-5px3000irt2ug2",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: U position in the cabinet not chosen yet; 2U, 438 x 603 x 85.5 mm, 31.7 kg"
+    },
+    {
       "part": "fasteners",
       "status": "BLOCKED",
       "detail": "not in the assembly: screw size and length wait for the measured panel steel and fan hole"
@@ -461,7 +503,7 @@
     {
       "part": "mains-power",
       "status": "BLOCKED",
-      "detail": "not in the assembly: outside the cooling kit; supply not specified"
+      "detail": "not in the assembly: building wiring, outside the cabinet"
     },
     {
       "part": "noctua-4pin-y-cable",
@@ -505,6 +547,16 @@
       "part": "demciflex-200mm-round",
       "status": "BLOCKED",
       "detail": "DEMCiflex publishes no drawing or specification sheet; only retailer listings describe it."
+    },
+    {
+      "part": "eaton-5px3000irt2ug2",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/d7994f4a55864a9d9bbd06a5abd5a3fb/eaton-5px-3000-rt2u-g2-ups-230v-data-sheet-1 (run make datasheets)"
+    },
+    {
+      "part": "eaton-5px3000irt2ug2",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-5px-g2-ups/5px-g2-resources--na/eaton-5px-g2-guide-specification.pdf (run make datasheets)"
     },
     {
       "part": "fasteners",

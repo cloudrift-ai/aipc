@@ -1,0 +1,67 @@
+id = "eaton-5px3000irt2ug2"
+name = "Eaton 5PX 3000i RT2U G2 UPS (5PX3000IRT2UG2), 3000 VA / 3000 W, 230 V"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Line-interactive, sine-wave output, output power factor 1 (3000 W at 3000 VA, unlike
+the older 5PX3000IRT2U at 2700 W). 230 V default, selectable 200/208/220/230/240 V;
+input range 150-294 V. Input on a C20 inlet (16 A) with a 1.8 m input cord in the
+box; outputs 8 x C13 and 2 x C19. 2U rack or tower, rack-mounting kit included,
+603 mm deep, 31.7 kg. Six 12 V / 9 Ah lead-acid batteries, user replaceable;
+extended battery modules can be added. 98% efficiency at full load (about 60 W of
+heat at 3 kW). Ambient 0-40 C, batteries best at 25 C or below.
+"""
+
+[links]
+product = "https://www.eaton.com/gb/en-gb/skuPage.5PX3000IRT2UG2.html"
+
+[[datasheets]]
+title = "Eaton 5PX3000IRT2UG2 specifications"
+url = "https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/d7994f4a55864a9d9bbd06a5abd5a3fb/eaton-5px-3000-rt2u-g2-ups-230v-data-sheet-1"
+
+[[datasheets]]
+title = "Eaton 5PX G2 guide specification"
+url = "https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-5px-g2-ups/5px-g2-resources--na/eaton-5px-g2-guide-specification.pdf"
+
+[model]
+source = "constructed"
+notes = "Case envelope only."
+
+[dims]
+width = { value = 438.0, evidence = "datasheet", source = "specifications: product width 438 mm" }
+depth = { value = 603.0, evidence = "datasheet", source = "specifications: product length/depth 603 mm" }
+height = { value = 85.5, evidence = "datasheet", source = "specifications: product height 85.5 mm (2U)" }
+rated_power = { value = 3000.0, unit = "W", evidence = "datasheet", source = "specifications: 3000 VA, 3000 W, output power factor 1" }
+efficiency = { value = 0.98, unit = "", evidence = "datasheet", source = "specifications: efficiency at max. load 98" }
+ambient_max = { value = 40.0, unit = "C", evidence = "datasheet", source = "specifications: 0 to 40 C; batteries recommended max. 25 C" }
+mass = { value = 31.7, unit = "kg", evidence = "datasheet", source = "specifications: product weight 31.7 kg" }
+
+[[provides]]
+type = "ac-power"
+capacity = 3000.0
+unit = "W"
+derate = 0.8
+evidence = "datasheet"
+note = "3000 W output; 80% for continuous load"
+
+[[provides]]
+type = "ac-outlet-c13"
+count = 8
+evidence = "datasheet"
+
+[[provides]]
+type = "ac-outlet-c19"
+count = 2
+evidence = "datasheet"
+
+[[requires]]
+type = "rack-units"
+count = 2
+evidence = "datasheet"
+note = "2U, 19 in; rack kit included"
+
+[[requires]]
+type = "mains-circuit"
+value = "230-240 V, 16 A, outlet for the C20 input cord"
+count = 1
+note = "input C20, 16 A; the cord in the box sets the wall plug"

@@ -16,7 +16,7 @@ and PDU ratings and outlet types it needs in its own parts/mains-power.toml.
 | --- | ---: | --- | --- |
 | [aipc](../../../aipc/parts/mains-power.md) | 1 | unspecified | AC supply for both PSUs |
 | [gpulab](../../../gpulab/parts/mains-power.md) | 1 | unspecified | AC supply for the 3000 W PSU |
-| [rack](../../../rack/parts/mains-power.md) | 1 | unspecified | PDU outlet for the fan controller's 12 V + 5 V adapter |
+| [rack](../../../rack/parts/mains-power.md) | 1 | unspecified | the 230-240 V circuit that feeds the UPS |
 
 ## Model
 

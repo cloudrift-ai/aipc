@@ -21,7 +21,7 @@ Library spec: [parts/purchased/coolerguys-12v-5v-2a-molex](../../parts/purchased
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `ac-power` | load 42.0 W; capacity unknown |
+| provisional | budget | `ac-power` | load 42.0 W of 3000.0 W x derate 0.8 = 2400.0 W (1% of rating) |
 | provisional | budget | `dc-12v` | load 7.7 W of 24.0 W x derate 0.8 = 19.2 W (32% of rating) |
 | provisional | budget | `dc-5v` | load 5.0 W of 10.0 W x derate 0.8 = 8.0 W (50% of rating) |
 | provisional | value | `molex-4pin-power` | aquacomputer-quadro needs 12 V + 5 V, 4-pin Molex (HDD) plug; provided by coolerguys-12v-5v-2a-molex |

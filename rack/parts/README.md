@@ -12,8 +12,9 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [aquacomputer-temperature-sensor-70cm](aquacomputer-temperature-sensor-70cm.md) | 1 | selected | rack | pass | exhaust air temperature, the input to both fan curves |
 | [coolerguys-12v-5v-2a-molex](coolerguys-12v-5v-2a-molex.md) | 1 | selected | rack | provisional | 12 V and 5 V for the QUADRO and, through it, the fans; plugged into the rack PDU |
 | [demciflex-200mm-round](demciflex-200mm-round.md) | 4 | candidate | rack | provisional | dust filter on each intake fan's grill, under the floor; pulls off from below for cleaning |
+| [eaton-5px3000irt2ug2](eaton-5px3000irt2ug2.md) | 1 | candidate | rack | BLOCKED | UPS for everything in the rack: AIPC, the switch and the fan controller |
 | [fasteners](fasteners.md) | 1 | candidate | rack | - | fan-to-panel screws (four per fan, 32 in all) plus spares |
-| [mains-power](mains-power.md) | 1 | unspecified | rack | BLOCKED | PDU outlet for the fan controller's 12 V + 5 V adapter |
+| [mains-power](mains-power.md) | 1 | unspecified | rack | BLOCKED | the 230-240 V circuit that feeds the UPS |
 | [noctua-4pin-y-cable](noctua-4pin-y-cable.md) | 6 | selected | rack | provisional | split each QUADRO channel to the four fans of its bank |
 | [noctua-na-fg1-20](noctua-na-fg1-20.md) | 8 | selected | rack | provisional | wire guard on the open side of every fan: below the intake bank, below the exhaust bank inside the cabinet |
 | [noctua-na-sec3](noctua-na-sec3.md) | 1 | selected | rack | provisional | carry QUADRO output 2 down to the intake bank under the floor |

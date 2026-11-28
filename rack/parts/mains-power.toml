@@ -1,8 +1,18 @@
 part = "purchased/mains-power"
-role = "PDU outlet for the fan controller's 12 V + 5 V adapter"
+role = "the 230-240 V circuit that feeds the UPS"
 status = "unspecified"
 quantity = 1
 systems = ["rack"]
+notes = "One 230-240 V circuit, 16 A or more, with an outlet for the UPS's C20 input cord. Everything else in the rack plugs into the UPS."
+
+[[provides]]
+type = "ac-power"
+remove = true
+
+[[provides]]
+type = "mains-circuit"
+count = 1
+note = "voltage, breaker rating and outlet not recorded yet"
 
 [assembly]
-not_modeled = "outside the cooling kit; supply not specified"
+not_modeled = "building wiring, outside the cabinet"

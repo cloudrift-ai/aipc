@@ -6,18 +6,26 @@ Library spec: [parts/purchased/mains-power](../../parts/purchased/mains-power/RE
 
 | | |
 | --- | --- |
-| Role | PDU outlet for the fan controller's 12 V + 5 V adapter |
+| Role | the 230-240 V circuit that feeds the UPS |
 | Status | unspecified |
 | Quantity | 1 |
 | Systems | rack |
 
+One 230-240 V circuit, 16 A or more, with an outlet for the UPS's C20 input cord. Everything else in the rack plugs into the UPS.
+
+## Changes for this build
+
+- provides `ac-power`: removed
+- provides `mains-circuit`: sets count 1 — voltage, breaker rating and outlet not recorded yet
+
 ## Assembly
 
-- **not in the assembly**: outside the cooling kit; supply not specified
+- **not in the assembly**: building wiring, outside the cabinet
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `ac-power` | load 42.0 W; capacity unknown |
+| BLOCKED | value | `mains-circuit` | eaton-5px3000irt2ug2 needs 230-240 V, 16 A, outlet for the C20 input cord; provider value unknown |
+| provisional | count | `mains-circuit` | need 1 x mains-circuit=230-240 v, 16 a, outlet for the c20 input cord, have 1 |
 
