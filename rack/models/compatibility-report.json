@@ -1,7 +1,7 @@
 {
   "date": "2026-11-28",
   "summary": {
-    "BLOCKED": 15,
+    "BLOCKED": 16,
     "PROVISIONAL": 16,
     "PASS": 4
   },
@@ -454,6 +454,11 @@
       "detail": "not in the assembly: setup cable, not installed"
     },
     {
+      "part": "cablesandkits-c2200072",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: mains cord"
+    },
+    {
       "part": "demciflex-200mm-round",
       "status": "BLOCKED",
       "detail": "not in the assembly: thickness not published; adds to the grill stack under the floor"
@@ -517,6 +522,11 @@
       "detail": "cable sold only with a shop listing"
     },
     {
+      "part": "cablesandkits-c2200072",
+      "status": "BLOCKED",
+      "detail": "cable sold with a shop listing only"
+    },
+    {
       "part": "coolerguys-12v-5v-2a-molex",
       "status": "BLOCKED",
       "detail": "the seller publishes only a listing; no manufacturer datasheet or UL file number found"
@@ -574,7 +584,7 @@
     {
       "part": "rack-adapter-mains-cords",
       "status": "BLOCKED",
-      "detail": "not chosen; depends on the plugs of the two adapters once in hand"
+      "detail": "not chosen; depends on the switch adapter's plug once in hand"
     },
     {
       "part": "silicone-gasket-2mm",
@@ -606,10 +616,12 @@
       "listing": 1,
       "assumed": 1
     },
+    "cablesandkits-c2200072": {
+      "listing": 1,
+      "assumed": 1
+    },
     "coolerguys-12v-5v-2a-molex": {
-      "listing": 3,
-      "allowance": 3,
-      "unknown": 1,
+      "listing": 8,
       "assumed": 1
     },
     "demciflex-200mm-round": {
@@ -652,6 +664,7 @@
     "mains-power"
   ],
   "planned_parts": [
+    "cablesandkits-c2200072",
     "eaton-5px3000irt2ug2",
     "rack-adapter-mains-cords"
   ]

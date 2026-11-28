@@ -19,6 +19,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [aquacomputer-usb-cable-53213](purchased/aquacomputer-usb-cable-53213/README.md) | Aqua Computer USB cable, A-plug to 5-pin miniature connector, 200 cm (art. 53213) | [rack](../rack/parts/aquacomputer-usb-cable-53213.md) |
 | [asetek-tr4-bracket](purchased/asetek-tr4-bracket/README.md) | Asetek TR4/SP3 mounting bracket for round-pump AIOs | [aipc](../aipc/parts/asetek-tr4-bracket.md) |
 | [asrock-arc-pro-b60-creator](purchased/asrock-arc-pro-b60-creator/README.md) | ASRock Intel Arc Pro B60 Creator 24 GB (B60 CT 24G) | [gpulab](../gpulab/parts/asrock-arc-pro-b60-creator.md) |
+| [cablesandkits-c2200072](purchased/cablesandkits-c2200072/README.md) | CablesAndKits AC power cord, C14 to C7, 18 AWG, 6 ft (C2200072) | [rack](../rack/parts/cablesandkits-c2200072.md) |
 | [coolerguys-12v-5v-2a-molex](purchased/coolerguys-12v-5v-2a-molex/README.md) | Coolerguys 100-240V AC to 12V & 5V DC power supply with 4-pin Molex (2A) | [rack](../rack/parts/coolerguys-12v-5v-2a-molex.md) |
 | [corsair-cmp64gx5m4b6400c32](purchased/corsair-cmp64gx5m4b6400c32/README.md) | Corsair CMP64GX5M4B6400C32 DDR5 kit, 4 x 16 GB | [aipc](../aipc/parts/corsair-cmp64gx5m4b6400c32.md) |
 | [corsair-h115i](purchased/corsair-h115i/README.md) | Corsair Hydro H115i 280 mm AIO (reused) | [aipc](../aipc/parts/corsair-h115i.md) |
@@ -58,7 +59,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [pcie-8pin-splitter](purchased/pcie-8pin-splitter/README.md) | PCIe 8-pin (female) to 2 x 6+2-pin splitter cable | [gpulab](../gpulab/parts/pcie-8pin-splitter.md) |
 | [psu-modular-cables](purchased/psu-modular-cables/README.md) | Super Flower Leadex 2800W modular cable set (approximate routes) | [gpulab](../gpulab/parts/psu-modular-cables.md) |
 | [qsfp28-passive-dac](purchased/qsfp28-passive-dac/README.md) | QSFP28 passive copper direct-attach cable, 1 m (not chosen) | [aipc](../aipc/parts/qsfp28-passive-dac.md) |
-| [rack-adapter-mains-cords](purchased/rack-adapter-mains-cords/README.md) | Mains cords from the rack UPS to the small adapters (not chosen) | [rack](../rack/parts/rack-adapter-mains-cords.md) |
+| [rack-adapter-mains-cords](purchased/rack-adapter-mains-cords/README.md) | Mains cord from the rack UPS to the switch adapter (not chosen) | [rack](../rack/parts/rack-adapter-mains-cords.md) |
 | [rack-cabinet](purchased/rack-cabinet/README.md) | SysRacks SP 12.900 12U soundproof cabinet (600 x 900) | [aipc](../aipc/parts/rack-cabinet.md), [gpulab](../gpulab/parts/rack-cabinet.md), [rack](../rack/parts/rack-cabinet.md) |
 | [rosewill-hercules-1600](purchased/rosewill-hercules-1600/README.md) | Rosewill Hercules 1600 W PSU (reused) | [aipc](../aipc/parts/rosewill-hercules-1600.md) |
 | [samsung-990-pro-4tb](purchased/samsung-990-pro-4tb/README.md) | Samsung 990 PRO 4 TB NVMe | [aipc](../aipc/parts/samsung-990-pro-4tb.md) |

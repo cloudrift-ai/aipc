@@ -1,0 +1,9 @@
+part = "purchased/cablesandkits-c2200072"
+role = "240 V stage: UPS C13 outlet to the Coolerguys fan adapter's C8 inlet"
+status = "planned"
+quantity = 1
+systems = ["rack"]
+notes = "Replaces the US cord in the adapter's box once the rack moves to the 240 V UPS; the 2 ft or 3 ft version also works if the UPS sits close to the lid."
+
+[assembly]
+not_modeled = "mains cord"

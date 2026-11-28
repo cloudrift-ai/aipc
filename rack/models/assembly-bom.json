@@ -38,6 +38,17 @@
       "not_modeled": "setup cable, not installed",
       "instance_names": []
     },
+    "cablesandkits-c2200072": {
+      "name": "CablesAndKits AC power cord, C14 to C7, 18 AWG, 6 ft (C2200072)",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": "mains cord",
+      "instance_names": []
+    },
     "coolerguys-12v-5v-2a-molex": {
       "name": "Coolerguys 100-240V AC to 12V & 5V DC power supply with 4-pin Molex (2A)",
       "category": "purchased",
@@ -149,9 +160,9 @@
       ]
     },
     "rack-adapter-mains-cords": {
-      "name": "Mains cords from the rack UPS to the small adapters (not chosen)",
+      "name": "Mains cord from the rack UPS to the switch adapter (not chosen)",
       "category": "purchased",
-      "quantity": 2,
+      "quantity": 1,
       "state": "not_modeled",
       "instances": 0,
       "expected_instances": null,

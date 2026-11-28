@@ -1,0 +1,31 @@
+id = "cablesandkits-c2200072"
+name = "CablesAndKits AC power cord, C14 to C7, 18 AWG, 6 ft (C2200072)"
+category = "purchased"
+evidence = "listing"
+notes = """
+IEC C14 plug to C7 (figure-8) socket, 18 AWG SPT-2, 1.8 m; also sold in 2, 3 and
+10 ft (the 2 ft is C2200024). Listed 10 A / 250 V; the C7 connector itself is an IEC
+2.5 A / 250 V part. Not UL listed as an assembly (a 3-pin C14 on a 2-conductor cord
+is generally not approved as an assembly). Feeds a C8-inlet adapter from a UPS C13
+outlet.
+"""
+no_datasheet_reason = "cable sold with a shop listing only"
+
+[links]
+product = "https://www.cablesandkits.com/mc/cabling/power/power-cords/ac-power-cord-c14-to-c7/fam-592/fp-7912/"
+
+[model]
+source = "constructed"
+
+[dims]
+cable_length = { value = 1829.0, evidence = "listing", source = "CablesAndKits: 6 ft (1.8 m)" }
+mass = { value = 0.08, unit = "kg", evidence = "assumed" }
+
+[[provides]]
+type = "ac-inlet-c8"
+value = "IEC C8 inlet, C7 cord"
+count = 1
+
+[[requires]]
+type = "ac-outlet-c13"
+count = 1

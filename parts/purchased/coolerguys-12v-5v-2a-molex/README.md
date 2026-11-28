@@ -7,18 +7,18 @@
 | ID | `coolerguys-12v-5v-2a-molex` |
 | Category | purchased |
 | Product | <https://www.coolerguys.com/products/100-240v-ac-to-12-5v-dc-4pin-molex-adapter> |
+| Uk_cord | <https://www.coolerguys.com/collections/cables> |
 
 Chosen 2026-11-28 (owner: a generic adapter over a Mean Well GP50A13D, since the
-load is small). Desktop brick: 100-240 VAC in on a US 2-prong (Type A) plug, 12 V 2 A
-and 5 V 2 A out on a 4-pin Molex (HDD) plug that fits the QUADRO's power connector.
-The seller states UL and RoHS; other listings add CE and FCC. No UL file number or
+load is small). Model WEC-34WCAD-SPA201AA (old model SPP34-12.0/5.0-2000), made for
+Coolerguys. Desktop brick: 100-240 VAC 50/60 Hz 1.5 A in on a figure-8 (C8) inlet,
+12 V 2 A and 5 V 2 A out on a 4-pin Molex (HDD) plug that fits the QUADRO's power
+connector. Ships with a detachable 48 in 2-prong US cord (C7 to NEMA 1-15P); a UK and
+an EU cord are sold separately. The seller states UL and RoHS; no UL file number or
 datasheet found: check the label for the UL mark when it arrives.
-A buyer review measured about 10.9 V on the 12 V rail at a 1 A load. The fans draw
-0.64 A at most and the NF-A20 needs 11 V to start, so measure the 12 V pin with all
-eight fans at 100% during setup; replace the adapter below about 11.5 V.
-Ships with a US 2-prong plug on a 60 in lead (a UK cord is offered as an option, so
-the cord may detach). On the rack's 230 V UPS it needs a 250 V-rated cord to a C13
-outlet; a C14-to-NEMA 5-15R adapter is rated only 125 V.
+A buyer review elsewhere measured about 10.9 V on the 12 V rail at a 1 A load. The
+fans draw 0.64 A at most and the NF-A20 needs 11 V to start, so measure the 12 V pin
+with all eight fans at 100% during setup; replace the adapter below about 11.5 V.
 Check the Molex pin order with a meter before connecting (1 +12 V, 2-3 GND, 4 +5 V).
 
 ![Part views](render.png)
@@ -32,7 +32,7 @@ Check the Molex pin order with a meter before connecting (1 +12 V, 2-3 GND, 4 +5
 ## Model
 
 - [coolerguys-12v-5v-2a-molex.step](coolerguys-12v-5v-2a-molex.step)
-- Source: constructed. Case envelope from an allowance; dimensions are not published.
+- Source: constructed. Case envelope from the listed brick dimensions.
 - Written by the `rack` build's generator
 
 ## Datasheets
@@ -46,10 +46,11 @@ Check the Molex pin order with a meter before connecting (1 +12 V, 2-3 GND, 4 +5
 | input_current | 1.5 A | listing | seller listing: input 100-240 VAC, 1.5 A max, 50/60 Hz |
 | output_current_12v | 2 A | listing | seller listing: 12 VDC 2 A |
 | output_current_5v | 2 A | listing | seller listing: 5 VDC 2 A |
-| length | 110 mm | allowance | not published; measure the bought unit |
-| width | 55 mm | allowance | not published; measure the bought unit |
-| height | 35 mm | allowance | not published; measure the bought unit |
-| output_cable_length | **unknown**  | unknown | not published |
+| length | 114 mm | listing | Coolerguys listing: brick 114 x 49 x 30 mm |
+| width | 49 mm | listing | Coolerguys listing: brick 114 x 49 x 30 mm |
+| height | 30 mm | listing | Coolerguys listing: brick 114 x 49 x 30 mm |
+| output_cable_length | 1067 mm | listing | Coolerguys listing: 4-pin Molex cord from brick 42 in |
+| ac_cord_length | 1524 mm | listing | Coolerguys listing: AC cord to brick 5 ft |
 | mass | 0.25 kg | assumed |  |
 
 ## Interfaces
@@ -58,5 +59,5 @@ Check the Molex pin order with a meter before connecting (1 +12 V, 2-3 GND, 4 +5
 - provides `dc-5v` capacity 10 W (listing) — 5 V x 2 A
 - provides `molex-4pin-power` value 12 V + 5 V, 4-pin Molex (HDD) plug count 1 (listing)
 - requires `ac-power` load 17 W (allowance) — about 12.7 W out (8 fans at 0.96 W plus 5 W for the QUADRO) at an assumed 75% efficiency
-- requires `ac-outlet-nema-5-15` count 1 (listing) — US 2-prong plug as shipped; see notes for the 230 V UPS
+- requires `ac-inlet-c8` value IEC C8 inlet, C7 cord count 1 (listing) — detachable cord: the US C7-to-1-15P cord in the box for 120 V, a C14-to-C7 cord to a UPS C13 outlet at 240 V
 
