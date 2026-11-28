@@ -1,9 +1,9 @@
 {
   "date": "2026-11-28",
   "summary": {
-    "BLOCKED": 16,
-    "PROVISIONAL": 16,
-    "PASS": 4
+    "BLOCKED": 15,
+    "PROVISIONAL": 14,
+    "PASS": 5
   },
   "lint": [],
   "assembly_errors": [],
@@ -19,7 +19,7 @@
       ],
       "rule": "budget",
       "status": "BLOCKED",
-      "detail": "load 42.0 W; capacity unknown",
+      "detail": "load 53.0 W; capacity unknown",
       "contributors": [
         "coolerguys-12v-5v-2a-molex",
         "ubiquiti-usw-pro-max-16"
@@ -38,17 +38,17 @@
         "system"
       ],
       "providers": [
-        "noctua-nf-a20-pwm"
+        "thermaltake-ct200-pwm"
       ],
       "rule": "budget",
       "status": "BLOCKED",
-      "detail": "load 0.0 W of 2947.2 W x derate 0.5 = 1473.6 W (0% of rating); unknown load for ['system']",
+      "detail": "load 0.0 W of 4486.4 W x derate 0.5 = 2243.2 W (0% of rating); unknown load for ['system']",
       "contributors": [
         "system"
       ],
       "weak_evidence": [
-        "noctua-nf-a20-pwm:cabinet-heat-removal(allowance)",
-        "system:cabinet-heat-removal(unknown)"
+        "system:cabinet-heat-removal(unknown)",
+        "thermaltake-ct200-pwm:cabinet-heat-removal(allowance)"
       ]
     },
     {
@@ -77,14 +77,14 @@
         "rack"
       ],
       "requirers": [
-        "noctua-nf-a20-pwm"
+        "thermaltake-ct200-pwm"
       ],
       "providers": [
         "rack-cabinet"
       ],
       "rule": "value",
       "status": "PROVISIONAL",
-      "detail": "noctua-nf-a20-pwm needs 200 mm fan, 154 mm hole pitch; provided by rack-cabinet",
+      "detail": "thermaltake-ct200-pwm needs 195 mm fan, 155 mm hole pitch; provided by rack-cabinet",
       "note": "cutout plus four screw holes in a cabinet panel",
       "weak_evidence": [
         "rack-cabinet:cabinet-fan-opening(allowance)"
@@ -96,14 +96,14 @@
         "rack"
       ],
       "requirers": [
-        "noctua-nf-a20-pwm"
+        "thermaltake-ct200-pwm"
       ],
       "providers": [
         "rack-cabinet"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 8 x cabinet-fan-opening=200 mm fan, 154 mm hole pitch, have 8",
+      "detail": "need 8 x cabinet-fan-opening=195 mm fan, 155 mm hole pitch, have 8",
       "weak_evidence": [
         "rack-cabinet:cabinet-fan-opening(allowance)"
       ]
@@ -119,9 +119,9 @@
       ],
       "rule": "budget",
       "status": "PROVISIONAL",
-      "detail": "load 7.7 W of 24.0 W x derate 0.8 = 19.2 W (32% of rating)",
+      "detail": "load 15.4 W of 24.0 W x derate 0.8 = 19.2 W (64% of rating)",
       "contributors": [
-        "noctua-nf-a20-pwm"
+        "thermaltake-ct200-pwm"
       ],
       "weak_evidence": [
         "coolerguys-12v-5v-2a-molex:dc-12v(listing)"
@@ -148,88 +148,40 @@
       ]
     },
     {
-      "type": "fan-header-4pin",
+      "type": "fan-guard-mount",
       "systems": [
         "rack"
       ],
       "requirers": [
-        "noctua-4pin-y-cable"
+        "noctua-na-fg1-20"
       ],
       "providers": [
-        "aquacomputer-quadro",
-        "noctua-4pin-y-cable",
-        "noctua-na-sec3"
+        "thermaltake-ct200-pwm"
       ],
       "rule": "value",
       "status": "PROVISIONAL",
-      "detail": "noctua-4pin-y-cable needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3",
-      "note": "",
+      "detail": "noctua-na-fg1-20 needs 200 mm fan; provided by thermaltake-ct200-pwm",
+      "note": "four corner holes on the fan's open face; screws or push-pins included",
       "weak_evidence": [
-        "noctua-4pin-y-cable:fan-header-4pin(listing)"
+        "thermaltake-ct200-pwm:fan-guard-mount(allowance)"
       ]
     },
     {
-      "type": "fan-header-4pin",
+      "type": "fan-guard-mount",
       "systems": [
         "rack"
       ],
       "requirers": [
-        "noctua-na-sec3"
+        "noctua-na-fg1-20"
       ],
       "providers": [
-        "aquacomputer-quadro",
-        "noctua-4pin-y-cable",
-        "noctua-na-sec3"
-      ],
-      "rule": "value",
-      "status": "PROVISIONAL",
-      "detail": "noctua-na-sec3 needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3",
-      "note": "per chained run; one run in the rack build",
-      "weak_evidence": [
-        "noctua-4pin-y-cable:fan-header-4pin(listing)"
-      ]
-    },
-    {
-      "type": "fan-header-4pin",
-      "systems": [
-        "rack"
-      ],
-      "requirers": [
-        "noctua-nf-a20-pwm"
-      ],
-      "providers": [
-        "aquacomputer-quadro",
-        "noctua-4pin-y-cable",
-        "noctua-na-sec3"
-      ],
-      "rule": "value",
-      "status": "PROVISIONAL",
-      "detail": "noctua-nf-a20-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3",
-      "note": "",
-      "weak_evidence": [
-        "noctua-4pin-y-cable:fan-header-4pin(listing)"
-      ]
-    },
-    {
-      "type": "fan-header-4pin",
-      "systems": [
-        "rack"
-      ],
-      "requirers": [
-        "noctua-4pin-y-cable",
-        "noctua-na-sec3",
-        "noctua-nf-a20-pwm"
-      ],
-      "providers": [
-        "aquacomputer-quadro",
-        "noctua-4pin-y-cable",
-        "noctua-na-sec3"
+        "thermaltake-ct200-pwm"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 15 x fan-header-4pin=12 v 4-pin pwm, have 17",
+      "detail": "need 8 x fan-guard-mount=200 mm fan, have 8",
       "weak_evidence": [
-        "noctua-4pin-y-cable:fan-header-4pin(listing)"
+        "thermaltake-ct200-pwm:fan-guard-mount(allowance)"
       ]
     },
     {
@@ -414,36 +366,60 @@
       "weak_evidence": []
     },
     {
-      "type": "fan-guard-mount",
+      "type": "fan-header-4pin",
       "systems": [
         "rack"
       ],
       "requirers": [
-        "noctua-na-fg1-20"
+        "noctua-na-sec3"
       ],
       "providers": [
-        "noctua-nf-a20-pwm"
+        "aquacomputer-quadro",
+        "noctua-na-sec3",
+        "thermaltake-ct200-pwm"
       ],
       "rule": "value",
       "status": "PASS",
-      "detail": "noctua-na-fg1-20 needs 200 mm fan; provided by noctua-nf-a20-pwm",
-      "note": "four corner holes on the fan's open face; screws or push-pins included",
+      "detail": "noctua-na-sec3 needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-na-sec3, thermaltake-ct200-pwm",
+      "note": "per chained run; one run in the rack build",
       "weak_evidence": []
     },
     {
-      "type": "fan-guard-mount",
+      "type": "fan-header-4pin",
       "systems": [
         "rack"
       ],
       "requirers": [
-        "noctua-na-fg1-20"
+        "thermaltake-ct200-pwm"
       ],
       "providers": [
-        "noctua-nf-a20-pwm"
+        "aquacomputer-quadro",
+        "noctua-na-sec3",
+        "thermaltake-ct200-pwm"
+      ],
+      "rule": "value",
+      "status": "PASS",
+      "detail": "thermaltake-ct200-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-na-sec3, thermaltake-ct200-pwm",
+      "note": "the fan's own lead: a controller header, an extension or the previous fan's pass-through",
+      "weak_evidence": []
+    },
+    {
+      "type": "fan-header-4pin",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "noctua-na-sec3",
+        "thermaltake-ct200-pwm"
+      ],
+      "providers": [
+        "aquacomputer-quadro",
+        "noctua-na-sec3",
+        "thermaltake-ct200-pwm"
       ],
       "rule": "count",
       "status": "PASS",
-      "detail": "need 8 x fan-guard-mount=200 mm fan, have 8",
+      "detail": "need 9 x fan-header-4pin=12 v 4-pin pwm, have 13",
       "weak_evidence": []
     }
   ],
@@ -477,11 +453,6 @@
       "part": "mains-power",
       "status": "BLOCKED",
       "detail": "not in the assembly: building wiring and the owner's power strip; rating not recorded"
-    },
-    {
-      "part": "noctua-4pin-y-cable",
-      "status": "BLOCKED",
-      "detail": "not in the assembly: flexible cabling at each bank"
     },
     {
       "part": "noctua-na-fg1-20",
@@ -552,11 +523,6 @@
       "detail": "Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks."
     },
     {
-      "part": "noctua-4pin-y-cable",
-      "status": "BLOCKED",
-      "detail": "accessory in the fan box; Noctua lists it in the NF-A20 PWM scope of delivery only"
-    },
-    {
       "part": "noctua-na-fg1-20",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://noctua.at/pub/media/blfa_files/infosheet/noctua_na_fg1_20_datasheet_EN_.pdf (run make datasheets)"
@@ -572,16 +538,6 @@
       "detail": "not fetched locally: https://www.noctua.at/en/products/na-sec3/specifications (run make datasheets)"
     },
     {
-      "part": "noctua-nf-a20-pwm",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.noctua.at/en/products/nf-a20-pwm/specifications (run make datasheets)"
-    },
-    {
-      "part": "noctua-nf-a20-pwm",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://noctua.at/pub/media/blfa_files/infosheet/noctua_nf_a_20_pwm_datasheet_en_web.pdf (run make datasheets)"
-    },
-    {
       "part": "rack-adapter-mains-cords",
       "status": "BLOCKED",
       "detail": "not chosen; depends on the switch adapter's plug once in hand"
@@ -590,6 +546,16 @@
       "part": "silicone-gasket-2mm",
       "status": "BLOCKED",
       "detail": "Generic sheet."
+    },
+    {
+      "part": "thermaltake-ct200-pwm",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://thermaltake.com/products/ct200-pc-cooling-fan-single-fan-pack (run make datasheets)"
+    },
+    {
+      "part": "thermaltake-ct200-pwm",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://file.thermaltake.com/file/qig/CT200_manual.pdf (run make datasheets)"
     },
     {
       "part": "u-channel-edge-trim",
@@ -628,9 +594,6 @@
       "listing": 1,
       "unknown": 2
     },
-    "noctua-4pin-y-cable": {
-      "assumed": 1
-    },
     "noctua-na-fg1-20": {
       "datasheet": 2,
       "unknown": 4
@@ -652,6 +615,10 @@
     },
     "silicone-gasket-2mm": {
       "allowance": 2
+    },
+    "thermaltake-ct200-pwm": {
+      "datasheet": 12,
+      "unknown": 1
     },
     "u-channel-edge-trim": {
       "unknown": 1

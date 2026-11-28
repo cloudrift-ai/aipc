@@ -9,8 +9,7 @@
 | Product | <https://noctua.at/en/products/na-sec3> |
 
 Three fully sleeved 60 cm 4-pin PWM fan extensions (NA-EC3). Noctua: the three can
-be chained for a total of 1.8 m. Same connector family as the NF-A20's own leads
-and Y-cables.
+be chained for a total of 1.8 m. Standard 4-pin PWM connectors.
 
 ## Used in
 

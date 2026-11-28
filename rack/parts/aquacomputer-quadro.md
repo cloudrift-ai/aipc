@@ -11,8 +11,9 @@ Library spec: [parts/purchased/aquacomputer-quadro](../../parts/purchased/aquaco
 | Quantity | 1 |
 | Systems | rack |
 
-Output 1: exhaust bank (four fans through three Y-cables). Output 2: intake bank,
-over one extension to the floor and three Y-cables there. Outputs 3 and 4 spare.
+Output 1: exhaust bank (four CT200s daisy-chained, one 900 mm PWM cable). Output 2:
+intake bank, over a 900 mm PWM cable and one 60 cm extension to the floor, four
+CT200s daisy-chained there. Outputs 3 and 4 spare.
 Sensor input 1: exhaust sensor. Set up once from a Windows laptop with the
 Aqua Computer 53213 USB-A cable, then unplug it: no USB header in this build.
 
@@ -34,12 +35,11 @@ Aqua Computer 53213 USB-A cable, then unplug it: no USB header in this build.
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
 | provisional | budget | `dc-5v` | load 5.0 W of 10.0 W x derate 0.8 = 8.0 W (50% of rating) |
-| provisional | value | `fan-header-4pin` | noctua-4pin-y-cable needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3 |
-| provisional | value | `fan-header-4pin` | noctua-na-sec3 needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3 |
-| provisional | value | `fan-header-4pin` | noctua-nf-a20-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3 |
-| provisional | count | `fan-header-4pin` | need 15 x fan-header-4pin=12 v 4-pin pwm, have 17 |
 | provisional | value | `molex-4pin-power` | aquacomputer-quadro needs 12 V + 5 V, 4-pin Molex (HDD) plug; provided by coolerguys-12v-5v-2a-molex |
 | provisional | count | `molex-4pin-power` | need 1 x molex-4pin-power=12 v + 5 v, 4-pin molex (hdd) plug, have 1 |
 | pass | value | `aquacomputer-temp-input` | aquacomputer-temperature-sensor-70cm needs Aqua Computer 2-pin temperature sensor; provided by aquacomputer-quadro |
 | pass | count | `aquacomputer-temp-input` | need 1 x aquacomputer-temp-input=aqua computer 2-pin temperature sensor, have 4 |
+| pass | value | `fan-header-4pin` | noctua-na-sec3 needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-na-sec3, thermaltake-ct200-pwm |
+| pass | value | `fan-header-4pin` | thermaltake-ct200-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-na-sec3, thermaltake-ct200-pwm |
+| pass | count | `fan-header-4pin` | need 9 x fan-header-4pin=12 v 4-pin pwm, have 13 |
 

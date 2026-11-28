@@ -17,7 +17,7 @@ Cutouts: four in the inner top for the exhaust bank and four in the floor for th
 
 ## Changes for this build
 
-- provides `cabinet-fan-opening`: sets value 200 mm fan, 154 mm hole pitch, count 8, evidence allowance — a 405 x 405 mm bank fits the inner top and the floor on the 600 x 900 drawing; foam, cable entry and stock fan holes not measured
+- provides `cabinet-fan-opening`: sets value 195 mm fan, 155 mm hole pitch, count 8, evidence allowance — a 395 x 395 mm bank fits the inner top and the floor on the 600 x 900 drawing; foam, cable entry and stock fan holes not measured
 
 ## Assembly
 
@@ -28,8 +28,8 @@ Cutouts: four in the inner top for the exhaust bank and four in the floor for th
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
 | BLOCKED | value | `panel-sheet-edge` | u-channel-edge-trim needs sheet steel cutout edge; provider value unknown |
-| provisional | value | `cabinet-fan-opening` | noctua-nf-a20-pwm needs 200 mm fan, 154 mm hole pitch; provided by rack-cabinet |
-| provisional | count | `cabinet-fan-opening` | need 8 x cabinet-fan-opening=200 mm fan, 154 mm hole pitch, have 8 |
+| provisional | value | `cabinet-fan-opening` | thermaltake-ct200-pwm needs 195 mm fan, 155 mm hole pitch; provided by rack-cabinet |
+| provisional | count | `cabinet-fan-opening` | need 8 x cabinet-fan-opening=195 mm fan, 155 mm hole pitch, have 8 |
 | provisional | value | `rack-standard` | ubiquiti-uacc-pro-max-16-rm needs EIA-310 19 in; provided by rack-cabinet |
 | provisional | count | `rack-units` | need 1 x rack-units, have 11 |
 

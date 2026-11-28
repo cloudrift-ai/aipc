@@ -7,10 +7,10 @@ notes = "Cutouts: four in the inner top for the exhaust bank and four in the flo
 
 [[provides]]
 type = "cabinet-fan-opening"
-value = "200 mm fan, 154 mm hole pitch"
+value = "195 mm fan, 155 mm hole pitch"
 count = 8
 evidence = "allowance"
-note = "a 405 x 405 mm bank fits the inner top and the floor on the 600 x 900 drawing; foam, cable entry and stock fan holes not measured"
+note = "a 395 x 395 mm bank fits the inner top and the floor on the 600 x 900 drawing; foam, cable entry and stock fan holes not measured"
 
 [assembly]
 match = ["^cabinet_(shell|lid)$"]

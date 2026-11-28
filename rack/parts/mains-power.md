@@ -24,5 +24,5 @@ planned Eaton UPS (eaton-5px3000irt2ug2).
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `ac-power` | load 42.0 W; capacity unknown |
+| BLOCKED | budget | `ac-power` | load 53.0 W; capacity unknown |
 

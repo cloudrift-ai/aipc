@@ -30,12 +30,11 @@ from hwkit.registry import classify_assembly
 OUT = paths.MODELS
 OUT.mkdir(parents=True, exist_ok=True)
 
-FAN = spec.get("noctua-nf-a20-pwm")
+FAN = spec.get("thermaltake-ct200-pwm")
 SIZE, DEPTH, PITCH = FAN.dim("size"), FAN.dim("depth"), FAN.dim("hole_pitch")
 CTRL = spec.get("aquacomputer-quadro")
 PSU = spec.get("coolerguys-12v-5v-2a-molex")
 SENSOR = spec.get("aquacomputer-temperature-sensor-70cm")
-YCABLE = spec.get("noctua-4pin-y-cable")
 EXTENSION = spec.get("noctua-na-sec3")
 CAB = spec.get("rack-cabinet")
 GASKET_PART = spec.get("silicone-gasket-2mm")
@@ -60,11 +59,12 @@ assert PITCH < SIZE, "hole pitch must lie inside the frame"
 assert GASKET_SHEET >= SIZE, ("gasket sheet smaller than the fan frame", GASKET_SHEET, SIZE)
 assert GASKET_PART.quantity == FAN.quantity, ("one gasket per fan", GASKET_PART.quantity, FAN.quantity)
 assert SENSOR.quantity == 1, "one exhaust sensor drives both curves"
-# One QUADRO output per bank, the bank's fans chained on Y-cables.
+# One QUADRO output per bank, the bank's four fans daisy-chained on their own leads.
 CHANNELS = 2
 outputs = next(p["count"] for p in CTRL.provides if p["type"] == "fan-header-4pin")
 assert CHANNELS <= outputs, ("more banks than controller outputs", CHANNELS, outputs)
-assert YCABLE.quantity == CHANNELS * (FANS_PER_CHANNEL - 1), ("Y-cables needed to fan each output out to its bank", YCABLE.quantity)
+chain_out = next(p["count"] for p in FAN.provides if p["type"] == "fan-header-4pin")
+assert chain_out >= 1, "the fans must pass the PWM header on to the next fan in the bank"
 channel_amps = FANS_PER_CHANNEL * FAN.dim("current_max")
 assert channel_amps <= CTRL.dim("fan_output_current"), ("bank draws more than one QUADRO output", channel_amps)
 
@@ -161,9 +161,9 @@ ctrl_port = (ctrl_x0 + cl / 2, ctrl_y0 + cw_, top_surface)
 sensor_run = 1.2 * (abs(ctrl_port[0] - sensor_xyz[0]) + abs(ctrl_port[1] - sensor_xyz[1]) + abs(ctrl_port[2] - sensor_xyz[2] - st_l))
 assert sensor_run <= SENSOR.dim("cable_length"), ("exhaust sensor lead too short", round(sensor_run), SENSOR.dim("cable_length"))
 intake_run = 1.2 * (abs(ctrl_port[0]) + abs(ctrl_port[1] - intake_y) + (top_surface + GASKET + DEPTH))
-fan_reach = FAN.dim("cable_length")
-extension_run = 2 * EXTENSION.dim("cable_length")  # two of the set's three cables chained
-assert intake_run <= extension_run, ("intake extension too short for the estimated run", round(intake_run), extension_run)
+fan_cable = FAN.dim("pwm_cable_length")  # the PWM cable in each fan box, controller to the first fan
+extension_run = fan_cable + EXTENSION.dim("cable_length")  # plus one NA-SEC3 cable for the floor bank
+assert intake_run <= extension_run, ("intake cabling too short for the estimated run", round(intake_run), extension_run)
 
 # --- Checks ---------------------------------------------------------------------------------------
 for name, shape in solids.items():
@@ -239,8 +239,8 @@ report = {
         "exhaust_sensor_run": round(sensor_run),
         "exhaust_sensor_lead": SENSOR.dim("cable_length"),
         "intake_extension_run": round(intake_run),
-        "intake_extension": extension_run,
-        "fan_lead": fan_reach,
+        "intake_cabling": extension_run,
+        "fan_pwm_cable": fan_cable,
     },
 }
 (OUT / "cooling-report.json").write_text(json.dumps(report, indent=2) + "\n")

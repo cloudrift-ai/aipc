@@ -26,7 +26,7 @@ load. U position not chosen yet.
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `ac-power` | load 42.0 W; capacity unknown |
+| BLOCKED | budget | `ac-power` | load 53.0 W; capacity unknown |
 | provisional | value | `switch-rack-kit` | ubiquiti-usw-pro-max-16 needs UACC-Pro-Max-16-RM; provided by ubiquiti-uacc-pro-max-16-rm |
 | provisional | count | `switch-rack-kit` | need 1 x switch-rack-kit=uacc-pro-max-16-rm, have 1 |
 

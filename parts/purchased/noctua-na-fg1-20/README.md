@@ -14,7 +14,8 @@ NA-FG1-20 Sx2 (2 grills, 8 fan screws, 8 push-pins) and NA-FG1-20 Sx5 (5 grills,
 Noctua says lowers the airflow and noise penalty; they can be cut shorter.
 The datasheet gives package sizes only: the grill's outer size, wire depth, hole
 pattern and mass are not published. Noctua lists it for 200 mm fans, which implies
-the NF-A20's 154 mm pattern; confirm on the grill before relying on it.
+Noctua's 154 mm pattern; confirm on the grill before relying on it, and against the
+CT200's 155 mm pattern.
 
 ## Used in
 

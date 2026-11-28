@@ -3,7 +3,7 @@ role = "carry QUADRO output 2 down to the intake bank under the floor"
 status = "selected"
 quantity = 1
 systems = ["rack"]
-notes = "Two cables chained (1.2 m) for the estimated 1 m run; the third is spare, or adds 0.6 m if the measured run is longer."
+notes = "One cable, after the CT200's 900 mm PWM cable (1.5 m in all against the estimated 1 m run); the other two are spare."
 
 [assembly]
 not_modeled = "flexible cable along a rear corner post"

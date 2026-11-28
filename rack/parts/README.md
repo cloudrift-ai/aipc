@@ -17,13 +17,12 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [eaton-5px3000irt2ug2](eaton-5px3000irt2ug2.md) | 1 | planned | rack | - | 240 V stage: UPS for everything in the rack (AIPC, the switch and the fan controller) |
 | [fasteners](fasteners.md) | 1 | candidate | rack | - | fan-to-panel screws (four per fan, 32 in all) plus spares |
 | [mains-power](mains-power.md) | 1 | unspecified | rack | BLOCKED | 120 V wall outlet and the owner's rack power strip (current stage) |
-| [noctua-4pin-y-cable](noctua-4pin-y-cable.md) | 6 | selected | rack | provisional | split each QUADRO channel to the four fans of its bank |
 | [noctua-na-fg1-20](noctua-na-fg1-20.md) | 8 | selected | rack | provisional | wire guard on the open side of every fan: below the intake bank, below the exhaust bank inside the cabinet |
-| [noctua-na-sec3](noctua-na-sec3.md) | 1 | selected | rack | provisional | carry QUADRO output 2 down to the intake bank under the floor |
-| [noctua-nf-a20-pwm](noctua-nf-a20-pwm.md) | 8 | selected | rack | BLOCKED | cabinet fans: four intake low at the front, four exhaust at the top rear or roof |
+| [noctua-na-sec3](noctua-na-sec3.md) | 1 | selected | rack | pass | carry QUADRO output 2 down to the intake bank under the floor |
 | [rack-adapter-mains-cords](rack-adapter-mains-cords.md) | 1 | planned | rack | - | 240 V stage: connect the switch adapter to a UPS C13 outlet |
 | [rack-cabinet](rack-cabinet.md) | 1 | selected | rack | BLOCKED | acoustic cabinet: exhaust fans replace the stock roof fans, intake fans under the floor, controller and supply under the lid |
 | [silicone-gasket-2mm](silicone-gasket-2mm.md) | 8 | candidate | rack | - | seal between each fan frame and its cabinet panel: a 200 x 200 mm sheet with the rotor opening cut out |
+| [thermaltake-ct200-pwm](thermaltake-ct200-pwm.md) | 8 | selected | rack | BLOCKED | cabinet fans: four intake under the floor at the front, four exhaust under the inner top at the rear |
 | [u-channel-edge-trim](u-channel-edge-trim.md) | 1 | candidate | rack | BLOCKED | edge trim around the eight cut fan openings |
 | [ubiquiti-uacc-pro-max-16-rm](ubiquiti-uacc-pro-max-16-rm.md) | 1 | selected | rack | provisional | 1U rack kit for the Pro Max 16 switch |
 | [ubiquiti-usw-pro-max-16](ubiquiti-usw-pro-max-16.md) | 1 | selected | rack | provisional | rack network switch: AIPC onboard Ethernet and BMC, 10G SFP+ uplink to the home UniFi network |

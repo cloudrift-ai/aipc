@@ -3,12 +3,11 @@ name = "Rack fan and sensor cabling"
 category = "fabricated"
 evidence = "allowance"
 notes = """
-Off-the-shelf parts only, nothing crimped. The exhaust bank plugs into QUADRO
-output 1 through three chained Noctua Y-cables (from the fan boxes), on the fans' own
-200 mm leads plus the included 30 cm extensions where needed. The intake bank, under
-the floor about the cabinet height away, gets two chained 60 cm extensions from a
-Noctua NA-SEC3 set (noctua-na-sec3) from QUADRO output 2 down a rear corner post,
-then three Y-cables at the floor. The exhaust sensor reaches on its own 70 cm lead.
+Off-the-shelf parts only, nothing crimped. Each bank's four Thermaltake CT200 fans
+daisy-chain on their own leads. The exhaust bank reaches QUADRO output 1 on one of
+the 900 mm PWM cables that come with the fans. The intake bank, under the floor about
+the cabinet height away, reaches output 2 on a 900 mm PWM cable plus one 60 cm
+extension from a Noctua NA-SEC3 set (noctua-na-sec3), down a rear corner post. The exhaust sensor reaches on its own 70 cm lead.
 The one-time setup uses the Aqua Computer 53213 USB cable (aquacomputer-usb-cable-53213).
 The fan adapter's mains cord is a separate part (rack-adapter-mains-cords). Lengths are set
 once the cabinet and the controller position are known. Route along the cabinet

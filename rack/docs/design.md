@@ -6,13 +6,13 @@ Move more air through the [SysRacks SP 12.900](../parts/rack-cabinet.md) acousti
 
 ## Fans
 
-Eight [Noctua NF-A20 PWM](../parts/noctua-nf-a20-pwm.md) fans (200 × 30 mm, 350–800 rpm, 86.46 CFM and 18.1 dB(A) at full speed) in two 2 × 2 banks:
+Eight [Thermaltake CT200 PWM](../parts/thermaltake-ct200-pwm.md) fans (195 mm frame, 155 mm hole spacing, 30 mm thick, 500–900 rpm, 131.6 CFM and 27.2 dB(A) at full speed by Thermaltake's figures) in two 2 × 2 banks. They replaced the Noctua NF-A20 PWM on 2026-11-28 to save cost (about €21 each against about $36–52); they are about 9 dB louder at full speed and idle at 500 rpm instead of 350.
 
 - **Exhaust:** under the inner top toward the rear, in place of the two stock fans. It blows up into the space under the outer lid, which vents around its edge as the stock fans do. That edge gap is the acoustic baffle, so no new opening to the outside is cut.
 - **Intake:** hung under the floor toward the front, blowing up through four floor cutouts. The cabinet already draws air in at the bottom, and the floor is out of sight and partly shielded by the casters' gap.
 - **Controller and supply:** on the inner top in front of the exhaust bank, under the lid. They stay out of the 11U of rack space.
 
-Each bank is 405 × 405 mm (200 mm frames with 5 mm gaps). Both fit the 600 × 900 mm footprint with room to spare.
+Each bank is 395 × 395 mm (195 mm frames with 5 mm gaps). Both fit the 600 × 900 mm footprint with room to spare.
 
 ![Assembly renders](../models/renders/assembly.png)
 
@@ -24,20 +24,20 @@ From [models/cooling-report.json](../models/cooling-report.json). All values are
 
 | | Value |
 | --- | --- |
-| One bank, free air | 4 × 86.46 = 345.8 CFM |
+| One bank, free air | 4 × 131.6 = 526.4 CFM (Thermaltake's claim) |
 | Derate for guards, grilles and equipment in the path | 0.5 (allowance) |
-| Estimated cabinet airflow at full speed | **about 173 CFM** |
-| Heat removed at a 10 °C intake-to-exhaust rise | about 980 W |
-| … at 15 °C | about **1,470 W** |
-| … at 20 °C | about 1,970 W |
+| Estimated cabinet airflow at full speed | **about 263 CFM** |
+| Heat removed at a 10 °C intake-to-exhaust rise | about 1,500 W |
+| … at 15 °C | about **2,240 W** |
+| … at 20 °C | about 2,990 W |
 
-Heat removed in W ≈ CFM × rise in °C ÷ 1.76.
+Heat removed in W ≈ CFM × rise in °C ÷ 1.76. The CT200's 131.6 CFM at 900 rpm is high for its speed (the NF-A20 is rated 86.46 CFM at 800 rpm), so treat these figures as optimistic until measured.
 
 Compared with the builds:
 
-- **AIPC** (about 1.3 kW in [aipc/docs/design.md](../../aipc/docs/design.md)) fits at a rise of about 13 °C.
-- **gpulab's** 2.4 kW PSU budget needs about a 24 °C rise, too warm for GPU intakes.
-- **Both builds together** (about 3.7 kW) need roughly twice the fans, or a high-pressure duct fan on the GPU exhaust.
+- **AIPC** (about 1.3 kW in [aipc/docs/design.md](../../aipc/docs/design.md)) fits at a rise of about 9 °C on the claimed airflow.
+- **gpulab's** 2.4 kW PSU budget needs about a 16 °C rise.
+- **Both builds together** (about 3.7 kW) need about a 25 °C rise, too warm for GPU intakes: more fans, or a high-pressure duct fan on the GPU exhaust.
 
 The heat load is generic for now ([system.toml](../system.toml) leaves it blank), so `make check` reports the heat budget as BLOCKED until a load is set.
 
@@ -45,21 +45,21 @@ The heat load is generic for now ([system.toml](../system.toml) leaves it blank)
 
 ## Fan bank cutouts
 
-Each fan gets its own round cutout and four screw holes on the 154 mm pattern: four in the inner top and four in the floor. Coordinates are in mm from the bank centre: u across (to the right, seen from the front) and v toward the rear.
+Each fan gets its own round cutout and four screw holes on the CT200's 155 mm pattern: four in the inner top and four in the floor. Coordinates are in mm from the bank centre: u across (to the right, seen from the front) and v toward the rear.
 
 | Bank | Panel | Bank centre |
 | --- | --- | --- |
-| Exhaust | Inner top, under the lid | On the centre line, 647.5 mm behind the outer front face (20 mm from the rear wall) |
-| Intake | Floor | On the centre line, 252.5 mm behind the outer front face (20 mm from the front wall) |
+| Exhaust | Inner top, under the lid | On the centre line, 652.5 mm behind the outer front face (20 mm from the rear wall) |
+| Intake | Floor | On the centre line, 247.5 mm behind the outer front face (20 mm from the front wall) |
 
 These depths assume 30 mm walls. Measure the walls and re-centre each bank before cutting.
 
 | Fan | Centre | Screw holes |
 | --- | --- | --- |
-| 1 | (−102.5, 102.5) | (−179.5, 179.5), (−25.5, 179.5), (−179.5, 25.5), (−25.5, 25.5) |
-| 2 | (102.5, 102.5) | (25.5, 179.5), (179.5, 179.5), (25.5, 25.5), (179.5, 25.5) |
-| 3 | (−102.5, −102.5) | (−179.5, −25.5), (−25.5, −25.5), (−179.5, −179.5), (−25.5, −179.5) |
-| 4 | (102.5, −102.5) | (25.5, −25.5), (179.5, −25.5), (25.5, −179.5), (179.5, −179.5) |
+| 1 | (−100, 100) | (−177.5, 177.5), (−22.5, 177.5), (−177.5, 22.5), (−22.5, 22.5) |
+| 2 | (100, 100) | (22.5, 177.5), (177.5, 177.5), (22.5, 22.5), (177.5, 22.5) |
+| 3 | (−100, −100) | (−177.5, −22.5), (−22.5, −22.5), (−177.5, −177.5), (−22.5, −177.5) |
+| 4 | (100, −100) | (22.5, −22.5), (177.5, −22.5), (22.5, −177.5), (177.5, −177.5) |
 
 Before cutting:
 
@@ -74,7 +74,7 @@ Before cutting:
 Each fan mounts the same way in both banks, from the panel outward:
 
 1. **Panel steel** with the round opening, its edge covered with [U-channel edge trim](../parts/u-channel-edge-trim.md).
-2. **[Gasket](../parts/silicone-gasket-2mm.md):** a 200 × 200 mm, 2 mm silicone foam sheet with the rotor opening cut out. It seals the frame to the panel and stops frame buzz on the steel. The CAD models it, and both banks sit 2 mm further from their panels.
+2. **[Gasket](../parts/silicone-gasket-2mm.md):** a 200 × 200 mm (or 195 × 195 mm), 2 mm silicone foam sheet with the rotor opening cut out. It seals the frame to the panel and stops frame buzz on the steel. The CAD models it, and both banks sit 2 mm further from their panels.
 3. **Fan,** held by four screws through the panel and gasket into the frame's corner holes on the panel side ([fasteners](../parts/fasteners.md)). Length = steel + 2 mm + engagement in the frame. Size to the fan's hole.
 4. **[Noctua NA-FG1-20](../parts/noctua-na-fg1-20.md) wire guard** on the open face, with its own screws, or with its push-pins for a 5 mm offset. On the intake bank that is the underside; on the exhaust bank it is the cabin side, where it keeps cables out of the rotors.
 5. **Intake only: [DEMCiflex 200 mm round filter](../parts/demciflex-200mm-round.md)** (candidate) on the steel guard, so it pulls off from below for cleaning. DEMCiflex filters are magnetic, but the round 200 mm listings don't say so. Check that it holds on the round wires before relying on it; otherwise clamp the mesh between the fan and the guard.
@@ -96,15 +96,15 @@ The guard's outer size, wire depth and hole pattern, and the filter's thickness,
 Hardware and setup: [wiring.md](wiring.md).
 
 - **Controller:** an [Aqua Computer QUADRO](../parts/aquacomputer-quadro.md), chosen 2026-11-27. It runs its fan curves on its own once configured, with no network, no firmware to maintain and no hand-built board. It replaced an ESP32 design (ESPHome, a hand-wired carrier board, per-fan stall alarms and Ethernet monitoring) because the owner wants simple temperature-based control and doesn't need alarms or monitoring.
-- **Two outputs, one per bank.** Output 1 drives the exhaust bank and output 2 the intake bank, four fans each through three chained Y-cables (the ones in the fan boxes). Four NF-A20s draw 0.32 A, against 2 A per output.
+- **Two outputs, one per bank.** Output 1 drives the exhaust bank and output 2 the intake bank, four fans each daisy-chained on the CT200s' own leads. Four CT200s draw 0.64 A, against 2 A per output.
 - **One sensor.** Both curves follow the exhaust temperature from the sensor included with the QUADRO. A curve on the intake-to-exhaust rise would need aquasuite running on a PC, so it is dropped; the exhaust temperature alone tracks the load.
 - **Curves** (16 points each, set in aquasuite, stored in the QUADRO):
   - Exhaust (output 1): 25% at 30 °C or below, rising to 100% at 38 °C.
   - Intake (output 2): the same curve 5 points higher (30% to 100%), to keep slight positive pressure so dust comes in only through the filtered intake.
-  - "Minimum power" 25% with "Hold minimum power" on, so the fans never stop. The NF-A20 never drops below about 310 rpm anyway.
+  - "Minimum power" 25% with "Hold minimum power" on, so the fans keep turning; Thermaltake doesn't say whether the CT200 stops at 0% PWM.
   - Full speed at 38 °C, not 42 °C as before, because the QUADRO is rated to 40 °C ambient and sits in exhaust air under the lid.
-- **Supply:** a [Coolerguys 12 V + 5 V 2 A adapter](../parts/coolerguys-12v-5v-2a-molex.md) with a 4-pin Molex plug that fits the QUADRO directly, chosen 2026-11-28 (the owner preferred a generic adapter to a Mean Well GP50A13D for this small load). About 7.7 W of fans on 12 V and the QUADRO on 5 V, against 2 A per rail. The seller claims UL; there is no datasheet.
-- **Given up:** stall alarms (one fan per bank reports rpm through the Y-cables, and nothing watches it), monitoring and remote changes. Changing a curve means plugging in the setup laptop.
+- **Supply:** a [Coolerguys 12 V + 5 V 2 A adapter](../parts/coolerguys-12v-5v-2a-molex.md) with a 4-pin Molex plug that fits the QUADRO directly, chosen 2026-11-28 (the owner preferred a generic adapter to a Mean Well GP50A13D for this small load). About 15.4 W of fans on 12 V (1.28 A) and the QUADRO on 5 V, against 2 A per rail. The seller claims UL; there is no datasheet.
+- **Given up:** stall alarms (a daisy chain normally reports one fan's rpm per bank, and nothing watches it), monitoring and remote changes. Changing a curve means plugging in the setup laptop.
 
 ## Fit in this cabinet
 
@@ -149,6 +149,8 @@ An [Eaton 5PX 3000i RT2U G2](../parts/eaton-5px3000irt2ug2.md) UPS feeds everyth
 - **Runtime:** short at multi-kilowatt loads on the six internal 9 Ah batteries; enough to shut down cleanly, not to ride out long outages.
 
 ## Open items
+
+- **CT200 fit:** Thermaltake's spec table says 200 × 200 mm but its drawing says a 195 mm frame with holes 155 mm apart, and warns that fit outside Thermaltake cases may vary. Check one fan against the cutout template and one Noctua guard (154 mm pattern expected) before cutting or buying all eight. Check that each fan's daisy-chain lead reaches the next fan at 200 mm centres.
 
 - **Interior unmeasured.** The SysRacks drawing gives the outside only. Measure:
   - the clear depth between the door foams

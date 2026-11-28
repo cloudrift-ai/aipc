@@ -3,7 +3,7 @@ role = "wire guard on the open side of every fan: below the intake bank, below t
 status = "selected"
 quantity = 8
 systems = ["rack"]
-notes = "Two NA-FG1-20 Sx5 sets give ten grills (two spare), or four Sx2 sets give exactly eight."
+notes = "Two NA-FG1-20 Sx5 sets give ten grills (two spare), or four Sx2 sets give exactly eight. Noctua's grill pattern isn't published (154 mm expected) and the CT200's holes are 155 mm apart: check one grill on one fan before buying all eight."
 
 [assembly]
 not_modeled = "Noctua publishes no grill dimensions; model it once a grill is measured"

@@ -1,0 +1,86 @@
+id = "thermaltake-ct200-pwm"
+name = "Thermaltake CT200 PC Cooling Fan, 200 mm 4-pin PWM, black (CL-F177-PL20BL-A)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+12 V 4-pin PWM, 500-900 rpm, nine blades, hydraulic bearing, rated life 40,000 h at
+25 C. Cable-integrated daisy chain: each fan's lead has a pass-through, so the fans
+of a bank chain to one controller header; one 900 mm PWM cable comes with each fan.
+A daisy chain or splitter normally returns one fan's speed signal only (not stated
+for the CT200). Round rubber anti-vibration pads on the corners.
+Thermaltake's spec table gives 200 x 200 x 30 mm, but its measurement drawing gives a
+195 mm frame and 155 mm hole spacing, and says compatibility outside Thermaltake
+cases "may vary": the cutouts use the drawing. Airflow (131.6 CFM at 900 rpm) and
+static pressure are manufacturer claims, high for the speed. What the fan does at 0%
+PWM (minimum 500 rpm or stop) is not stated: set a minimum power on the controller.
+"""
+
+[links]
+product = "https://thermaltake.com/products/ct200-pc-cooling-fan-single-fan-pack"
+
+[[datasheets]]
+title = "Thermaltake CT200 product specifications"
+url = "https://thermaltake.com/products/ct200-pc-cooling-fan-single-fan-pack"
+
+[[datasheets]]
+title = "Thermaltake CT200 manual (file server's TLS certificate failed to verify; not read)"
+url = "https://file.thermaltake.com/file/qig/CT200_manual.pdf"
+
+[model]
+source = "constructed"
+notes = "Square frame envelope with the rotor area cut out; the bore diameter is not published, so the cut is illustrative."
+
+[dims]
+size = { value = 195.0, evidence = "datasheet", source = "Thermaltake measurement drawing: frame width 195 mm (spec table: 200 x 200 x 30 mm)" }
+depth = { value = 30.0, evidence = "datasheet", source = "Thermaltake spec table and drawing: 30 mm" }
+hole_pitch = { value = 155.0, evidence = "datasheet", source = "Thermaltake measurement drawing: mounting hole spacing 155 mm" }
+airflow_max = { value = 131.6, unit = "CFM", evidence = "datasheet", source = "Thermaltake spec table: max air flow 131.6 CFM" }
+static_pressure_max = { value = 1.92, unit = "mmH2O", evidence = "datasheet", source = "Thermaltake spec table" }
+speed_max = { value = 900.0, unit = "rpm", evidence = "datasheet", source = "Thermaltake spec table: PWM 500-900 rpm" }
+speed_min = { value = 500.0, unit = "rpm", evidence = "datasheet", source = "Thermaltake spec table: PWM 500-900 rpm" }
+noise_max = { value = 27.2, unit = "dBA", evidence = "datasheet", source = "Thermaltake spec table" }
+current_max = { value = 0.16, unit = "A", evidence = "datasheet", source = "Thermaltake spec table: rated current 0.16 A" }
+power_max = { value = 1.92, unit = "W", evidence = "datasheet", source = "Thermaltake spec table: power input 1.92 W" }
+starting_voltage = { value = 6.0, unit = "V", evidence = "datasheet", source = "Thermaltake spec table: started voltage 6 V" }
+pwm_cable_length = { value = 900.0, evidence = "datasheet", source = "Thermaltake: 900 mm PWM cable included" }
+mass = { value = "", unit = "kg", evidence = "unknown", note = "not published" }
+
+[[requires]]
+type = "fan-header-4pin"
+value = "12 V 4-pin PWM"
+count = 1
+note = "the fan's own lead: a controller header, an extension or the previous fan's pass-through"
+
+[[requires]]
+type = "dc-12v"
+load = 1.92
+unit = "W"
+note = "rated power input"
+
+[[requires]]
+type = "cabinet-fan-opening"
+value = "195 mm fan, 155 mm hole pitch"
+count = 1
+note = "cutout plus four screw holes in a cabinet panel"
+
+[[provides]]
+type = "cabinet-heat-removal"
+capacity = 560.8
+unit = "W"
+derate = 0.5
+evidence = "allowance"
+note = """claimed free-air 131.6 CFM x 15 C rise / 1.76, halved because intake and exhaust fans run \
+in series; derate 0.5 for grilles, guards and the equipment in the path. Not a measured cabinet airflow"""
+
+[[provides]]
+type = "fan-header-4pin"
+value = "12 V 4-pin PWM"
+count = 1
+note = "daisy-chain pass-through on the fan's lead, for the next fan"
+
+[[provides]]
+type = "fan-guard-mount"
+value = "200 mm fan"
+count = 1
+evidence = "allowance"
+note = "corner holes on the open face, 155 mm apart; a guard made for 154 mm needs a test fit"

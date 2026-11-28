@@ -46,10 +46,8 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [micron-3500-2tb](purchased/micron-3500-2tb/README.md) | Micron 3500 2 TB NVMe (MTFDKBA2T0TGD) | [aipc](../aipc/parts/micron-3500-2tb.md) |
 | [micron-mta36asf4g72pz-2g9](purchased/micron-mta36asf4g72pz-2g9/README.md) | Micron 32 GB DDR4-2933 ECC RDIMM (MTA36ASF4G72PZ-2G9E2UI) | [aipc](../aipc/parts/micron-mta36asf4g72pz-2g9.md) |
 | [moddiy-eps-90-extension](purchased/moddiy-eps-90-extension/README.md) | Low-profile 90 degree CPU/EPS 8-pin extension | none |
-| [noctua-4pin-y-cable](purchased/noctua-4pin-y-cable/README.md) | Noctua 4-pin PWM Y-cable (included with the NF-A20 PWM) | [rack](../rack/parts/noctua-4pin-y-cable.md) |
 | [noctua-na-fg1-20](purchased/noctua-na-fg1-20/README.md) | Noctua NA-FG1-20 200 mm fan grill | [rack](../rack/parts/noctua-na-fg1-20.md) |
 | [noctua-na-sec3](purchased/noctua-na-sec3/README.md) | Noctua NA-SEC3 extension cable set (3 x NA-EC3, 60 cm, 4-pin PWM) | [rack](../rack/parts/noctua-na-sec3.md) |
-| [noctua-nf-a20-pwm](purchased/noctua-nf-a20-pwm/README.md) | Noctua NF-A20 PWM 200 x 30 mm fan | [rack](../rack/parts/noctua-nf-a20-pwm.md) |
 | [nvidia-mcx4131a-gcat](purchased/nvidia-mcx4131a-gcat/README.md) | NVIDIA (Mellanox) ConnectX-4 Lx EN MCX4131A-GCAT, 50GbE single-port QSFP28 | [aipc](../aipc/parts/nvidia-mcx4131a-gcat.md) |
 | [nvidia-rtx-3090-fe](purchased/nvidia-rtx-3090-fe/README.md) | NVIDIA GeForce RTX 3090 Founders Edition | [gpulab](../gpulab/parts/nvidia-rtx-3090-fe.md) |
 | [nvidia-rtx-4090-fe](purchased/nvidia-rtx-4090-fe/README.md) | NVIDIA GeForce RTX 4090 Founders Edition | [gpulab](../gpulab/parts/nvidia-rtx-4090-fe.md) |
@@ -67,6 +65,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [sff-8643-pcie-cable](purchased/sff-8643-pcie-cable/README.md) | 10Gtek CAB-8643/8643-P0.5M, SFF-8643 to SFF-8643 cable, 0.5 m, with sideband (2-pack) | [aipc](../aipc/parts/sff-8643-pcie-cable.md) |
 | [silicone-gasket-2mm](purchased/silicone-gasket-2mm/README.md) | 2 mm silicone foam gasket sheet, 200 x 200 mm | [aipc](../aipc/parts/silicone-gasket-2mm.md), [rack](../rack/parts/silicone-gasket-2mm.md) |
 | [super-flower-leadex-2800w](purchased/super-flower-leadex-2800w/README.md) | Super Flower Leadex 2800W ATX 3.1 (SF-2800F14HP) | none |
+| [thermaltake-ct200-pwm](purchased/thermaltake-ct200-pwm/README.md) | Thermaltake CT200 PC Cooling Fan, 200 mm 4-pin PWM, black (CL-F177-PL20BL-A) | [rack](../rack/parts/thermaltake-ct200-pwm.md) |
 | [u-channel-edge-trim](purchased/u-channel-edge-trim/README.md) | U-channel push-on edge trim for sheet steel | [rack](../rack/parts/u-channel-edge-trim.md) |
 | [ubiquiti-uacc-pro-max-16-rm](purchased/ubiquiti-uacc-pro-max-16-rm/README.md) | Ubiquiti UACC-Pro-Max-16-RM 1U rack mount kit | [rack](../rack/parts/ubiquiti-uacc-pro-max-16-rm.md) |
 | [ubiquiti-usw-pro-max-16](purchased/ubiquiti-usw-pro-max-16/README.md) | Ubiquiti UniFi Pro Max 16 (USW-Pro-Max-16), 16-port managed switch | [rack](../rack/parts/ubiquiti-usw-pro-max-16.md) |

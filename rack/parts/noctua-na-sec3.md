@@ -11,7 +11,7 @@ Library spec: [parts/purchased/noctua-na-sec3](../../parts/purchased/noctua-na-s
 | Quantity | 1 |
 | Systems | rack |
 
-Two cables chained (1.2 m) for the estimated 1 m run; the third is spare, or adds 0.6 m if the measured run is longer.
+One cable, after the CT200's 900 mm PWM cable (1.5 m in all against the estimated 1 m run); the other two are spare.
 
 ## Assembly
 
@@ -21,8 +21,7 @@ Two cables chained (1.2 m) for the estimated 1 m run; the third is spare, or add
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| provisional | value | `fan-header-4pin` | noctua-4pin-y-cable needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3 |
-| provisional | value | `fan-header-4pin` | noctua-na-sec3 needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3 |
-| provisional | value | `fan-header-4pin` | noctua-nf-a20-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3 |
-| provisional | count | `fan-header-4pin` | need 15 x fan-header-4pin=12 v 4-pin pwm, have 17 |
+| pass | value | `fan-header-4pin` | noctua-na-sec3 needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-na-sec3, thermaltake-ct200-pwm |
+| pass | value | `fan-header-4pin` | thermaltake-ct200-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-na-sec3, thermaltake-ct200-pwm |
+| pass | count | `fan-header-4pin` | need 9 x fan-header-4pin=12 v 4-pin pwm, have 13 |
 

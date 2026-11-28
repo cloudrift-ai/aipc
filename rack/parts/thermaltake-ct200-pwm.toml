@@ -1,0 +1,14 @@
+part = "purchased/thermaltake-ct200-pwm"
+role = "cabinet fans: four intake under the floor at the front, four exhaust under the inner top at the rear"
+status = "selected"
+quantity = 8
+systems = ["rack"]
+notes = """
+Chosen 2026-11-28 over the Noctua NF-A20 PWM to save cost. Each bank's four fans
+daisy-chain on their integrated leads to one QUADRO output: exhaust on output 1
+through one 900 mm PWM cable, intake on output 2 through a 900 mm PWM cable plus one
+NA-SEC3 60 cm extension. Six of the eight 900 mm cables are spare.
+"""
+
+[assembly]
+match = ["^(intake|exhaust)_fan_[1-4]$"]

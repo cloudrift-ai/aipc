@@ -11,7 +11,7 @@ Library spec: [parts/purchased/noctua-na-fg1-20](../../parts/purchased/noctua-na
 | Quantity | 8 |
 | Systems | rack |
 
-Two NA-FG1-20 Sx5 sets give ten grills (two spare), or four Sx2 sets give exactly eight.
+Two NA-FG1-20 Sx5 sets give ten grills (two spare), or four Sx2 sets give exactly eight. Noctua's grill pattern isn't published (154 mm expected) and the CT200's holes are 155 mm apart: check one grill on one fan before buying all eight.
 
 ## Assembly
 
@@ -21,8 +21,8 @@ Two NA-FG1-20 Sx5 sets give ten grills (two spare), or four Sx2 sets give exactl
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
+| provisional | value | `fan-guard-mount` | noctua-na-fg1-20 needs 200 mm fan; provided by thermaltake-ct200-pwm |
+| provisional | count | `fan-guard-mount` | need 8 x fan-guard-mount=200 mm fan, have 8 |
 | provisional | value | `steel-grill-face` | demciflex-200mm-round needs 200 mm; provided by noctua-na-fg1-20 |
 | provisional | count | `steel-grill-face` | need 4 x steel-grill-face=200 mm, have 8 |
-| pass | value | `fan-guard-mount` | noctua-na-fg1-20 needs 200 mm fan; provided by noctua-nf-a20-pwm |
-| pass | count | `fan-guard-mount` | need 8 x fan-guard-mount=200 mm fan, have 8 |
 

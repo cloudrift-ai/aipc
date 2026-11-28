@@ -11,7 +11,7 @@ Library spec: [parts/purchased/fasteners](../../parts/purchased/fasteners/README
 | Quantity | 1 |
 | Systems | rack |
 
-Screw length = panel steel + 2 mm gasket + engagement in the fan's corner hole; size to the NF-A20's hole, which Noctua doesn't publish. Measure both before buying. The grills use their own included screws or push-pins on the fan's open face.
+Screw length = panel steel + 2 mm gasket + engagement in the fan's corner hole; size to the CT200's hole, which Thermaltake doesn't publish. Measure both before buying. The grills use their own included screws or push-pins on the fan's open face.
 
 ## Assembly
 

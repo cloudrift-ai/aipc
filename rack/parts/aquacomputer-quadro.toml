@@ -4,8 +4,9 @@ status = "selected"
 quantity = 1
 systems = ["rack"]
 notes = """
-Output 1: exhaust bank (four fans through three Y-cables). Output 2: intake bank,
-over one extension to the floor and three Y-cables there. Outputs 3 and 4 spare.
+Output 1: exhaust bank (four CT200s daisy-chained, one 900 mm PWM cable). Output 2:
+intake bank, over a 900 mm PWM cable and one 60 cm extension to the floor, four
+CT200s daisy-chained there. Outputs 3 and 4 spare.
 Sensor input 1: exhaust sensor. Set up once from a Windows laptop with the
 Aqua Computer 53213 USB-A cable, then unplug it: no USB header in this build.
 """

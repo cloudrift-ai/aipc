@@ -11,8 +11,8 @@ connector. Ships with a detachable 48 in 2-prong US cord (C7 to NEMA 1-15P); a U
 an EU cord are sold separately. The seller states UL and RoHS; no UL file number or
 datasheet found: check the label for the UL mark when it arrives.
 A buyer review elsewhere measured about 10.9 V on the 12 V rail at a 1 A load. The
-fans draw 0.64 A at most and the NF-A20 needs 11 V to start, so measure the 12 V pin
-with all eight fans at 100% during setup; replace the adapter below about 11.5 V.
+eight CT200 fans draw 1.28 A at most (they start from 6 V), so measure the 12 V pin
+with all eight at 100% during setup and replace the adapter if it sags far below 12 V.
 Check the Molex pin order with a meter before connecting (1 +12 V, 2-3 GND, 4 +5 V).
 """
 no_datasheet_reason = "the seller publishes only a listing; no manufacturer datasheet or UL file number found"
@@ -59,10 +59,10 @@ count = 1
 
 [[requires]]
 type = "ac-power"
-load = 17.0
+load = 28.0
 unit = "W"
 evidence = "allowance"
-note = "about 12.7 W out (8 fans at 0.96 W plus 5 W for the QUADRO) at an assumed 75% efficiency"
+note = "about 20.4 W out (8 fans at 1.92 W plus 5 W for the QUADRO) at an assumed 75% efficiency"
 
 [[requires]]
 type = "ac-inlet-c8"

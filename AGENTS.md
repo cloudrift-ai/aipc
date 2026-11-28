@@ -114,9 +114,9 @@ Seven mixed GPUs on cabled x8 risers from one H12D-8D, on two printed 13-positio
 
 ### rack
 
-Cabinet cooling shared by whatever runs in the rack: two 2 x 2 banks of Noctua NF-A20 PWM fans, an Aqua Computer QUADRO (one output per bank, curves on one exhaust sensor) and a 12 V + 5 V adapter.
+Cabinet cooling shared by whatever runs in the rack: two 2 x 2 banks of Thermaltake CT200 PWM fans (daisy-chained per bank), an Aqua Computer QUADRO (one output per bank, curves on one exhaust sensor) and a 12 V + 5 V adapter.
 
-- [rack/cad/layout.py](rack/cad/layout.py) is the only geometry generator. It asserts on collisions, the bank count, the Y-cables per bank, the current per controller output and the sensor lead reach, and writes `models/cooling-report.json` (cutout pattern, airflow and heat estimate, electrical load, cable runs).
+- [rack/cad/layout.py](rack/cad/layout.py) is the only geometry generator. It asserts on collisions, the bank count, the fans' daisy-chain pass-through, the current per controller output and the sensor lead reach, and writes `models/cooling-report.json` (cutout pattern, airflow and heat estimate, electrical load, cable runs).
 - The cabinet is the SysRacks SP 12.900 ([rack-cabinet](parts/purchased/rack-cabinet/part.toml)): exhaust bank under the inner top at the rear, intake bank under the floor at the front, controller and supply under the lid. Outer dims are from the SysRacks drawing; wall, lid and floor values are assumptions. Replace them with measurements in the library spec, never in `layout.py`.
 - The heat load in [rack/system.toml](rack/system.toml) is blank on purpose (generic). The fan spec's `cabinet-heat-removal` derate (0.5) is an allowance; replace it with the airflow measured from the intake-to-exhaust temperature rise.
 - The fan curves live in the QUADRO, set once in aquasuite; keep them in step with [rack/docs/wiring.md](rack/docs/wiring.md#setup-once) and the design notes.

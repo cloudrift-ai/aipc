@@ -17,8 +17,8 @@ connector. Ships with a detachable 48 in 2-prong US cord (C7 to NEMA 1-15P); a U
 an EU cord are sold separately. The seller states UL and RoHS; no UL file number or
 datasheet found: check the label for the UL mark when it arrives.
 A buyer review elsewhere measured about 10.9 V on the 12 V rail at a 1 A load. The
-fans draw 0.64 A at most and the NF-A20 needs 11 V to start, so measure the 12 V pin
-with all eight fans at 100% during setup; replace the adapter below about 11.5 V.
+eight CT200 fans draw 1.28 A at most (they start from 6 V), so measure the 12 V pin
+with all eight at 100% during setup and replace the adapter if it sags far below 12 V.
 Check the Molex pin order with a meter before connecting (1 +12 V, 2-3 GND, 4 +5 V).
 
 ![Part views](render.png)
@@ -58,6 +58,6 @@ Check the Molex pin order with a meter before connecting (1 +12 V, 2-3 GND, 4 +5
 - provides `dc-12v` capacity 24 W (listing) — 12 V x 2 A; a review reports the rail sagging to about 10.9 V at 1 A
 - provides `dc-5v` capacity 10 W (listing) — 5 V x 2 A
 - provides `molex-4pin-power` value 12 V + 5 V, 4-pin Molex (HDD) plug count 1 (listing)
-- requires `ac-power` load 17 W (allowance) — about 12.7 W out (8 fans at 0.96 W plus 5 W for the QUADRO) at an assumed 75% efficiency
+- requires `ac-power` load 28 W (allowance) — about 20.4 W out (8 fans at 1.92 W plus 5 W for the QUADRO) at an assumed 75% efficiency
 - requires `ac-inlet-c8` value IEC C8 inlet, C7 cord count 1 (listing) — detachable cord: the US C7-to-1-15P cord in the box for 120 V, a C14-to-C7 cord to a UPS C13 outlet at 240 V
 

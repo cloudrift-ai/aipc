@@ -106,17 +106,6 @@
       "not_modeled": "building wiring and the owner's power strip; rating not recorded",
       "instance_names": []
     },
-    "noctua-4pin-y-cable": {
-      "name": "Noctua 4-pin PWM Y-cable (included with the NF-A20 PWM)",
-      "category": "purchased",
-      "quantity": 6,
-      "state": "not_modeled",
-      "instances": 0,
-      "expected_instances": 6,
-      "covered_by": null,
-      "not_modeled": "flexible cabling at each bank",
-      "instance_names": []
-    },
     "noctua-na-fg1-20": {
       "name": "Noctua NA-FG1-20 200 mm fan grill",
       "category": "purchased",
@@ -138,26 +127,6 @@
       "covered_by": null,
       "not_modeled": "flexible cable along a rear corner post",
       "instance_names": []
-    },
-    "noctua-nf-a20-pwm": {
-      "name": "Noctua NF-A20 PWM 200 x 30 mm fan",
-      "category": "purchased",
-      "quantity": 8,
-      "state": "modeled",
-      "instances": 8,
-      "expected_instances": 8,
-      "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
-        "exhaust_fan_1",
-        "exhaust_fan_2",
-        "exhaust_fan_3",
-        "exhaust_fan_4",
-        "intake_fan_1",
-        "intake_fan_2",
-        "intake_fan_3",
-        "intake_fan_4"
-      ]
     },
     "rack-adapter-mains-cords": {
       "name": "Mains cord from the rack UPS to the switch adapter (not chosen)",
@@ -213,6 +182,26 @@
         "intake_gasket_2",
         "intake_gasket_3",
         "intake_gasket_4"
+      ]
+    },
+    "thermaltake-ct200-pwm": {
+      "name": "Thermaltake CT200 PC Cooling Fan, 200 mm 4-pin PWM, black (CL-F177-PL20BL-A)",
+      "category": "purchased",
+      "quantity": 8,
+      "state": "modeled",
+      "instances": 8,
+      "expected_instances": 8,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "exhaust_fan_1",
+        "exhaust_fan_2",
+        "exhaust_fan_3",
+        "exhaust_fan_4",
+        "intake_fan_1",
+        "intake_fan_2",
+        "intake_fan_3",
+        "intake_fan_4"
       ]
     },
     "u-channel-edge-trim": {
