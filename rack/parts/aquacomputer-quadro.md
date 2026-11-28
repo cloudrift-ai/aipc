@@ -34,9 +34,10 @@ Sensor input 1: exhaust sensor. Set up once from a Windows laptop through a
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
 | provisional | budget | `dc-5v` | load 5.0 W of 10.0 W x derate 0.8 = 8.0 W (50% of rating) |
-| provisional | value | `fan-header-4pin` | noctua-4pin-y-cable needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable |
-| provisional | value | `fan-header-4pin` | noctua-nf-a20-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable |
-| provisional | count | `fan-header-4pin` | need 14 x fan-header-4pin=12 v 4-pin pwm, have 16 |
+| provisional | value | `fan-header-4pin` | noctua-4pin-y-cable needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3 |
+| provisional | value | `fan-header-4pin` | noctua-na-sec3 needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3 |
+| provisional | value | `fan-header-4pin` | noctua-nf-a20-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3 |
+| provisional | count | `fan-header-4pin` | need 15 x fan-header-4pin=12 v 4-pin pwm, have 17 |
 | provisional | value | `molex-4pin-power` | aquacomputer-quadro needs 12 V + 5 V, 4-pin Molex (HDD) plug; provided by coolerguys-12v-5v-2a-molex |
 | provisional | count | `molex-4pin-power` | need 1 x molex-4pin-power=12 v + 5 v, 4-pin molex (hdd) plug, have 1 |
 | pass | value | `aquacomputer-temp-input` | aquacomputer-temperature-sensor-70cm needs Aqua Computer 2-pin temperature sensor; provided by aquacomputer-quadro |

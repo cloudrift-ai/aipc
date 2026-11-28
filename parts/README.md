@@ -45,6 +45,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [moddiy-eps-90-extension](purchased/moddiy-eps-90-extension/README.md) | Low-profile 90 degree CPU/EPS 8-pin extension | none |
 | [noctua-4pin-y-cable](purchased/noctua-4pin-y-cable/README.md) | Noctua 4-pin PWM Y-cable (included with the NF-A20 PWM) | [rack](../rack/parts/noctua-4pin-y-cable.md) |
 | [noctua-na-fg1-20](purchased/noctua-na-fg1-20/README.md) | Noctua NA-FG1-20 200 mm fan grill | [rack](../rack/parts/noctua-na-fg1-20.md) |
+| [noctua-na-sec3](purchased/noctua-na-sec3/README.md) | Noctua NA-SEC3 extension cable set (3 x NA-EC3, 60 cm, 4-pin PWM) | [rack](../rack/parts/noctua-na-sec3.md) |
 | [noctua-nf-a20-pwm](purchased/noctua-nf-a20-pwm/README.md) | Noctua NF-A20 PWM 200 x 30 mm fan | [rack](../rack/parts/noctua-nf-a20-pwm.md) |
 | [nvidia-mcx4131a-gcat](purchased/nvidia-mcx4131a-gcat/README.md) | NVIDIA (Mellanox) ConnectX-4 Lx EN MCX4131A-GCAT, 50GbE single-port QSFP28 | [aipc](../aipc/parts/nvidia-mcx4131a-gcat.md) |
 | [nvidia-rtx-3090-fe](purchased/nvidia-rtx-3090-fe/README.md) | NVIDIA GeForce RTX 3090 Founders Edition | [gpulab](../gpulab/parts/nvidia-rtx-3090-fe.md) |

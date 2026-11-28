@@ -21,7 +21,8 @@ Three per bank, chained. The eight fan boxes include eight, so nothing extra to 
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| provisional | value | `fan-header-4pin` | noctua-4pin-y-cable needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable |
-| provisional | value | `fan-header-4pin` | noctua-nf-a20-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable |
-| provisional | count | `fan-header-4pin` | need 14 x fan-header-4pin=12 v 4-pin pwm, have 16 |
+| provisional | value | `fan-header-4pin` | noctua-4pin-y-cable needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3 |
+| provisional | value | `fan-header-4pin` | noctua-na-sec3 needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3 |
+| provisional | value | `fan-header-4pin` | noctua-nf-a20-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3 |
+| provisional | count | `fan-header-4pin` | need 15 x fan-header-4pin=12 v 4-pin pwm, have 17 |
 

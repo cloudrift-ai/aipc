@@ -95,6 +95,17 @@
       "not_modeled": "Noctua publishes no grill dimensions; model it once a grill is measured",
       "instance_names": []
     },
+    "noctua-na-sec3": {
+      "name": "Noctua NA-SEC3 extension cable set (3 x NA-EC3, 60 cm, 4-pin PWM)",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": "flexible cable along a rear corner post",
+      "instance_names": []
+    },
     "noctua-nf-a20-pwm": {
       "name": "Noctua NF-A20 PWM 200 x 30 mm fan",
       "category": "purchased",

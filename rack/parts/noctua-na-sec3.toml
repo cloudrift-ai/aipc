@@ -1,0 +1,9 @@
+part = "purchased/noctua-na-sec3"
+role = "carry QUADRO output 2 down to the intake bank under the floor"
+status = "selected"
+quantity = 1
+systems = ["rack"]
+notes = "Two cables chained (1.2 m) for the estimated 1 m run; the third is spare, or adds 0.6 m if the measured run is longer."
+
+[assembly]
+not_modeled = "flexible cable along a rear corner post"

@@ -27,8 +27,8 @@ Exhaust bank on QUADRO fan output 1, intake bank on output 2, four fans per outp
 | provisional | value | `cabinet-fan-opening` | noctua-nf-a20-pwm needs 200 mm fan, 154 mm hole pitch; provided by rack-cabinet |
 | provisional | count | `cabinet-fan-opening` | need 8 x cabinet-fan-opening=200 mm fan, 154 mm hole pitch, have 8 |
 | provisional | budget | `dc-12v` | load 7.7 W of 24.0 W x derate 0.8 = 19.2 W (32% of rating) |
-| provisional | value | `fan-header-4pin` | noctua-nf-a20-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable |
-| provisional | count | `fan-header-4pin` | need 14 x fan-header-4pin=12 v 4-pin pwm, have 16 |
+| provisional | value | `fan-header-4pin` | noctua-nf-a20-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3 |
+| provisional | count | `fan-header-4pin` | need 15 x fan-header-4pin=12 v 4-pin pwm, have 17 |
 | pass | value | `fan-guard-mount` | noctua-na-fg1-20 needs 200 mm fan; provided by noctua-nf-a20-pwm |
 | pass | count | `fan-guard-mount` | need 8 x fan-guard-mount=200 mm fan, have 8 |
 

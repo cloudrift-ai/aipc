@@ -1,8 +1,8 @@
 {
   "date": "2026-11-28",
   "summary": {
-    "BLOCKED": 11,
-    "PROVISIONAL": 15,
+    "BLOCKED": 12,
+    "PROVISIONAL": 16,
     "PASS": 4
   },
   "lint": [],
@@ -157,12 +157,34 @@
       ],
       "providers": [
         "aquacomputer-quadro",
-        "noctua-4pin-y-cable"
+        "noctua-4pin-y-cable",
+        "noctua-na-sec3"
       ],
       "rule": "value",
       "status": "PROVISIONAL",
-      "detail": "noctua-4pin-y-cable needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable",
+      "detail": "noctua-4pin-y-cable needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3",
       "note": "",
+      "weak_evidence": [
+        "noctua-4pin-y-cable:fan-header-4pin(listing)"
+      ]
+    },
+    {
+      "type": "fan-header-4pin",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "noctua-na-sec3"
+      ],
+      "providers": [
+        "aquacomputer-quadro",
+        "noctua-4pin-y-cable",
+        "noctua-na-sec3"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "noctua-na-sec3 needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3",
+      "note": "per chained run; one run in the rack build",
       "weak_evidence": [
         "noctua-4pin-y-cable:fan-header-4pin(listing)"
       ]
@@ -177,11 +199,12 @@
       ],
       "providers": [
         "aquacomputer-quadro",
-        "noctua-4pin-y-cable"
+        "noctua-4pin-y-cable",
+        "noctua-na-sec3"
       ],
       "rule": "value",
       "status": "PROVISIONAL",
-      "detail": "noctua-nf-a20-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable",
+      "detail": "noctua-nf-a20-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-4pin-y-cable, noctua-na-sec3",
       "note": "",
       "weak_evidence": [
         "noctua-4pin-y-cable:fan-header-4pin(listing)"
@@ -194,15 +217,17 @@
       ],
       "requirers": [
         "noctua-4pin-y-cable",
+        "noctua-na-sec3",
         "noctua-nf-a20-pwm"
       ],
       "providers": [
         "aquacomputer-quadro",
-        "noctua-4pin-y-cable"
+        "noctua-4pin-y-cable",
+        "noctua-na-sec3"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 14 x fan-header-4pin=12 v 4-pin pwm, have 16",
+      "detail": "need 15 x fan-header-4pin=12 v 4-pin pwm, have 17",
       "weak_evidence": [
         "noctua-4pin-y-cable:fan-header-4pin(listing)"
       ]
@@ -449,6 +474,11 @@
       "detail": "not in the assembly: Noctua publishes no grill dimensions; model it once a grill is measured"
     },
     {
+      "part": "noctua-na-sec3",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: flexible cable along a rear corner post"
+    },
+    {
       "part": "rack-fan-harness",
       "status": "BLOCKED",
       "detail": "not in the assembly: flexible cabling; lengths depend on the cabinet, which is not identified"
@@ -495,6 +525,11 @@
       "part": "noctua-na-fg1-20",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.noctua.at/en/products/na-fg1-20-sx5/specifications (run make datasheets)"
+    },
+    {
+      "part": "noctua-na-sec3",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.noctua.at/en/products/na-sec3/specifications (run make datasheets)"
     },
     {
       "part": "noctua-nf-a20-pwm",
@@ -548,6 +583,10 @@
     "noctua-na-fg1-20": {
       "datasheet": 2,
       "unknown": 4
+    },
+    "noctua-na-sec3": {
+      "datasheet": 3,
+      "assumed": 1
     },
     "rack-cabinet": {
       "datasheet": 10,

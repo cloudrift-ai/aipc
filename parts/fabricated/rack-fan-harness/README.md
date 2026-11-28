@@ -10,8 +10,8 @@
 Off-the-shelf parts only, nothing crimped. The exhaust bank plugs into QUADRO
 output 1 through three chained Noctua Y-cables (from the fan boxes), on the fans' own
 200 mm leads plus the included 30 cm extensions where needed. The intake bank, under
-the floor about the cabinet height away, gets one standard 4-pin PWM extension of
-about 1 m (or two chained 60 cm ones) from QUADRO output 2 down a rear corner post,
+the floor about the cabinet height away, gets two chained 60 cm extensions from a
+Noctua NA-SEC3 set (noctua-na-sec3) from QUADRO output 2 down a rear corner post,
 then three Y-cables at the floor. The exhaust sensor reaches on its own 70 cm lead.
 For the one-time setup: a 9-pin internal USB header to USB-A adapter cable. Lengths are set
 once the cabinet and the controller position are known. Route along the cabinet
@@ -22,7 +22,7 @@ intake fans sit on it.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/rack-fan-harness.md) | 1 | design | intake-bank extension, Y-cable runs and the setup USB adapter |
+| [rack](../../../rack/parts/rack-fan-harness.md) | 1 | design | cable routing and ties, and the setup USB adapter; the extension is noctua-na-sec3 |
 
 ## Model
 

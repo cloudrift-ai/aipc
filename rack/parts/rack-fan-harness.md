@@ -6,7 +6,7 @@ Library spec: [parts/fabricated/rack-fan-harness](../../parts/fabricated/rack-fa
 
 | | |
 | --- | --- |
-| Role | intake-bank extension, Y-cable runs and the setup USB adapter |
+| Role | cable routing and ties, and the setup USB adapter; the extension is noctua-na-sec3 |
 | Status | design |
 | Quantity | 1 |
 | Systems | rack |

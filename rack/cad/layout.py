@@ -36,6 +36,7 @@ CTRL = spec.get("aquacomputer-quadro")
 PSU = spec.get("coolerguys-12v-5v-2a-molex")
 SENSOR = spec.get("aquacomputer-temperature-sensor-70cm")
 YCABLE = spec.get("noctua-4pin-y-cable")
+EXTENSION = spec.get("noctua-na-sec3")
 CAB = spec.get("rack-cabinet")
 GASKET_PART = spec.get("silicone-gasket-2mm")
 GASKET, GASKET_SHEET = GASKET_PART.dim("thickness"), GASKET_PART.dim("size")
@@ -161,6 +162,8 @@ sensor_run = 1.2 * (abs(ctrl_port[0] - sensor_xyz[0]) + abs(ctrl_port[1] - senso
 assert sensor_run <= SENSOR.dim("cable_length"), ("exhaust sensor lead too short", round(sensor_run), SENSOR.dim("cable_length"))
 intake_run = 1.2 * (abs(ctrl_port[0]) + abs(ctrl_port[1] - intake_y) + (top_surface + GASKET + DEPTH))
 fan_reach = FAN.dim("cable_length")
+extension_run = 2 * EXTENSION.dim("cable_length")  # two of the set's three cables chained
+assert intake_run <= extension_run, ("intake extension too short for the estimated run", round(intake_run), extension_run)
 
 # --- Checks ---------------------------------------------------------------------------------------
 for name, shape in solids.items():
@@ -236,6 +239,7 @@ report = {
         "exhaust_sensor_run": round(sensor_run),
         "exhaust_sensor_lead": SENSOR.dim("cable_length"),
         "intake_extension_run": round(intake_run),
+        "intake_extension": extension_run,
         "fan_lead": fan_reach,
     },
 }

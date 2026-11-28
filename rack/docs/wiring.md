@@ -12,7 +12,7 @@ QUADRO Fan 1 ── Y ─┬─ Y ─┬─ exhaust fan 1
                    └─ Y ─┬─ exhaust fan 3
                          └─ exhaust fan 4
 
-QUADRO Fan 2 ── ~1 m 4-pin extension (down a rear corner post) ── Y ─┬─ Y ─┬─ intake fan 1
+QUADRO Fan 2 ── 2 × 60 cm NA-SEC3 extensions (down a rear corner post) ── Y ─┬─ Y ─┬─ intake fan 1
                                                                       │     └─ intake fan 2
                                                                       └─ Y ─┬─ intake fan 3
                                                                             └─ intake fan 4
@@ -23,7 +23,7 @@ QUADRO USB (9-pin header) ── header-to-USB-A adapter ── Windows laptop, 
 ```
 
 - **Y-cables:** the Noctua Y-cables from the fan boxes, three per bank (eight come with the fans). Only one fan per bank reports its rpm through them, which is fine: there's no stall alarm.
-- **Fan leads:** each NF-A20 has a 200 mm lead, plus the 30 cm extension from its box where a Y-cable is further away. The exhaust bank is next to the QUADRO and needs nothing more. The intake bank is about the cabinet height away, so one standard 4-pin PWM extension carries its channel down; [models/cooling-report.json](../models/cooling-report.json) estimates the run.
+- **Fan leads:** each NF-A20 has a 200 mm lead, plus the 30 cm extension from its box where a Y-cable is further away. The exhaust bank is next to the QUADRO and needs nothing more. The intake bank is about the cabinet height away, so two chained 60 cm extensions from a [Noctua NA-SEC3](../parts/noctua-na-sec3.md) set carry its channel down (1.2 m against the roughly 1 m run estimated in [models/cooling-report.json](../models/cooling-report.json)). The set's third cable is spare and adds 0.6 m if the measured run is longer.
 - **Power:** QUADRO manual 5.2 gives the pin order: pin 1 +12 V, pins 2–3 GND, pin 4 +5 V. The fans take their 12 V through the QUADRO's outputs (2 A each; a bank draws 0.32 A).
 - **Routing:** tie the intake extension along a rear corner post, clear of the rotors and the sliding shelf. Keep the QUADRO's connectors away from bare metal (manual section 4); it can be held down with its M3 screws or double-sided tape.
 

@@ -1,0 +1,37 @@
+id = "noctua-na-sec3"
+name = "Noctua NA-SEC3 extension cable set (3 x NA-EC3, 60 cm, 4-pin PWM)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Three fully sleeved 60 cm 4-pin PWM fan extensions (NA-EC3). Noctua: the three can
+be chained for a total of 1.8 m. Same connector family as the NF-A20's own leads
+and Y-cables.
+"""
+
+[links]
+product = "https://noctua.at/en/products/na-sec3"
+
+[[datasheets]]
+title = "Noctua NA-SEC3 specifications"
+url = "https://www.noctua.at/en/products/na-sec3/specifications"
+
+[model]
+source = "constructed"
+
+[dims]
+cable_length = { value = 600.0, evidence = "datasheet", source = "Noctua: set of three NA-EC3 60 cm extension cables" }
+cables = { value = 3, unit = "", evidence = "datasheet", source = "Noctua: set of three" }
+chained_length_max = { value = 1800.0, evidence = "datasheet", source = "Noctua: the three cables can be combined for a total length of 1.8 m" }
+mass = { value = 0.05, unit = "kg", evidence = "assumed" }
+
+[[requires]]
+type = "fan-header-4pin"
+value = "12 V 4-pin PWM"
+count = 1
+note = "per chained run; one run in the rack build"
+
+[[provides]]
+type = "fan-header-4pin"
+value = "12 V 4-pin PWM"
+count = 1
+note = "the far end of the chained run"

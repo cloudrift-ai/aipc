@@ -1,5 +1,5 @@
 part = "fabricated/rack-fan-harness"
-role = "intake-bank extension, Y-cable runs and the setup USB adapter"
+role = "cable routing and ties, and the setup USB adapter; the extension is noctua-na-sec3"
 status = "design"
 quantity = 1
 systems = ["rack"]

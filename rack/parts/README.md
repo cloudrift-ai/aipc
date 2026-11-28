@@ -16,6 +16,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [mains-power](mains-power.md) | 1 | unspecified | rack | BLOCKED | PDU outlet for the fan controller's 12 V + 5 V adapter |
 | [noctua-4pin-y-cable](noctua-4pin-y-cable.md) | 6 | selected | rack | provisional | split each QUADRO channel to the four fans of its bank |
 | [noctua-na-fg1-20](noctua-na-fg1-20.md) | 8 | selected | rack | provisional | wire guard on the open side of every fan: below the intake bank, below the exhaust bank inside the cabinet |
+| [noctua-na-sec3](noctua-na-sec3.md) | 1 | selected | rack | provisional | carry QUADRO output 2 down to the intake bank under the floor |
 | [noctua-nf-a20-pwm](noctua-nf-a20-pwm.md) | 8 | selected | rack | BLOCKED | cabinet fans: four intake low at the front, four exhaust at the top rear or roof |
 | [rack-cabinet](rack-cabinet.md) | 1 | selected | rack | BLOCKED | acoustic cabinet: exhaust fans replace the stock roof fans, intake fans under the floor, controller and supply under the lid |
 | [silicone-gasket-2mm](silicone-gasket-2mm.md) | 8 | candidate | rack | - | seal between each fan frame and its cabinet panel: a 200 x 200 mm sheet with the rotor opening cut out |
@@ -27,5 +28,5 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 
 | Part | Qty | Status | Systems | Worst check | Role |
 | --- | ---: | --- | --- | --- | --- |
-| [rack-fan-harness](rack-fan-harness.md) | 1 | design | rack | - | intake-bank extension, Y-cable runs and the setup USB adapter |
+| [rack-fan-harness](rack-fan-harness.md) | 1 | design | rack | - | cable routing and ties, and the setup USB adapter; the extension is noctua-na-sec3 |
 
