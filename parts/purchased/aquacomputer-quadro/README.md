@@ -27,7 +27,8 @@ supplies up to 2 A. Four 2-pin temperature sensor inputs (one 70 cm sensor,
 53026, in the box). Configured once with aquasuite, it runs its fan modes on its
 own: curve controllers (16 points) on the sensors wired to it; software and
 virtual sensors need the PC running. "Hold minimum power" keeps fans turning at
-0% demand. The USB connection is a 9-pin internal header. Ambient 10 to 40 C.
+0% demand. USB is a 5-pin miniature socket; the cable in the box (53215) runs to a motherboard
+internal USB header, and 53213 runs to an ordinary USB-A port. Ambient 10 to 40 C.
 What the outputs do when a sensor fails is not documented.
 
 ![Part views](render.png)

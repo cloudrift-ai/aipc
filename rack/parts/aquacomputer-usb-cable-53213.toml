@@ -1,0 +1,9 @@
+part = "purchased/aquacomputer-usb-cable-53213"
+role = "one-time QUADRO setup from a Windows laptop"
+status = "selected"
+quantity = 1
+systems = ["rack"]
+notes = "Plug in for setup or a curve change, then unplug; the QUADRO runs without it."
+
+[assembly]
+not_modeled = "setup cable, not installed"

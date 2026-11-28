@@ -13,8 +13,8 @@ output 1 through three chained Noctua Y-cables (from the fan boxes), on the fans
 the floor about the cabinet height away, gets two chained 60 cm extensions from a
 Noctua NA-SEC3 set (noctua-na-sec3) from QUADRO output 2 down a rear corner post,
 then three Y-cables at the floor. The exhaust sensor reaches on its own 70 cm lead.
-For the one-time setup: a 9-pin internal USB header to USB-A adapter cable. The
-adapter's US 2-prong plug reaches a UPS C13 outlet through a short C14-to-NEMA 5-15R
+The one-time setup uses the Aqua Computer 53213 USB cable (aquacomputer-usb-cable-53213).
+The fan adapter's US 2-prong plug reaches a UPS C13 outlet through a short C14-to-NEMA 5-15R
 adapter cord (the adapter takes 100-240 V). Lengths are set
 once the cabinet and the controller position are known. Route along the cabinet
 frame with ties, clear of every rotor, with slack for opening the door if the
@@ -24,7 +24,7 @@ intake fans sit on it.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/rack-fan-harness.md) | 1 | design | cable routing and ties, and the setup USB adapter; the extension is noctua-na-sec3 |
+| [rack](../../../rack/parts/rack-fan-harness.md) | 1 | design | cable routing and ties; the extension is noctua-na-sec3 and the setup cable aquacomputer-usb-cable-53213 |
 
 ## Model
 

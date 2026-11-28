@@ -16,6 +16,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [amd-ryzen-9-9950x3d](purchased/amd-ryzen-9-9950x3d/README.md) | AMD Ryzen 9 9950X3D | [aipc](../aipc/parts/amd-ryzen-9-9950x3d.md) |
 | [aquacomputer-quadro](purchased/aquacomputer-quadro/README.md) | Aquacomputer QUADRO fan controller (53256) | [aipc](../aipc/parts/aquacomputer-quadro.md), [rack](../rack/parts/aquacomputer-quadro.md) |
 | [aquacomputer-temperature-sensor-70cm](purchased/aquacomputer-temperature-sensor-70cm/README.md) | Aqua Computer temperature sensor 70 cm (art. 53026) | [rack](../rack/parts/aquacomputer-temperature-sensor-70cm.md) |
+| [aquacomputer-usb-cable-53213](purchased/aquacomputer-usb-cable-53213/README.md) | Aqua Computer USB cable, A-plug to 5-pin miniature connector, 200 cm (art. 53213) | [rack](../rack/parts/aquacomputer-usb-cable-53213.md) |
 | [asetek-tr4-bracket](purchased/asetek-tr4-bracket/README.md) | Asetek TR4/SP3 mounting bracket for round-pump AIOs | [aipc](../aipc/parts/asetek-tr4-bracket.md) |
 | [asrock-arc-pro-b60-creator](purchased/asrock-arc-pro-b60-creator/README.md) | ASRock Intel Arc Pro B60 Creator 24 GB (B60 CT 24G) | [gpulab](../gpulab/parts/asrock-arc-pro-b60-creator.md) |
 | [coolerguys-12v-5v-2a-molex](purchased/coolerguys-12v-5v-2a-molex/README.md) | Coolerguys 100-240V AC to 12V & 5V DC power supply with 4-pin Molex (2A) | [rack](../rack/parts/coolerguys-12v-5v-2a-molex.md) |

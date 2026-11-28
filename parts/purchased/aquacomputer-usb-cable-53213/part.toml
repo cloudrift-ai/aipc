@@ -1,0 +1,21 @@
+id = "aquacomputer-usb-cable-53213"
+name = "Aqua Computer USB cable, A-plug to 5-pin miniature connector, 200 cm (art. 53213)"
+category = "purchased"
+evidence = "listing"
+notes = """
+Connects an Aqua Computer device's 5-pin miniature USB socket to an ordinary USB-A
+port, such as a laptop's. The shop lists the QUADRO (53256) and OCTO among the
+compatible devices. The cable in the QUADRO box (53215) has the same miniature plug
+but ends in a motherboard internal-header plug instead.
+"""
+no_datasheet_reason = "cable sold only with a shop listing"
+
+[links]
+product = "https://shop.aquacomputer.de/USB-accessories/USB-cable-A-plug-to-5-pin-miniature-connector-length-200-cm::3586.html"
+
+[model]
+source = "constructed"
+
+[dims]
+cable_length = { value = 2000.0, evidence = "listing", source = "Aqua Computer shop: about 200 cm including connectors" }
+mass = { value = 0.04, unit = "kg", evidence = "assumed" }

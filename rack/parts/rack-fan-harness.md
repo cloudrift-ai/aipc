@@ -6,7 +6,7 @@ Library spec: [parts/fabricated/rack-fan-harness](../../parts/fabricated/rack-fa
 
 | | |
 | --- | --- |
-| Role | cable routing and ties, and the setup USB adapter; the extension is noctua-na-sec3 |
+| Role | cable routing and ties; the extension is noctua-na-sec3 and the setup cable aquacomputer-usb-cable-53213 |
 | Status | design |
 | Quantity | 1 |
 | Systems | rack |

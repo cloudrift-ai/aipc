@@ -1,7 +1,7 @@
 {
   "date": "2026-11-28",
   "summary": {
-    "BLOCKED": 13,
+    "BLOCKED": 14,
     "PROVISIONAL": 18,
     "PASS": 4
   },
@@ -486,6 +486,11 @@
   ],
   "coverage": [
     {
+      "part": "aquacomputer-usb-cable-53213",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: setup cable, not installed"
+    },
+    {
       "part": "demciflex-200mm-round",
       "status": "BLOCKED",
       "detail": "not in the assembly: thickness not published; adds to the grill stack under the floor"
@@ -538,6 +543,11 @@
   ],
   "renders": [],
   "datasheets": [
+    {
+      "part": "aquacomputer-usb-cable-53213",
+      "status": "BLOCKED",
+      "detail": "cable sold only with a shop listing"
+    },
     {
       "part": "coolerguys-12v-5v-2a-molex",
       "status": "BLOCKED",
@@ -617,6 +627,10 @@
     "aquacomputer-temperature-sensor-70cm": {
       "listing": 1,
       "allowance": 3,
+      "assumed": 1
+    },
+    "aquacomputer-usb-cable-53213": {
+      "listing": 1,
       "assumed": 1
     },
     "coolerguys-12v-5v-2a-molex": {

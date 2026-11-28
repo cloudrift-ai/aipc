@@ -19,7 +19,7 @@ QUADRO Fan 2 ── 2 × 60 cm NA-SEC3 extensions (down a rear corner post) ─�
 QUADRO Fan 3, Fan 4: spare
 
 QUADRO temperature input 1 ── exhaust sensor (included, 70 cm lead)
-QUADRO USB (9-pin header) ── header-to-USB-A adapter ── Windows laptop, for setup only
+QUADRO USB (5-pin miniature) ── Aqua Computer 53213 cable (USB-A, 2 m) ── Windows laptop, for setup only
 ```
 
 - **Y-cables:** the Noctua Y-cables from the fan boxes, three per bank (eight come with the fans). Only one fan per bank reports its rpm through them, which is fine: there's no stall alarm.
@@ -30,7 +30,7 @@ QUADRO USB (9-pin header) ── header-to-USB-A adapter ── Windows laptop, 
 ## Setup (once)
 
 1. Before connecting the QUADRO, check the adapter's Molex plug with a meter: +12 V on pin 1, +5 V on pin 4. Check its label for the UL mark the seller claims.
-2. On a Windows 10 or newer laptop, install aquasuite (it needs internet to activate). Connect the QUADRO's USB header through the header-to-USB-A adapter and power the QUADRO from its adapter.
+2. On a Windows 10 or newer laptop, install aquasuite (it needs internet to activate). Connect the QUADRO's USB socket to the laptop with the [53213 cable](../parts/aquacomputer-usb-cable-53213.md) (the cable in the QUADRO box is for a motherboard header) and power the QUADRO from its adapter.
 3. In aquasuite, under the QUADRO's fans:
    - **Fan 1 (exhaust):** curve controller on temperature sensor 1, 25% at 30 °C rising to 100% at 38 °C.
    - **Fan 2 (intake):** the same curve 5 points higher, 30% to 100%.

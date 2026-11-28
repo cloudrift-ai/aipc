@@ -13,8 +13,8 @@ Library spec: [parts/purchased/aquacomputer-quadro](../../parts/purchased/aquaco
 
 Output 1: exhaust bank (four fans through three Y-cables). Output 2: intake bank,
 over one extension to the floor and three Y-cables there. Outputs 3 and 4 spare.
-Sensor input 1: exhaust sensor. Set up once from a Windows laptop through a
-9-pin-header-to-USB-A adapter, then unplug USB: no USB header in this build.
+Sensor input 1: exhaust sensor. Set up once from a Windows laptop with the
+Aqua Computer 53213 USB-A cable, then unplug it: no USB header in this build.
 
 ![Part in the assembly](../models/renders/parts/aquacomputer-quadro.png)
 

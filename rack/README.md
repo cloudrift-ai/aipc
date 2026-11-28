@@ -21,7 +21,8 @@ Eight 200 mm Noctua NF-A20 PWM fans move air through the SysRacks SP 12.900 acou
 | [Noctua 4-pin Y-cable](parts/noctua-4pin-y-cable.md) | 6 | Three per bank to fan each output out to four fans; included with the fans |
 | [Coolerguys 12 V + 5 V 2 A Molex adapter](parts/coolerguys-12v-5v-2a-molex.md) | 1 | Powers the QUADRO and the fans; US 2-prong plug |
 | [Noctua NA-SEC3](parts/noctua-na-sec3.md) | 1 set | Three 60 cm 4-pin extensions; two chained carry the intake channel to the floor |
-| [Fan and sensor cabling](parts/rack-fan-harness.md) | 1 | Routing and ties, and a USB header adapter for setup |
+| [Aqua Computer USB cable 53213](parts/aquacomputer-usb-cable-53213.md) | 1 | USB-A to the QUADRO's miniature socket, for setup from a laptop |
+| [Fan and sensor cabling](parts/rack-fan-harness.md) | 1 | Routing and ties |
 | [UniFi Pro Max 16](parts/ubiquiti-usw-pro-max-16.md) | 1 | Rack switch: AIPC onboard 2.5GbE and BMC, 10G SFP+ uplink to the home network |
 | [UACC-Pro-Max-16-RM](parts/ubiquiti-uacc-pro-max-16-rm.md) | 1 | 1U rack kit for the half-width switch |
 | [Eaton 5PX 3000i RT2U G2](parts/eaton-5px3000irt2ug2.md) | 1 | Candidate: 3000 VA / 3000 W, 230 V, 2U UPS for everything in the rack (8 × C13, 2 × C19) |

@@ -1,5 +1,5 @@
 part = "fabricated/rack-fan-harness"
-role = "cable routing and ties, and the setup USB adapter; the extension is noctua-na-sec3"
+role = "cable routing and ties; the extension is noctua-na-sec3 and the setup cable aquacomputer-usb-cable-53213"
 status = "design"
 quantity = 1
 systems = ["rack"]

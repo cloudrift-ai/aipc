@@ -27,6 +27,17 @@
         "exhaust_sensor"
       ]
     },
+    "aquacomputer-usb-cable-53213": {
+      "name": "Aqua Computer USB cable, A-plug to 5-pin miniature connector, 200 cm (art. 53213)",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": "setup cable, not installed",
+      "instance_names": []
+    },
     "coolerguys-12v-5v-2a-molex": {
       "name": "Coolerguys 100-240V AC to 12V & 5V DC power supply with 4-pin Molex (2A)",
       "category": "purchased",

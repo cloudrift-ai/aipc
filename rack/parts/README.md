@@ -10,6 +10,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | --- | ---: | --- | --- | --- | --- |
 | [aquacomputer-quadro](aquacomputer-quadro.md) | 1 | selected | rack | provisional | fan controller: two outputs, one per bank, both on curves of the exhaust temperature |
 | [aquacomputer-temperature-sensor-70cm](aquacomputer-temperature-sensor-70cm.md) | 1 | selected | rack | pass | exhaust air temperature, the input to both fan curves |
+| [aquacomputer-usb-cable-53213](aquacomputer-usb-cable-53213.md) | 1 | selected | rack | - | one-time QUADRO setup from a Windows laptop |
 | [coolerguys-12v-5v-2a-molex](coolerguys-12v-5v-2a-molex.md) | 1 | selected | rack | provisional | 12 V and 5 V for the QUADRO and, through it, the fans; plugged into the rack PDU |
 | [demciflex-200mm-round](demciflex-200mm-round.md) | 4 | candidate | rack | provisional | dust filter on each intake fan's grill, under the floor; pulls off from below for cleaning |
 | [eaton-5px3000irt2ug2](eaton-5px3000irt2ug2.md) | 1 | candidate | rack | BLOCKED | UPS for everything in the rack: AIPC, the switch and the fan controller |
@@ -29,5 +30,5 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 
 | Part | Qty | Status | Systems | Worst check | Role |
 | --- | ---: | --- | --- | --- | --- |
-| [rack-fan-harness](rack-fan-harness.md) | 1 | design | rack | - | cable routing and ties, and the setup USB adapter; the extension is noctua-na-sec3 |
+| [rack-fan-harness](rack-fan-harness.md) | 1 | design | rack | - | cable routing and ties; the extension is noctua-na-sec3 and the setup cable aquacomputer-usb-cable-53213 |
 
