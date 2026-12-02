@@ -37,9 +37,9 @@ Library spec: [parts/purchased/gigabyte-x870e-aorus-pro](../../parts/purchased/g
 | provisional | count | `mobo-rear-rail` | need 1 x mobo-rear-rail=atx standard slot positions, have 1 |
 | provisional | value | `pcie-x4-slot` | nvidia-mcx4131a-gcat needs PCIe x8 card, x4 link; provided by gigabyte-x870e-aorus-pro, linkreal-lrfc6911n |
 | provisional | count | `pcie-x4-slot` | need 2 x pcie-x4-slot=pcie x8 card, x4 link, have 3 |
-| provisional | value | `thermistor-header` | phobya-temperature-sensor-single needs 2-pin 10K NTC; provided by gigabyte-x870e-aorus-pro |
-| provisional | count | `thermistor-header` | need 1 x thermistor-header=2-pin 10k ntc, have 2 |
 | pass | value | `cpu-socket` | amd-ryzen-9-9950x3d needs AM5; provided by gigabyte-x870e-aorus-pro |
 | pass | value | `pcie-x16-slot` | zotac-rtx-5090-solid needs PCIe x16; provided by gigabyte-x870e-aorus-pro |
 | pass | count | `pcie-x16-slot` | need 1 x pcie-x16-slot=pcie x16, have 1 |
+| pass | value | `thermistor-header` | xspc-wire-sensor-10k needs 2-pin 10K NTC; provided by gigabyte-x870e-aorus-pro |
+| pass | count | `thermistor-header` | need 2 x thermistor-header=2-pin 10k ntc, have 2 |
 

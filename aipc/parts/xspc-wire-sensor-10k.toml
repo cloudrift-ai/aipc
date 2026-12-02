@@ -1,0 +1,17 @@
+part = "purchased/xspc-wire-sensor-10k"
+role = "Kenshin AIO coolant-temperature stand-in for the radiator fan curve, plus a second probe for intake air"
+status = "ordered"
+quantity = 2
+systems = ["kenshin"]
+notes = """
+Ordered 2026-12-01 as a 2-pack. Probe 1 plugs into EC_TEMP1 on the X870E AORUS
+PRO with its tip in the GA II LITE radiator fins on the air-exit side; the
+BIOS radiator fan header then uses EC_TEMP1 as its temperature input instead
+of CPU Tctl, which spikes on the 9950X3D. Probe 2 goes into EC_TEMP2 and reads
+the air entering the radiator, for the coolant-minus-air difference. Whether
+the 50 cm cable reaches from EC_TEMP1 to the radiator is not checked: the
+header position is not surveyed.
+"""
+
+[assembly]
+not_modeled = "flexible wire; tips sit in the GA II LITE radiator fins and the intake air, header position on the X870E not surveyed"

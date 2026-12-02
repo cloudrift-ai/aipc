@@ -1,0 +1,34 @@
+id = "xspc-wire-sensor-10k"
+name = "XSPC Flat 10k Sensor (Wire Sensor 10K)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Bare flat 10 kOhm thermistor on a 50 cm sleeved cable with a 2-pin plug.
+Retailers sell it as "XSPC Wire Sensor 10K" (single EAN 5060175584175, also
+as a 2-pack); XSPC's page now calls it "Flat 10k Sensor". XSPC does not
+publish the NTC B value or tolerance, so readings may be off by a degree or
+two against another 10K curve. Used as a coolant-temperature stand-in on an
+AIO with no coolant sensor: the tip goes between the radiator fins on the
+air-exit side, or taped to the radiator end tank under a foam cover.
+"""
+
+[links]
+product = "https://www.xs-pc.com/temperature-sensors/flat-sensor-10k"
+
+[[datasheets]]
+title = "XSPC Flat 10k Sensor product page"
+url = "https://www.xs-pc.com/temperature-sensors/flat-sensor-10k"
+
+[model]
+source = "constructed"
+
+[dims]
+cable_length = { value = 500.0, unit = "mm", evidence = "datasheet", source = "XSPC: 50cm sleeved cable" }
+resistance_25c = { value = 10.0, unit = "kOhm", evidence = "datasheet", source = "XSPC: 2pin 10k temperature sensor header" }
+mass = { value = 0.01, unit = "kg", evidence = "allowance", note = "not published; a bare thermistor on 50 cm of sleeved wire, about the Phobya equivalent (4 g listed). Weigh one" }
+
+[[requires]]
+type = "thermistor-header"
+value = "2-pin 10K NTC"
+count = 1
+note = "XSPC: connects to 'motherboards with a 2pin 10k temperature sensor header'"

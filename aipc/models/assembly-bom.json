@@ -666,17 +666,6 @@
         "MI50_PCIE4_angled_PCIe_plug_target_2"
       ]
     },
-    "phobya-temperature-sensor-single": {
-      "name": "Phobya temperature sensor single, 50 cm (71005)",
-      "category": "purchased",
-      "quantity": 1,
-      "state": "not_modeled",
-      "instances": 0,
-      "expected_instances": 1,
-      "covered_by": null,
-      "not_modeled": "flexible wire; tip sits in the GA II LITE radiator fins, header position on the X870E not surveyed",
-      "instance_names": []
-    },
     "psu_bracket": {
       "name": "psu_bracket",
       "category": "printed",
@@ -861,6 +850,17 @@
         "Kenshin_RTX5090_M3_SW5p5_14mm_standoff_1",
         "Kenshin_RTX5090_M3_SW5p5_14mm_standoff_2"
       ]
+    },
+    "xspc-wire-sensor-10k": {
+      "name": "XSPC Flat 10k Sensor (Wire Sensor 10K)",
+      "category": "purchased",
+      "quantity": 2,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 2,
+      "covered_by": null,
+      "not_modeled": "flexible wire; tips sit in the GA II LITE radiator fins and the intake air, header position on the X870E not surveyed",
+      "instance_names": []
     },
     "zotac-rtx-5090-solid": {
       "name": "Zotac Gaming GeForce RTX 5090 Solid 32 GB",

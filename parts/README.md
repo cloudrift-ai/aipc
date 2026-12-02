@@ -54,7 +54,6 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [obt-pcie-support](purchased/obt-pcie-support/README.md) | Open Benchtable PCI-E support rod with nut | [aipc](../aipc/parts/obt-pcie-support.md), [gpulab](../gpulab/parts/obt-pcie-support.md) |
 | [pcie-8pin-90-adapter](purchased/pcie-8pin-90-adapter/README.md) | 90 degree PCIe 8-pin power adapter (low profile) | [aipc](../aipc/parts/pcie-8pin-90-adapter.md) |
 | [pcie-8pin-splitter](purchased/pcie-8pin-splitter/README.md) | PCIe 8-pin (female) to 2 x 6+2-pin splitter cable | [gpulab](../gpulab/parts/pcie-8pin-splitter.md) |
-| [phobya-temperature-sensor-single](purchased/phobya-temperature-sensor-single/README.md) | Phobya temperature sensor single, 50 cm (71005) | [aipc](../aipc/parts/phobya-temperature-sensor-single.md) |
 | [psu-modular-cables](purchased/psu-modular-cables/README.md) | Super Flower Leadex 2800W modular cable set (approximate routes) | [gpulab](../gpulab/parts/psu-modular-cables.md) |
 | [qsfp28-passive-dac](purchased/qsfp28-passive-dac/README.md) | QSFP28 passive copper direct-attach cable, 1 m (not chosen) | [aipc](../aipc/parts/qsfp28-passive-dac.md) |
 | [rack-adapter-mains-cords](purchased/rack-adapter-mains-cords/README.md) | Mains cord from the rack UPS to the switch adapter (not chosen) | [rack](../rack/parts/rack-adapter-mains-cords.md) |
@@ -73,6 +72,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [v100-tail-support](purchased/v100-tail-support/README.md) | M4 F/F 20 mm metal spacer with 4 mm silicone pad | [aipc](../aipc/parts/v100-tail-support.md) |
 | [woanger-pvc-dust-mesh-sheet](purchased/woanger-pvc-dust-mesh-sheet/README.md) | Woanger DIY PC dust filter mesh sheet, PVC, 1000 x 300 mm, cut to size | [rack](../rack/parts/woanger-pvc-dust-mesh-sheet.md) |
 | [wurth-970140324](purchased/wurth-970140324/README.md) | Wurth 970140324 M3 F/F standoff, 14 mm, SW5.5 | [aipc](../aipc/parts/wurth-970140324.md), [gpulab](../gpulab/parts/wurth-970140324.md) |
+| [xspc-wire-sensor-10k](purchased/xspc-wire-sensor-10k/README.md) | XSPC Flat 10k Sensor (Wire Sensor 10K) | [aipc](../aipc/parts/xspc-wire-sensor-10k.md) |
 | [zotac-rtx-5090-solid](purchased/zotac-rtx-5090-solid/README.md) | Zotac Gaming GeForce RTX 5090 Solid 32 GB | [aipc](../aipc/parts/zotac-rtx-5090-solid.md), [gpulab](../gpulab/parts/zotac-rtx-5090-solid.md) |
 
 ## Printed

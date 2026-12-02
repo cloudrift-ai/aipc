@@ -2,8 +2,8 @@
   "date": "2026-12-01",
   "summary": {
     "BLOCKED": 21,
-    "PROVISIONAL": 59,
-    "PASS": 13
+    "PROVISIONAL": 57,
+    "PASS": 15
   },
   "lint": [],
   "assembly_errors": [],
@@ -182,7 +182,6 @@
         "nvidia-mcx4131a-gcat",
         "obt-pcie-support",
         "pcie-8pin-90-adapter",
-        "phobya-temperature-sensor-single",
         "psu_bracket",
         "qsfp28-passive-dac",
         "rosewill-hercules-1600",
@@ -192,6 +191,7 @@
         "v100-tail-support",
         "v100_gpu_shroud",
         "wurth-970140324",
+        "xspc-wire-sensor-10k",
         "zotac-rtx-5090-solid"
       ],
       "weak_evidence": [
@@ -225,7 +225,6 @@
         "nvidia-mcx4131a-gcat:shelf-load(assumed)",
         "obt-pcie-support:shelf-load(assumed)",
         "pcie-8pin-90-adapter:shelf-load(assumed)",
-        "phobya-temperature-sensor-single:shelf-load(listing)",
         "psu_bracket:shelf-load(allowance)",
         "qsfp28-passive-dac:shelf-load(assumed)",
         "rosewill-hercules-1600:shelf-load(review)",
@@ -234,6 +233,7 @@
         "v100-tail-support:shelf-load(assumed)",
         "v100_gpu_shroud:shelf-load(allowance)",
         "wurth-970140324:shelf-load(assumed)",
+        "xspc-wire-sensor-10k:shelf-load(allowance)",
         "zotac-rtx-5090-solid:shelf-load(review)"
       ]
     },
@@ -1393,43 +1393,6 @@
       ]
     },
     {
-      "type": "thermistor-header",
-      "systems": [
-        "kenshin"
-      ],
-      "requirers": [
-        "phobya-temperature-sensor-single"
-      ],
-      "providers": [
-        "gigabyte-x870e-aorus-pro"
-      ],
-      "rule": "value",
-      "status": "PROVISIONAL",
-      "detail": "phobya-temperature-sensor-single needs 2-pin 10K NTC; provided by gigabyte-x870e-aorus-pro",
-      "note": "Aquatuning lists 'sensor inputs on many motherboards' as compatible",
-      "weak_evidence": [
-        "phobya-temperature-sensor-single:thermistor-header(listing)"
-      ]
-    },
-    {
-      "type": "thermistor-header",
-      "systems": [
-        "kenshin"
-      ],
-      "requirers": [
-        "phobya-temperature-sensor-single"
-      ],
-      "providers": [
-        "gigabyte-x870e-aorus-pro"
-      ],
-      "rule": "count",
-      "status": "PROVISIONAL",
-      "detail": "need 1 x thermistor-header=2-pin 10k ntc, have 2",
-      "weak_evidence": [
-        "phobya-temperature-sensor-single:thermistor-header(listing)"
-      ]
-    },
-    {
       "type": "cooler-mount",
       "systems": [
         "kenshin"
@@ -1650,6 +1613,39 @@
       "status": "PASS",
       "detail": "need 1 x sff-8643-port=pcie 4.0 x4 u.2, have 3",
       "weak_evidence": []
+    },
+    {
+      "type": "thermistor-header",
+      "systems": [
+        "kenshin"
+      ],
+      "requirers": [
+        "xspc-wire-sensor-10k"
+      ],
+      "providers": [
+        "gigabyte-x870e-aorus-pro"
+      ],
+      "rule": "value",
+      "status": "PASS",
+      "detail": "xspc-wire-sensor-10k needs 2-pin 10K NTC; provided by gigabyte-x870e-aorus-pro",
+      "note": "XSPC: connects to 'motherboards with a 2pin 10k temperature sensor header'",
+      "weak_evidence": []
+    },
+    {
+      "type": "thermistor-header",
+      "systems": [
+        "kenshin"
+      ],
+      "requirers": [
+        "xspc-wire-sensor-10k"
+      ],
+      "providers": [
+        "gigabyte-x870e-aorus-pro"
+      ],
+      "rule": "count",
+      "status": "PASS",
+      "detail": "need 2 x thermistor-header=2-pin 10k ntc, have 2",
+      "weak_evidence": []
     }
   ],
   "coverage": [
@@ -1679,11 +1675,6 @@
       "detail": "not in the assembly: outside the shelf; supply not specified"
     },
     {
-      "part": "phobya-temperature-sensor-single",
-      "status": "BLOCKED",
-      "detail": "not in the assembly: flexible wire; tip sits in the GA II LITE radiator fins, header position on the X870E not surveyed"
-    },
-    {
       "part": "samsung-990-pro-4tb",
       "status": "BLOCKED",
       "detail": "not in the assembly: X870E M.2 slot positions not surveyed; drives sit under the board heatsinks"
@@ -1692,6 +1683,11 @@
       "part": "tnut_fit_coupon",
       "status": "BLOCKED",
       "detail": "not in the assembly: fit coupon, not installed"
+    },
+    {
+      "part": "xspc-wire-sensor-10k",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: flexible wire; tips sit in the GA II LITE radiator fins and the intake air, header position on the X870E not surveyed"
     },
     {
       "part": "Berserk MI50 32GB PCIE2 / Berserk BMC module survey",
@@ -1755,16 +1751,6 @@
       "part": "corsair-hx1200i",
       "status": "BLOCKED",
       "detail": "Revision not recorded: the 2017 HX1200i (CP-9020070, 200 mm) has no 12V-2x6 cable; the 2023 ATX 3.x unit (CP-9020281) has one. Record the label and add its spec sheet."
-    },
-    {
-      "part": "eaton-5px3000irt2ug2",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/d7994f4a55864a9d9bbd06a5abd5a3fb/eaton-5px-3000-rt2u-g2-ups-230v-data-sheet-1 (run make datasheets)"
-    },
-    {
-      "part": "eaton-5px3000irt2ug2",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-5px-g2-ups/5px-g2-resources--na/eaton-5px-g2-guide-specification.pdf (run make datasheets)"
     },
     {
       "part": "fasteners",
@@ -1961,9 +1947,6 @@
       "allowance": 1,
       "assumed": 1
     },
-    "phobya-temperature-sensor-single": {
-      "listing": 3
-    },
     "psu_bracket": {
       "allowance": 1
     },
@@ -2006,6 +1989,10 @@
     "wurth-970140324": {
       "datasheet": 3,
       "assumed": 1
+    },
+    "xspc-wire-sensor-10k": {
+      "datasheet": 2,
+      "allowance": 1
     },
     "zotac-rtx-5090-solid": {
       "datasheet": 4,
