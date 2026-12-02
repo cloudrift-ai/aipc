@@ -1,0 +1,15 @@
+part = "purchased/phobya-temperature-sensor-single"
+role = "Kenshin AIO coolant-temperature stand-in for the radiator fan curve"
+status = "selected"
+quantity = 1
+systems = ["kenshin"]
+notes = """
+Plugs into EC_TEMP1 on the X870E AORUS PRO; the tip goes into the GA II LITE
+radiator fins on the air-exit side. The BIOS radiator fan headers then use
+EC_TEMP1 as their temperature input instead of CPU Tctl, which spikes on the
+9950X3D. Whether the 50 cm cable reaches from EC_TEMP1 to the radiator is not
+checked: the header position is not surveyed.
+"""
+
+[assembly]
+not_modeled = "flexible wire; tip sits in the GA II LITE radiator fins, header position on the X870E not surveyed"

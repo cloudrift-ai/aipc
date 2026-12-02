@@ -54,6 +54,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [obt-pcie-support](purchased/obt-pcie-support/README.md) | Open Benchtable PCI-E support rod with nut | [aipc](../aipc/parts/obt-pcie-support.md), [gpulab](../gpulab/parts/obt-pcie-support.md) |
 | [pcie-8pin-90-adapter](purchased/pcie-8pin-90-adapter/README.md) | 90 degree PCIe 8-pin power adapter (low profile) | [aipc](../aipc/parts/pcie-8pin-90-adapter.md) |
 | [pcie-8pin-splitter](purchased/pcie-8pin-splitter/README.md) | PCIe 8-pin (female) to 2 x 6+2-pin splitter cable | [gpulab](../gpulab/parts/pcie-8pin-splitter.md) |
+| [phobya-temperature-sensor-single](purchased/phobya-temperature-sensor-single/README.md) | Phobya temperature sensor single, 50 cm (71005) | [aipc](../aipc/parts/phobya-temperature-sensor-single.md) |
 | [psu-modular-cables](purchased/psu-modular-cables/README.md) | Super Flower Leadex 2800W modular cable set (approximate routes) | [gpulab](../gpulab/parts/psu-modular-cables.md) |
 | [qsfp28-passive-dac](purchased/qsfp28-passive-dac/README.md) | QSFP28 passive copper direct-attach cable, 1 m (not chosen) | [aipc](../aipc/parts/qsfp28-passive-dac.md) |
 | [rack-adapter-mains-cords](purchased/rack-adapter-mains-cords/README.md) | Mains cord from the rack UPS to the switch adapter (not chosen) | [rack](../rack/parts/rack-adapter-mains-cords.md) |

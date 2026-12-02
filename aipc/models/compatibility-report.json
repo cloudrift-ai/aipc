@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-12-01",
   "summary": {
-    "BLOCKED": 20,
-    "PROVISIONAL": 57,
+    "BLOCKED": 21,
+    "PROVISIONAL": 59,
     "PASS": 13
   },
   "lint": [],
@@ -182,6 +182,7 @@
         "nvidia-mcx4131a-gcat",
         "obt-pcie-support",
         "pcie-8pin-90-adapter",
+        "phobya-temperature-sensor-single",
         "psu_bracket",
         "qsfp28-passive-dac",
         "rosewill-hercules-1600",
@@ -224,6 +225,7 @@
         "nvidia-mcx4131a-gcat:shelf-load(assumed)",
         "obt-pcie-support:shelf-load(assumed)",
         "pcie-8pin-90-adapter:shelf-load(assumed)",
+        "phobya-temperature-sensor-single:shelf-load(listing)",
         "psu_bracket:shelf-load(allowance)",
         "qsfp28-passive-dac:shelf-load(assumed)",
         "rosewill-hercules-1600:shelf-load(review)",
@@ -1391,6 +1393,43 @@
       ]
     },
     {
+      "type": "thermistor-header",
+      "systems": [
+        "kenshin"
+      ],
+      "requirers": [
+        "phobya-temperature-sensor-single"
+      ],
+      "providers": [
+        "gigabyte-x870e-aorus-pro"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "phobya-temperature-sensor-single needs 2-pin 10K NTC; provided by gigabyte-x870e-aorus-pro",
+      "note": "Aquatuning lists 'sensor inputs on many motherboards' as compatible",
+      "weak_evidence": [
+        "phobya-temperature-sensor-single:thermistor-header(listing)"
+      ]
+    },
+    {
+      "type": "thermistor-header",
+      "systems": [
+        "kenshin"
+      ],
+      "requirers": [
+        "phobya-temperature-sensor-single"
+      ],
+      "providers": [
+        "gigabyte-x870e-aorus-pro"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 1 x thermistor-header=2-pin 10k ntc, have 2",
+      "weak_evidence": [
+        "phobya-temperature-sensor-single:thermistor-header(listing)"
+      ]
+    },
+    {
       "type": "cooler-mount",
       "systems": [
         "kenshin"
@@ -1640,6 +1679,11 @@
       "detail": "not in the assembly: outside the shelf; supply not specified"
     },
     {
+      "part": "phobya-temperature-sensor-single",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: flexible wire; tip sits in the GA II LITE radiator fins, header position on the X870E not surveyed"
+    },
+    {
       "part": "samsung-990-pro-4tb",
       "status": "BLOCKED",
       "detail": "not in the assembly: X870E M.2 slot positions not surveyed; drives sit under the board heatsinks"
@@ -1733,19 +1777,9 @@
       "detail": "Not selected; any 152 mm ID wire-supported duct."
     },
     {
-      "part": "gigabyte-x870e-aorus-pro",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.gigabyte.com/Motherboard/X870E-AORUS-PRO-rev-10/sp (run make datasheets)"
-    },
-    {
       "part": "keystone-1451b",
       "status": "BLOCKED",
       "detail": "Only the DigiKey listing is recorded; add Keystone's drawing."
-    },
-    {
-      "part": "micron-3400-2tb",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.mouser.com/datasheet/2/671/Micron_Technology_micron_3400_ssd_product_brief-2499062.pdf (run make datasheets)"
     },
     {
       "part": "micron-3500-2tb",
@@ -1766,11 +1800,6 @@
       "part": "qsfp28-passive-dac",
       "status": "BLOCKED",
       "detail": "No cable chosen yet. The plug and cable dimensions are generic QSFP28 allowances; replace them with the chosen cable's drawing (for example an NVIDIA MCP1600 100GbE passive DAC, which the ConnectX-4 Lx runs at 50GbE)."
-    },
-    {
-      "part": "rosewill-hercules-1600",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.techpowerup.com/review/rosewill-hercules-1600/ (run make datasheets)"
     },
     {
       "part": "sff-8643-pcie-cable",
@@ -1931,6 +1960,9 @@
     "pcie-8pin-90-adapter": {
       "allowance": 1,
       "assumed": 1
+    },
+    "phobya-temperature-sensor-single": {
+      "listing": 3
     },
     "psu_bracket": {
       "allowance": 1

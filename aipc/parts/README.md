@@ -34,6 +34,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [nvidia-mcx4131a-gcat](nvidia-mcx4131a-gcat.md) | 2 | owned | berserk, kenshin | BLOCKED | Direct Berserk-Kenshin link over a QSFP28 DAC (one card per system) |
 | [obt-pcie-support](obt-pcie-support.md) | 10 | selected | berserk, kenshin | pass | GPU bracket posts (two per card) |
 | [pcie-8pin-90-adapter](pcie-8pin-90-adapter.md) | 8 | candidate | berserk | - | keeps the MI50 power plugs low and clear of the front radiator |
+| [phobya-temperature-sensor-single](phobya-temperature-sensor-single.md) | 1 | selected | kenshin | provisional | Kenshin AIO coolant-temperature stand-in for the radiator fan curve |
 | [qsfp28-passive-dac](qsfp28-passive-dac.md) | 1 | candidate | berserk, kenshin | provisional | Direct Berserk-Kenshin 50GbE link between the two ConnectX-4 Lx cards |
 | [rack-cabinet](rack-cabinet.md) | 1 | selected | rack | BLOCKED | cabinet that receives the shelf and the roof exhaust |
 | [rosewill-hercules-1600](rosewill-hercules-1600.md) | 1 | owned | berserk | provisional | Berserk PSU |

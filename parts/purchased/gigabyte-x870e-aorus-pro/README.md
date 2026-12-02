@@ -6,6 +6,7 @@
 | --- | --- |
 | ID | `gigabyte-x870e-aorus-pro` |
 | Category | purchased |
+| Linux_hwmon_driver | <https://github.com/frankcrawford/it87> |
 
 Turned 180 degrees on the shelf; rear I/O faces the centre corridor. M.2 count and EPS header count need checking against the spec page.
 
@@ -26,6 +27,8 @@ Turned 180 degrees on the shelf; rear I/O faces the centre corridor. M.2 count a
 ## Datasheets
 
 - [X870E AORUS PRO specifications](https://www.gigabyte.com/Motherboard/X870E-AORUS-PRO-rev-10/sp)
+- [X870E AORUS PRO ICE / X870E AORUS PRO user's manual, rev. 1004](https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-aorus-pro-ice_1004_e.pdf)
+- [AMD 800 series BIOS setup manual (Smart Fan 6)](https://download.gigabyte.com/FileList/Manual/mb_manual_amd800-bios_e_20260512.pdf)
 - Local copies: `datasheets/` after `make datasheets` (not committed)
 
 ## Dimensions
@@ -43,6 +46,8 @@ Turned 180 degrees on the shelf; rear I/O faces the centre corridor. M.2 count a
 - provides `pcie-x16-slot` value PCIe x16 count 1 (datasheet) — primary PCIe 5.0 x16
 - provides `pcie-x4-slot` value PCIe x8 card, x4 link count 2 (datasheet) — rev 1.0 spec page: two chipset x16-size slots running at x4, PCIEX4_1 PCIe 4.0 and PCIEX4_2 PCIe 3.0. Whether the RTX 5090 cooler covers either slot is unchecked, and the board revision is not yet confirmed on the PCB
 - provides `m2-slot` value M.2 2280 NVMe count 4 (assumed)
+- provides `thermistor-header` value 2-pin 10K NTC count 2 (datasheet) — manual p.23: EC_TEMP1/EC_TEMP2 temperature sensor headers, pin 1 SENSOR IN, pin 2 GND, 'Connect the thermistor cables'; no thermistor cable in the box (manual 1-3). The 10K NTC type is not stated in the manual (assumed PC standard). BIOS manual: each fan header's 'Fan Control Use Temperature Input' selects its reference sensor
+- provides `hwmon-superio` value ITE IT8696E + IT87952E (measured) — Kenshin 2026-12-01: in-kernel it87 (Linux 7.0) detects only the IT87952E at 0xa60 (one fan input, three thermistor inputs). The IT8696E, which runs CPU_FAN and most system fan headers, needs the out-of-tree frankcrawford/it87 driver
 - requires `board-standoff` value #6-32 F/F count 9 (standard) — ATX pattern; B optional if the PCB has it
 - requires `mobo-front-section` value ATX count 1 (datasheet)
 - requires `mobo-rear-rail` value ATX standard slot positions count 1 (datasheet)
