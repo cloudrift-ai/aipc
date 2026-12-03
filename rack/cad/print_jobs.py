@@ -12,5 +12,5 @@ import json
 from hwkit import paths
 
 paths.PRINT.mkdir(parents=True, exist_ok=True)
-(paths.PRINT / "manifest.json").write_text(json.dumps({"jobs": []}, indent=2) + "\n")
+(paths.PRINT / "manifest.json").write_text(json.dumps({"jobs": {}}, indent=2) + "\n")
 print("plates: no printed parts in", paths.BUILD_ID)
