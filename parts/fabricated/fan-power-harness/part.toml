@@ -21,6 +21,20 @@ tach. The 12 V rail is off while the PC is off, so the fan runs only with it.
 The San Ace 9GV1412P1G001 draws 4.6 A at full speed and several times that
 briefly at start-up (catalog p.616): confirm the start current is within the
 fuse's slow-blow curve.
+
+Parts (DigiKey, chosen 2026-12-02; not ordered):
+- StarTech PCIEPOWEXT 6-pin PCIe extension, 20 cm: keep the end the PSU cable
+  plugs into (it carries the PCIe keying), cut off the other.
+- Littelfuse FHAC0001ZXJ inline ATO holder, 20 A / 32 V, 16 AWG leads.
+- Littelfuse 028707.5PXCN 7.5 A ATO fuse (buy three). DigiKey lists it as
+  fast-acting; the fan's start surge lasts microseconds to milliseconds, which
+  a blade fuse rides through. If it blows on start-up, find a time-delay fuse.
+- StarTech FAN4EXT12 4-pin fan extension, 30 cm: keep the female end for the
+  header.
+- 18 AWG hook-up wire (Alpha Wire 1857/19, by the foot) only if the PCIe stub
+  does not reach the hood.
+- Splices: WAGO 221 lever connectors (3-way for the +12 V wires, 5-way for the
+  grounds) or crimp splices; heat shrink.
 """
 
 [model]
