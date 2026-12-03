@@ -142,7 +142,7 @@ Everything plugs straight into a 120 V outlet through the owner's generic rack-m
 An [Eaton 5PX 3000i RT2U G2](../parts/eaton-5px3000irt2ug2.md) UPS feeds everything in the rack. It is a 2U line-interactive unit rated 3000 VA and 3000 W, with a C20 input (16 A) and 8 × C13 plus 2 × C19 outlets.
 
 - **Circuit:** one 230–240 V circuit of 16 A or more, with an outlet for the UPS's input cord. The UPS is 230–240 V only (150–294 V input).
-- **Load:** AIPC with the 180 W MI50 caps declares about 2,227 W, inside the UPS's 2,400 W continuous rating (uncapped, about 2,760 W, it would not be); the cooling and switch add about 42 W.
+- **Load:** AIPC with the 180 W MI50 caps declares about 2,245 W, inside the UPS's 2,400 W continuous rating (uncapped, about 2,778 W, it would not be); the cooling and switch add about 42 W.
 - **Cords:** the PSUs take C14-to-C13 cords from C13 outlets (the UPS ships two; Kenshin's needs a low-profile or down-exit C13 end). The Coolerguys fan adapter (100–240 V) keeps going on a [CablesAndKits C14-to-C7 cord](../parts/cablesandkits-c2200072.md) to a C13 outlet in place of its US cord. The switch adapter's cord isn't chosen until its plug is known ([rack-adapter-mains-cords](../parts/rack-adapter-mains-cords.md)).
 - **Rack space:** 2U, 603 mm deep, rack kit included. With AIPC's 6U and the switch's 1U, 2U of the 11U stay free.
 - **Heat:** about 60 W at full load (98% efficient), less at the expected load.
@@ -170,5 +170,5 @@ An [Eaton 5PX 3000i RT2U G2](../parts/eaton-5px3000irt2ug2.md) UPS feeds everyth
 - **Sensor placement:** inside the cabinet, hanging about 60 mm below the inner top, 30 mm ahead of the exhaust bank's front edge, where the air converges on the exhaust fans; not touching metal. Its lead goes up through a hole drilled in the inner top (on the centre line, 425 mm behind the outer front face on the current layout) and over the top to the QUADRO in the lid space: about 520 mm of the 70 cm lead with routing slack. Size the hole to pass the 2-pin plug and fit a grommet or seal it with putty, so the lid space doesn't leak back into the cabinet. Confirm it reads the real exhaust air once installed.
 - **UPS position (240 V stage):** 31.7 kg wants a low U, but directly over the floor intake bank it would block most of the intake air, as the AIPC shelf partly does. Choose its U with the shelf and switch once the interior is measured.
 - **Circuits:** record the 120 V circuit and the rack power strip's rating now; for the 240 V stage, the 230–240 V, 16 A circuit and its outlet, checked against the UPS input cord's plug.
-- **AIPC on the UPS (240 V stage):** the budget passes only with the MI50 caps (about 2,227 W of 2,400 W, plus the rack's 42 W). Measure the real draw under combined GPU load before relying on it.
+- **AIPC on the UPS (240 V stage):** the budget passes only with the MI50 caps (about 2,245 W of 2,400 W, plus the rack's 42 W). Measure the real draw under combined GPU load before relying on it.
 - **Not built:** the QUADRO and adapter mounting, and the cable lengths.

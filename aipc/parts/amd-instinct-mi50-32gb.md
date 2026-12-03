@@ -30,10 +30,10 @@ route are one unit here: one Hercules dual-head PCIe 8-pin cable per card.
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 18.2 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
-| provisional | budget | `dc-power` | load 1114.0 W of 1600.0 W x derate 0.8 = 1280.0 W (70% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1594.0 W |
+| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| provisional | budget | `dc-power` | load 1112.0 W of 1600.0 W x derate 0.8 = 1280.0 W (69% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
 | provisional | count | `gpu-forced-airflow` | need 4 x gpu-forced-airflow, have 4 |
-| provisional | count | `pcie-8pin` | need 8 x pcie-8pin, have 16 |
+| provisional | count | `pcie-8pin` | need 9 x pcie-8pin, have 16 |
 | provisional | value | `pcie-card-envelope` | amd-instinct-mi50-32gb needs 40.0; provided by huananzhi-h12d-8d |
 | pass | value | `pcie-x16-slot` | amd-instinct-mi50-32gb needs PCIe x16; provided by huananzhi-h12d-8d |
 | pass | count | `pcie-x16-slot` | need 4 x pcie-x16-slot=pcie x16, have 4 |

@@ -1,8 +1,8 @@
 {
   "date": "2026-12-02",
   "summary": {
-    "BLOCKED": 21,
-    "PROVISIONAL": 57,
+    "BLOCKED": 19,
+    "PROVISIONAL": 56,
     "PASS": 15
   },
   "lint": [],
@@ -37,7 +37,7 @@
       ],
       "rule": "budget",
       "status": "BLOCKED",
-      "detail": "load 2227.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2760.0 W",
+      "detail": "load 2245.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2778.0 W",
       "contributors": [
         "corsair-hx1200i",
         "rosewill-hercules-1600"
@@ -149,12 +149,11 @@
       ],
       "rule": "budget",
       "status": "BLOCKED",
-      "detail": "load 18.2 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb']",
+      "detail": "load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb']",
       "contributors": [
         "amd-epyc-7702p",
         "amd-instinct-mi50-32gb",
         "amd-ryzen-9-9950x3d",
-        "aquacomputer-quadro",
         "asetek-tr4-bracket",
         "atx_mobo_adapter_front",
         "atx_mobo_adapter_rail",
@@ -198,7 +197,6 @@
         "amd-epyc-7702p:shelf-load(assumed)",
         "amd-instinct-mi50-32gb:shelf-load(unknown)",
         "amd-ryzen-9-9950x3d:shelf-load(assumed)",
-        "aquacomputer-quadro:shelf-load(assumed)",
         "asetek-tr4-bracket:shelf-load(assumed)",
         "atx_mobo_adapter_front:shelf-load(allowance)",
         "atx_mobo_adapter_rail:shelf-load(allowance)",
@@ -235,24 +233,6 @@
         "wurth-970140324:shelf-load(assumed)",
         "xspc-wire-sensor-10k:shelf-load(allowance)",
         "zotac-rtx-5090-solid:shelf-load(review)"
-      ]
-    },
-    {
-      "type": "usb2-header",
-      "systems": [
-        "berserk"
-      ],
-      "requirers": [
-        "aquacomputer-quadro"
-      ],
-      "providers": [
-        "huananzhi-h12d-8d"
-      ],
-      "rule": "count",
-      "status": "BLOCKED",
-      "detail": "need 1 x usb2-header, have None",
-      "weak_evidence": [
-        "huananzhi-h12d-8d:usb2-header(listing)"
       ]
     },
     {
@@ -424,11 +404,10 @@
       ],
       "rule": "budget",
       "status": "PROVISIONAL",
-      "detail": "load 1114.0 W of 1600.0 W x derate 0.8 = 1280.0 W (70% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1594.0 W",
+      "detail": "load 1112.0 W of 1600.0 W x derate 0.8 = 1280.0 W (69% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W",
       "contributors": [
         "amd-epyc-7702p",
         "amd-instinct-mi50-32gb",
-        "aquacomputer-quadro",
         "corsair-h115i",
         "huananzhi-h12d-8d",
         "micron-3400-2tb",
@@ -437,7 +416,6 @@
         "sanyo-denki-9gv1412p1g001"
       ],
       "weak_evidence": [
-        "aquacomputer-quadro:dc-power(assumed)",
         "corsair-h115i:dc-power(assumed)",
         "huananzhi-h12d-8d:dc-power(assumed)",
         "micron-mta36asf4g72pz-2g9:dc-power(assumed)",
@@ -575,6 +553,45 @@
       ]
     },
     {
+      "type": "fan-header-4pin",
+      "systems": [
+        "berserk"
+      ],
+      "requirers": [
+        "fan-power-harness"
+      ],
+      "providers": [
+        "huananzhi-h12d-8d"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "fan-power-harness needs 12 V 4-pin PWM; provided by huananzhi-h12d-8d",
+      "note": "tach, PWM and ground only; the header's +12 V pin is not connected",
+      "weak_evidence": [
+        "fan-power-harness:fan-header-4pin(allowance)",
+        "huananzhi-h12d-8d:fan-header-4pin(assumed)"
+      ]
+    },
+    {
+      "type": "fan-header-4pin",
+      "systems": [
+        "berserk"
+      ],
+      "requirers": [
+        "fan-power-harness"
+      ],
+      "providers": [
+        "huananzhi-h12d-8d"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 1 x fan-header-4pin=12 v 4-pin pwm, have 5",
+      "weak_evidence": [
+        "fan-power-harness:fan-header-4pin(allowance)",
+        "huananzhi-h12d-8d:fan-header-4pin(assumed)"
+      ]
+    },
+    {
       "type": "fan-mount",
       "systems": [
         "berserk"
@@ -650,43 +667,6 @@
       "detail": "need 1 x fan-power=12 v pwm 4-wire, 4.6 a, have 1",
       "weak_evidence": [
         "fan-power-harness:fan-power(allowance)"
-      ]
-    },
-    {
-      "type": "fan-pwm-control",
-      "systems": [
-        "berserk"
-      ],
-      "requirers": [
-        "fan-power-harness"
-      ],
-      "providers": [
-        "aquacomputer-quadro"
-      ],
-      "rule": "value",
-      "status": "PROVISIONAL",
-      "detail": "fan-power-harness needs 25 kHz PWM + tach, Linux hwmon; provided by aquacomputer-quadro",
-      "note": "",
-      "weak_evidence": [
-        "fan-power-harness:fan-pwm-control(allowance)"
-      ]
-    },
-    {
-      "type": "fan-pwm-control",
-      "systems": [
-        "berserk"
-      ],
-      "requirers": [
-        "fan-power-harness"
-      ],
-      "providers": [
-        "aquacomputer-quadro"
-      ],
-      "rule": "count",
-      "status": "PROVISIONAL",
-      "detail": "need 1 x fan-pwm-control=25 khz pwm + tach, linux hwmon, have 4",
-      "weak_evidence": [
-        "fan-power-harness:fan-pwm-control(allowance)"
       ]
     },
     {
@@ -1020,15 +1000,17 @@
         "berserk"
       ],
       "requirers": [
-        "amd-instinct-mi50-32gb"
+        "amd-instinct-mi50-32gb",
+        "fan-power-harness"
       ],
       "providers": [
         "rosewill-hercules-1600"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 8 x pcie-8pin, have 16",
+      "detail": "need 9 x pcie-8pin, have 16",
       "weak_evidence": [
+        "fan-power-harness:pcie-8pin(allowance)",
         "rosewill-hercules-1600:pcie-8pin(review)"
       ]
     },
@@ -1091,25 +1073,6 @@
       "detail": "need 2 x pcie-x4-slot=pcie x8 card, x4 link, have 3",
       "weak_evidence": [
         "linkreal-lrfc6911n:pcie-x4-slot(listing)"
-      ]
-    },
-    {
-      "type": "peripheral-12v",
-      "systems": [
-        "berserk"
-      ],
-      "requirers": [
-        "fan-power-harness"
-      ],
-      "providers": [
-        "rosewill-hercules-1600"
-      ],
-      "rule": "count",
-      "status": "PROVISIONAL",
-      "detail": "need 1 x peripheral-12v, have 6",
-      "weak_evidence": [
-        "fan-power-harness:peripheral-12v(allowance)",
-        "rosewill-hercules-1600:peripheral-12v(review)"
       ]
     },
     {
@@ -1650,11 +1613,6 @@
   ],
   "coverage": [
     {
-      "part": "aquacomputer-quadro",
-      "status": "BLOCKED",
-      "detail": "not in the assembly: outline not published and mounting place not chosen; small enough for the hood side or the H12D front edge"
-    },
-    {
       "part": "corsair-cmp64gx5m4b6400c32",
       "status": "BLOCKED",
       "detail": "not in the assembly: X870E DIMM socket positions not surveyed; model them before trusting pump and hose clearance"
@@ -1827,10 +1785,6 @@
     "amd-ryzen-9-9950x3d": {
       "datasheet": 1,
       "standard": 1,
-      "assumed": 1
-    },
-    "aquacomputer-quadro": {
-      "datasheet": 6,
       "assumed": 1
     },
     "asetek-tr4-bracket": {

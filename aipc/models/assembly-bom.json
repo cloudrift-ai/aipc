@@ -78,17 +78,6 @@
       "not_modeled": "inside the GA II pump-head envelope above the socket",
       "instance_names": []
     },
-    "aquacomputer-quadro": {
-      "name": "Aquacomputer QUADRO fan controller (53256)",
-      "category": "purchased",
-      "quantity": 1,
-      "state": "not_modeled",
-      "instances": 0,
-      "expected_instances": 1,
-      "covered_by": null,
-      "not_modeled": "outline not published and mounting place not chosen; small enough for the hood side or the H12D front edge",
-      "instance_names": []
-    },
     "asetek-tr4-bracket": {
       "name": "Asetek TR4/SP3 mounting bracket for round-pump AIOs",
       "category": "purchased",
@@ -190,7 +179,7 @@
       "instance_names": []
     },
     "fan-power-harness": {
-      "name": "Fused PWM pass-through harness for the pressure fan",
+      "name": "Fused PCIe-powered harness for the pressure fan",
       "category": "fabricated",
       "quantity": 1,
       "state": "not_modeled",

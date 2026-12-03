@@ -100,6 +100,13 @@ type = "usb2-header"
 count = ""
 note = "internal USB 2.0 header not listed on the product page; check the manual or board"
 
+[[provides]]
+type = "fan-header-4pin"
+value = "12 V 4-pin PWM"
+count = 5
+evidence = "assumed"
+note = "manual board diagram: CPU FAN1 and SYS FAN1-4 (the BMC reports FAN1-8); the manual lists one 4-pin fan header and gives no current rating; PWM on the SYS headers and their control (BIOS or BMC) unconfirmed"
+
 [[requires]]
 type = "board-standoff"
 value = "#6-32 F/F"

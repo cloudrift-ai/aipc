@@ -13,8 +13,8 @@ Library spec: [parts/purchased/sanyo-denki-9gv1412p1g001](../../parts/purchased/
 
 Replaces the 9GV1412P1S001 (owner, 2026-12-02): same frame, so the hood and
 flanges are unchanged; more pressure and airflow, but 4.6 A, so the harness
-fuse is 7.5 A. Turn it down from the QUADRO once loaded GPU temperatures are
-measured.
+fuse is 7.5 A. Run it at full speed (PWM lead open, tach to an H12D fan header)
+until loaded GPU temperatures are measured.
 
 ![Part in the assembly](../models/renders/parts/sanyo-denki-9gv1412p1g001.png)
 
@@ -26,8 +26,8 @@ measured.
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 18.2 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
-| provisional | budget | `dc-power` | load 1114.0 W of 1600.0 W x derate 0.8 = 1280.0 W (70% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1594.0 W |
+| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| provisional | budget | `dc-power` | load 1112.0 W of 1600.0 W x derate 0.8 = 1280.0 W (69% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
 | provisional | value | `fan-mount` | sanyo-denki-9gv1412p1g001 needs 140 mm, 124.5 mm pitch; provided by gpu_exhaust_fan_flange, v100_gpu_shroud |
 | provisional | count | `fan-mount` | need 2 x fan-mount=140 mm, 124.5 mm pitch, have 2 |
 | provisional | value | `fan-power` | sanyo-denki-9gv1412p1g001 needs 12 V PWM 4-wire, 4.6 A; provided by fan-power-harness |

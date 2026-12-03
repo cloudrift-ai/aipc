@@ -26,5 +26,5 @@ circuit and strip ratings here.
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `ac-power` | load 2227.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2760.0 W |
+| BLOCKED | budget | `ac-power` | load 2245.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2778.0 W |
 

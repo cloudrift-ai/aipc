@@ -67,6 +67,7 @@ headers and inlet/outlet temperatures.
 - provides `sff-8643-port` accepts ['PCIe 4.0 x4 U.2', '4 x SATA 6Gb/s'] count 3 (datasheet) — product page: 3 x SFF-8643 supports expand 12 x SATA3.0 6Gbps or 3 x PCIE4.0 x4 U.2; manual spec list: 3xMINISAS(SATA*4&PCIE3.0/4.0X4). Neither document says how a port is switched between SATA and PCIe (BIOS, jumper or auto-detect) or whether two ports can be grouped as x8; connector positions are photo-estimated from the manual layout figure only. Candidate host for a cabled PCIe riser and NIC, since all four x16 slots carry V100s
 - provides `sata-port` value SATA 6Gb/s count 4 (datasheet) — product page: 4xSATA3.0 6Gbps; separate from the SFF-8643 SATA mode
 - provides `usb2-header` count **unknown** (listing) — internal USB 2.0 header not listed on the product page; check the manual or board
+- provides `fan-header-4pin` value 12 V 4-pin PWM count 5 (assumed) — manual board diagram: CPU FAN1 and SYS FAN1-4 (the BMC reports FAN1-8); the manual lists one 4-pin fan header and gives no current rating; PWM on the SYS headers and their control (BIOS or BMC) unconfirmed
 - requires `board-standoff` value #6-32 F/F count 8 (photo-estimate) — populated sites A/C/F/G/H/K/L/M
 - requires `atx-24pin` count 1 (datasheet) — product page: 24PIN+8PIN+8PIN
 - requires `eps-8pin-cpu` count 2 (datasheet) — product page: 24PIN+8PIN+8PIN

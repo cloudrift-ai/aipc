@@ -14,7 +14,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [amd-radeon-ai-pro-r9700](purchased/amd-radeon-ai-pro-r9700/README.md) | AMD Radeon AI PRO R9700 32 GB (reference blower) | [gpulab](../gpulab/parts/amd-radeon-ai-pro-r9700.md) |
 | [amd-rx-7900-xtx-reference](purchased/amd-rx-7900-xtx-reference/README.md) | AMD Radeon RX 7900 XTX (AMD reference) | [gpulab](../gpulab/parts/amd-rx-7900-xtx-reference.md) |
 | [amd-ryzen-9-9950x3d](purchased/amd-ryzen-9-9950x3d/README.md) | AMD Ryzen 9 9950X3D | [aipc](../aipc/parts/amd-ryzen-9-9950x3d.md) |
-| [aquacomputer-quadro](purchased/aquacomputer-quadro/README.md) | Aquacomputer QUADRO fan controller (53256) | [aipc](../aipc/parts/aquacomputer-quadro.md), [rack](../rack/parts/aquacomputer-quadro.md) |
+| [aquacomputer-quadro](purchased/aquacomputer-quadro/README.md) | Aquacomputer QUADRO fan controller (53256) | [rack](../rack/parts/aquacomputer-quadro.md) |
 | [aquacomputer-temperature-sensor-70cm](purchased/aquacomputer-temperature-sensor-70cm/README.md) | Aqua Computer temperature sensor 70 cm (art. 53026) | [rack](../rack/parts/aquacomputer-temperature-sensor-70cm.md) |
 | [aquacomputer-usb-cable-53213](purchased/aquacomputer-usb-cable-53213/README.md) | Aqua Computer USB cable, A-plug to 5-pin miniature connector, 200 cm (art. 53213) | [rack](../rack/parts/aquacomputer-usb-cable-53213.md) |
 | [asetek-tr4-bracket](purchased/asetek-tr4-bracket/README.md) | Asetek TR4/SP3 mounting bracket for round-pump AIOs | [aipc](../aipc/parts/asetek-tr4-bracket.md) |
@@ -99,7 +99,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 
 | Part | Name | Used in |
 | --- | --- | --- |
-| [fan-power-harness](fabricated/fan-power-harness/README.md) | Fused PWM pass-through harness for the pressure fan | [aipc](../aipc/parts/fan-power-harness.md) |
+| [fan-power-harness](fabricated/fan-power-harness/README.md) | Fused PCIe-powered harness for the pressure fan | [aipc](../aipc/parts/fan-power-harness.md) |
 | [rack-fan-harness](fabricated/rack-fan-harness/README.md) | Rack fan and sensor cabling | [rack](../rack/parts/rack-fan-harness.md) |
 | [rear-aio-steel-extension](fabricated/rear-aio-steel-extension/README.md) | Rear AIO steel extension plate, 400 x 83 x 3 mm | none |
 

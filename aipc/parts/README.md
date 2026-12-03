@@ -12,7 +12,6 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [amd-epyc-7702p](amd-epyc-7702p.md) | 1 | owned | berserk | provisional | Berserk CPU |
 | [amd-instinct-mi50-32gb](amd-instinct-mi50-32gb.md) | 4 | selected | berserk | BLOCKED | Berserk GPUs (passive, ducted) |
 | [amd-ryzen-9-9950x3d](amd-ryzen-9-9950x3d.md) | 1 | owned | kenshin | pass | Kenshin CPU |
-| [aquacomputer-quadro](aquacomputer-quadro.md) | 1 | selected | berserk | BLOCKED | PWM and tach for the V100 pressure fan, driven from GPU temperature by the host |
 | [asetek-tr4-bracket](asetek-tr4-bracket.md) | 1 | selected | berserk | provisional | mounts the H115i pump on the EPYC SP3 socket |
 | [corsair-cmp64gx5m4b6400c32](corsair-cmp64gx5m4b6400c32.md) | 1 | owned | kenshin | provisional | Kenshin memory |
 | [corsair-h115i](corsair-h115i.md) | 1 | owned | berserk | provisional | Berserk CPU cooler, front of shelf |
@@ -22,7 +21,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [flex-duct-6in](flex-duct-6in.md) | 1 | candidate | berserk | provisional | GPU exhaust to cabinet ceiling |
 | [gigabyte-x870e-aorus-pro](gigabyte-x870e-aorus-pro.md) | 1 | owned | kenshin | provisional | Kenshin motherboard |
 | [hammond-rsus1931bk1](hammond-rsus1931bk1.md) | 1 | selected | shelf, rack | BLOCKED | sliding shelf carrying both PCs |
-| [huananzhi-h12d-8d](huananzhi-h12d-8d.md) | 1 | owned | berserk | BLOCKED | Berserk motherboard |
+| [huananzhi-h12d-8d](huananzhi-h12d-8d.md) | 1 | owned | berserk | provisional | Berserk motherboard |
 | [keystone-1451b](keystone-1451b.md) | 17 | selected | berserk, kenshin | provisional | motherboard standoffs |
 | [lian-li-ga2-lite-360](lian-li-ga2-lite-360.md) | 1 | owned | kenshin | provisional | Kenshin CPU cooler, rear of shelf |
 | [linkreal-lrfc6911n](linkreal-lrfc6911n.md) | 1 | selected | berserk | provisional | Berserk NIC slot: takes an H12D-8D SFF-8643 PCIe x4 port and provides an x16 slot for the ConnectX; lies flat in the printed berserk_nic_holder beside Kenshin's side AIO |
@@ -69,5 +68,5 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 
 | Part | Qty | Status | Systems | Worst check | Role |
 | --- | ---: | --- | --- | --- | --- |
-| [fan-power-harness](fan-power-harness.md) | 1 | design | berserk | provisional | feeds the San Ace motor from the PSU and passes PWM/tach to the QUADRO |
+| [fan-power-harness](fan-power-harness.md) | 1 | design | berserk | provisional | feeds the San Ace motor from a spare Hercules PCIe cable and passes PWM/tach to an H12D fan header |
 

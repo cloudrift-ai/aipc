@@ -9,17 +9,12 @@
 | Product | <https://shop.aquacomputer.de/Monitoring-and-Controlling/QUADRO-and-OCTO/QUADRO-fan-controller-for-PWM-fans::3773.html> |
 | Linux_driver | <https://docs.kernel.org/hwmon/aquacomputer_d5next.html> |
 
-Chosen 2026-11-06. Each output is rated 25 W, below the San Ace's 55.2 W, so
-the QUADRO does not power the fan: the fused harness feeds the motor from the
-PSU and only PWM, tach and ground go to a QUADRO channel. On Linux the
-aquacomputer_d5next hwmon driver exposes writable pwm1-4 and fan tach; a host
-service reads the hottest GPU (nvidia-smi) and writes the duty. If the PWM
-line goes open the San Ace runs at 100% (catalog p.185 note), but a running
-QUADRO holds its last duty if the host service dies: the service must set
-100% on start, on exit and on any error, and stop GPU load if tach is lost.
-Initial configuration software (aquasuite) is Windows-only; Linux control
-needs no configuration. Whether its outputs float when unpowered is not
-documented.
+Each output is rated 25 W (2 A at 12 V). On Linux the aquacomputer_d5next
+hwmon driver exposes writable pwm1-4 and fan tach. A running QUADRO holds its
+last duty if a host service writing the duty dies; curves set in aquasuite run
+on the controller itself. Initial configuration software (aquasuite) is
+Windows-only; Linux control needs no configuration. Whether its outputs float
+when unpowered is not documented.
 
 From the manual: power comes in on a 4-pin Molex (HDD) connector, pin 1 +12 V,
 pins 2-3 GND, pin 4 +5 V; each fan output (pin 1 GND, 2 +12 V, 3 speed, 4 PWM)
@@ -37,7 +32,6 @@ What the outputs do when a sensor fails is not documented.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/aquacomputer-quadro.md) | 1 | selected | PWM and tach for the V100 pressure fan, driven from GPU temperature by the host |
 | [rack](../../../rack/parts/aquacomputer-quadro.md) | 1 | selected | fan controller: two outputs, one per bank, both on curves of the exhaust temperature |
 
 ## Model

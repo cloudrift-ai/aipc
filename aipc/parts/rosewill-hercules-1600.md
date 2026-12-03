@@ -15,7 +15,7 @@ Library spec: [parts/purchased/rosewill-hercules-1600](../../parts/purchased/ros
 
 ## Changes for this build
 
-- requires `ac-power`: sets load_limited 1218 — Berserk DC budget with the 180 W MI50 caps, 1096 W / ~0.9 efficiency; the rack UPS budget relies on the caps (uncapped: 1751 W)
+- requires `ac-power`: sets load_limited 1236 — Berserk DC budget with the 180 W MI50 caps, 1112 W / ~0.9 efficiency; the rack UPS budget relies on the caps (uncapped: 1769 W)
 
 ## Assembly
 
@@ -25,14 +25,13 @@ Library spec: [parts/purchased/rosewill-hercules-1600](../../parts/purchased/ros
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `ac-power` | load 2227.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2760.0 W |
-| BLOCKED | budget | `shelf-load` | load 18.2 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| BLOCKED | budget | `ac-power` | load 2245.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2778.0 W |
+| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
 | provisional | count | `atx-24pin` | need 1 x atx-24pin, have 1 |
-| provisional | budget | `dc-power` | load 1114.0 W of 1600.0 W x derate 0.8 = 1280.0 W (70% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1594.0 W |
+| provisional | budget | `dc-power` | load 1112.0 W of 1600.0 W x derate 0.8 = 1280.0 W (69% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
 | provisional | budget | `dc-power` | load 23.2 W of 2800.0 W x derate 0.8 = 2240.0 W (1% of rating) |
 | provisional | count | `eps-8pin-cpu` | need 2 x eps-8pin-cpu, have 2 |
-| provisional | count | `pcie-8pin` | need 8 x pcie-8pin, have 16 |
-| provisional | count | `peripheral-12v` | need 1 x peripheral-12v, have 6 |
+| provisional | count | `pcie-8pin` | need 9 x pcie-8pin, have 16 |
 | provisional | value | `psu-restraint` | rosewill-hercules-1600 needs ATX 150 x 86 face; provided by psu_bracket |
 | provisional | count | `psu-restraint` | need 2 x psu-restraint=atx 150 x 86 face, have 2 |
 | provisional | count | `sata-power` | need 1 x sata-power, have 16 |
