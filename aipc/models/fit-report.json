@@ -3607,7 +3607,7 @@
       ]
     ],
     "material": "Polymaker HT-PLA-GF; 0.4mm hardened steel nozzle;230C nozzle/50C bed",
-    "fan_insert": "M4 x 8.1 heat-set insert in a 5.6 mm through hole, pressed in flush from the fan face after any annealing; test the hole on the plate 11 coupon first",
+    "fan_insert": "M4 x 8.1 heat-set insert in a 5.6 mm through hole, pressed in flush from the fan face; not annealed; test the hole on the plate 11 coupon first",
     "fan_flange_mm": 4.0,
     "fan_screw": "M4x12 socket-cap, 7 mm into the insert",
     "exhaust_flange_nut": {
@@ -3628,7 +3628,7 @@
     },
     "inlet_hardware": "4 M4x12 socket-cap screws, 4 M4x8.1 heat-set inserts, 4 OD9x1 washers; clamp only inlet flange",
     "joint_hardware": "none; fan panel is integral with shroud",
-    "assembly_order": "print and test the plate 11 coupon; anneal the hood if chosen; press the four fan inserts in flush from the fan face; tighten Kenshin front motherboard anchors first; lower bare hood over rear array; fix three internal M4 shelf bolts through open fan aperture using long driver, before fan/duct; seal common inlet/underside with secured nonconductive flexible gasket; install fan then separately supported duct",
+    "assembly_order": "print and test the plate 11 coupon; press the four fan inserts in flush from the fan face; tighten Kenshin front motherboard anchors first; lower bare hood over rear array; fix three internal M4 shelf bolts through open fan aperture using long driver, before fan/duct; seal common inlet/underside with secured nonconductive flexible gasket; install fan then separately supported duct",
     "print_orientation": "integral fan face down, rotated90deg in XY; four permanent tapered chamber ribs; no removable supports (plate 12)",
     "seal": "broad secured flexible nonconductive foam/tape skirt across common lower opening and front/side perimeter; keep GPU vents open and exclude PCB contacts; seal all bypasses before thermal testing",
     "airflow": "four V100 heatsinks to common plenum, pull fan, flexible duct and inner-ceiling chamber; actual pressure/flow and temperatures require load testing",
@@ -3640,6 +3640,6 @@
     "ratings_limit": "free-air and shutoff endpoints are not operating airflow; no thermal qualification yet",
     "thermal_verified": false,
     "physical_fit_verified": false,
-    "anneal": "see saved manufacturer TDS; check dimensions after annealing; unloaded heat stability is not a loaded bracket rating"
+    "anneal": "not annealed (owner, 2026-12-02): HDT 59.7C as printed; 50C on the hood is the inspection trigger"
   }
 }
