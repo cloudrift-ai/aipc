@@ -151,8 +151,8 @@ BERSERK_BOARD_Y = bp.FRONT_Y
 COOL_X, COOL_Y, COOL_Z = t_cool.X0, t_cool.CY, t_cool.CZ
 COOL_W, COOL_H, COOL_FAN_D = t_cool.WIDTH, t_cool.HEIGHT, t_cool.FAN_DEPTH
 COOL_PANEL_T, COOL_PILOT_D = t_cool.PANEL, 3.3
-COOL_FAN_SIZE, COOL_FAN_HOLES, COOL_FAN_FLANGE_T = 140.0, 124.5, 4.0
-COOL_FAN_CLEARANCE_D = 4.5
+COOL_FAN_SIZE, COOL_FAN_HOLES, COOL_FAN_FLANGE_T = t_cool.FAN_SIZE, t_cool.PITCH, t_cool.FAN_FLANGE
+COOL_FAN_INSERT_HOLE_D = t_cool.INSERT_HOLE
 COOL_FAN_BB = t_cool.fan_envelope().val().BoundingBox()
 COOL_FAN_MODEL = "Sanyo Denki 9GV1412P1G001"
 # Official San Ace catalog pp185–188: dimensioned drawing, not manufacturer CAD.
@@ -768,8 +768,8 @@ for slot, x in GPU_SLOTS.items():
     mount_holes.append({"component": f"MI50 {slot} tail support", "interface": "surveyed bearing contact, no GPU drilling",
         "center_mm": [px, py, 24], "verified": False})
 for center in fan_holes:
-    mount_holes.append({"component": "V100 integral fan panel", "interface": "fan inlet-flange through-bolt clearance",
-                        "center_mm": center, "axis": [0,t_cool.S,t_cool.S], "diameter_mm": COOL_FAN_CLEARANCE_D, "verified": False})
+    mount_holes.append({"component": "V100 integral fan panel", "interface": "M4 heat-set insert hole for the fan inlet-flange screws",
+                        "center_mm": center, "axis": [0,t_cool.S,t_cool.S], "diameter_mm": COOL_FAN_INSERT_HOLE_D, "verified": False})
 
 # Metal bases pass through the adapter and bear directly on steel. The
 # manufacturer's base drawing and owner-reported OBT thread are distinct
@@ -1016,7 +1016,7 @@ print_manifest = [
     export_print("v100_gpu_shroud", well_print, 1,
                  "single broad rear-array hood;6mm beveled shelf base and three internalM4 slots;flush exterior and four permanent4mm chamber ribs;integral45-degree fan panel;HT-PLA-GF;fan face down without removable supports"),
     export_print("tnut_fit_coupon", screw_fit_sample, 1,
-                 "non-installed24x22x10mm HT-PLA-GF coupon: rectangular M4 T-nut pocket"),
+                 "non-installed 24x36x10mm HT-PLA-GF coupon: rectangular M4 T-nut pocket (exhaust fan flange) and one 5.6mm M4 heat-set insert hole (hood fan panel)"),
 
 ]
 

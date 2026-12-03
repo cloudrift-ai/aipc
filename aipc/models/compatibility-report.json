@@ -2,7 +2,7 @@
   "date": "2026-12-02",
   "summary": {
     "BLOCKED": 19,
-    "PROVISIONAL": 56,
+    "PROVISIONAL": 58,
     "PASS": 15
   },
   "lint": [],
@@ -171,6 +171,7 @@
         "gpu_exhaust_fan_flange",
         "gpu_rest",
         "h12d_mobo_adapter_rail",
+        "heat-set-insert-m4x8-1",
         "huananzhi-h12d-8d",
         "keystone-1451b",
         "lian-li-ga2-lite-360",
@@ -214,6 +215,7 @@
         "gpu_exhaust_fan_flange:shelf-load(allowance)",
         "gpu_rest:shelf-load(allowance)",
         "h12d_mobo_adapter_rail:shelf-load(allowance)",
+        "heat-set-insert-m4x8-1:shelf-load(assumed)",
         "huananzhi-h12d-8d:shelf-load(assumed)",
         "keystone-1451b:shelf-load(assumed)",
         "lian-li-ga2-lite-360:shelf-load(assumed)",
@@ -685,6 +687,45 @@
       "detail": "need 4 x gpu-forced-airflow, have 4",
       "weak_evidence": [
         "sanyo-denki-9gv1412p1g001:gpu-forced-airflow(allowance)"
+      ]
+    },
+    {
+      "type": "heat-set-insert-hole",
+      "systems": [
+        "berserk"
+      ],
+      "requirers": [
+        "heat-set-insert-m4x8-1"
+      ],
+      "providers": [
+        "v100_gpu_shroud"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "heat-set-insert-m4x8-1 needs M4 x 8.1, 5.6 mm hole; provided by v100_gpu_shroud",
+      "note": "",
+      "weak_evidence": [
+        "heat-set-insert-m4x8-1:heat-set-insert-hole(listing)",
+        "v100_gpu_shroud:heat-set-insert-hole(listing)"
+      ]
+    },
+    {
+      "type": "heat-set-insert-hole",
+      "systems": [
+        "berserk"
+      ],
+      "requirers": [
+        "heat-set-insert-m4x8-1"
+      ],
+      "providers": [
+        "v100_gpu_shroud"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 4 x heat-set-insert-hole=m4 x 8.1, 5.6 mm hole, have 4",
+      "weak_evidence": [
+        "heat-set-insert-m4x8-1:heat-set-insert-hole(listing)",
+        "v100_gpu_shroud:heat-set-insert-hole(listing)"
       ]
     },
     {
@@ -1721,6 +1762,11 @@
       "detail": "Not selected; any 152 mm ID wire-supported duct."
     },
     {
+      "part": "heat-set-insert-m4x8-1",
+      "status": "BLOCKED",
+      "detail": "Both makers publish the dimension table only on shop pages (3DJake); no manufacturer drawing found. The two tables agree."
+    },
+    {
       "part": "keystone-1451b",
       "status": "BLOCKED",
       "detail": "Only the DigiKey listing is recorded; add Keystone's drawing."
@@ -1850,6 +1896,10 @@
       "allowance": 1,
       "photo-estimate": 3,
       "unknown": 1
+    },
+    "heat-set-insert-m4x8-1": {
+      "listing": 4,
+      "assumed": 1
     },
     "huananzhi-h12d-8d": {
       "datasheet": 2,

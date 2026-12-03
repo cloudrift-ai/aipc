@@ -204,9 +204,9 @@
       "highest_part_mm": 10.0,
       "occupied_bounds_mm": [
         123.0,
-        89.0,
+        82.0,
         147.0,
-        111.0
+        118.0
       ]
     },
     "12_v100_gpu_shroud": {

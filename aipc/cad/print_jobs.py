@@ -38,7 +38,7 @@ LABELS = {"atx_mobo_adapter_front": "ATX front section",
           "fan120_aio_center_spacer": "120 mm fan spacer",
           "gpu_rest": "GPU rest",
           "v100_gpu_shroud": "V100 GPU shroud",
-          "tnut_fit_coupon": "M4 T-nut fit test"}
+          "tnut_fit_coupon": "M4 T-nut and insert fit test"}
 
 
 def print_orientation(part, mesh):
@@ -58,7 +58,7 @@ def print_orientation(part, mesh):
     if part == "v100_gpu_shroud":
         return mesh, "integral fan face on bed, rotated90deg; continuous exterior and four permanent tapered ribs; no removable supports"
     if part == "tnut_fit_coupon":
-        return mesh, "flat coupon, M4 rectangular T-nut pocket open up"
+        return mesh, "flat coupon, M4 rectangular T-nut pocket and insert hole open up"
     if part in {"fan140_aio_frame", "fan120_aio_frame"}:
         rotated = [(y, round(width - x, 5), z) for x, y, z in vertices]
         return (rotated, triangles, (depth, width, height)), "flat, rotated 90 degrees for larger bed-edge clearance"

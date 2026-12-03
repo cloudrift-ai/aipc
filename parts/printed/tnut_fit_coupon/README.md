@@ -14,12 +14,12 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/tnut_fit_coupon.md) | 1 | design | test print for the M4 hammer T-nut pocket |
+| [aipc](../../../aipc/parts/tnut_fit_coupon.md) | 1 | design | test print for the M4 hammer T-nut pocket (exhaust fan flange) and the M4 heat-set insert hole (hood fan panel) |
 
 ## Model
 
 - [tnut_fit_coupon.step](tnut_fit_coupon.step) and [tnut_fit_coupon.stl](tnut_fit_coupon.stl)
-- Source: generated. Exported by cad/shelf_layout.py in shelf coordinates; print/ re-orients it on the plate.
+- Source: generated. Exported by cad/shelf_layout.py flat, as printed; print/ only places it on the plate.
 - Written by the `aipc` build's generator
 
 ## Datasheets
@@ -30,5 +30,5 @@
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| mass | 0.0048 kg | allowance | OrcaSlicer filament estimate |
+| mass | 0.0076 kg | allowance | OrcaSlicer filament estimate, 2026-12-02 |
 

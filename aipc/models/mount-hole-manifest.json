@@ -1104,7 +1104,7 @@
     },
     {
       "component": "V100 integral fan panel",
-      "interface": "fan inlet-flange through-bolt clearance",
+      "interface": "M4 heat-set insert hole for the fan inlet-flange screws",
       "center_mm": [
         116.32999999999998,
         404.08846494072804,
@@ -1115,12 +1115,12 @@
         0.7071067811865476,
         0.7071067811865476
       ],
-      "diameter_mm": 4.5,
+      "diameter_mm": 5.6,
       "verified": false
     },
     {
       "component": "V100 integral fan panel",
-      "interface": "fan inlet-flange through-bolt clearance",
+      "interface": "M4 heat-set insert hole for the fan inlet-flange screws",
       "center_mm": [
         116.32999999999998,
         316.0536706830029,
@@ -1131,12 +1131,12 @@
         0.7071067811865476,
         0.7071067811865476
       ],
-      "diameter_mm": 4.5,
+      "diameter_mm": 5.6,
       "verified": false
     },
     {
       "component": "V100 integral fan panel",
-      "interface": "fan inlet-flange through-bolt clearance",
+      "interface": "M4 heat-set insert hole for the fan inlet-flange screws",
       "center_mm": [
         240.82999999999998,
         404.08846494072804,
@@ -1147,12 +1147,12 @@
         0.7071067811865476,
         0.7071067811865476
       ],
-      "diameter_mm": 4.5,
+      "diameter_mm": 5.6,
       "verified": false
     },
     {
       "component": "V100 integral fan panel",
-      "interface": "fan inlet-flange through-bolt clearance",
+      "interface": "M4 heat-set insert hole for the fan inlet-flange screws",
       "center_mm": [
         240.82999999999998,
         316.0536706830029,
@@ -1163,7 +1163,7 @@
         0.7071067811865476,
         0.7071067811865476
       ],
-      "diameter_mm": 4.5,
+      "diameter_mm": 5.6,
       "verified": false
     },
     {
@@ -1308,7 +1308,7 @@
       "nut_dimensions_provisional": true,
       "back_to_neck_end_y_mm": 413.81118318204307,
       "print": "flat face on bed, neck up, no supports",
-      "hardware": "4 M4x16,4 M4 hammer T-nuts,4 OD9x1washers; bench mount before hose; test job13 coupon first"
+      "hardware": "4 M4x16,4 M4 hammer T-nuts,4 OD9x1washers; bench mount before hose; test the plate 11 coupon first"
     },
     "roof_flange": {
       "face_mm": 6.0,

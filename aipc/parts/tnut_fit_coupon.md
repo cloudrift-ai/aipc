@@ -6,7 +6,7 @@ Library spec: [parts/printed/tnut_fit_coupon](../../parts/printed/tnut_fit_coupo
 
 | | |
 | --- | --- |
-| Role | test print for the M4 hammer T-nut pocket |
+| Role | test print for the M4 hammer T-nut pocket (exhaust fan flange) and the M4 heat-set insert hole (hood fan panel) |
 | Status | design |
 | Quantity | 1 |
 | Systems | berserk |

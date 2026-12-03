@@ -29,7 +29,7 @@
     "nut_dimensions_provisional": true,
     "back_to_neck_end_y_mm": 413.81118318204307,
     "print": "flat face on bed, neck up, no supports",
-    "hardware": "4 M4x16,4 M4 hammer T-nuts,4 OD9x1washers; bench mount before hose; test job13 coupon first"
+    "hardware": "4 M4x16,4 M4 hammer T-nuts,4 OD9x1washers; bench mount before hose; test the plate 11 coupon first"
   },
   "roof_flange": {
     "face_mm": 6.0,

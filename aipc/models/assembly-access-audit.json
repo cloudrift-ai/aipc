@@ -1884,14 +1884,11 @@
         0.7071067811865476,
         0.7071067811865476
       ],
-      "fastener": "M4x14 socket-cap screw, OD9x1 washer, M4 2020 hammer T-nut",
-      "pocket_mm": [
-        12.2,
-        6.4,
-        4.8
-      ],
-      "pocket_backing_mm": 5.2,
-      "nut_dimensions_provisional": true
+      "fastener": "M4x12 socket-cap screw, OD9x1 washer, M4x8.1 heat-set insert",
+      "insert_hole_mm": 5.6,
+      "insert_length_mm": 8.1,
+      "thread_engagement_mm": 7.0,
+      "insert_dimensions_evidence": "listing"
     },
     {
       "center_mm": [
@@ -1904,14 +1901,11 @@
         0.7071067811865476,
         0.7071067811865476
       ],
-      "fastener": "M4x14 socket-cap screw, OD9x1 washer, M4 2020 hammer T-nut",
-      "pocket_mm": [
-        12.2,
-        6.4,
-        4.8
-      ],
-      "pocket_backing_mm": 5.2,
-      "nut_dimensions_provisional": true
+      "fastener": "M4x12 socket-cap screw, OD9x1 washer, M4x8.1 heat-set insert",
+      "insert_hole_mm": 5.6,
+      "insert_length_mm": 8.1,
+      "thread_engagement_mm": 7.0,
+      "insert_dimensions_evidence": "listing"
     },
     {
       "center_mm": [
@@ -1924,14 +1918,11 @@
         0.7071067811865476,
         0.7071067811865476
       ],
-      "fastener": "M4x14 socket-cap screw, OD9x1 washer, M4 2020 hammer T-nut",
-      "pocket_mm": [
-        12.2,
-        6.4,
-        4.8
-      ],
-      "pocket_backing_mm": 5.2,
-      "nut_dimensions_provisional": true
+      "fastener": "M4x12 socket-cap screw, OD9x1 washer, M4x8.1 heat-set insert",
+      "insert_hole_mm": 5.6,
+      "insert_length_mm": 8.1,
+      "thread_engagement_mm": 7.0,
+      "insert_dimensions_evidence": "listing"
     },
     {
       "center_mm": [
@@ -1944,14 +1935,11 @@
         0.7071067811865476,
         0.7071067811865476
       ],
-      "fastener": "M4x14 socket-cap screw, OD9x1 washer, M4 2020 hammer T-nut",
-      "pocket_mm": [
-        12.2,
-        6.4,
-        4.8
-      ],
-      "pocket_backing_mm": 5.2,
-      "nut_dimensions_provisional": true
+      "fastener": "M4x12 socket-cap screw, OD9x1 washer, M4x8.1 heat-set insert",
+      "insert_hole_mm": 5.6,
+      "insert_length_mm": 8.1,
+      "thread_engagement_mm": 7.0,
+      "insert_dimensions_evidence": "listing"
     }
   ],
   "GPU_exhaust": {
@@ -1985,7 +1973,7 @@
       "nut_dimensions_provisional": true,
       "back_to_neck_end_y_mm": 413.81118318204307,
       "print": "flat face on bed, neck up, no supports",
-      "hardware": "4 M4x16,4 M4 hammer T-nuts,4 OD9x1washers; bench mount before hose; test job13 coupon first"
+      "hardware": "4 M4x16,4 M4 hammer T-nuts,4 OD9x1washers; bench mount before hose; test the plate 11 coupon first"
     },
     "roof_flange": {
       "face_mm": 6.0,

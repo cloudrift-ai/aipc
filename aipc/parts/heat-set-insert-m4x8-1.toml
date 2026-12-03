@@ -1,0 +1,14 @@
+part = "purchased/heat-set-insert-m4x8-1"
+role = "four fan-screw threads in the GPU hood's fan panel"
+status = "selected"
+quantity = 4
+systems = ["berserk"]
+notes = """
+Replaces the loose hammer T-nuts in the hood's fan panel (owner, 2026-12-02):
+their pockets opened 45 degrees downward over the GPUs with nothing holding the
+nuts. Pressed in from the fan face, flush; M4 x 12 screws from the fan corner
+engage 7 mm.
+"""
+
+[assembly]
+covered_by = "fasteners"

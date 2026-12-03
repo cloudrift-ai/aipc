@@ -1,5 +1,5 @@
 part = "printed/tnut_fit_coupon"
-role = "test print for the M4 hammer T-nut pocket"
+role = "test print for the M4 hammer T-nut pocket (exhaust fan flange) and the M4 heat-set insert hole (hood fan panel)"
 status = "design"
 quantity = 1
 systems = ["berserk"]

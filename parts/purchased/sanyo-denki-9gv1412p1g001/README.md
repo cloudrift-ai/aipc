@@ -41,7 +41,10 @@ current is several times the rated current (p.616): size the fuse for it.
 | --- | --- | --- | --- |
 | size | 140 mm | datasheet | San Ace catalog p.185 |
 | depth | 38 mm | datasheet | San Ace catalog p.185 |
-| hole_pitch | 124.5 mm | datasheet | San Ace catalog p.185 |
+| hole_pitch | 124.5 mm | datasheet | San Ace catalog p.188 drawing, 124.5 +-0.5 |
+| hole_diameter | 4.5 mm | datasheet | San Ace catalog p.188 drawing, 8 x 4.5 +-0.3 mounting holes |
+| flange_thickness | 4 mm | datasheet | San Ace catalog p.188 drawing, mounting flange 4 +-0.2 on each face |
+| inlet_vent | 147 mm | datasheet | San Ace catalog p.188: inlet-side vent 147 mm diameter within a 138 mm square |
 | current | 4.6 A | datasheet | San Ace catalog p.185, 100% PWM |
 | power | 55.2 W | datasheet | San Ace catalog p.185, 100% PWM |
 | airflow | 310 CFM | datasheet | San Ace catalog p.185, free air, 100% PWM |

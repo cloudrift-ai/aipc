@@ -439,6 +439,17 @@
         "Hammond_right_rear_rack_bracket_envelope"
       ]
     },
+    "heat-set-insert-m4x8-1": {
+      "name": "M4 x 8.1 mm brass heat-set insert (CNC Kitchen or ruthex standard)",
+      "category": "purchased",
+      "quantity": 4,
+      "state": "covered",
+      "instances": 0,
+      "expected_instances": 4,
+      "covered_by": "fasteners",
+      "not_modeled": null,
+      "instance_names": []
+    },
     "huananzhi-h12d-8d": {
       "name": "HUANANZHI H12D-8D motherboard with BMC",
       "category": "purchased",

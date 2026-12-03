@@ -1,0 +1,37 @@
+id = "heat-set-insert-m4x8-1"
+name = "M4 x 8.1 mm brass heat-set insert (CNC Kitchen or ruthex standard)"
+category = "purchased"
+evidence = "listing"
+no_datasheet_reason = "Both makers publish the dimension table only on shop pages (3DJake); no manufacturer drawing found. The two tables agree."
+notes = """
+Standard-length M4 knurled brass insert for 3D prints, sold by CNC Kitchen
+(M4 standard, M4 x 8.1) and ruthex (RX-M4x8.1) with the same table: D1 6.3 mm
+insert diameter, D2 5.5 mm centre-point diameter, D3 5.6 mm hole, L 8.1 mm,
+W 2.1 mm minimum wall. Press in with a soldering iron and insert tip, flush
+with the surface, after any annealing. Test the hole in the actual material on
+a coupon first.
+"""
+
+[links]
+cnc_kitchen = "https://www.3djake.com/cnc-kitchen/threaded-inserts-m4-standard"
+ruthex = "https://3djake.uk/ruthex/threaded-inserts-m4-50-pieces"
+
+[model]
+source = "constructed"
+notes = "Plain cylinder envelope, D1 x L."
+
+[dims]
+outer_diameter = { value = 6.3, source = "3DJake tables for CNC Kitchen and ruthex: D1" }
+hole_diameter = { value = 5.6, source = "3DJake tables for CNC Kitchen and ruthex: D3" }
+length = { value = 8.1, source = "3DJake tables for CNC Kitchen and ruthex: L" }
+min_wall = { value = 2.1, source = "3DJake tables for CNC Kitchen and ruthex: W (min.)" }
+mass = { value = 0.0012, unit = "kg", evidence = "assumed", note = "brass, about 1 g each" }
+
+[[requires]]
+type = "heat-set-insert-hole"
+value = "M4 x 8.1, 5.6 mm hole"
+count = 1
+
+[[provides]]
+type = "m4-thread"
+count = 1

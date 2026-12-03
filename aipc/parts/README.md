@@ -21,6 +21,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [flex-duct-6in](flex-duct-6in.md) | 1 | candidate | berserk | provisional | GPU exhaust to cabinet ceiling |
 | [gigabyte-x870e-aorus-pro](gigabyte-x870e-aorus-pro.md) | 1 | owned | kenshin | provisional | Kenshin motherboard |
 | [hammond-rsus1931bk1](hammond-rsus1931bk1.md) | 1 | selected | shelf, rack | BLOCKED | sliding shelf carrying both PCs |
+| [heat-set-insert-m4x8-1](heat-set-insert-m4x8-1.md) | 4 | selected | berserk | provisional | four fan-screw threads in the GPU hood's fan panel |
 | [huananzhi-h12d-8d](huananzhi-h12d-8d.md) | 1 | owned | berserk | provisional | Berserk motherboard |
 | [keystone-1451b](keystone-1451b.md) | 17 | selected | berserk, kenshin | provisional | motherboard standoffs |
 | [lian-li-ga2-lite-360](lian-li-ga2-lite-360.md) | 1 | owned | kenshin | provisional | Kenshin CPU cooler, rear of shelf |
@@ -61,7 +62,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [gpu_rest](gpu_rest.md) | 1 | design | kenshin | - | front-end rest for the RTX 5090 |
 | [h12d_mobo_adapter_rail](h12d_mobo_adapter_rail.md) | 1 | design | berserk | provisional | Berserk rear rail with GPU post holes for four dual-slot V100s |
 | [psu_bracket](psu_bracket.md) | 2 | design | berserk, kenshin | provisional | rear restraint for an 86 x 150 mm ATX PSU face |
-| [tnut_fit_coupon](tnut_fit_coupon.md) | 1 | design | berserk | - | test print for the M4 hammer T-nut pocket |
+| [tnut_fit_coupon](tnut_fit_coupon.md) | 1 | design | berserk | - | test print for the M4 hammer T-nut pocket (exhaust fan flange) and the M4 heat-set insert hole (hood fan panel) |
 | [v100_gpu_shroud](v100_gpu_shroud.md) | 1 | design | berserk | provisional | hood over the four MI50s with integral 45 degree fan panel |
 
 ## Fabricated
