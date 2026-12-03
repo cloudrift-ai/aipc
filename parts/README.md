@@ -60,7 +60,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [rack-cabinet](purchased/rack-cabinet/README.md) | SysRacks SP 12.900 12U soundproof cabinet (600 x 900) | [aipc](../aipc/parts/rack-cabinet.md), [gpulab](../gpulab/parts/rack-cabinet.md), [rack](../rack/parts/rack-cabinet.md) |
 | [rosewill-hercules-1600](purchased/rosewill-hercules-1600/README.md) | Rosewill Hercules 1600 W PSU (reused) | [aipc](../aipc/parts/rosewill-hercules-1600.md) |
 | [samsung-990-pro-4tb](purchased/samsung-990-pro-4tb/README.md) | Samsung 990 PRO 4 TB NVMe | [aipc](../aipc/parts/samsung-990-pro-4tb.md) |
-| [sanyo-denki-9gv1412p1s001](purchased/sanyo-denki-9gv1412p1s001/README.md) | Sanyo Denki San Ace 9GV1412P1S001 140 x 38 mm fan | [aipc](../aipc/parts/sanyo-denki-9gv1412p1s001.md) |
+| [sanyo-denki-9gv1412p1g001](purchased/sanyo-denki-9gv1412p1g001/README.md) | Sanyo Denki San Ace 9GV1412P1G001 140 x 38 mm fan | [aipc](../aipc/parts/sanyo-denki-9gv1412p1g001.md) |
 | [sff-8643-pcie-cable](purchased/sff-8643-pcie-cable/README.md) | 10Gtek CAB-8643/8643-P0.5M, SFF-8643 to SFF-8643 cable, 0.5 m, with sideband (2-pack) | [aipc](../aipc/parts/sff-8643-pcie-cable.md) |
 | [silicone-gasket-2mm](purchased/silicone-gasket-2mm/README.md) | 2 mm silicone foam gasket sheet, 200 x 200 mm | [aipc](../aipc/parts/silicone-gasket-2mm.md), [rack](../rack/parts/silicone-gasket-2mm.md) |
 | [super-flower-leadex-2800w](purchased/super-flower-leadex-2800w/README.md) | Super Flower Leadex 2800W ATX 3.1 (SF-2800F14HP) | none |

@@ -1,0 +1,14 @@
+part = "purchased/sanyo-denki-9gv1412p1g001"
+role = "pressure fan pulling air through the four MI50s"
+status = "selected"
+quantity = 1
+systems = ["berserk"]
+notes = """
+Replaces the 9GV1412P1S001 (owner, 2026-12-02): same frame, so the hood and
+flanges are unchanged; more pressure and airflow, but 4.6 A, so the harness
+fuse is 7.5 A. Turn it down from the QUADRO once loaded GPU temperatures are
+measured.
+"""
+
+[assembly]
+match = ["^V100_pressure_fan$"]

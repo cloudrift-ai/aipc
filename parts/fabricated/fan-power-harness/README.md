@@ -7,12 +7,14 @@
 | ID | `fan-power-harness` |
 | Category | fabricated |
 
-PSU 4-pin peripheral (Molex) 12 V and ground -> 5 A inline blade fuse -> fan
+PSU 4-pin peripheral (Molex) 12 V and ground -> 7.5 A slow-blow inline blade fuse -> fan
 pins 2 (+12 V, red) and 1 (ground, black). Fan pin 3 (tach, yellow) and pin 4
 (PWM, brown) -> QUADRO channel pins 3 and 4. QUADRO channel pin 1 (ground)
 joins the fan ground for a common reference; QUADRO pin 2 (+12 V) stays
-unconnected. Use 18 AWG for the 12 V pair. Confirm the San Ace starting
-current (catalog p.616) is within the fuse's slow-blow curve.
+unconnected. Use 18 AWG for the 12 V pair. The San Ace 9GV1412P1G001 draws
+4.6 A at full speed and several times that briefly at start-up (catalog
+p.616): confirm the start current is within the fuse's slow-blow curve and the
+PSU peripheral connector's current rating.
 
 ## Used in
 
@@ -33,12 +35,12 @@ current (catalog p.616) is within the fuse's slow-blow curve.
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| fuse_rating | 5 A | allowance | 3.1 A rated fan current plus start-up margin |
+| fuse_rating | 7.5 A | allowance | 4.6 A rated fan current plus start-up margin |
 | mass | 0.05 kg | assumed |  |
 
 ## Interfaces
 
-- provides `fan-power` value 12 V PWM 4-wire, 3.1 A count 1 (allowance)
+- provides `fan-power` value 12 V PWM 4-wire, 4.6 A count 1 (allowance)
 - requires `fan-pwm-control` value 25 kHz PWM + tach, Linux hwmon count 1 (allowance)
 - requires `peripheral-12v` count 1 (allowance)
 

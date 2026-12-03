@@ -22,7 +22,7 @@ BASE_TOE_Y = BASE_Y + BASE_T  # One straight inlet edge;45deg underside bevel.
 RIB_T = 4.0
 RIB_X = tuple(CX + x for x in (-65.0,-25.0,25.0,65.0))
 from hwkit import spec
-_FAN = spec.get('sanyo-denki-9gv1412p1s001')
+_FAN = spec.get('sanyo-denki-9gv1412p1g001')
 FAN_SIZE, FAN_DEPTH, FAN_FLANGE, PITCH = _FAN.dim('size'), _FAN.dim('depth'), 4.0, _FAN.dim('hole_pitch')
 ANCHORS=((CX-55.0,347.0+BERSERK_DY),(CX+55.0,347.0+BERSERK_DY),(CX,352.5+BERSERK_DY))
 SLOT_LENGTH, SLOT_WIDTH = 8.0,5.5
@@ -150,7 +150,7 @@ def print_parts():
 def report():
     b=fan_envelope().val().BoundingBox()
     return {'status':'one broad rear-array hood with three internal shelf anchors; fit prototype',
-      'fan_selected':'Sanyo Denki 9GV1412P1S001','fan_body_mm':[140,140,38],
+      'fan_selected':_FAN.name,'fan_body_mm':[140,140,38],
       'fan_hole_pitch_mm':PITCH,'fan_hole_diameter_mm':4.5,
       'fan_dimension_source':'https://publish.sanyodenki.com/San_Ace_E/book/data/San_Ace_E.pdf pp185-188',
       'angle_up_from_horizontal_deg':45,'panel_center_xyz_mm':[CX,CY,CZ],
@@ -179,7 +179,7 @@ def report():
       'print_orientation':'integral fan face down, rotated90deg in XY; four permanent tapered chamber ribs; no removable supports in job11',
       'seal':'broad secured flexible nonconductive foam/tape skirt across common lower opening and front/side perimeter; keep GPU vents open and exclude PCB contacts; seal all bypasses before thermal testing',
       'airflow':'four V100 heatsinks to common plenum, pull fan, flexible duct and inner-ceiling chamber; actual pressure/flow and temperatures require load testing',
-      'fan_rated_current_A':3.1,'fan_rated_power_W':37.2,'fan_free_air_CFM':272,'fan_shutoff_pressure_Pa':480,'fan_full_speed_noise_dBA':67,
+      'fan_rated_current_A':_FAN.dim('current'),'fan_rated_power_W':_FAN.dim('power'),'fan_free_air_CFM':_FAN.dim('airflow'),'fan_shutoff_pressure_Pa':_FAN.dim('static_pressure'),'fan_full_speed_noise_dBA':_FAN.dim('noise'),
       'ratings_limit':'free-air and shutoff endpoints are not operating airflow; no thermal qualification yet',
       'thermal_verified':False,'physical_fit_verified':False,
       'anneal':'see saved manufacturer TDS; check dimensions after annealing; unloaded heat stability is not a loaded bracket rating'}

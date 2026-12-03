@@ -154,7 +154,7 @@ COOL_PANEL_T, COOL_PILOT_D = t_cool.PANEL, 3.3
 COOL_FAN_SIZE, COOL_FAN_HOLES, COOL_FAN_FLANGE_T = 140.0, 124.5, 4.0
 COOL_FAN_CLEARANCE_D = 4.5
 COOL_FAN_BB = t_cool.fan_envelope().val().BoundingBox()
-COOL_FAN_MODEL = "Sanyo Denki 9GV1412P1S001"
+COOL_FAN_MODEL = "Sanyo Denki 9GV1412P1G001"
 # Official San Ace catalog pp185–188: dimensioned drawing, not manufacturer CAD.
 COOL_FAN_SOURCE = "https://publish.sanyodenki.com/San_Ace_E/book/data/San_Ace_E.pdf"
 
@@ -223,7 +223,7 @@ parts = [
         "Included BMC; photo envelope with provisional7mm installed height; verify heatsinks/headers and GPU underside clearance"),
     Box("V100 pressure fan", COOL_FAN_BB.xmin, COOL_FAN_BB.ymin, COOL_FAN_BB.zmin,
         COOL_FAN_BB.xlen, COOL_FAN_BB.ylen, COOL_FAN_BB.zlen,
-        "Sanyo 9GV1412P1S001, 45-degree upward exhaust; bounding box only, shape is rotated; occupies reserved upper duct volume"),
+        "Sanyo 9GV1412P1G001, 45-degree upward exhaust; bounding box only, shape is rotated; occupies reserved upper duct volume"),
     *(Box(f"Berserk M2 SSD {i+1}", x - m2.dim('width')/2, y - m2.dim('length'), BOARD_Z + BOARD_T,
           m2.dim('width'), m2.dim('length'), m2.dim('thickness'),
           f"{m2.name} at photo-estimated M.2 standoffs; connector end assumed toward the front; clearance beneath the MI50s unverified")

@@ -38,7 +38,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [rack-cabinet](rack-cabinet.md) | 1 | selected | rack | BLOCKED | cabinet that receives the shelf and the roof exhaust |
 | [rosewill-hercules-1600](rosewill-hercules-1600.md) | 1 | owned | berserk | provisional | Berserk PSU |
 | [samsung-990-pro-4tb](samsung-990-pro-4tb.md) | 2 | owned | kenshin | provisional | Kenshin storage |
-| [sanyo-denki-9gv1412p1s001](sanyo-denki-9gv1412p1s001.md) | 1 | selected | berserk | provisional | pressure fan pulling air through the four V100s |
+| [sanyo-denki-9gv1412p1g001](sanyo-denki-9gv1412p1g001.md) | 1 | selected | berserk | provisional | pressure fan pulling air through the four MI50s |
 | [sff-8643-pcie-cable](sff-8643-pcie-cable.md) | 1 | selected | berserk | provisional | PCIe x4 link from an H12D-8D SFF-8643 port to the Linkreal LRFC6911N riser |
 | [silicone-gasket-2mm](silicone-gasket-2mm.md) | 1 | candidate | berserk | - | roof flange seal |
 | [v100-tail-support](v100-tail-support.md) | 4 | candidate | berserk | - | MI50 tail support |

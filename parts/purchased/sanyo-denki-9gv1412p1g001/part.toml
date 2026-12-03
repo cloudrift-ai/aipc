@@ -1,0 +1,54 @@
+id = "sanyo-denki-9gv1412p1g001"
+name = "Sanyo Denki San Ace 9GV1412P1G001 140 x 38 mm fan"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+12 V, 4.6 A, 55.2 W at 100% PWM; 310 CFM, 640 Pa, 70 dB(A), 7600 min-1
+(catalog p.185). The highest-speed 12 V model of the San Ace 140 9GV type: same
+frame, holes, leads and 630 g mass as the 9GV1412P1S001 (3.1 A, 272 CFM,
+480 Pa) it replaced, which had an 18-week lead time (2026-12-02). Motor fed from
+the PSU by fan-power-harness; PWM from the QUADRO. An open PWM line runs it at
+100%; at 20% duty it draws 0.26 A at 2300 min-1. The catalog warns that start-up
+current is several times the rated current (p.616): size the fuse for it.
+"""
+
+[[datasheets]]
+title = "San Ace catalog, pp. 185-188"
+url = "https://publish.sanyodenki.com/San_Ace_E/book/data/San_Ace_E.pdf"
+
+[model]
+source = "constructed"
+vendor_cad = "https://products.sanyodenki.com/en/sanace/dc/ (CAD after registration)"
+notes = "Body envelope tilted 45 degrees on the hood panel."
+
+[dims]
+size = { value = 140.0, evidence = "datasheet", source = "San Ace catalog p.185" }
+depth = { value = 38.0, evidence = "datasheet", source = "San Ace catalog p.185" }
+hole_pitch = { value = 124.5, evidence = "datasheet", source = "San Ace catalog p.185" }
+current = { value = 4.6, unit = "A", evidence = "datasheet", source = "San Ace catalog p.185, 100% PWM" }
+power = { value = 55.2, unit = "W", evidence = "datasheet", source = "San Ace catalog p.185, 100% PWM" }
+airflow = { value = 310.0, unit = "CFM", evidence = "datasheet", source = "San Ace catalog p.185, free air, 100% PWM" }
+static_pressure = { value = 640.0, unit = "Pa", evidence = "datasheet", source = "San Ace catalog p.185, shutoff, 100% PWM" }
+noise = { value = 70.0, unit = "dB(A)", evidence = "datasheet", source = "San Ace catalog p.185, 1 m from inlet, 100% PWM" }
+mass = { value = 0.63, unit = "kg", evidence = "datasheet", source = "San Ace catalog p.185, 630 g" }
+
+[[requires]]
+type = "fan-mount"
+value = "140 mm, 124.5 mm pitch"
+count = 2
+note = "inlet on the hood panel, outlet on the exhaust flange"
+
+[[requires]]
+type = "fan-power"
+value = "12 V PWM 4-wire, 4.6 A"
+count = 1
+
+[[requires]]
+type = "dc-power"
+load = 55.2
+
+[[provides]]
+type = "gpu-forced-airflow"
+count = 4
+evidence = "allowance"
+note = "free-air rating; loaded airflow through the hood unqualified"

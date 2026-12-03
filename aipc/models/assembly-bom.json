@@ -738,8 +738,8 @@
       "not_modeled": "X870E M.2 slot positions not surveyed; drives sit under the board heatsinks",
       "instance_names": []
     },
-    "sanyo-denki-9gv1412p1s001": {
-      "name": "Sanyo Denki San Ace 9GV1412P1S001 140 x 38 mm fan",
+    "sanyo-denki-9gv1412p1g001": {
+      "name": "Sanyo Denki San Ace 9GV1412P1G001 140 x 38 mm fan",
       "category": "purchased",
       "quantity": 1,
       "state": "modeled",

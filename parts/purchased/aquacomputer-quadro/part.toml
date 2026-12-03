@@ -3,7 +3,7 @@ name = "Aquacomputer QUADRO fan controller (53256)"
 category = "purchased"
 evidence = "datasheet"
 notes = """
-Chosen 2026-11-06. Each output is rated 25 W, below the San Ace's 37.2 W, so
+Chosen 2026-11-06. Each output is rated 25 W, below the San Ace's 55.2 W, so
 the QUADRO does not power the fan: the fused harness feeds the motor from the
 PSU and only PWM, tach and ground go to a QUADRO channel. On Linux the
 aquacomputer_d5next hwmon driver exposes writable pwm1-4 and fan tach; a host

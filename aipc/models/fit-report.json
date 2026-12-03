@@ -1647,8 +1647,8 @@
       "z": 107.57359312880715,
       "w": 140.0,
       "d": 125.86500705120545,
-      "h": 125.86500705120548,
-      "note": "Sanyo 9GV1412P1S001, 45-degree upward exhaust; bounding box only, shape is rotated; occupies reserved upper duct volume"
+      "h": 125.86500705120545,
+      "note": "Sanyo 9GV1412P1G001, 45-degree upward exhaust; bounding box only, shape is rotated; occupies reserved upper duct volume"
     },
     {
       "name": "Berserk M2 SSD 1",
@@ -3524,7 +3524,7 @@
   ],
   "V100_cooling_module": {
     "status": "one broad rear-array hood with three internal shelf anchors; fit prototype",
-    "fan_selected": "Sanyo Denki 9GV1412P1S001",
+    "fan_selected": "Sanyo Denki San Ace 9GV1412P1G001 140 x 38 mm fan",
     "fan_body_mm": [
       140,
       140,
@@ -3626,11 +3626,11 @@
     "print_orientation": "integral fan face down, rotated90deg in XY; four permanent tapered chamber ribs; no removable supports in job11",
     "seal": "broad secured flexible nonconductive foam/tape skirt across common lower opening and front/side perimeter; keep GPU vents open and exclude PCB contacts; seal all bypasses before thermal testing",
     "airflow": "four V100 heatsinks to common plenum, pull fan, flexible duct and inner-ceiling chamber; actual pressure/flow and temperatures require load testing",
-    "fan_rated_current_A": 3.1,
-    "fan_rated_power_W": 37.2,
-    "fan_free_air_CFM": 272,
-    "fan_shutoff_pressure_Pa": 480,
-    "fan_full_speed_noise_dBA": 67,
+    "fan_rated_current_A": 4.6,
+    "fan_rated_power_W": 55.2,
+    "fan_free_air_CFM": 310.0,
+    "fan_shutoff_pressure_Pa": 640.0,
+    "fan_full_speed_noise_dBA": 70.0,
     "ratings_limit": "free-air and shutoff endpoints are not operating airflow; no thermal qualification yet",
     "thermal_verified": false,
     "physical_fit_verified": false,

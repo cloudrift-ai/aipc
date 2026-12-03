@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "summary": {
     "BLOCKED": 21,
     "PROVISIONAL": 57,
@@ -186,7 +186,7 @@
         "qsfp28-passive-dac",
         "rosewill-hercules-1600",
         "samsung-990-pro-4tb",
-        "sanyo-denki-9gv1412p1s001",
+        "sanyo-denki-9gv1412p1g001",
         "sff-8643-pcie-cable",
         "v100-tail-support",
         "v100_gpu_shroud",
@@ -424,7 +424,7 @@
       ],
       "rule": "budget",
       "status": "PROVISIONAL",
-      "detail": "load 1096.0 W of 1600.0 W x derate 0.8 = 1280.0 W (68% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1576.0 W",
+      "detail": "load 1114.0 W of 1600.0 W x derate 0.8 = 1280.0 W (70% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1594.0 W",
       "contributors": [
         "amd-epyc-7702p",
         "amd-instinct-mi50-32gb",
@@ -434,7 +434,7 @@
         "micron-3400-2tb",
         "micron-3500-2tb",
         "micron-mta36asf4g72pz-2g9",
-        "sanyo-denki-9gv1412p1s001"
+        "sanyo-denki-9gv1412p1g001"
       ],
       "weak_evidence": [
         "aquacomputer-quadro:dc-power(assumed)",
@@ -580,7 +580,7 @@
         "berserk"
       ],
       "requirers": [
-        "sanyo-denki-9gv1412p1s001"
+        "sanyo-denki-9gv1412p1g001"
       ],
       "providers": [
         "gpu_exhaust_fan_flange",
@@ -588,7 +588,7 @@
       ],
       "rule": "value",
       "status": "PROVISIONAL",
-      "detail": "sanyo-denki-9gv1412p1s001 needs 140 mm, 124.5 mm pitch; provided by gpu_exhaust_fan_flange, v100_gpu_shroud",
+      "detail": "sanyo-denki-9gv1412p1g001 needs 140 mm, 124.5 mm pitch; provided by gpu_exhaust_fan_flange, v100_gpu_shroud",
       "note": "inlet on the hood panel, outlet on the exhaust flange",
       "weak_evidence": [
         "gpu_exhaust_fan_flange:fan-mount(allowance)",
@@ -601,7 +601,7 @@
         "berserk"
       ],
       "requirers": [
-        "sanyo-denki-9gv1412p1s001"
+        "sanyo-denki-9gv1412p1g001"
       ],
       "providers": [
         "gpu_exhaust_fan_flange",
@@ -621,14 +621,14 @@
         "berserk"
       ],
       "requirers": [
-        "sanyo-denki-9gv1412p1s001"
+        "sanyo-denki-9gv1412p1g001"
       ],
       "providers": [
         "fan-power-harness"
       ],
       "rule": "value",
       "status": "PROVISIONAL",
-      "detail": "sanyo-denki-9gv1412p1s001 needs 12 V PWM 4-wire, 3.1 A; provided by fan-power-harness",
+      "detail": "sanyo-denki-9gv1412p1g001 needs 12 V PWM 4-wire, 4.6 A; provided by fan-power-harness",
       "note": "",
       "weak_evidence": [
         "fan-power-harness:fan-power(allowance)"
@@ -640,14 +640,14 @@
         "berserk"
       ],
       "requirers": [
-        "sanyo-denki-9gv1412p1s001"
+        "sanyo-denki-9gv1412p1g001"
       ],
       "providers": [
         "fan-power-harness"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 1 x fan-power=12 v pwm 4-wire, 3.1 a, have 1",
+      "detail": "need 1 x fan-power=12 v pwm 4-wire, 4.6 a, have 1",
       "weak_evidence": [
         "fan-power-harness:fan-power(allowance)"
       ]
@@ -698,13 +698,13 @@
         "amd-instinct-mi50-32gb"
       ],
       "providers": [
-        "sanyo-denki-9gv1412p1s001"
+        "sanyo-denki-9gv1412p1g001"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
       "detail": "need 4 x gpu-forced-airflow, have 4",
       "weak_evidence": [
-        "sanyo-denki-9gv1412p1s001:gpu-forced-airflow(allowance)"
+        "sanyo-denki-9gv1412p1g001:gpu-forced-airflow(allowance)"
       ]
     },
     {

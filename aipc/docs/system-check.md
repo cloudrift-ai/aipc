@@ -39,17 +39,17 @@ These parts belong to a later stage of the build and are left out of the checks 
 | provisional | value | `board-standoff` | huananzhi-h12d-8d needs #6-32 F/F; provided by keystone-1451b (populated sites A/C/F/G/H/K/L/M) |
 | provisional | count | `board-standoff` | need 17 x board-standoff=#6-32 f/f, have 17 |
 | provisional | value | `cooler-mount` | amd-epyc-7702p needs SP3; provided by asetek-tr4-bracket (the SP3 IHS is far larger than a round desktop cold plate) |
-| provisional | budget | `dc-power` | load 1096.0 W of 1600.0 W x derate 0.8 = 1280.0 W (68% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1576.0 W |
+| provisional | budget | `dc-power` | load 1114.0 W of 1600.0 W x derate 0.8 = 1280.0 W (70% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1594.0 W |
 | provisional | budget | `dc-power` | load 908.0 W of 1200.0 W x derate 0.8 = 960.0 W (76% of rating) |
 | provisional | budget | `dc-power` | load 23.2 W of 2800.0 W x derate 0.8 = 2240.0 W (1% of rating) |
 | provisional | value | `duct-connection` | flex-duct-6in needs 6 in; provided by gpu_exhaust_fan_flange, gpu_exhaust_roof_flange |
 | provisional | count | `duct-connection` | need 2 x duct-connection=6 in, have 2 |
 | provisional | count | `eps-8pin-cpu` | need 2 x eps-8pin-cpu, have 2 |
 | provisional | count | `eps-8pin-cpu` | need 2 x eps-8pin-cpu, have 2 |
-| provisional | value | `fan-mount` | sanyo-denki-9gv1412p1s001 needs 140 mm, 124.5 mm pitch; provided by gpu_exhaust_fan_flange, v100_gpu_shroud (inlet on the hood panel, outlet on the exhaust flange) |
+| provisional | value | `fan-mount` | sanyo-denki-9gv1412p1g001 needs 140 mm, 124.5 mm pitch; provided by gpu_exhaust_fan_flange, v100_gpu_shroud (inlet on the hood panel, outlet on the exhaust flange) |
 | provisional | count | `fan-mount` | need 2 x fan-mount=140 mm, 124.5 mm pitch, have 2 |
-| provisional | value | `fan-power` | sanyo-denki-9gv1412p1s001 needs 12 V PWM 4-wire, 3.1 A; provided by fan-power-harness |
-| provisional | count | `fan-power` | need 1 x fan-power=12 v pwm 4-wire, 3.1 a, have 1 |
+| provisional | value | `fan-power` | sanyo-denki-9gv1412p1g001 needs 12 V PWM 4-wire, 4.6 A; provided by fan-power-harness |
+| provisional | count | `fan-power` | need 1 x fan-power=12 v pwm 4-wire, 4.6 a, have 1 |
 | provisional | value | `fan-pwm-control` | fan-power-harness needs 25 kHz PWM + tach, Linux hwmon; provided by aquacomputer-quadro |
 | provisional | count | `fan-pwm-control` | need 1 x fan-pwm-control=25 khz pwm + tach, linux hwmon, have 4 |
 | provisional | count | `gpu-forced-airflow` | need 4 x gpu-forced-airflow, have 4 |
