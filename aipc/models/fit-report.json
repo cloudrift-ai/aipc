@@ -56,21 +56,21 @@
     "physical_fit_verified": false
   },
   "GPU_exhaust": {
-    "status": "45-degree adjustable duct-route study; rigid flange interfaces require dry fit",
+    "status": "35-degree adjustable duct-route study; rigid flange interfaces require dry fit",
     "material": "Polymaker HT-PLA-GF, hardened0.4mm nozzle,230C/50C; recheck after annealing",
     "ceiling_height_above_shelf_mm": 400.0,
     "roof_center_xy_mm": [
       178.57999999999998,
-      466.93755415948607
+      506.923410199086
     ],
     "route": "existing V100 extraction fan -> short straight flange -> adjustable6in flex bend -> inner-ceiling chamber",
-    "layout": "GPU inlet fixed; fan and outlet tilt upward45 degrees; PC positions retained",
+    "layout": "GPU inlet fixed; fan and outlet tilt upward 35 degrees; PC positions retained",
     "rack_space": "tilted fan topZ233.44 and duct require reserved volume toZ400 above shelf; not a self-contained6U unit",
     "flex_route": "owner authorizes schematic component overlaps; reshape hose around actual components, do not force rigid parts or obstruct fan inlets. Centerline is a planning curve, not an installation jig.",
     "bend_radius_mm_schematic": 150.0,
     "hose_nominal_id_mm": 152.4,
     "hose_OD_mm_provisional": 154.4,
-    "modeled_centerline_length_mm": 219.7,
+    "modeled_centerline_length_mm": 241.3,
     "purchase_length": "one1m length of6in wire-supported ventilation hose; trim after test fit; seller/pack pending",
     "fan_flange": {
       "face_mm": 10.0,
@@ -84,7 +84,7 @@
         4.8
       ],
       "nut_dimensions_provisional": true,
-      "back_to_neck_end_y_mm": 413.81118318204307,
+      "back_to_neck_end_y_mm": 432.310899075986,
       "print": "flat face on bed, neck up, no supports",
       "hardware": "4 M4x16,4 M4 hammer T-nuts,4 OD9x1washers; bench mount before hose; test the plate 11 coupon first"
     },
@@ -95,19 +95,19 @@
       "hole_centers_xy_mm": [
         [
           100.57999999999998,
-          388.93755415948607
+          428.923410199086
         ],
         [
           100.57999999999998,
-          544.9375541594861
+          584.923410199086
         ],
         [
           256.58,
-          388.93755415948607
+          428.923410199086
         ],
         [
           256.58,
-          544.9375541594861
+          584.923410199086
         ]
       ],
       "slots_mm": [
@@ -505,9 +505,9 @@
       "physical_fit_verified": false
     },
     "QSFP28_DAC": {
-      "route_polyline_mm": 687.47,
+      "route_polyline_mm": 799.59,
       "plugs_outside_cages_mm": 96.0,
-      "minimum_length_mm": 783,
+      "minimum_length_mm": 896,
       "planned_length_mm": 1000.0,
       "Kenshin_plug_past_deck_edge_mm": 23.0,
       "Kenshin_plug_past_rack_opening_mm": 9.33,
@@ -547,7 +547,7 @@
     "Berserk_and_Kenshin_PSUs": "each PSU rests on steel and uses two upper factory screws for lateral restraint; each open rear frame has a continuous lower rail and a symmetric two-slot shelf foot; PSU patterns and plug clearances remain unmeasured",
     "Berserk_H115i": "trimmed fan-flush replacements preserve the owner-fitted sandwich's ledges,40mm feet and factory axes; ledges bear radiator, 40mm feet fully supported on shelf; revised slots and loaded fit require checking",
     "five_GPUs": "Ten OBT posts use14mm M3 through-thread SW5.5 bases passing freely through plastic and seating directly on sound steel. M3x8 lower screws through two OD12x1 and two OD7x0.5 washers leave1.52mm nominal gap to owner-reported9mm OBT studs. Five separate shelf bolts retain each adapter pair. Fixed OBT nut height must be checked with fully seated cards. Each MI50 also has a purchased M4 female/female 20 mm tail spacer with a 4 mm silicone bearing pad; avoid bare PCB components",
-    "V100_cooling": "single Sanyo140mm fan on integral45-degree panel; broad3.2mm HT-PLA-GF rear-array hood with6mm base and three internalM4 shelf slots;no fitted collar or individual post cuts;flexible nonconductive inlet seal required;M4 T-nut pockets;physical and thermal qualification pending",
+    "V100_cooling": "single Sanyo140mm fan on integral 35-degree panel, lowered to Kenshin's RAM; short 3.2mm HT-PLA-GF hood over the GPU tails with6mm base and three internalM4 shelf slots;no fitted collar or individual post cuts;flexible nonconductive inlet seal required;M4 heat-set inserts;physical and thermal qualification pending",
     "Kenshin_AIO": "three coplanar owned fans pull outward past the left deck edge through the 360 radiator at20mm bottom height; two120mm frames with33mm feet inside the AIO footprint bear the radiator weight directly on the deck, plus one plain6mm middle spacer; twelve shared fan/radiator screws clamp the stack; no inward brace; loaded PETG fit unverified",
     "overall": "balanced drilled-hole concept is plausible, but physical holes, PETG stiffness, cooling and GPU post load paths are unverified"
   },
@@ -1463,7 +1463,7 @@
     "Berserk_GPU_to_GPU_x_gap_mm": 0.64,
     "Berserk_PSU_to_nearest_GPU_x_gap_mm": 21.62,
     "Berserk_PSU_left_overhang_mm": 10.0,
-    "V100_fan_bbox_to_Kenshin_board_signed_y_gap_mm": -15.659,
+    "V100_fan_bbox_to_Kenshin_board_signed_y_gap_mm": -20.553,
     "Kenshin_board_rear_to_PSU_y_gap_mm": 0.1,
     "Kenshin_GPU_to_PSU_y_gap_mm": 40.1,
     "Kenshin_PSU_rear_overhang_mm": 24.48,
@@ -1486,8 +1486,8 @@
     "planning_band_to_Kenshin_AIO_top_mm": 82.25,
     "planning_band_to_Kenshin_AIO_frame_top_mm": 82.25,
     "Berserk_Ethernet_right_cabinet_lane_reach_mm": 12,
-    "V100_fan_top_above_shelf_mm": 233.439,
-    "V100_fan_above_component_band_mm": 11.189
+    "V100_fan_top_above_shelf_mm": 209.754,
+    "V100_fan_above_component_band_mm": -12.496
   },
   "components_mm": [
     {
@@ -1643,12 +1643,12 @@
     {
       "name": "V100 pressure fan",
       "x": 108.57999999999998,
-      "y": 310.57359312880715,
-      "z": 107.57359312880715,
+      "y": 329.9049931654494,
+      "z": 73.27660817715596,
       "w": 140.0,
-      "d": 125.86500705120545,
-      "h": 125.86500705120545,
-      "note": "Sanyo 9GV1412P1G001, 45-degree upward exhaust; bounding box only, shape is rotated; occupies reserved upper duct volume"
+      "d": 111.42847877212813,
+      "h": 136.4771907817986,
+      "note": "Sanyo 9GV1412P1G001, tilted upward exhaust (t_cool.ANGLE); bounding box only, shape is rotated; occupies reserved upper duct volume"
     },
     {
       "name": "Berserk M2 SSD 1",
@@ -1799,6 +1799,16 @@
       "d": 124.0,
       "h": 124.0,
       "note": "Owned Performance fan; pull through radiator toward rear. All fans coplanar on 6mm frames/spacer for factory side bridges. 2mm side connector allowance is provisional."
+    },
+    {
+      "name": "RAM keepout Kenshin measured",
+      "x": 153.656,
+      "y": 437.4,
+      "z": 17.125,
+      "w": 104.0,
+      "d": 40.0,
+      "h": 64.675,
+      "note": "owner measurement 2026-12-04: front ~25 mm behind the 45-degree hood, top ~28 mm below its fan edge; +5 mm margin"
     },
     {
       "name": "Kenshin ConnectX-4 Lx card",
@@ -2128,11 +2138,11 @@
       "part": "v100_gpu_shroud",
       "quantity": 1,
       "bounding_box_mm": [
-        222.03,
+        193.01,
         173.32,
-        106.18
+        77.44
       ],
-      "purpose": "single broad rear-array hood;6mm beveled shelf base and three internalM4 slots;flush exterior and four permanent4mm chamber ribs;integral45-degree fan panel;HT-PLA-GF;fan face down without removable supports"
+      "purpose": "short hood over the GPU tails with a straight 60-degree mouth;6mm beveled shelf base and three internalM4 slots;flush exterior, no internal ribs;integral 35-degree 4mm fan panel with four 13.6mm insert bosses ; Berserk mini-jacks in the open mouth;HT-PLA-GF;fan face down without removable supports"
     },
     {
       "part": "tnut_fit_coupon",
@@ -3137,16 +3147,21 @@
         [
           80,
           427.9,
-          80
+          95
+        ],
+        [
+          105,
+          455,
+          95
         ],
         [
           270,
           480,
-          80
+          95
         ]
       ],
-      "note": "Provisional 400 mm hose route from the front radiator tank, past the radiator's inner face in front of Berserk's NIC holder, to the pump; dry-fit ports, broad arcs and minimum bend radius. Polyline length is a lower bound.",
-      "polyline_length_mm": 227.18
+      "note": "Provisional 400 mm hose route from the front radiator tank, past the radiator's inner face in front of Berserk's NIC holder, behind the low V100 fan, over Kenshin's RAM and down into the pump top (owner photos 2026-12-04 show the hoses rising from the pump); dry-fit ports, broad arcs and minimum bend radius. Polyline length is a lower bound.",
+      "polyline_length_mm": 237.44
     },
     "Kenshin AIO hose 2": {
       "od_mm": 14,
@@ -3160,16 +3175,21 @@
         [
           80,
           427.9,
-          95
+          110
+        ],
+        [
+          105,
+          463,
+          110
         ],
         [
           286,
           480,
-          80
+          110
         ]
       ],
-      "note": "Provisional 400 mm hose route from the front radiator tank, past the radiator's inner face in front of Berserk's NIC holder, to the pump; dry-fit ports, broad arcs and minimum bend radius. Polyline length is a lower bound.",
-      "polyline_length_mm": 243.18
+      "note": "Provisional 400 mm hose route from the front radiator tank, past the radiator's inner face in front of Berserk's NIC holder, behind the low V100 fan, over Kenshin's RAM and down into the pump top (owner photos 2026-12-04 show the hoses rising from the pump); dry-fit ports, broad arcs and minimum bend radius. Polyline length is a lower bound.",
+      "polyline_length_mm": 258.58
     },
     "Berserk AC": {
       "od_mm": 9.14,
@@ -3379,14 +3399,19 @@
           62.474999999999994
         ],
         [
-          115.388,
-          415.0,
-          80.0
+          103.388,
+          416.5,
+          140.0
+        ],
+        [
+          95.388,
+          590.0,
+          140.0
         ],
         [
           418.0,
-          415.0,
-          80.0
+          590.0,
+          140.0
         ],
         [
           418.0,
@@ -3409,8 +3434,8 @@
           64.0
         ]
       ],
-      "note": "Berserk plug end, under the AIO hose, up behind the V100 hood and over Kenshin's 24-pin, rearward in the right-edge lane above the I/O reserve, then out past the deck edge and back into Kenshin's cage. Corners stand for bends of at least the allowance radius; the loop at Kenshin's end is outside the rack opening.",
-      "polyline_length_mm": 687.47
+      "note": "Berserk plug end, up beside the plug left of the V100 fan, rearward above the NIC card and the Kenshin AIO hoses, across Kenshin's board just behind the exhaust duct, rearward in the right-edge lane above the I/O reserve, then out past the deck edge and back into Kenshin's cage. Corners stand for bends of at least the allowance radius; the loop at Kenshin's end is outside the rack opening.",
+      "polyline_length_mm": 799.59
     },
     "Berserk SFF-8643 cable": {
       "od_mm": 6.5,
@@ -3533,17 +3558,17 @@
     "fan_hole_pitch_mm": 124.5,
     "fan_hole_diameter_mm": 4.5,
     "fan_dimension_source": "https://publish.sanyodenki.com/San_Ace_E/book/data/San_Ace_E.pdf pp185-188",
-    "angle_up_from_horizontal_deg": 45,
+    "angle_up_from_horizontal_deg": 35.0,
     "panel_center_xyz_mm": [
       178.57999999999998,
-      353.0,
-      150.0
+      361.8638232671327,
+      124.88148691387492
     ],
-    "fan_top_z_mm": 233.44,
+    "fan_top_z_mm": 209.75,
     "rack_space": "fan reaches above 222.25mm component planning band; keep existing duct space to inner ceilingZ400 clear",
-    "GPU_inlet_y_mm": 222.0,
+    "GPU_inlet_y_mm": 280.3974596215561,
     "outer_width_mm": 173.32,
-    "rear_GPU_coverage_mm": 120.19999999999999,
+    "rear_GPU_coverage_mm": 61.802540378443894,
     "side_body_clearance_mm": 2.5,
     "base_y_range_mm": [
       361.0,
@@ -3554,32 +3579,21 @@
       367.0,
       391.0
     ],
-    "base_front_bevel_deg": 45,
-    "base_front_flat_mm": 2.0,
-    "permanent_ribs": {
-      "count": 4,
-      "thickness_mm": 4.0,
-      "centers_x_mm": [
-        113.57999999999998,
-        153.57999999999998,
-        203.57999999999998,
-        243.57999999999998
-      ],
-      "purpose": "support the shelf-flange transition in print; retain inside chamber"
-    },
-    "adapter_rail_gap_mm": 2.3000000000000114,
+    "base_front": "60-degree mouth face",
+    "adapter_rail_gap_mm": 4.835898384862276,
     "individual_rod_cutouts": 0,
     "support": "continuous sidewalls into6mm base; three M4 shelf bolts carry fan and hood; flex duct separately supported",
     "inlet_edge_yz_mm": [
       [
-        222.0,
-        145.0
+        280.3974596215561,
+        150.0
       ],
       [
         367.0,
         0
       ]
     ],
+    "mouth_angle_deg": 60.0,
     "shelf_slot_size_mm": [
       8.0,
       5.5
@@ -3589,8 +3603,12 @@
       1.25
     ],
     "shelf_hardware": "3 M4x16 bolts,3 nuts,6 OD12x1 steel washers; verify actual stack",
-    "rear_IO_fit": "high-X sidewall requires dry fit against Berserk rear ports and any fitted shield; exact bodies unmeasured",
-    "fan_panel_mm": 10.0,
+    "rear_IO_fit": "Berserk mini-jacks sit in the open mouth: the mouth edge passes the top-front corner of the owner hand cut on the first print (2026-12-04); no sidewall notch; Kenshin reserve asserted clear",
+    "fan_panel_mm": 4.0,
+    "fan_insert_boss_mm": {
+      "diameter": 13.6,
+      "depth_from_fan_face": 9.1
+    },
     "plenum_wall_mm": 3.2,
     "shelf_anchors_xy_mm": [
       [
@@ -3629,7 +3647,7 @@
     "inlet_hardware": "4 M4x12 socket-cap screws, 4 M4x8.1 heat-set inserts, 4 OD9x1 washers; clamp only inlet flange",
     "joint_hardware": "none; fan panel is integral with shroud",
     "assembly_order": "print and test the plate 11 coupon; press the four fan inserts in flush from the fan face; tighten Kenshin front motherboard anchors first; lower bare hood over rear array; fix three internal M4 shelf bolts through open fan aperture using long driver, before fan/duct; seal common inlet/underside with secured nonconductive flexible gasket; install fan then separately supported duct",
-    "print_orientation": "integral fan face down, rotated90deg in XY; four permanent tapered chamber ribs; no removable supports (plate 12)",
+    "print_orientation": "integral fan face down, rotated90deg in XY; no internal ribs; no removable supports (plate 12)",
     "seal": "broad secured flexible nonconductive foam/tape skirt across common lower opening and front/side perimeter; keep GPU vents open and exclude PCB contacts; seal all bypasses before thermal testing",
     "airflow": "four V100 heatsinks to common plenum, pull fan, flexible duct and inner-ceiling chamber; actual pressure/flow and temperatures require load testing",
     "fan_rated_current_A": 4.6,

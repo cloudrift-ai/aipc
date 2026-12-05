@@ -26,7 +26,7 @@ until loaded GPU temperatures are measured.
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| BLOCKED | budget | `shelf-load` | load 17.9 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
 | provisional | budget | `dc-power` | load 1112.0 W of 1600.0 W x derate 0.8 = 1280.0 W (69% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
 | provisional | value | `fan-mount` | sanyo-denki-9gv1412p1g001 needs 140 mm, 124.5 mm pitch; provided by gpu_exhaust_fan_flange, v100_gpu_shroud |
 | provisional | count | `fan-mount` | need 2 x fan-mount=140 mm, 124.5 mm pitch, have 2 |

@@ -30,10 +30,10 @@
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| mass | 0.4068 kg | allowance | OrcaSlicer filament estimate, 2026-12-02 |
+| mass | 0.2528 kg | allowance | OrcaSlicer filament estimate, 2026-12-04 (35-degree short hood) |
 
 ## Interfaces
 
 - provides `fan-mount` value 140 mm, 124.5 mm pitch count 1 (allowance)
-- provides `heat-set-insert-hole` value M4 x 8.1, 5.6 mm hole count 4 (listing) — through holes in the 10 mm fan panel at the fan's 124.5 mm pitch; inserts pressed in from the fan face
+- provides `heat-set-insert-hole` value M4 x 8.1, 5.6 mm hole count 4 (listing) — through holes in 13.6 mm bosses (9.1 mm deep) on the 4 mm fan panel at the fan's 124.5 mm pitch; inserts pressed in from the fan face
 

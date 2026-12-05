@@ -47,7 +47,7 @@ One model per unique part, in its library folder (see [parts/](parts/README.md#p
 | `berserk_nic_holder` | 1 | Holder for Berserk's NIC riser and ConnectX card, beside the side AIO |
 | `fan120_aio_center_spacer` | 1 | Keeps the middle 120 mm fan coplanar |
 | `gpu_rest` | 1 | Front-end rest for the RTX 5090 |
-| `v100_gpu_shroud` | 1 | Hood over the four MI50s with integral 45° fan panel (part name kept from the V100 design) |
+| `v100_gpu_shroud` | 1 | Hood over the four MI50s with integral 35° fan panel (part name kept from the V100 design) |
 | `gpu_exhaust_fan_flange` | 1 | Fan outlet to 6-inch duct |
 | `gpu_exhaust_roof_flange` | 1 | Duct to cabinet inner ceiling |
 | `tnut_fit_coupon` | 1 | Test print for the M4 T-nut pocket and the M4 heat-set insert hole |

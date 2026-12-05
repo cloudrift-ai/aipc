@@ -29,7 +29,7 @@ These parts belong to a later stage of the build and are left out of the checks 
 | BLOCKED | value | `cabinet-rear-clearance` | system needs 135.7; provider value unknown (HX1200i rear face at Y811.9 (24.5 mm past the deck) behind the rear rail plane at Y711.2 (28 in rail distance) plus 35 mm reserve; the side radiator ends at Y805.4; more at shorter rail distances) |
 | BLOCKED | presence | `pcie-card-airflow` | nothing in systems ['berserk', 'kenshin'] provides 'pcie-card-airflow' |
 | BLOCKED | value | `rack-post-depth` | hammond-rsus1931bk1 needs 457.2..711.2; provider value unknown (front-to-rear rack-post spacing range accepted by the slides) |
-| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| BLOCKED | budget | `shelf-load` | load 17.9 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
 | provisional | value | `aio-pump-mount` | asetek-tr4-bracket needs Asetek round pump; provided by corsair-h115i |
 | provisional | count | `aio-pump-mount` | need 1 x aio-pump-mount=asetek round pump, have 1 |
 | provisional | count | `atx-24pin` | need 1 x atx-24pin, have 1 |

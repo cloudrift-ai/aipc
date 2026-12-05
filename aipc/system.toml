@@ -45,6 +45,11 @@ match = ["^5090_straight_power-cable_keepout$"]
 reason = "straight 12V-2x6 cable sweep above the card"
 
 [[keepouts]]
+id = "kenshin-ram"
+match = ["^RAM_keepout_Kenshin_measured$"]
+reason = "Kenshin DIMMs behind the GPU hood: owner-measured front and top (2026-12-04), +5 mm"
+
+[[keepouts]]
 id = "kenshin-24pin-reserve"
 match = ["^Kenshin_24-pin_survey$"]
 reason = "24-pin latch and cable projection"

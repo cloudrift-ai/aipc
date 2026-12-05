@@ -56,7 +56,7 @@ def print_orientation(part, mesh):
     if part == "psu_bracket":
         return mesh, psu_bracket.PRINT_NOTE
     if part == "v100_gpu_shroud":
-        return mesh, "integral fan face on bed, rotated90deg; continuous exterior and four permanent tapered ribs; no removable supports"
+        return mesh, "integral fan face on bed, rotated90deg; continuous exterior, no internal ribs, short 60-degree mouth; no removable supports"
     if part == "tnut_fit_coupon":
         return mesh, "flat coupon, M4 rectangular T-nut pocket and insert hole open up"
     if part in {"fan140_aio_frame", "fan120_aio_frame"}:
@@ -100,7 +100,7 @@ def main():
     for name, profile in mobo_mount.print_profiles(PRINTER).items():
         (OUT / "profiles" / name).write_text(json.dumps(profile, indent=2) + "\n")
     (OUT/"profiles/motherboard-rails-supported.json").unlink(missing_ok=True)
-    # Integral chamber ribs support the shroud; all current cooling jobs use this process.
+    # All current cooling jobs (hood, flanges, coupon) use this process.
     cooling_process=PRINTER.load_profile("printer:ht-pla-gf-psu.json")
     cooling_process.update({"name":"0.20mm HT-PLA-GF cooling @Qidi X-Plus Gen1","setting_id":"HTPLAGF_COOLING_SLOW"})
     (OUT/"profiles/ht-pla-gf-cooling.json").write_text(json.dumps(cooling_process,indent=2)+"\n")

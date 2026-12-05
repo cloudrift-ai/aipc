@@ -498,7 +498,7 @@
       "category": "purchased",
       "quantity": 1,
       "state": "modeled",
-      "instances": 9,
+      "instances": 11,
       "expected_instances": null,
       "covered_by": null,
       "not_modeled": null,
@@ -510,8 +510,10 @@
         "Kenshin_AIO_exhaust_fan_3",
         "Kenshin_AIO_hose_1_survey_segment_1",
         "Kenshin_AIO_hose_1_survey_segment_2",
+        "Kenshin_AIO_hose_1_survey_segment_3",
         "Kenshin_AIO_hose_2_survey_segment_1",
-        "Kenshin_AIO_hose_2_survey_segment_2"
+        "Kenshin_AIO_hose_2_survey_segment_2",
+        "Kenshin_AIO_hose_2_survey_segment_3"
       ]
     },
     "linkreal-lrfc6911n": {
@@ -685,7 +687,7 @@
       "category": "purchased",
       "quantity": 1,
       "state": "modeled",
-      "instances": 9,
+      "instances": 10,
       "expected_instances": null,
       "covered_by": null,
       "not_modeled": null,
@@ -698,7 +700,8 @@
         "QSFP28_DAC_survey_segment_4",
         "QSFP28_DAC_survey_segment_5",
         "QSFP28_DAC_survey_segment_6",
-        "QSFP28_DAC_survey_segment_7"
+        "QSFP28_DAC_survey_segment_7",
+        "QSFP28_DAC_survey_segment_8"
       ]
     },
     "rack-cabinet": {
@@ -880,6 +883,9 @@
   "keepouts": {
     "keepout:rtx5090-power-keepout": [
       "5090_straight_power-cable_keepout"
+    ],
+    "keepout:kenshin-ram": [
+      "RAM_keepout_Kenshin_measured"
     ],
     "keepout:berserk-ethernet": [
       "Berserk_Ethernet_RJ45_boot_+_bend",

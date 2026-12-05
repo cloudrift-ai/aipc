@@ -219,11 +219,11 @@
         "v100_gpu_shroud": 1
       },
       "count": 1,
-      "highest_part_mm": 106.167,
+      "highest_part_mm": 77.422,
       "occupied_bounds_mm": [
-        23.984,
+        38.496,
         13.34,
-        246.01600000000002,
+        231.505,
         186.66
       ]
     },

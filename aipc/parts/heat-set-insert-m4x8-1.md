@@ -24,7 +24,7 @@ engage 7 mm.
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| BLOCKED | budget | `shelf-load` | load 17.9 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
 | provisional | value | `heat-set-insert-hole` | heat-set-insert-m4x8-1 needs M4 x 8.1, 5.6 mm hole; provided by v100_gpu_shroud |
 | provisional | count | `heat-set-insert-hole` | need 4 x heat-set-insert-hole=m4 x 8.1, 5.6 mm hole, have 4 |
 

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-04",
   "summary": {
     "BLOCKED": 19,
     "PROVISIONAL": 58,
@@ -149,7 +149,7 @@
       ],
       "rule": "budget",
       "status": "BLOCKED",
-      "detail": "load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb']",
+      "detail": "load 17.9 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb']",
       "contributors": [
         "amd-epyc-7702p",
         "amd-instinct-mi50-32gb",

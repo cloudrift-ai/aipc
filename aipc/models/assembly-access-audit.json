@@ -1644,6 +1644,12 @@
       "unresolved_conflicts": []
     },
     {
+      "route": "Kenshin AIO hose 1",
+      "segment": 3,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
       "route": "Kenshin AIO hose 2",
       "segment": 1,
       "nominal_component_collision": false,
@@ -1652,6 +1658,12 @@
     {
       "route": "Kenshin AIO hose 2",
       "segment": 2,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Kenshin AIO hose 2",
+      "segment": 3,
       "nominal_component_collision": false,
       "unresolved_conflicts": []
     },
@@ -1830,6 +1842,12 @@
       "unresolved_conflicts": []
     },
     {
+      "route": "QSFP28 DAC",
+      "segment": 8,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
       "route": "Berserk SFF-8643 cable",
       "segment": 1,
       "nominal_component_collision": false,
@@ -1876,13 +1894,13 @@
     {
       "center_mm": [
         116.32999999999998,
-        404.08846494072804,
-        113.05367068300289
+        405.76047687287524,
+        79.62503652039564
       ],
       "axis": [
         0,
-        0.7071067811865476,
-        0.7071067811865476
+        0.8191520442889918,
+        0.573576436351046
       ],
       "fastener": "M4x12 socket-cap screw, OD9x1 washer, M4x8.1 heat-set insert",
       "insert_hole_mm": 5.6,
@@ -1893,13 +1911,13 @@
     {
       "center_mm": [
         116.32999999999998,
-        316.0536706830029,
-        201.08846494072804
+        334.35021054717,
+        181.60946603437512
       ],
       "axis": [
         0,
-        0.7071067811865476,
-        0.7071067811865476
+        0.8191520442889918,
+        0.573576436351046
       ],
       "fastener": "M4x12 socket-cap screw, OD9x1 washer, M4x8.1 heat-set insert",
       "insert_hole_mm": 5.6,
@@ -1910,13 +1928,13 @@
     {
       "center_mm": [
         240.82999999999998,
-        404.08846494072804,
-        113.05367068300289
+        405.76047687287524,
+        79.62503652039564
       ],
       "axis": [
         0,
-        0.7071067811865476,
-        0.7071067811865476
+        0.8191520442889918,
+        0.573576436351046
       ],
       "fastener": "M4x12 socket-cap screw, OD9x1 washer, M4x8.1 heat-set insert",
       "insert_hole_mm": 5.6,
@@ -1927,13 +1945,13 @@
     {
       "center_mm": [
         240.82999999999998,
-        316.0536706830029,
-        201.08846494072804
+        334.35021054717,
+        181.60946603437512
       ],
       "axis": [
         0,
-        0.7071067811865476,
-        0.7071067811865476
+        0.8191520442889918,
+        0.573576436351046
       ],
       "fastener": "M4x12 socket-cap screw, OD9x1 washer, M4x8.1 heat-set insert",
       "insert_hole_mm": 5.6,
@@ -1943,21 +1961,21 @@
     }
   ],
   "GPU_exhaust": {
-    "status": "45-degree adjustable duct-route study; rigid flange interfaces require dry fit",
+    "status": "35-degree adjustable duct-route study; rigid flange interfaces require dry fit",
     "material": "Polymaker HT-PLA-GF, hardened0.4mm nozzle,230C/50C; recheck after annealing",
     "ceiling_height_above_shelf_mm": 400.0,
     "roof_center_xy_mm": [
       178.57999999999998,
-      466.93755415948607
+      506.923410199086
     ],
     "route": "existing V100 extraction fan -> short straight flange -> adjustable6in flex bend -> inner-ceiling chamber",
-    "layout": "GPU inlet fixed; fan and outlet tilt upward45 degrees; PC positions retained",
+    "layout": "GPU inlet fixed; fan and outlet tilt upward 35 degrees; PC positions retained",
     "rack_space": "tilted fan topZ233.44 and duct require reserved volume toZ400 above shelf; not a self-contained6U unit",
     "flex_route": "owner authorizes schematic component overlaps; reshape hose around actual components, do not force rigid parts or obstruct fan inlets. Centerline is a planning curve, not an installation jig.",
     "bend_radius_mm_schematic": 150.0,
     "hose_nominal_id_mm": 152.4,
     "hose_OD_mm_provisional": 154.4,
-    "modeled_centerline_length_mm": 219.7,
+    "modeled_centerline_length_mm": 241.3,
     "purchase_length": "one1m length of6in wire-supported ventilation hose; trim after test fit; seller/pack pending",
     "fan_flange": {
       "face_mm": 10.0,
@@ -1971,7 +1989,7 @@
         4.8
       ],
       "nut_dimensions_provisional": true,
-      "back_to_neck_end_y_mm": 413.81118318204307,
+      "back_to_neck_end_y_mm": 432.310899075986,
       "print": "flat face on bed, neck up, no supports",
       "hardware": "4 M4x16,4 M4 hammer T-nuts,4 OD9x1washers; bench mount before hose; test the plate 11 coupon first"
     },
@@ -1982,19 +2000,19 @@
       "hole_centers_xy_mm": [
         [
           100.57999999999998,
-          388.93755415948607
+          428.923410199086
         ],
         [
           100.57999999999998,
-          544.9375541594861
+          584.923410199086
         ],
         [
           256.58,
-          388.93755415948607
+          428.923410199086
         ],
         [
           256.58,
-          544.9375541594861
+          584.923410199086
         ]
       ],
       "slots_mm": [
@@ -2492,9 +2510,9 @@
       "physical_fit_verified": false
     },
     "QSFP28_DAC": {
-      "route_polyline_mm": 687.47,
+      "route_polyline_mm": 799.59,
       "plugs_outside_cages_mm": 96.0,
-      "minimum_length_mm": 783,
+      "minimum_length_mm": 896,
       "planned_length_mm": 1000.0,
       "Kenshin_plug_past_deck_edge_mm": 23.0,
       "Kenshin_plug_past_rack_opening_mm": 9.33,

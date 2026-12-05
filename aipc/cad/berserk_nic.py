@@ -260,12 +260,14 @@ def kenshin_qsfp_plug(card):
 
 
 def dac_route(berserk_plug, kenshin_plug):
-    """Berserk plug end -> under the AIO hose -> above the 24-pin, behind the V100 hood -> right-edge lane -> loop -> Kenshin plug end."""
+    """Berserk plug end -> up beside the plug, left of the V100 fan -> rearward above the NIC card and the
+    AIO hoses -> across Kenshin's board just behind the exhaust duct -> right-edge lane -> loop -> Kenshin
+    plug end. The lowered fan (2026-12-04) fills the old crossing just behind the hood."""
     bx, by, bz = berserk_plug.x + berserk_plug.w/2, berserk_plug.y, berserk_plug.z + berserk_plug.h/2
     kx, ky, kz = kenshin_plug.x1, kenshin_plug.y + kenshin_plug.d/2, kenshin_plug.z + kenshin_plug.h/2
     r = d(DAC, "bend_radius")
-    lane_x, cross_y, cross_z = 418.0, 415.0, 80.0
-    return [(bx, by, bz), (bx+8, by-6, bz), (bx+20, cross_y, cross_z), (lane_x, cross_y, cross_z),
+    lane_x, cross_y, cross_z, over_z = 418.0, 590.0, 80.0, 140.0  # over_z clears the NIC bracket top (Z135.6)
+    return [(bx, by, bz), (bx+8, by-6, bz), (bx+8, by-6, over_z), (bx, cross_y, over_z), (lane_x, cross_y, over_z),
             (lane_x, ky-80, cross_z), (kx+r, ky-r, kz), (kx+r, ky, kz), (kx, ky, kz)]
 
 

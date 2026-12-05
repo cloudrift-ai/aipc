@@ -18,12 +18,16 @@ HOSE_ID,HOSE_OD=152.4,154.4
 CEILING_Z,CEILING_T,GASKET_T=400.,1.2,2.
 ROOF_W,ROOF_T,ROOF_NECK,ROOF_ANCHOR=176.,6.,40.,78.
 BEND_R,STRAIGHT=150.,40.
-HOSE_START_Y=FAN_Y+(FAN_PLATE+1)*cooling.S
-HOSE_START_Z=FAN_Z+(FAN_PLATE+1)*cooling.S
-BEND_START_Y=HOSE_START_Y+STRAIGHT*cooling.S
-BEND_START_Z=HOSE_START_Z+STRAIGHT*cooling.S
-ROOF_Y=BEND_START_Y+BEND_R*(1-cooling.S)
-BEND_END_Z=BEND_START_Z+BEND_R*cooling.S
+SA,CA=cooling.SA,cooling.CA
+# The hose leaves along the fan axis, then bends (90-ANGLE) degrees to vertical.
+HOSE_START_Y=FAN_Y+(FAN_PLATE+1)*CA
+HOSE_START_Z=FAN_Z+(FAN_PLATE+1)*SA
+BEND_START_Y=HOSE_START_Y+STRAIGHT*CA
+BEND_START_Z=HOSE_START_Z+STRAIGHT*SA
+BEND_CY,BEND_CZ=BEND_START_Y-BEND_R*SA,BEND_START_Z+BEND_R*CA
+BEND_A0=-math.radians(90-cooling.ANGLE)
+ROOF_Y=BEND_CY+BEND_R
+BEND_END_Z=BEND_CZ
 HOSE_TOP_Z=CEILING_Z-GASKET_T-ROOF_T-4
 CLAMP_WIDTH,CLAMP_T=22.225,.889
 CLAMP_LINK='https://www.mcmaster.com/53185K52/'
@@ -65,21 +69,20 @@ def fan_place(s):
 
 def hose_path_points(count=30):
     import numpy as np
-    theta=np.linspace(-math.pi/4,0,count)
-    cy=BEND_START_Y-BEND_R*cooling.S
-    cz=BEND_START_Z+BEND_R*cooling.S
+    theta=np.linspace(BEND_A0,0,count)
+    cy,cz=BEND_CY,BEND_CZ
     return ([HOSE_START_Y]+list(cy+BEND_R*np.cos(theta))+[ROOF_Y],
             [HOSE_START_Z]+list(cz+BEND_R*np.sin(theta))+[HOSE_TOP_Z])
 
 
 def hose_shape():
-    cy=BEND_START_Y-BEND_R*cooling.S;cz=BEND_START_Z+BEND_R*cooling.S
+    cy,cz=BEND_CY,BEND_CZ
     path=(cq.Workplane('YZ',origin=(CX,0,0)).moveTo(HOSE_START_Y,HOSE_START_Z)
           .lineTo(BEND_START_Y,BEND_START_Z)
-          .threePointArc((cy+BEND_R*math.cos(math.pi/8),cz-BEND_R*math.sin(math.pi/8)),
+          .threePointArc((cy+BEND_R*math.cos(BEND_A0/2),cz+BEND_R*math.sin(BEND_A0/2)),
                          (ROOF_Y,BEND_END_Z))
           .lineTo(ROOF_Y,HOSE_TOP_Z).wire())
-    plane=cq.Plane(origin=(CX,HOSE_START_Y,HOSE_START_Z),xDir=(1,0,0),normal=(0,cooling.S,cooling.S))
+    plane=cq.Plane(origin=(CX,HOSE_START_Y,HOSE_START_Z),xDir=(1,0,0),normal=(0,CA,SA))
     return cq.Workplane(plane).circle(HOSE_OD/2).circle(HOSE_ID/2).sweep(path,isFrenet=True)
 
 
@@ -142,17 +145,17 @@ def integrate(assembly,parts,connectors,out):
         color=(.36,.75,.76) if name in (TRANSITION,ROOF) else (.60,.64,.68,.18) if 'duct' in name else (.45,.48,.52,.3) if 'ceiling' in name else (.65,.66,.68)
         assembly.add(s,name=name,color=cq.Color(*color))
     report={
-      'status':'45-degree adjustable duct-route study; rigid flange interfaces require dry fit',
+      'status':f'{cooling.ANGLE:g}-degree adjustable duct-route study; rigid flange interfaces require dry fit',
       'material':'Polymaker HT-PLA-GF, hardened0.4mm nozzle,230C/50C; recheck after annealing',
       'ceiling_height_above_shelf_mm':CEILING_Z,'roof_center_xy_mm':[CX,ROOF_Y],
       'route':'existing V100 extraction fan -> short straight flange -> adjustable6in flex bend -> inner-ceiling chamber',
-      'layout':'GPU inlet fixed; fan and outlet tilt upward45 degrees; PC positions retained',
+      'layout':f'GPU inlet fixed; fan and outlet tilt upward {cooling.ANGLE:g} degrees; PC positions retained',
       'rack_space':'tilted fan topZ233.44 and duct require reserved volume toZ400 above shelf; not a self-contained6U unit',
       'flex_route':'owner authorizes schematic component overlaps; reshape hose around actual components, do not force rigid parts or obstruct fan inlets. Centerline is a planning curve, not an installation jig.',
       'bend_radius_mm_schematic':BEND_R,'hose_nominal_id_mm':HOSE_ID,'hose_OD_mm_provisional':HOSE_OD,
       'modeled_centerline_length_mm':round(STRAIGHT+math.pi*BEND_R/4+HOSE_TOP_Z-BEND_END_Z,1),
       'purchase_length':'one1m length of6in wire-supported ventilation hose; trim after test fit; seller/pack pending',
-      'fan_flange':{'face_mm':FAN_PLATE,'neck_mm':FAN_NECK,'plate_opening':'intersection of centered 138 mm square and diameter 145.5 mm circle; stays inside the 140 mm fan face; seal mating seam','hole_pitch_mm':FAN_PITCH,'clearance_holes_mm':4.5,'pockets_mm':cooling.NUT_POCKET,'nut_dimensions_provisional':True,'back_to_neck_end_y_mm':FAN_Y+(FAN_PLATE+FAN_NECK)*cooling.S,'print':'flat face on bed, neck up, no supports','hardware':'4 M4x16,4 M4 hammer T-nuts,4 OD9x1washers; bench mount before hose; test the plate 11 coupon first'},
+      'fan_flange':{'face_mm':FAN_PLATE,'neck_mm':FAN_NECK,'plate_opening':'intersection of centered 138 mm square and diameter 145.5 mm circle; stays inside the 140 mm fan face; seal mating seam','hole_pitch_mm':FAN_PITCH,'clearance_holes_mm':4.5,'pockets_mm':cooling.NUT_POCKET,'nut_dimensions_provisional':True,'back_to_neck_end_y_mm':FAN_Y+(FAN_PLATE+FAN_NECK)*CA,'print':'flat face on bed, neck up, no supports','hardware':'4 M4x16,4 M4 hammer T-nuts,4 OD9x1washers; bench mount before hose; test the plate 11 coupon first'},
       'roof_flange':{'face_mm':ROOF_T,'neck_mm':ROOF_NECK,'square_mm':ROOF_W,'hole_centers_xy_mm':[[CX+x,ROOF_Y+y]for x in(-78,78)for y in(-78,78)],'slots_mm':[8,5.5],'roof_hole_mm':154,'gasket_mm':2,'sheet_thickness_mm_provisional':1.2,'hardware':'4M4x20,4nuts,8OD12x1washers; resize for actual ceiling stack'},
       'spigot_od_bore_mm':[SPIGOT_OD,BORE],
       'clamps':{'part':'McMaster53185K52','quantity':2,'unit_price_usd':CLAMP_PRICE,'price_date':'2026-10-17','url':CLAMP_LINK,'range_mm':[152,159],'band_width_mm':CLAMP_WIDTH,'geometry':'published band width/thickness; estimated latch; not manufacturerCAD','fit':'measure installed hoseOD; center band on28mm fan neck with2.89mm margin each end; do not crush3mm HT-PLA-GF wall'},
@@ -210,10 +213,10 @@ def preview(path,shapes,parts):
     ax.plot(ys,zs,color='#268a99',lw=22,alpha=.15);ax.plot(ys,zs,color='#268a99',ls='--')
     ax.axhline(CEILING_Z,color='#333',lw=2);ax.text(420,408,'Inner ceiling Z400 (provisional)',ha='center',fontsize=9)
     ax.axhline(222.25,color='#b36b12',ls='--');ax.text(545,226,'component planning band',ha='center',fontsize=8)
-    ax.annotate('45° outlet',xy=(380,190),xytext=(475,165),arrowprops={'arrowstyle':'->'},fontsize=10)
+    ax.annotate(f'{cooling.ANGLE:g}° outlet',xy=(FAN_Y,FAN_Z),xytext=(475,165),arrowprops={'arrowstyle':'->'},fontsize=10)
     ax.annotate('Shelf-mounted\nhood',xy=(341,6),xytext=(255,55),ha='center',arrowprops={'arrowstyle':'->'},fontsize=9)
     ax.set(xlim=(200,640),ylim=(0,430),xlabel='Front → rear Y (mm)',ylabel='Above steel shelf Z (mm)');ax.set_aspect('equal')
     ax.set_title('Side projection; hose centerline adjustable')
-    fig.suptitle('45° GPU exhaust — HT-PLA-GF / hardened 0.4 mm nozzle',fontsize=15)
+    fig.suptitle(f'{cooling.ANGLE:g}° GPU exhaust — HT-PLA-GF / hardened 0.4 mm nozzle',fontsize=15)
     fig.text(.5,.025,'Fan top Z233.44 uses reserved upper duct volume. Roof, nut pockets and physical hardware need a dry fit.',ha='center',fontsize=10)
     fig.subplots_adjust(top=.9,bottom=.11,wspace=.22);fig.savefig(path,dpi=150);plt.close(fig)

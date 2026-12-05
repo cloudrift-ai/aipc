@@ -11,7 +11,7 @@ source = "generated"
 notes = "Exported by cad/shelf_layout.py already in print orientation (fan face down); print/ only places it on the plate."
 
 [dims]
-mass = { value = 0.4068, unit = "kg", evidence = "allowance", note = "OrcaSlicer filament estimate, 2026-12-02" }
+mass = { value = 0.2528, unit = "kg", evidence = "allowance", note = "OrcaSlicer filament estimate, 2026-12-04 (35-degree short hood)" }
 
 [[provides]]
 type = "fan-mount"
@@ -23,5 +23,5 @@ type = "heat-set-insert-hole"
 value = "M4 x 8.1, 5.6 mm hole"
 count = 4
 evidence = "listing"
-note = "through holes in the 10 mm fan panel at the fan's 124.5 mm pitch; inserts pressed in from the fan face"
+note = "through holes in 13.6 mm bosses (9.1 mm deep) on the 4 mm fan panel at the fan's 124.5 mm pitch; inserts pressed in from the fan face"
 

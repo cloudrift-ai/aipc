@@ -19,7 +19,7 @@ Library spec: [parts/fabricated/fan-power-harness](../../parts/fabricated/fan-po
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| BLOCKED | budget | `shelf-load` | load 17.9 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
 | provisional | value | `fan-header-4pin` | fan-power-harness needs 12 V 4-pin PWM; provided by huananzhi-h12d-8d |
 | provisional | count | `fan-header-4pin` | need 1 x fan-header-4pin=12 v 4-pin pwm, have 5 |
 | provisional | value | `fan-power` | sanyo-denki-9gv1412p1g001 needs 12 V PWM 4-wire, 4.6 A; provided by fan-power-harness |
