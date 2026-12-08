@@ -100,6 +100,7 @@ Two AI workstations (Berserk, Kenshin) on one Hammond sliding shelf. Generators:
 - Keep one model per unique printed part. Identical copies share a model; the quantity lives in `parts/<name>.toml`, and `export_print(...)` and the plate `copies` in `cad/print_jobs.py` must agree with it.
 - Print plates, profiles and fit-test results are in [aipc/print/README.md](aipc/print/README.md).
 - Keep [aipc/parts.xlsx](aipc/parts.xlsx) to parts the build actually uses, in step with `aipc/parts/`.
+- `aipc/host/` holds software installed on the machines themselves, such as Kenshin's [radiator fan service](aipc/host/kenshin-fancontrol/README.md). After changing it, reinstall it on the machine as its README says.
 
 ### gpulab
 

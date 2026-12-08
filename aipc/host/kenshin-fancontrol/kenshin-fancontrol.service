@@ -1,0 +1,14 @@
+[Unit]
+Description=Kenshin radiator fans on the EC_TEMP1 probe
+After=systemd-modules-load.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/sbin/kenshin-fancontrol
+# Hand the header back to the BIOS curve however the process ends.
+ExecStopPost=/bin/sh -c 'for d in /sys/class/hwmon/hwmon*; do grep -q "^it8696" "$d/name" && echo 2 > "$d/pwm1_enable"; done; true'
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
