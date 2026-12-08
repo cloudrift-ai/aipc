@@ -5,10 +5,10 @@ The GA II LITE radiator fans (one daisy-chained header, IT8696E pwm1/fan1) follo
 the XSPC 10k probe in EC_TEMP1 (IT8696E temp6), whose tip sits in the radiator's
 air-exit fins, instead of CPU Tctl, which jumps on every 9950X3D boost.
 
-Fail-safe rules, in order:
-- probe unreadable or out of range (unplugged reads -55 C): 100 %
-- CPU Tctl at or above TCTL_FULL_C for TCTL_FULL_SAMPLES samples in a row: 100 %
-- otherwise the probe curve, rising at once and falling at most STEP_DOWN per sample
+Duty follows the probe curve, rising at once and falling at most STEP_DOWN per
+sample. The one fail-safe: probe unreadable or out of range (unplugged reads -55 C)
+gives 100 %. CPU Tctl is logged only; it does not drive the fans, because the
+9950X3D is expected to run near 90 C under load and protects itself at its limit.
 
 On exit the header goes back to BIOS automatic control (pwm1_enable=2); the systemd
 unit does the same in ExecStopPost in case this process dies hard. The pump is not
@@ -26,10 +26,8 @@ import sys
 import time
 
 # Probe curve: (probe temperature C, duty %). Starting values; tune on Kenshin.
-CURVE = [(30.0, 35.0), (34.0, 45.0), (38.0, 60.0), (42.0, 80.0), (45.0, 100.0)]
+CURVE = [(30.0, 20.0), (34.0, 45.0), (38.0, 60.0), (42.0, 80.0), (45.0, 100.0)]
 PROBE_VALID_C = (0.0, 80.0)  # outside this the probe is treated as missing
-TCTL_FULL_C = 90.0
-TCTL_FULL_SAMPLES = 3
 STEP_DOWN = 2.0  # most duty % the fans slow down per sample
 INTERVAL_S = 1.0
 LOG_EVERY_S = 60.0
@@ -97,7 +95,6 @@ def main():
 
     log(f"fans {fan_dir}/{PWM}, probe {fan_dir}/{PROBE}, Tctl {cpu_dir}/{TCTL}, curve {CURVE}")
     duty = 100.0
-    hot = 0
     last_log = 0.0
     try:
         while True:
@@ -111,11 +108,8 @@ def main():
             except OSError:
                 tctl = None
 
-            hot = hot + 1 if tctl is None or tctl >= TCTL_FULL_C else 0
             if probe is None or not PROBE_VALID_C[0] < probe < PROBE_VALID_C[1]:
                 target, reason = 100.0, "probe missing"
-            elif hot >= TCTL_FULL_SAMPLES:
-                target, reason = 100.0, "Tctl high"
             else:
                 target = curve_duty(probe)
             duty = target if target >= duty else max(target, duty - STEP_DOWN)
