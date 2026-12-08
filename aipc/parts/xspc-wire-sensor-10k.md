@@ -7,7 +7,7 @@ Library spec: [parts/purchased/xspc-wire-sensor-10k](../../parts/purchased/xspc-
 | | |
 | --- | --- |
 | Role | Kenshin AIO coolant-temperature stand-in for the radiator fan curve, plus a second probe for intake air |
-| Status | ordered |
+| Status | owned |
 | Quantity | 2 |
 | Systems | kenshin |
 
@@ -15,9 +15,16 @@ Ordered 2026-12-01 as a 2-pack. Probe 1 plugs into EC_TEMP1 on the X870E AORUS
 PRO with its tip in the GA II LITE radiator fins on the air-exit side; the
 BIOS radiator fan header then uses EC_TEMP1 as its temperature input instead
 of CPU Tctl, which spikes on the 9950X3D. Probe 2 goes into EC_TEMP2 and reads
-the air entering the radiator, for the coolant-minus-air difference. Whether
-the 50 cm cable reaches from EC_TEMP1 to the radiator is not checked: the
-header position is not surveyed.
+the air entering the radiator, for the coolant-minus-air difference.
+
+2026-12-07: probe 1 installed in EC_TEMP1 on Kenshin. EC_TEMP1 sits on the
+board's right edge between the DIMM slots and the edge, just above FAN5_PUMP
+(manual p.4). Measured by unplug test: it reads as IT8696E temp6
+(it8696_a008090a-isa-0a40, frankcrawford/it87 driver), 26-27 C with Tctl
+57-66 C, and -55 C when unplugged. The cable reaches; the tip is seated in
+the radiator's air-exit fins (owner, 2026-12-07). Probe 2
+(EC_TEMP2) is not installed; IT87952E temp2 and IT8696E temp1 also read
+-55 C (open), so EC_TEMP2's hwmon input is not yet identified.
 
 ## Assembly
 

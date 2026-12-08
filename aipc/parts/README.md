@@ -43,7 +43,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [silicone-gasket-2mm](silicone-gasket-2mm.md) | 1 | candidate | berserk | - | roof flange seal |
 | [v100-tail-support](v100-tail-support.md) | 4 | candidate | berserk | - | MI50 tail support |
 | [wurth-970140324](wurth-970140324.md) | 10 | selected | berserk, kenshin | pass | GPU post bases, bearing directly on the steel shelf |
-| [xspc-wire-sensor-10k](xspc-wire-sensor-10k.md) | 2 | ordered | kenshin | pass | Kenshin AIO coolant-temperature stand-in for the radiator fan curve, plus a second probe for intake air |
+| [xspc-wire-sensor-10k](xspc-wire-sensor-10k.md) | 2 | owned | kenshin | pass | Kenshin AIO coolant-temperature stand-in for the radiator fan curve, plus a second probe for intake air |
 | [zotac-rtx-5090-solid](zotac-rtx-5090-solid.md) | 1 | owned | kenshin | BLOCKED | Kenshin GPU |
 
 ## Printed

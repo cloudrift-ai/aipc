@@ -66,7 +66,7 @@ note = "manual p.23: EC_TEMP1/EC_TEMP2 temperature sensor headers, pin 1 SENSOR 
 type = "hwmon-superio"
 value = "ITE IT8696E + IT87952E"
 evidence = "measured"
-note = "Kenshin 2026-12-01: in-kernel it87 (Linux 7.0) detects only the IT87952E at 0xa60 (one fan input, three thermistor inputs). The IT8696E, which runs CPU_FAN and most system fan headers, needs the out-of-tree frankcrawford/it87 driver"
+note = "Kenshin 2026-12-01: in-kernel it87 (Linux 7.0) detects only the IT87952E at 0xa60 (one fan input, three thermistor inputs). The IT8696E, which runs CPU_FAN and most system fan headers, needs the out-of-tree frankcrawford/it87 driver. 2026-12-07 unplug test: a 10K thermistor on EC_TEMP1 reads as IT8696E temp6 (-55 C when open); EC_TEMP2 not yet identified"
 
 [[requires]]
 type = "board-standoff"
