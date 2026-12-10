@@ -37,8 +37,11 @@ Parts (DigiKey, chosen 2026-12-02; not ordered):
   header.
 - 18 AWG hook-up wire (Alpha Wire 1857/19, by the foot) only if the PCIe stub
   does not reach the hood.
-- Splices: WAGO 221 lever connectors (3-way for the +12 V wires, 5-way for the
-  grounds) or crimp splices; heat shrink.
+- Splices: WAGO 221 lever connectors or crimp splices; heat shrink. The +12 V
+  joint takes four wires (three PCIe +12 V and the fuse lead), so it needs a
+  4- or 5-way, not a 3-way; the ground joint takes five (three PCIe grounds,
+  fan black, header pin 1), a 5-way. Fuse to fan red, tach and PWM are
+  two-wire joints (2-way, or solder and heat shrink).
 
 ## Used in
 

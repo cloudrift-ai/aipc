@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "summary": {
     "BLOCKED": 19,
     "PROVISIONAL": 58,
@@ -1686,7 +1686,7 @@
     {
       "part": "xspc-wire-sensor-10k",
       "status": "BLOCKED",
-      "detail": "not in the assembly: flexible wire; tips sit in the GA II LITE radiator fins and the intake air, header position on the X870E not surveyed"
+      "detail": "not in the assembly: flexible wire; tips sit in the GA II LITE radiator fins and the intake air, EC_TEMP1/EC_TEMP2 on the X870E right edge (manual p.4)"
     },
     {
       "part": "Berserk MI50 32GB PCIE2 / Berserk BMC module survey",

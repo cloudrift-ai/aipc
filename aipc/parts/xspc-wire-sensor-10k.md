@@ -28,7 +28,7 @@ the radiator's air-exit fins (owner, 2026-12-07). Probe 2
 
 ## Assembly
 
-- **not in the assembly**: flexible wire; tips sit in the GA II LITE radiator fins and the intake air, header position on the X870E not surveyed
+- **not in the assembly**: flexible wire; tips sit in the GA II LITE radiator fins and the intake air, EC_TEMP1/EC_TEMP2 on the X870E right edge (manual p.4)
 
 ## Compatibility checks
 

@@ -862,7 +862,7 @@
       "instances": 0,
       "expected_instances": 2,
       "covered_by": null,
-      "not_modeled": "flexible wire; tips sit in the GA II LITE radiator fins and the intake air, header position on the X870E not surveyed",
+      "not_modeled": "flexible wire; tips sit in the GA II LITE radiator fins and the intake air, EC_TEMP1/EC_TEMP2 on the X870E right edge (manual p.4)",
       "instance_names": []
     },
     "zotac-rtx-5090-solid": {

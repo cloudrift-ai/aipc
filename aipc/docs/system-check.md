@@ -114,7 +114,7 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 - **mains-power**: not in the assembly: outside the shelf; supply not specified
 - **samsung-990-pro-4tb**: not in the assembly: X870E M.2 slot positions not surveyed; drives sit under the board heatsinks
 - **tnut_fit_coupon**: not in the assembly: fit coupon, not installed
-- **xspc-wire-sensor-10k**: not in the assembly: flexible wire; tips sit in the GA II LITE radiator fins and the intake air, header position on the X870E not surveyed
+- **xspc-wire-sensor-10k**: not in the assembly: flexible wire; tips sit in the GA II LITE radiator fins and the intake air, EC_TEMP1/EC_TEMP2 on the X870E right edge (manual p.4)
 - **Berserk MI50 32GB PCIE2 / Berserk BMC module survey**: geometry conflict in the layout: unresolved conservative envelopes: BMC height and GPU underside are unmeasured; inspect actual clearance before assembly
 - **Berserk MI50 32GB PCIE2 / Berserk SFF-8643 H12D plug**: geometry conflict in the layout: unresolved: the photo-estimated H12D SFF-8643 ports sit under the GPU tails; locate the ports and measure the tail underside, or use a low-profile/right-angle plug, before the GPU upgrade
 - **Berserk MI50 32GB PCIE3 / Berserk BMC module survey**: geometry conflict in the layout: unresolved conservative envelopes: BMC height and GPU underside are unmeasured; inspect actual clearance before assembly
