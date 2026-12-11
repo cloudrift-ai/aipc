@@ -15,7 +15,6 @@
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
 | [aipc](../../../aipc/parts/atx_mobo_adapter_front.md) | 2 | design | shelf-front motherboard section, common to both boards |
-| [gpulab](../../../gpulab/parts/atx_mobo_adapter_front.md) | 1 | design | H12D-8D mount section on the side away from the I/O, reused from AIPC |
 
 ## Model
 

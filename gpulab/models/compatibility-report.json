@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-12-11",
   "summary": {
     "BLOCKED": 8,
-    "PROVISIONAL": 17,
+    "PROVISIONAL": 13,
     "PASS": 16
   },
   "lint": [],
@@ -71,24 +71,20 @@
       ],
       "rule": "budget",
       "status": "BLOCKED",
-      "detail": "load 20.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (52% of rating); unknown load for ['amd-radeon-ai-pro-r9700']",
+      "detail": "load 19.6 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700']",
       "contributors": [
         "amd-epyc-7702p",
         "amd-radeon-ai-pro-r9700",
         "amd-rx-7900-xtx-reference",
         "asrock-arc-pro-b60-creator",
-        "atx_mobo_adapter_front",
         "corsair-ws3000",
         "cpayne-cp0120-mcio-host-adapter",
         "cpayne-cp0231-mcio-device-adapter",
         "cpayne-mcio-8i-cable-0p75m",
         "fasteners",
-        "gpulab_baseboard",
-        "h12d_mobo_adapter_rail",
         "huananzhi-h12d-8d",
         "intel-arc-pro-b70",
         "keystone-1451b",
-        "m3-ff-standoff-10mm",
         "nvidia-rtx-3090-fe",
         "nvidia-rtx-4090-fe",
         "obt-pcie-support",
@@ -96,6 +92,7 @@
         "psu-modular-cables",
         "psu_bracket",
         "wurth-970140324",
+        "wurth-970160321",
         "zotac-rtx-5090-solid"
       ],
       "weak_evidence": [
@@ -103,18 +100,14 @@
         "amd-radeon-ai-pro-r9700:shelf-load(unknown)",
         "amd-rx-7900-xtx-reference:shelf-load(review)",
         "asrock-arc-pro-b60-creator:shelf-load(listing)",
-        "atx_mobo_adapter_front:shelf-load(allowance)",
         "corsair-ws3000:shelf-load(listing)",
         "cpayne-cp0120-mcio-host-adapter:shelf-load(assumed)",
         "cpayne-cp0231-mcio-device-adapter:shelf-load(assumed)",
         "cpayne-mcio-8i-cable-0p75m:shelf-load(assumed)",
         "fasteners:shelf-load(assumed)",
-        "gpulab_baseboard:shelf-load(allowance)",
-        "h12d_mobo_adapter_rail:shelf-load(allowance)",
         "huananzhi-h12d-8d:shelf-load(assumed)",
         "intel-arc-pro-b70:shelf-load(review)",
         "keystone-1451b:shelf-load(assumed)",
-        "m3-ff-standoff-10mm:shelf-load(assumed)",
         "nvidia-rtx-3090-fe:shelf-load(review)",
         "nvidia-rtx-4090-fe:shelf-load(review)",
         "obt-pcie-support:shelf-load(assumed)",
@@ -122,6 +115,7 @@
         "psu-modular-cables:shelf-load(assumed)",
         "psu_bracket:shelf-load(allowance)",
         "wurth-970140324:shelf-load(assumed)",
+        "wurth-970160321:shelf-load(assumed)",
         "zotac-rtx-5090-solid:shelf-load(review)"
       ]
     },
@@ -194,7 +188,7 @@
       ]
     },
     {
-      "type": "gpu-baseboard-position",
+      "type": "gpu-deck-position",
       "systems": [
         "node"
       ],
@@ -208,20 +202,20 @@
         "zotac-rtx-5090-solid"
       ],
       "providers": [
-        "gpulab_baseboard"
+        "hammond-rsus1931bk1"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 26 x gpu-baseboard-position, have 26",
+      "detail": "need 26 x gpu-deck-position, have 26",
       "weak_evidence": [
-        "amd-radeon-ai-pro-r9700:gpu-baseboard-position(allowance)",
-        "amd-rx-7900-xtx-reference:gpu-baseboard-position(allowance)",
-        "asrock-arc-pro-b60-creator:gpu-baseboard-position(allowance)",
-        "gpulab_baseboard:gpu-baseboard-position(allowance)",
-        "intel-arc-pro-b70:gpu-baseboard-position(allowance)",
-        "nvidia-rtx-3090-fe:gpu-baseboard-position(allowance)",
-        "nvidia-rtx-4090-fe:gpu-baseboard-position(allowance)",
-        "zotac-rtx-5090-solid:gpu-baseboard-position(allowance)"
+        "amd-radeon-ai-pro-r9700:gpu-deck-position(allowance)",
+        "amd-rx-7900-xtx-reference:gpu-deck-position(allowance)",
+        "asrock-arc-pro-b60-creator:gpu-deck-position(allowance)",
+        "hammond-rsus1931bk1:gpu-deck-position(allowance)",
+        "intel-arc-pro-b70:gpu-deck-position(allowance)",
+        "nvidia-rtx-3090-fe:gpu-deck-position(allowance)",
+        "nvidia-rtx-4090-fe:gpu-deck-position(allowance)",
+        "zotac-rtx-5090-solid:gpu-deck-position(allowance)"
       ]
     },
     {
@@ -240,84 +234,6 @@
       "detail": "need 7 x mcio-8i-cable, have 7",
       "weak_evidence": [
         "cpayne-cp0231-mcio-device-adapter:mcio-8i-cable(photo-estimate)"
-      ]
-    },
-    {
-      "type": "mobo-front-section",
-      "systems": [
-        "node"
-      ],
-      "requirers": [
-        "huananzhi-h12d-8d"
-      ],
-      "providers": [
-        "atx_mobo_adapter_front"
-      ],
-      "rule": "value",
-      "status": "PROVISIONAL",
-      "detail": "huananzhi-h12d-8d needs ATX; provided by atx_mobo_adapter_front",
-      "note": "",
-      "weak_evidence": [
-        "atx_mobo_adapter_front:mobo-front-section(allowance)",
-        "huananzhi-h12d-8d:mobo-front-section(listing)"
-      ]
-    },
-    {
-      "type": "mobo-front-section",
-      "systems": [
-        "node"
-      ],
-      "requirers": [
-        "huananzhi-h12d-8d"
-      ],
-      "providers": [
-        "atx_mobo_adapter_front"
-      ],
-      "rule": "count",
-      "status": "PROVISIONAL",
-      "detail": "need 1 x mobo-front-section=atx, have 1",
-      "weak_evidence": [
-        "atx_mobo_adapter_front:mobo-front-section(allowance)",
-        "huananzhi-h12d-8d:mobo-front-section(listing)"
-      ]
-    },
-    {
-      "type": "mobo-rear-rail",
-      "systems": [
-        "node"
-      ],
-      "requirers": [
-        "huananzhi-h12d-8d"
-      ],
-      "providers": [
-        "h12d_mobo_adapter_rail"
-      ],
-      "rule": "value",
-      "status": "PROVISIONAL",
-      "detail": "huananzhi-h12d-8d needs H12D-8D slot positions; provided by h12d_mobo_adapter_rail",
-      "note": "",
-      "weak_evidence": [
-        "h12d_mobo_adapter_rail:mobo-rear-rail(allowance)",
-        "huananzhi-h12d-8d:mobo-rear-rail(listing)"
-      ]
-    },
-    {
-      "type": "mobo-rear-rail",
-      "systems": [
-        "node"
-      ],
-      "requirers": [
-        "huananzhi-h12d-8d"
-      ],
-      "providers": [
-        "h12d_mobo_adapter_rail"
-      ],
-      "rule": "count",
-      "status": "PROVISIONAL",
-      "detail": "need 1 x mobo-rear-rail=h12d-8d slot positions, have 1",
-      "weak_evidence": [
-        "h12d_mobo_adapter_rail:mobo-rear-rail(allowance)",
-        "huananzhi-h12d-8d:mobo-rear-rail(listing)"
       ]
     },
     {
@@ -446,15 +362,14 @@
         "cpayne-cp0231-mcio-device-adapter"
       ],
       "providers": [
-        "m3-ff-standoff-10mm"
+        "wurth-970160321"
       ],
       "rule": "value",
       "status": "PROVISIONAL",
-      "detail": "cpayne-cp0231-mcio-device-adapter needs M3 F/F 10 mm; provided by m3-ff-standoff-10mm",
-      "note": "",
+      "detail": "cpayne-cp0231-mcio-device-adapter needs M3; provided by wurth-970160321",
+      "note": "four plated M3-class holes; the standoff length is the build's choice",
       "weak_evidence": [
-        "cpayne-cp0231-mcio-device-adapter:riser-standoff(photo-estimate)",
-        "m3-ff-standoff-10mm:riser-standoff(allowance)"
+        "cpayne-cp0231-mcio-device-adapter:riser-standoff(photo-estimate)"
       ]
     },
     {
@@ -466,14 +381,13 @@
         "cpayne-cp0231-mcio-device-adapter"
       ],
       "providers": [
-        "m3-ff-standoff-10mm"
+        "wurth-970160321"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 28 x riser-standoff=m3 f/f 10 mm, have 28",
+      "detail": "need 28 x riser-standoff=m3, have 28",
       "weak_evidence": [
-        "cpayne-cp0231-mcio-device-adapter:riser-standoff(photo-estimate)",
-        "m3-ff-standoff-10mm:riser-standoff(allowance)"
+        "cpayne-cp0231-mcio-device-adapter:riser-standoff(photo-estimate)"
       ]
     },
     {
@@ -787,16 +701,6 @@
       "detail": "not fetched locally: https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html (run make datasheets)"
     },
     {
-      "part": "corsair-ws3000",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-ws3000-everything-you-need-to-know/ (run make datasheets)"
-    },
-    {
-      "part": "corsair-ws3000",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.corsair.com/us/en/p/psu/cp-9020312-na/ws3000-3000w-atx-3-1-fully-modular-workstation-power-supply-cp-9020312-na (run make datasheets)"
-    },
-    {
       "part": "fasteners",
       "status": "BLOCKED",
       "detail": "Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks."
@@ -804,12 +708,7 @@
     {
       "part": "keystone-1451b",
       "status": "BLOCKED",
-      "detail": "Only the DigiKey listing is recorded; add Keystone's drawing."
-    },
-    {
-      "part": "m3-ff-standoff-10mm",
-      "status": "BLOCKED",
-      "detail": "Generic hardware; pick a brand (for example a Wurth WA-SSTII M3 F/F 10 mm) and record its drawing."
+      "detail": "Keystone's 1451 drawing was not reachable; the values come from Keystone's data as listed on GlobalSpec and DigiKey."
     },
     {
       "part": "obt-pcie-support",
@@ -830,6 +729,11 @@
       "part": "wurth-970140324",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.we-online.com/components/products/datasheet/970140324.pdf (run make datasheets)"
+    },
+    {
+      "part": "wurth-970160321",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.we-online.com/components/products/datasheet/970160321.pdf (run make datasheets)"
     },
     {
       "part": "zotac-rtx-5090-solid",
@@ -857,9 +761,6 @@
       "datasheet": 1,
       "allowance": 1
     },
-    "atx_mobo_adapter_front": {
-      "allowance": 1
-    },
     "corsair-ws3000": {
       "datasheet": 8,
       "listing": 1
@@ -880,12 +781,6 @@
     "fasteners": {
       "assumed": 1
     },
-    "gpulab_baseboard": {
-      "allowance": 1
-    },
-    "h12d_mobo_adapter_rail": {
-      "allowance": 1
-    },
     "hammond-rsus1931bk1": {
       "datasheet": 10,
       "allowance": 1,
@@ -905,11 +800,7 @@
       "allowance": 1
     },
     "keystone-1451b": {
-      "listing": 1,
-      "assumed": 1
-    },
-    "m3-ff-standoff-10mm": {
-      "allowance": 2,
+      "listing": 2,
       "assumed": 1
     },
     "nvidia-rtx-3090-fe": {
@@ -944,6 +835,10 @@
       "unknown": 5
     },
     "wurth-970140324": {
+      "datasheet": 3,
+      "assumed": 1
+    },
+    "wurth-970160321": {
       "datasheet": 3,
       "assumed": 1
     },

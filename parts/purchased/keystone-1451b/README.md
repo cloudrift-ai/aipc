@@ -6,6 +6,13 @@
 | --- | --- |
 | ID | `keystone-1451b` |
 | Category | purchased |
+| Listing | <https://www.digikey.com/en/products/detail/keystone-electronics/1451B/303586> |
+| Data | <https://datasheets.globalspec.com/ds/keystone-electronics/1451b/0c56e47c-63f2-4faa-a098-69eefeccebb8> |
+
+Keystone 1451 series: 1/4 in hex, #6-32 female both ends, brass, zinc and clear
+chromate; A is the 1/4 in length, B 3/8 in, E 3/4 in. The thread depth is not
+listed; screw stacks assume it is threaded through, so check one before relying
+on a stack with less than 1 mm between the screw tips.
 
 ![Part views](render.png)
 
@@ -14,7 +21,7 @@
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
 | [aipc](../../../aipc/parts/keystone-1451b.md) | 17 | selected | motherboard standoffs |
-| [gpulab](../../../gpulab/parts/keystone-1451b.md) | 8 | selected | H12D-8D motherboard standoffs on the printed mount, screwed from below through its sections |
+| [gpulab](../../../gpulab/parts/keystone-1451b.md) | 8 | selected | H12D-8D motherboard standoffs, screwed from below through the steel deck |
 
 ## Model
 
@@ -24,13 +31,14 @@
 
 ## Datasheets
 
-- None recorded. Only the DigiKey listing is recorded; add Keystone's drawing.
+- None recorded. Keystone's 1451 drawing was not reachable; the values come from Keystone's data as listed on GlobalSpec and DigiKey.
 
 ## Dimensions
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
 | length | 9.525 mm | listing | part number 3/8 in |
+| across_flats | 6.35 mm | listing | GlobalSpec Keystone 1451B: OD .250 in hex |
 | mass | 0.002 kg | assumed |  |
 
 ## Interfaces

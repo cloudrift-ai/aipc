@@ -1,0 +1,32 @@
+id = "wurth-970160321"
+name = "Wurth 970160321 M3 F/F steel standoff, 16 mm, SW5.5"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+WA-SSTII steel spacer stud, gloss zinc, M3 internal thread through the full
+16 mm. The ...321 suffix is the steel WA-SSTII line; the brass WA-SBRII line
+(for example the 14 mm 970140324 post base) ends in ...324.
+"""
+
+[links]
+listing = "https://au.element14.com/wurth-elektronik/970160321/standoff-hex-female-female-16mm/dp/2884549"
+
+[[datasheets]]
+title = "Wurth 970160321 drawing"
+url = "https://www.we-online.com/components/products/datasheet/970160321.pdf"
+
+[model]
+source = "constructed"
+vendor_cad = "https://www.we-online.com/en/components/products/WA-SSTII (STEP per part number)"
+
+[dims]
+height = { value = 16.0, evidence = "datasheet", source = "Wurth drawing: length L 16 mm" }
+across_flats = { value = 5.5, evidence = "datasheet", source = "Wurth drawing: wrench SW 5.5" }
+thread_length = { value = 16.0, evidence = "datasheet", source = "Wurth drawing: inner thread length 16 mm (through)" }
+mass = { value = 0.003, unit = "kg", evidence = "assumed" }
+
+[[provides]]
+type = "riser-standoff"
+value = "M3"
+count = 1
+evidence = "datasheet"

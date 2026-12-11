@@ -1,6 +1,6 @@
 # GPU lab: seven test GPUs on one Hammond shelf
 
-A test node for mixed GPUs. One HUANANZHI H12D-8D feeds seven cards over MCIO cables: each x16 slot is split x8x8 and drives two cabled riser boards. The cards stand upright on two printed 13-position baseboards that run along the shelf depth, with their brackets on metal posts. Each GPU is meant to be passed through to its own VM with CloudRift, so every card can run its own driver.
+A test node for mixed GPUs. One HUANANZHI H12D-8D feeds seven cards over MCIO cables: each x16 slot is split x8x8 and drives two cabled riser boards. The board and the riser boards sit on metal standoffs screwed straight to the steel deck, and the cards stand upright on the risers with their brackets on metal posts. Each GPU is meant to be passed through to its own VM with CloudRift, so every card can run its own driver.
 
 **Status: design.** Nothing is bought, printed or fitted. The CAD and checks pass on the numbers given, but the riser board outline, the host adapter envelope and the bracket post offsets are not measured. The power budget passes only with the GPU power caps below.
 
@@ -12,12 +12,11 @@ A test node for mixed GPUs. One HUANANZHI H12D-8D feeds seven cards over MCIO ca
 | --- | --- |
 | [Hammond RSUS1931BK1](parts/hammond-rsus1931bk1.md) | 422.7 × 787.4 mm sliding shelf, 39 kg rating |
 | [Corsair WS3000](parts/corsair-ws3000.md) | Front left, on its side, modular face toward the rear so the leads run straight back past the card tails. Held at its AC face by AIPC's [PSU bracket](parts/psu_bracket.md), turned 180 degrees, with two M4 bolts through the deck |
-| [H12D-8D](parts/huananzhi-h12d-8d.md) | Front right, I/O edge facing the rack front, on the same printed mount as AIPC's Berserk: the [rail section](parts/h12d_mobo_adapter_rail.md) and the [far section](parts/atx_mobo_adapter_front.md), turned 180 degrees, with 3/8 in standoffs on top and five M3 bolts through the deck. The rail is flush with the deck front |
+| [H12D-8D](parts/huananzhi-h12d-8d.md) | Front right, I/O edge facing the rack front, 5 mm behind the deck front. On eight 3/8 in [Keystone 1451B](parts/keystone-1451b.md) #6-32 standoffs (sites A/C/F/G/H/K/L/M), each screwed from under the deck |
 | [C-Payne CP-0120](parts/cpayne-cp0120-mcio-host-adapter.md) × 4 | In the four x16 slots, two MCIO 8i ports each (x8x8) |
-| [Baseboards](parts/gpulab_baseboard.md) × 2 | 172.8 × 257.8 × 6 mm PETG, end to end along the deck from Y 264.9 to 786.9 mm: 26 positions on one 20.32 mm pitch |
-| [C-Payne CP-0231](parts/cpayne-cp0231-mcio-device-adapter.md) × 7 | Riser boards on M3 standoffs; M3 nuts slide in two channels under each baseboard, so a riser fits under any position |
+| [C-Payne CP-0231](parts/cpayne-cp0231-mcio-device-adapter.md) × 7 | Riser boards, each on four 16 mm [Würth 970160321](parts/wurth-970160321.md) M3 standoffs screwed from under the deck at its card's position. The positions run on one 20.32 mm pitch from Y 271.9 to 779.9 mm (post centres) |
 | [Power leads](parts/psu-modular-cables.md) | Back along the left edge of the deck past the card tails; GPU leads to each card's tail end or over its top edge, riser leads low through the gap in front of each card, board leads across to the 24-pin and EPS |
-| Posts × 14 | Wurth 970140324 hex bases through the baseboard onto the steel, Open Benchtable rods on top: two per card under the bracket tabs, as in AIPC |
+| Posts × 14 | [Würth 970140324](parts/wurth-970140324.md) hex bases straight on the steel, Open Benchtable rods on top: two per card under the bracket tabs, as in AIPC |
 
 Cards stand across the shelf width with the bracket on the right and the tail to the left, cooler side toward the rear. Each card takes enough positions for its thickness plus an air gap (18 mm for open-air and flow-through coolers, 3 mm for blowers). Cards run from the most to the least powerful (capped) away from the board, so the heaviest leads stay shortest. The exception is the RTX 3090 FE, which goes last: a two-slot blower there would put its rear post's 12 mm backing washer on the shelf's rear fold. The 3090 is a fair rear card anyway: at its 250 W cap it draws less than the R9700, and its flow-through cooler vents into the open rack space past the deck end.
 
@@ -33,7 +32,19 @@ Cards stand across the shelf width with the bracket on the right and the tail to
 
 Position 0 stays empty: a riser there would reach over the board's far edge.
 
-The reused AIPC mount is what makes the depth tight. Its rail runs 16.5 mm in front of the I/O edge (it keeps Berserk's eight V100 post holes, unused here), and the board sits 6 mm higher than on bare standoffs, level with the riser boards. With the rail flush at the deck front and baseboard B 0.5 mm from the deck rear, riser 1 clears the board's far edge by 1.7 mm and the mount clears baseboard A by 1.4 mm. The layout generator asserts on collisions, air gaps, riser screws landing in the baseboard slots, cards staying on the deck, and MCIO cable reach. All seven routes fit a 0.75 m cable; the rear 3090's is tightest, with 44 mm spare. The cards top out at 160 mm above the deck, and the leads over the top-edge connectors at 205 mm. The parts with a known mass put 20.1 kg on the shelf (the R9700's mass is unknown). Coordinates, routes and the deck drill plan are in [models/gpulab-fit-report.json](models/gpulab-fit-report.json).
+No printed part holds the board or the risers. With no mount rail in front of it, the board's I/O edge sits 5 mm behind the deck front (room for I/O connectors that overhang the PCB edge, an allowance), and riser 1 clears the board's far edge by 13.2 mm. The board PCB sits 9.5 mm above the steel. The risers sit at 16 mm, where the printed baseboards had them, so the cards and posts keep the heights from the AIPC survey. The layout generator asserts on collisions, air gaps, the standoff screw stacks, deck hole spacing (at least 3 mm of steel between holes and 6 mm to the edges), cards staying on the deck, and MCIO cable reach. All seven routes fit a 0.75 m cable; the rear 3090's is tightest, with 38 mm spare. The cards top out at 160 mm above the deck, and the leads over the top-edge connectors at 205 mm. The parts with a known mass put 19.6 kg on the shelf (the R9700's mass is unknown). Coordinates, routes and the deck drill plan are in [models/gpulab-fit-report.json](models/gpulab-fit-report.json).
+
+### Standoffs and deck holes
+
+Every standoff is female/female and held by a pan-head screw from under the deck, so all of them sit on the steel and ground to it. Fit them before the boards go on.
+
+| Holds | Standoff | Qty | Screws | Deck hole |
+| --- | --- | ---: | --- | --- |
+| H12D-8D | [Keystone 1451B](parts/keystone-1451b.md): #6-32, 1/4 in hex, 3/8 in long, brass | 8 | Below: #6-32 × 3/16 in (3.2 mm in the thread). Above: the usual #6-32 × 1/4 in board screw. That leaves 1.5 mm between the tips if the standoff is threaded through | 3.7 mm |
+| Riser boards | [Würth 970160321](parts/wurth-970160321.md): M3, 5.5 mm hex, 16 mm long, steel, threaded through | 28 | Below: M3 × 6 with a 7 mm washer. Above: M3 × 6 | 3.5 mm |
+| GPU posts | [Würth 970140324](parts/wurth-970140324.md): M3, 5.5 mm hex, 14 mm long, brass (unchanged) | 14 | Below: M3 × 8 with two OD12 × 1 mm and two OD7 × 0.5 mm washers. Above: the OBT rod's stud | 3.5 mm |
+
+The deck takes 52 holes: these 50 and the PSU bracket's two 5 mm M4 holes. Their coordinates are in the fit report's `drill_plan`. Do not drill the 28 riser holes from the model: the riser hole pattern is a photo estimate. Take it from C-Payne's 3D model or a real board, or mark the deck through a riser held at its card's position with the card on its posts.
 
 ### Power leads
 
@@ -50,9 +61,9 @@ Stock lengths are Corsair's published WS3000 cable lengths. A GPU's 8-pin input 
 | B70 8-pin | 567 mm | 624 mm | 600 mm | yes |
 | B60 8-pin | 619 mm | 681 mm | 600 mm | yes |
 | 3090 FE 12V-2x6 | 915 mm | 1,006 mm | 675 mm | yes |
-| Riser 6-pin leads 1–4 | 367–620 mm | 403–682 mm | 750 mm | no |
-| Riser 6-pin leads 5–7 | 696–801 mm | 765–882 mm | 750 mm | yes |
-| Board 24-pin / EPS × 2 | 202 / 351–363 mm | 222 / 386–399 mm | 610 / 650 mm | no |
+| Riser 6-pin leads 1–4 | 384–636 mm | 422–700 mm | 750 mm | no |
+| Riser 6-pin leads 5–7 | 712–818 mm | 784–900 mm | 750 mm | yes |
+| Board 24-pin / EPS × 2 | 197 / 346–358 mm | 216 / 380–393 mm | 610 / 650 mm | no |
 
 The modeled routes are deliberately roundabout (they follow lanes along the left edge and climb over each card), so a dry run with the real cables may avoid some of these extensions. Use 16 AWG extensions rated for the connector, and never extend a 12V-2x6 lead through an adapter.
 
@@ -85,13 +96,14 @@ The WS3000 has eight 6+2 connectors on four dual cables. The GPUs take four (B60
 The full list is in [docs/system-check.md](docs/system-check.md). The ones that block buying:
 
 1. **x8x8 bifurcation on the H12D-8D** is not in the manual, but the vendor's BIOS 2.2 image (the version Berserk runs) offers x16 / x8x8 / x8x4x4 / x4x4x8 / x4x4x4x4 for each of the four slots under Advanced → Board Configuration → PCIE Configuration (read from the firmware 2026-11-20). Still to do: see it in Berserk's menu, check which PCIeX16_n is which slot, and test one slot split with a card before buying adapters.
-2. **Riser board geometry.** C-Payne publishes a 3D model but no drawing: the outline, hole positions and slot position are scaled from a photo. Take them from the model or a measured board before printing.
+2. **Riser board geometry.** C-Payne publishes a 3D model but no drawing: the outline, hole positions and slot position are scaled from a photo. Take them from the model or a measured board before drilling the riser standoff holes; or mark the deck through a real riser held at its card's position, with the card on its posts.
 3. **CP-0120 per-port REFCLK/PERST**: ask C-Payne.
 4. **Power caps** are enforced only by software (above). Also open: the **240 V circuit**, the **rack cabinet** and the **CPU cooler**, which is not chosen yet (100 mm envelope reserved).
-5. **Bracket seating.** The riser PCB sits 0.475 mm higher than the H12D PCB the AIPC posts were surveyed for. Check that brackets seat on the posts with each card fully inserted.
+5. **Bracket seating.** On its 16 mm standoffs the riser PCB sits 0.475 mm higher than the H12D PCB the AIPC posts were surveyed for. Check that brackets seat on the posts with each card fully inserted.
 6. **Lead lengths and connector positions**: check the extensions in the table above with the real cables, and measure each card's connector position.
 7. **Card support and airflow.** Cards hang from bracket and slot only, with no tail rest yet. There is no forced airflow; the open-air cards dump heat around themselves.
-8. **Reused AIPC mounts.** The PSU bracket assumes the WS3000's rear face carries the standard ATX screw holes and that it lies on the same side as AIPC's PSUs; check both. The tight depth above rests on the photo-estimated riser width and the listed 245 mm board depth: dry-fit the board on its mount with riser 1 in place before printing the baseboards.
+8. **Reused AIPC PSU bracket.** It assumes the WS3000's rear face carries the standard ATX screw holes and that the PSU lies on the same side as AIPC's PSUs; check both.
+9. **Standoff screw stacks.** The Keystone 1451B's thread depth is not published; the board stack assumes it is threaded through (1.5 mm between the screw tips). Try one standoff with both screws before drilling.
 
 ## What's here
 
@@ -100,8 +112,8 @@ The full list is in [docs/system-check.md](docs/system-check.md). The ones that 
 | [parts/](parts/README.md) | One `<id>.toml` per part: a reference to its spec in the shared [library](../parts/README.md), with quantity, role, power caps and assembly mapping for this build; generated pages with the checks |
 | [docs/system-check.md](docs/system-check.md) | Compatibility, assembly-coverage and evidence report (generated) |
 | [models/](models) | Assembly STEP, fit report with the drill plan and cable routes, [assembly renders](models/renders/assembly.png) |
-| [print/](print/README.md) | Baseboard plate, plates for the reused AIPC mount and PSU bracket, profiles and the manifest |
-| [cad/](cad) | [layout.py](cad/layout.py) builds the assembly, the baseboard and the fit report; [print_jobs.py](cad/print_jobs.py) packs the plate |
+| [print/](print/README.md) | Plate for the reused AIPC PSU bracket and the manifest |
+| [cad/](cad) | [layout.py](cad/layout.py) builds the assembly, the deck drill plan and the fit report; [print_jobs.py](cad/print_jobs.py) packs the plate |
 | [build.toml](build.toml) | Build settings read by [hwkit](../hwkit) |
 
 ## Regenerating

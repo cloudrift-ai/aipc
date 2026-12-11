@@ -21,6 +21,6 @@ The WS3000's eight 6+2 connectors cover the four GPU 8-pin inputs and four riser
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 20.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (52% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| BLOCKED | budget | `shelf-load` | load 19.6 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
 | provisional | count | `pcie-8pin` | need 14 x pcie-8pin, have 14 |
 

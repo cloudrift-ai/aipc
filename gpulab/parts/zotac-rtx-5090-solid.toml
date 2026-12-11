@@ -1,5 +1,5 @@
 part = "purchased/zotac-rtx-5090-solid"
-role = "GPU under test (open-air cooler), 5 baseboard positions"
+role = "GPU under test (open-air cooler), 5 deck positions"
 status = "candidate"
 quantity = 1
 systems = ["node"]
@@ -14,7 +14,7 @@ replaces = "pcie-x16-slot"
 note = "PCIe 5.0 x16 card on an x8 riser link"
 
 [[requires]]
-type = "gpu-baseboard-position"
+type = "gpu-deck-position"
 count = 5
 evidence = "allowance"
 

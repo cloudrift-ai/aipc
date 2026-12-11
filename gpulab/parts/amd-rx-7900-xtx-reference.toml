@@ -1,5 +1,5 @@
 part = "purchased/amd-rx-7900-xtx-reference"
-role = "GPU under test (open-air cooler), 4 baseboard positions"
+role = "GPU under test (open-air cooler), 4 deck positions"
 status = "candidate"
 quantity = 1
 systems = ["node"]

@@ -39,7 +39,6 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [keystone-1451b](purchased/keystone-1451b/README.md) | Keystone 1451B #6-32 F/F brass standoff, 3/8 in | [aipc](../aipc/parts/keystone-1451b.md), [gpulab](../gpulab/parts/keystone-1451b.md) |
 | [lian-li-ga2-lite-360](purchased/lian-li-ga2-lite-360/README.md) | Lian Li GA II LITE Performance 360 (GA2L36PB) | [aipc](../aipc/parts/lian-li-ga2-lite-360.md) |
 | [linkreal-lrfc6911n](purchased/linkreal-lrfc6911n/README.md) | Linkreal (LR-Link) LRFC6911N, 1 x SFF-8643 to PCIe x16 slot (x4) adapter | [aipc](../aipc/parts/linkreal-lrfc6911n.md) |
-| [m3-ff-standoff-10mm](purchased/m3-ff-standoff-10mm/README.md) | M3 x 10 mm female/female hex standoff, SW5.5 | [gpulab](../gpulab/parts/m3-ff-standoff-10mm.md) |
 | [mains-power](purchased/mains-power/README.md) | Mains circuit, UPS and PDU (not specified) | [aipc](../aipc/parts/mains-power.md), [gpulab](../gpulab/parts/mains-power.md), [rack](../rack/parts/mains-power.md) |
 | [mcmaster-53185k52](purchased/mcmaster-53185k52/README.md) | McMaster-Carr 53185K52 lever-release hose clamp | [aipc](../aipc/parts/mcmaster-53185k52.md) |
 | [micron-3400-2tb](purchased/micron-3400-2tb/README.md) | Micron 3400 2 TB NVMe (MTFDKBA2T0TFH) | [aipc](../aipc/parts/micron-3400-2tb.md) |
@@ -73,6 +72,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [v100-tail-support](purchased/v100-tail-support/README.md) | M4 F/F 20 mm metal spacer with 4 mm silicone pad | [aipc](../aipc/parts/v100-tail-support.md) |
 | [woanger-pvc-dust-mesh-sheet](purchased/woanger-pvc-dust-mesh-sheet/README.md) | Woanger DIY PC dust filter mesh sheet, PVC, 1000 x 300 mm, cut to size | [rack](../rack/parts/woanger-pvc-dust-mesh-sheet.md) |
 | [wurth-970140324](purchased/wurth-970140324/README.md) | Wurth 970140324 M3 F/F standoff, 14 mm, SW5.5 | [aipc](../aipc/parts/wurth-970140324.md), [gpulab](../gpulab/parts/wurth-970140324.md) |
+| [wurth-970160321](purchased/wurth-970160321/README.md) | Wurth 970160321 M3 F/F steel standoff, 16 mm, SW5.5 | [gpulab](../gpulab/parts/wurth-970160321.md) |
 | [xspc-wire-sensor-10k](purchased/xspc-wire-sensor-10k/README.md) | XSPC Flat 10k Sensor (Wire Sensor 10K) | [aipc](../aipc/parts/xspc-wire-sensor-10k.md) |
 | [zotac-rtx-5090-solid](purchased/zotac-rtx-5090-solid/README.md) | Zotac Gaming GeForce RTX 5090 Solid 32 GB | [aipc](../aipc/parts/zotac-rtx-5090-solid.md), [gpulab](../gpulab/parts/zotac-rtx-5090-solid.md) |
 
@@ -80,7 +80,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 
 | Part | Name | Used in |
 | --- | --- | --- |
-| [atx_mobo_adapter_front](printed/atx_mobo_adapter_front/README.md) | atx_mobo_adapter_front | [aipc](../aipc/parts/atx_mobo_adapter_front.md), [gpulab](../gpulab/parts/atx_mobo_adapter_front.md) |
+| [atx_mobo_adapter_front](printed/atx_mobo_adapter_front/README.md) | atx_mobo_adapter_front | [aipc](../aipc/parts/atx_mobo_adapter_front.md) |
 | [atx_mobo_adapter_rail](printed/atx_mobo_adapter_rail/README.md) | atx_mobo_adapter_rail | [aipc](../aipc/parts/atx_mobo_adapter_rail.md) |
 | [berserk_nic_holder](printed/berserk_nic_holder/README.md) | berserk_nic_holder | [aipc](../aipc/parts/berserk_nic_holder.md) |
 | [fan120_aio_center_spacer](printed/fan120_aio_center_spacer/README.md) | fan120_aio_center_spacer | [aipc](../aipc/parts/fan120_aio_center_spacer.md) |
@@ -90,8 +90,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [gpu_exhaust_fan_flange](printed/gpu_exhaust_fan_flange/README.md) | gpu_exhaust_fan_flange | [aipc](../aipc/parts/gpu_exhaust_fan_flange.md) |
 | [gpu_exhaust_roof_flange](printed/gpu_exhaust_roof_flange/README.md) | gpu_exhaust_roof_flange | [aipc](../aipc/parts/gpu_exhaust_roof_flange.md) |
 | [gpu_rest](printed/gpu_rest/README.md) | gpu_rest | [aipc](../aipc/parts/gpu_rest.md) |
-| [gpulab_baseboard](printed/gpulab_baseboard/README.md) | gpulab_baseboard | [gpulab](../gpulab/parts/gpulab_baseboard.md) |
-| [h12d_mobo_adapter_rail](printed/h12d_mobo_adapter_rail/README.md) | h12d_mobo_adapter_rail | [aipc](../aipc/parts/h12d_mobo_adapter_rail.md), [gpulab](../gpulab/parts/h12d_mobo_adapter_rail.md) |
+| [h12d_mobo_adapter_rail](printed/h12d_mobo_adapter_rail/README.md) | h12d_mobo_adapter_rail | [aipc](../aipc/parts/h12d_mobo_adapter_rail.md) |
 | [psu_bracket](printed/psu_bracket/README.md) | psu_bracket | [aipc](../aipc/parts/psu_bracket.md), [gpulab](../gpulab/parts/psu_bracket.md) |
 | [tnut_fit_coupon](printed/tnut_fit_coupon/README.md) | tnut_fit_coupon | [aipc](../aipc/parts/tnut_fit_coupon.md) |
 | [v100_gpu_shroud](printed/v100_gpu_shroud/README.md) | v100_gpu_shroud | [aipc](../aipc/parts/v100_gpu_shroud.md) |

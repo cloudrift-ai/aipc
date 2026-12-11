@@ -18,7 +18,7 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/amd-radeon-ai-pro-r9700.md) | 1 | candidate | GPU under test (blower cooler), 3 baseboard positions |
+| [gpulab](../../../gpulab/parts/amd-radeon-ai-pro-r9700.md) | 1 | candidate | GPU under test (blower cooler), 3 deck positions |
 
 ## Model
 
@@ -46,7 +46,7 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 ## Interfaces
 
 - requires `riser-x16-slot` value PCIe x16 count 1 (datasheet) — PCIe 5.0 x16 card on an x8 riser link
-- requires `gpu-baseboard-position` count 3 (allowance)
+- requires `gpu-deck-position` count 3 (allowance)
 - requires `12v-2x6` count 1 (datasheet) — 16-pin 12V-2x6
 - requires `dc-power` load 300 load_limited 270 (datasheet) — stock board power, including the 75 W slot power drawn through the riser; capped to 270 W for the 2800 W PSU budget: rocm-smi -d <gpu> --setpoweroverdrive 270, set at boot and confirm the driver accepts it
 

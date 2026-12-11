@@ -1,21 +1,22 @@
 """GPU lab node on a Hammond RSUS1931BK1 shelf.
 
 Run with ``hwkit cad`` (``make cad BUILD=gpulab``). Builds the assembly, the
-printed baseboard and the fit report; asserts on collisions, card spacing,
-position counts and cable reach.
+deck drill plan and the fit report; asserts on collisions, card spacing,
+position counts, screw stacks and cable reach.
 
 Coordinates (mm): X across the deck from the left edge, Y from the deck front
 toward the rear, Z up from the deck top. The H12D-8D sits at the front right
-with its I/O edge facing the rack front, on the same two printed sections as
-AIPC's Berserk (hwkit.components.atx_mobo_mount), turned 180 degrees. The PSU
-lies on its side at the front left, held by AIPC's printed PSU bracket
-(hwkit.components.atx_psu_bracket) on its AC face; its modular face points to
-the rear, so the power leads run back along the left edge past the card tails.
-Both printed designs are AIPC library parts: this script builds the same
-geometry, asserts it matches the library models and never exports them. Two identical 13-position baseboards run end to
-end along the rest of the depth. Cards stand upright across the width: bracket
-on the right (high X), tail to the left, PCB planes normal to Y on one
-continuous 20.32 mm pitch.
+with its I/O edge facing the rack front, on eight #6-32 standoffs screwed from
+below through the steel deck. The PSU lies on its side at the front left, held
+by AIPC's printed PSU bracket (hwkit.components.atx_psu_bracket) on its AC
+face; its modular face points to the rear, so the power leads run back along
+the left edge past the card tails. The bracket is an AIPC library part: this
+script builds the same geometry, asserts it matches the library model and never
+exports it. Behind the board, 26 card positions on one 20.32 mm pitch are
+drilled into the deck: each riser board sits on four M3 standoffs and each card
+bracket on two metal posts, all screwed from below. Cards stand upright across
+the width: bracket on the right (high X), tail to the left, PCB planes normal
+to Y.
 
 Values below that are not part dimensions are layout allowances or come from
 the PCIe CEM drawing and the AIPC survey; see the fit report for evidence.
@@ -33,7 +34,6 @@ from hwkit.components import atx_mobo_mount as mobo_mount
 from hwkit.components import atx_psu_bracket as psu_bracket
 from hwkit.components import hammond_shelf
 from hwkit.components import pcie_post as post_hw
-from hwkit.export import export_print
 from hwkit.registry import classify_assembly
 
 OUT = paths.MODELS
@@ -45,24 +45,26 @@ W, D, T = SHELF.dim("deck_width"), SHELF.dim("deck_depth"), SHELF.dim("sheet_thi
 
 # Layout allowances.
 EDGE = 10.0  # PSU and post line inset from the deck edges
-FRONT_MARGIN = 0.0  # the H12D rail section's I/O-side edge is flush with the deck front edge (no room to spare)
-REAR_MARGIN = 0.5  # baseboard B end before the deck rear edge
+IO_EDGE_MARGIN = 5.0  # H12D I/O edge behind the deck front: room for I/O connectors that overhang the PCB edge (allowance)
+LAST_POST_FROM_REAR = 7.5  # last position's post centre from the deck rear edge (where the printed baseboards put it)
+REAR_MARGIN = 0.5  # least deck behind the rearmost card body
 PSU_BRACKET_MARGIN = 1.0  # PSU bracket foot behind the deck front edge
-MOUNT_GAP = 0.5  # least free space between the H12D mount sections and baseboard A (both printed, on the deck)
-# AIPC's H12D rail keeps the post holes of Berserk's four dual-slot V100s on their bracket
-# screw axes (aipc/cad/berserk_platform.py BRACKET_POST_X), 6 mm behind the I/O edge.
-RAIL_POST_Y = 6.0
-PLATE_T = 6.0  # baseboard thickness (same as the AIPC rails)
-POSITIONS_PER_BOARD = 13
-END_MARGIN = 7.0  # plate beyond the first and last post centre (AIPC EAR_WIDTH / 2)
+POSITIONS = 26  # card positions on one 20.32 mm pitch, counted forward from the rear
+HOLE_EDGE_MIN = 6.0  # least distance from a deck hole to the deck edge
 AIR_GAP = {"open-air": 18.0, "flow-through": 18.0, "blower": 3.0}  # free space beside a card's cooler side
 CARD_BOTTOM_ABOVE_RISER = 4.0  # card body starts this far above the riser PCB top (connector seat allowance)
 CPU_COOLER_ENVELOPE = (90.0, 90.0, 100.0)  # no cooler chosen yet
 CABLE_SLACK = 60.0  # bend and service loop allowance per MCIO route
-NUT_AF, NUT_T = 5.5, 2.4  # ISO 4032 M3 nut
-CHANNEL_W, CHANNEL_DEPTH, SLOT_W = 6.4, 3.0, 3.4  # sliding-nut channel under each riser hole line
-SLOT_END_WEB = 3.0  # solid plate at each end of the screw slot
-ANCHOR_D, ANCHOR_CSK_D = 4.5, 8.6  # M4 countersunk anchors through the steel
+# Standoff screws, all inserted from below through the steel (ASME B18.6.3 / ISO 7045 pan heads, nominal).
+BOARD_SCREW_BELOW = 0.1875 * 25.4  # #6-32 x 3/16 in pan head into each board standoff
+BOARD_SCREW_ABOVE = 0.25 * 25.4  # #6-32 x 1/4 in board screw
+BOARD_SCREW_HEAD = (6.9, 2.3)  # #6 pan head diameter, height
+RISER_SCREW = 6.0  # M3 x 6 pan head, below and above
+RISER_SCREW_HEAD = (5.6, 1.8)  # M3 pan head diameter, height
+RISER_WASHER = (7.0, 0.5)  # M3 washer under the lower screw head: OD, thickness
+MIN_ENGAGEMENT, MIN_TIP_GAP = 3.0, 1.0  # thread engagement per screw; space between opposed screw tips
+DRILL = {"#6-32": 3.7, "M3": 3.5, "M4": 5.0}  # clearance holes in the deck
+DECK_LEAD_CLEARANCE = 1.0  # riser leads run this far above the deck
 RISER_PLUG = (2.0, 22.0, 2.0, 14.0, 10.0)  # riser 6-pin plug: local x0, x1, y0, y1 from the back-side edge, height (allowance)
 CABLE_D = {"12v-2x6": 10.0, "pcie-8pin": 9.0, "riser": 8.0, "atx-24pin": 15.0, "eps-8pin-cpu": 9.0}  # bundle diameters (allowance)
 CABLE_LANE_X0, CABLE_LANE_STEP = 15.0, 7.0  # lanes along the left edge, past the card tails
@@ -109,22 +111,45 @@ def add(name, shape, color):
     colors[name] = color
 
 
-# --- Board on the AIPC mount, CPU envelope, PSU and bracket, host adapters -----------------------
+def hex_standoff(x, y, across_flats, bore, height):
+    return cq.Workplane("XY").center(x, y).polygon(6, across_flats * 2 / math.sqrt(3)).circle(bore / 2).extrude(height)
+
+
+def screw_from_below(x, y, length, shank_d, head, washer=None):
+    """Pan head screw under the deck (with an optional washer), shank up through the steel; Z of the tip is returned."""
+    head_d, head_h = head
+    washer_od, washer_t = washer or (0.0, 0.0)
+    seat = -T - washer_t  # underside of the washer stack: the head bears here
+    shape = (cq.Workplane("XY").center(x, y).circle(head_d / 2).extrude(head_h).translate((0, 0, seat - head_h))
+             .union(cq.Workplane("XY").center(x, y).circle(shank_d / 2).extrude(length).translate((0, 0, seat))))
+    if washer:
+        shape = shape.union(cq.Workplane("XY").center(x, y).circle(washer_od / 2).circle(shank_d / 2 + 0.2).extrude(washer_t)
+                            .translate((0, 0, seat)))
+    return shape, seat + length
+
+
+def screw_stack(standoff, length, below, above, pcb_t, washer_t=0.0):
+    """Opposed screws in one female/female standoff: thread engagement each side and the gap between the tips."""
+    lower = below - T - washer_t
+    upper = above - pcb_t
+    gap = length - lower - upper
+    assert lower >= MIN_ENGAGEMENT and upper >= MIN_ENGAGEMENT, (standoff, "thread engagement", round(lower, 2), round(upper, 2))
+    assert gap >= MIN_TIP_GAP, (standoff, "screw tips too close", round(gap, 2))
+    return {"standoff": standoff, "standoff_length_mm": length, "screw_from_below_mm": round(below, 3),
+            "screw_from_above_mm": round(above, 3), "deck_mm": T, "washer_below_mm": washer_t, "pcb_mm": pcb_t,
+            "engagement_below_mm": round(lower, 2), "engagement_above_mm": round(upper, 2), "tip_gap_mm": round(gap, 2),
+            "basis": "nominal lengths; standoff threaded through; physical fit not verified"}
+
+
+# --- Board on standoffs, CPU envelope, PSU and bracket, host adapters ----------------------------
 BOARD = spec.get("huananzhi-h12d-8d")
 BW, BD, BT = BOARD.dim("pcb_width"), BOARD.dim("pcb_depth"), BOARD.dim("pcb_thickness")
-STANDOFF_L = spec.dim("keystone-1451b", "length")
-RAIL_T = mobo_mount.THICKNESS
-# Board-local frame, as in AIPC: x from the PCB low-X edge, y from the edge opposite the I/O, I/O edge at y = BD.
-planes = [BOARD.dim("slot1_plane_x") - k * BOARD.dim("slot_pitch") for k in range(4)]
-# Same rule as AIPC's berserk_platform: each dual-slot card's rod holes sit on its
-# bracket screw notches, the PCB plane and one 20.32 mm slot pitch toward the cooler.
-rail_post_x = sorted(round(x, 2) for p in planes for x in (p, p - BOARD.dim("slot_pitch") / 2))
-sections, _joints = mobo_mount.build("gpulab", 0.0, 0.0, BW, BD, rail_post_x, RAIL_POST_Y)
-io_reach = max(f["shape"].val().BoundingBox().ymax for f in sections.values()) - BD  # rail beyond the I/O edge
-far_reach = -min(f["shape"].val().BoundingBox().ymin for f in sections.values())  # bars beyond the opposite edge
-BX, BY = W - EDGE - BW, FRONT_MARGIN + io_reach  # front right; I/O edge at Y = BY, facing the rack front
-BZ = RAIL_T + STANDOFF_L
+BOARD_STANDOFF = spec.get("keystone-1451b")
+STANDOFF_L, STANDOFF_AF = BOARD_STANDOFF.dim("length"), BOARD_STANDOFF.dim("across_flats")
+BX, BY = W - EDGE - BW, IO_EDGE_MARGIN  # front right; I/O edge at Y = BY, facing the rack front
+BZ = STANDOFF_L  # standoffs straight on the steel
 BOARD_TOP = BZ + BT
+board_stack = screw_stack("keystone-1451b", STANDOFF_L, BOARD_SCREW_BELOW, BOARD_SCREW_ABOVE, BT)
 
 
 def board_xy(x_local, from_io_edge):
@@ -135,11 +160,6 @@ def board_xy(x_local, from_io_edge):
     return BX + BW - x_local, BY + from_io_edge
 
 
-def board_shape(shape):
-    """Board-local shape (I/O edge at y = BD) turned into place."""
-    return shape.rotate((0, 0, 0), (0, 0, 1), 180).translate((BX + BW, BY + BD, 0))
-
-
 def library_match(part_id, print_shape):
     """The same printed part: this build's copy and the library model differ by less than 0.5 mm3."""
     model = cq.importers.importStep(str(spec.get(part_id).model_step)).val()
@@ -148,30 +168,14 @@ def library_match(part_id, print_shape):
     assert diff < 0.5, (part_id, "differs from the library model", round(diff, 3))
 
 
-SECTION_PART = {"front": "h12d_mobo_adapter_rail", "rear": "atx_mobo_adapter_front"}
-mount_anchors = []
-for group, frame in sections.items():
-    library_match(SECTION_PART[group], frame["print_shape"])
-    add(f"printed_H12D_mount_{group}_section", board_shape(frame["shape"]), cq.Color(0.23, 0.78, 0.77))
-    mount_anchors += [board_xy(x, BD - y) for x, y in frame["standalone_anchors"]]
-
 add("H12D_8D_board", box(BX, BY, BZ, BW, BD, BT), cq.Color(0.1, 0.35, 0.15))
-hole_centers = {s: board_xy(x, BD - y) for f in sections.values() for s, (x, y) in f["hole_centers"].items()}
 standoff_sites = {}
 for site, (u, v) in ATX_SITES.items():
     x, y = board_xy(u * 25.4, v * 25.4)
-    hx, hy = hole_centers[site]
-    assert abs(hx - x) < 1e-6 and abs(hy - y) < 1e-6, (site, "board hole off the mount's screw slot")
     standoff_sites[site] = (x, y)
-    add(f"H12D_6_32_standoff_{site}", cq.Workplane("XY").center(x, y).polygon(6, 6.35).circle(1.8).extrude(STANDOFF_L)
-        .translate((0, 0, RAIL_T)), cq.Color(0.85, 0.75, 0.4))
-    # From below, before the section goes down: head in the 3 mm counterbore, shank through the slot.
-    add(f"H12D_6_32_screw_{site}", cq.Workplane("XY").center(x, y).circle(2.75).extrude(2.5).translate((0, 0, 0.3))
-        .union(cq.Workplane("XY").center(x, y).circle(1.8).extrude(RAIL_T + 5.0 - 2.8).translate((0, 0, 2.8))),
-        cq.Color(0.65, 0.65, 0.68))
-for i, (x, y) in enumerate(mount_anchors, 1):  # M3 with 7 mm washers through the steel; the front three go in before the PCB
-    add(f"H12D_mount_M3_shelf_bolt_{i}", cq.Workplane("XY").center(x, y).circle(1.5).extrude(RAIL_T + T + 4).translate((0, 0, -T - 4))
-        .union(cq.Workplane("XY").center(x, y).circle(3.5).extrude(2.5).translate((0, 0, RAIL_T))), cq.Color(0.65, 0.65, 0.68))
+    add(f"H12D_6_32_standoff_{site}", hex_standoff(x, y, STANDOFF_AF, 3.6, STANDOFF_L), cq.Color(0.85, 0.75, 0.4))
+    screw, _ = screw_from_below(x, y, BOARD_SCREW_BELOW, 3.5, BOARD_SCREW_HEAD)
+    add(f"H12D_6_32_screw_{site}", screw, cq.Color(0.65, 0.65, 0.68))
 cpu_x, cpu_y = board_xy(BOARD.dim("cpu_center_x"), BOARD.dim("cpu_center_from_io_edge"))
 cw, cd, ch = CPU_COOLER_ENVELOPE
 add("H12D_SP3_CPU_and_cooler_envelope", box(cpu_x - cw / 2, cpu_y - cd / 2, BOARD_TOP, cw, cd, ch), cq.Color(0.55, 0.55, 0.6))
@@ -213,59 +217,26 @@ for k in range(4):
     for port in range(2):
         host_ports.append({"slot": k + 1, "port": port + 1, "xyz": (plane_x + 6, y0 + HOST.dim("length"), z0 + 20 + 30 * port)})
 
-# --- Baseboard positions --------------------------------------------------------------------------
-N = 2 * POSITIONS_PER_BOARD
+# --- Card positions on the deck -------------------------------------------------------------------
+N = POSITIONS
 POST_X = W - EDGE
 FACE_X = POST_X - POST_BEYOND_FACE
 KEY_X = FACE_X - KEY_FROM_FACE
-last_post_y = D - REAR_MARGIN - END_MARGIN
+last_post_y = D - LAST_POST_FROM_REAR
 plane_y = [last_post_y - POST_FROM_PLANE - (N - 1 - i) * PITCH for i in range(N)]
 post_y = [y + POST_FROM_PLANE for y in plane_y]
 
 RISER = spec.get("cpayne-cp0231-mcio-device-adapter")
 RL, RW, RT = RISER.dim("pcb_length"), RISER.dim("pcb_width"), RISER.dim("pcb_thickness")
-STANDOFF_H = spec.dim("m3-ff-standoff-10mm", "length")
-RISER_Z = PLATE_T + STANDOFF_H
+RISER_STANDOFF = spec.get("wurth-970160321")
+STANDOFF_H, RISER_STANDOFF_AF = RISER_STANDOFF.dim("height"), RISER_STANDOFF.dim("across_flats")
+assert RISER_STANDOFF.dim("thread_length") >= STANDOFF_H, "riser standoff must be threaded through"
+RISER_Z = STANDOFF_H  # standoffs straight on the steel
 RISER_TOP = RISER_Z + RT
+riser_stack = screw_stack("wurth-970160321", STANDOFF_H, RISER_SCREW, RISER_SCREW, RT, RISER_WASHER[1])
 # Riser local x runs from its power-plug end; the slot's bracket end sits SLOT_END_FROM_KEY past the key.
 RISER_X0 = KEY_X + SLOT_END_FROM_KEY - RISER.dim("slot_bracket_end_x")
 HOLE_X = (RISER_X0 + RISER.dim("hole_x_inner"), RISER_X0 + RISER.dim("hole_x_outer"))
-PLATE_X0 = HOLE_X[0] - CHANNEL_W / 2 - 7.0
-PLATE_X1 = POST_X + post_hw.OPENING_LENGTH / 2 + 4.0  # 4 mm from the hex corner to the edge (docs/printing.md)
-
-
-def baseboard(first):
-    """One 13-position baseboard in shelf coordinates; ``first`` is its first position index."""
-    ys = post_y[first : first + POSITIONS_PER_BOARD]
-    y0, y1 = ys[0] - END_MARGIN, ys[-1] + END_MARGIN
-    plate = box(PLATE_X0, y0, 0, PLATE_X1 - PLATE_X0, y1 - y0, PLATE_T)
-    hexes = [(math.cos(math.radians(90)) * x - math.sin(math.radians(90)) * y, math.sin(math.radians(90)) * x + math.cos(math.radians(90)) * y)
-             for x, y in post_hw.opening_points()]  # turned so one corner points at the card (-X)
-    for y in ys:
-        assert y - post_hw.OPENING_WIDTH / 2 - (ys[0] - END_MARGIN) >= 4.0 - 1e-6, "post hole too close to the plate end"
-        plate = plate.cut(cq.Workplane("XY").polyline([(POST_X + u, y + v) for u, v in hexes]).close().extrude(PLATE_T))
-    for x in HOLE_X:
-        plate = plate.cut(box(x - CHANNEL_W / 2, y0 - 1, 0, CHANNEL_W, y1 - y0 + 2, CHANNEL_DEPTH))
-        # The screw slot stops short of the ends so the plate stays one piece; nuts enter the channel ends.
-        plate = plate.cut(box(x - SLOT_W / 2, y0 + SLOT_END_WEB, 0, SLOT_W, y1 - y0 - 2 * SLOT_END_WEB, PLATE_T))
-    anchors = [((HOLE_X[0] + HOLE_X[1]) / 2, y) for y in (y0 + 20, (y0 + y1) / 2, y1 - 20)]
-    plate = plate.faces(">Z").workplane(centerOption="ProjectedOrigin", origin=(0, 0, 0)).pushPoints(anchors).cskHole(ANCHOR_D, ANCHOR_CSK_D, 90)
-    return plate, (y0, y1), anchors
-
-
-BOARD_A, SPAN_A, ANCHORS_A = baseboard(0)
-BOARD_B, SPAN_B, ANCHORS_B = baseboard(POSITIONS_PER_BOARD)
-shift = SPAN_B[0] - SPAN_A[0]
-assert abs(shift - POSITIONS_PER_BOARD * PITCH) < 1e-6, "baseboard B must be a translated copy of A"
-assert abs(BOARD_B.val().Volume() - BOARD_A.val().Volume()) < 1e-3
-seam = SPAN_B[0] - SPAN_A[1]
-assert seam > 0, ("baseboards overlap", seam)
-add("printed_gpulab_baseboard_A", BOARD_A, cq.Color(0.23, 0.78, 0.77))
-add("printed_gpulab_baseboard_B", BOARD_B, cq.Color(0.23, 0.78, 0.77))
-for tag, anchors in (("A", ANCHORS_A), ("B", ANCHORS_B)):
-    for i, (x, y) in enumerate(anchors, 1):
-        add(f"baseboard_{tag}_M4_anchor_{i}", cq.Workplane("XY").center(x, y).circle(2.0).extrude(PLATE_T + T + 4).translate((0, 0, -T - 4)),
-            cq.Color(0.65, 0.65, 0.68))
 
 # --- Cards, risers and posts ----------------------------------------------------------------------
 rod_length = spec.dim("obt-pcie-support", "rod_length")
@@ -273,7 +244,10 @@ rod_top = post_hw.BASE_HEIGHT + rod_length
 post_seat_z = rod_top - FLANGE_BELOW_ROD_TOP
 card_flange_z = RISER_TOP + FLANGE_ABOVE_PCB
 placements = []
-BOARD_CLEARANCE = 1.5  # riser PCB in front of the board's far edge: both PCBs sit at about Z 16 on their mounts
+riser_holes = {}
+BACKER_OD = 12.0  # post backing washers under the deck (hwkit.components.pcie_post)
+# Riser PCB in front of the board's far edge: the board's edge connectors (24-pin, EPS) stand above the riser PCB height.
+BOARD_CLEARANCE = 1.5
 # Position 0's riser would reach over the board corner: start at the first position whose riser clears it.
 first_free = next(i for i, y in enumerate(plane_y) if y - RW / 2 >= BY + BD + BOARD_CLEARANCE)
 next_free = first_free
@@ -284,11 +258,11 @@ for n, card_id in enumerate(CARDS, 1):
     last = n == len(CARDS)
     # The rearmost card's cooler side faces the open deck end, so it needs no position for its air gap.
     positions = math.ceil((thick + (0.0 if last else AIR_GAP[kind])) / PITCH)
-    declared = next(r["count"] for r in part.requires if r["type"] == "gpu-baseboard-position")
+    declared = next(r["count"] for r in part.requires if r["type"] == "gpu-deck-position")
     assert positions <= declared, (card_id, "positions", positions, "part.toml says", declared)
     i = next_free
     next_free += positions
-    assert next_free <= N, ("cards need more than the baseboard positions", card_id, next_free, N)
+    assert next_free <= N, ("cards need more than the deck positions", card_id, next_free, N)
     py = plane_y[i]
     x0 = FACE_X - length
     assert x0 >= 0, (card_id, "card tail past the deck edge", x0)
@@ -308,18 +282,14 @@ for n, card_id in enumerate(CARDS, 1):
     riser = riser.union(box(KEY_X + SLOT_END_FROM_KEY - slot_len, py - 3.75, RISER_TOP, slot_len, 7.5, CARD_BOTTOM_ABOVE_RISER))
     add(f"riser_{n}_CP0231", riser, cq.Color(0.08, 0.08, 0.1))
     holes = [(x, py - RW / 2 + yy) for x in HOLE_X for yy in (RISER.dim("hole_y_near"), RISER.dim("hole_y_far"))]
-    slot_spans = [(lo + SLOT_END_WEB + 1.6, hi - SLOT_END_WEB - 1.6) for lo, hi in (SPAN_A, SPAN_B)]
-    for hx, hy in holes:
-        assert any(lo <= hy <= hi for lo, hi in slot_spans), (card_id, "riser screw outside the baseboard slots", round(hy, 2))
+    riser_holes[n] = holes
     for j, (hx, hy) in enumerate(holes, 1):
-        add(f"riser_{n}_riser_standoff_{j}", cq.Workplane("XY").center(hx, hy).polygon(6, 5.5 * 2 / math.sqrt(3)).circle(1.6)
-            .extrude(STANDOFF_H).translate((0, 0, PLATE_T)), cq.Color(0.85, 0.75, 0.4))
-        add(f"riser_{n}_riser_M3_screw_{j}", cq.Workplane("XY").center(hx, hy).circle(1.5).extrude(PLATE_T - CHANNEL_DEPTH + 4)
-            .translate((0, 0, CHANNEL_DEPTH)), cq.Color(0.65, 0.65, 0.68))
-        add(f"riser_{n}_riser_M3_nut_{j}", cq.Workplane("XY").center(hx, hy).polygon(6, NUT_AF * 2 / math.sqrt(3)).circle(1.5)
-            .extrude(NUT_T).translate((0, 0, CHANNEL_DEPTH - NUT_T)), cq.Color(0.65, 0.65, 0.68))
+        add(f"riser_{n}_riser_standoff_{j}", hex_standoff(hx, hy, RISER_STANDOFF_AF, 3.2, STANDOFF_H), cq.Color(0.85, 0.75, 0.4))
+        screw, _ = screw_from_below(hx, hy, RISER_SCREW, 3.0, RISER_SCREW_HEAD, RISER_WASHER)
+        add(f"riser_{n}_riser_M3_screw_{j}", screw, cq.Color(0.65, 0.65, 0.68))
     posts = [post_y[i], post_y[i + 1]]
     for j, ypost in enumerate(posts, 1):
+        assert ypost + BACKER_OD / 2 <= D - T, (card_id, "post backing washer on the shelf's rear fold", round(ypost, 2))
         tag = f"{card_id.replace('-', '_')}"
         base = (cq.Workplane("XY").polygon(6, post_hw.BASE_AF * 2 / math.sqrt(3)).extrude(post_hw.BASE_HEIGHT)
                 .cut(cq.Workplane("XY").circle(1.5).extrude(post_hw.BASE_HEIGHT)).translate((POST_X, ypost, 0)))
@@ -416,7 +386,7 @@ for n, place in enumerate(placements, 1):  # riser leads: low along the left edg
     k += 1
     lx = CABLE_LANE_X0 + CABLE_LANE_STEP * (n - 1)
     rx, ry, rz = place["riser_plug_xyz"]
-    low = RAIL_T + 2.5 + 1.0 + CABLE_D["riser"] / 2  # over the mount's shelf-bolt heads
+    low = DECK_LEAD_CLEARANCE + CABLE_D["riser"] / 2  # along the deck
     pts = [start, out, (lx, out[1], low), (lx, ry, low), (rx - 6.0, ry, low), (rx - 6.0, ry, rz), (rx, ry, rz)]
     add_cable(f"cable_riser_{n}_pcie_6pin", pts, "riser", f"riser_{n}_CP0231")
 for kind, xl, idx in (("atx-24pin", BOARD.dim("atx24_x"), 1), ("eps-8pin-cpu", BOARD.dim("eps_x"), 1), ("eps-8pin-cpu", BOARD.dim("eps_x") - 30.0, 2)):
@@ -434,9 +404,8 @@ def overlaps(a, b):
 
 # Pairs that touch by design: fasteners in what they fasten.
 TOUCH_OK = (("_post_screw_", "_14mm_standoff_"), ("_OBT_9mm_stud_", "_14mm_standoff_"), ("_OBT_PCIe_post_", "_14mm_standoff_"),
-            ("riser_M3_screw", "riser_standoff"), ("riser_M3_screw", "riser_M3_nut"), ("riser_M3_screw", "printed_gpulab"),
-            ("_M4_anchor_", "printed_gpulab"), ("_6_32_screw_", "_6_32_standoff_"), ("_OBT_9mm_stud_", "_OBT_PCIe_post_"),
-            ("_M3_shelf_bolt_", "printed_H12D_mount"), ("PSU_bracket_M4_anchor_", "printed_PSU_bracket"))
+            ("riser_M3_screw", "riser_standoff"), ("_6_32_screw_", "_6_32_standoff_"), ("_OBT_9mm_stud_", "_OBT_PCIe_post_"),
+            ("PSU_bracket_M4_anchor_", "printed_PSU_bracket"))
 names = list(solids)
 boxes = {n: solids[n].val().BoundingBox() for n in names}
 collision_pairs = 0
@@ -460,10 +429,6 @@ for first, second in zip(placements, placements[1:], strict=False):
     need = AIR_GAP[first["cooler"]]
     assert gap >= need - 0.01, ("air gap", first["card"], second["card"], gap, need)
 assert placements[0]["body_y_mm"][0] > BY + BD, ("first card over the board", placements[0]["body_y_mm"][0], BY + BD)
-# The sections' far-side bars against baseboard A, within the baseboard's X span (the two ears lie outside it).
-slab = box(PLATE_X0, 0, 0, PLATE_X1 - PLATE_X0, D, RAIL_T)
-mount_free = SPAN_A[0] - max(solids[f"printed_H12D_mount_{g}_section"].intersect(slab).val().BoundingBox().ymax for g in sections)
-assert mount_free >= MOUNT_GAP, ("H12D mount sections reach baseboard A", round(mount_free, 2))
 riser_free = placements[0]["pcb_plane_y_mm"] - RW / 2 - (BY + BD)
 
 # Cable reach: each riser's MCIO input to its host adapter port, routed along X, then Y, plus height.
@@ -480,18 +445,23 @@ for place, port in zip(sorted(placements, key=lambda p: -p["pcb_plane_y_mm"]), p
 
 # --- Deck drill plan, shelf envelope, assembly ----------------------------------------------------
 drill = []
-for (x, y) in mount_anchors:
-    assert 6 <= x <= W - 6 and 6 <= y <= D - 6, ("mount anchor too near the deck edge", x, y)
-    drill.append({"part": "H12D mount M3 anchor", "xy_mm": [round(x, 2), round(y, 2)], "diameter_mm": 3.5})
+for site, (x, y) in standoff_sites.items():
+    drill.append({"part": f"H12D standoff {site}, #6-32 from below", "xy_mm": [round(x, 2), round(y, 2)], "diameter_mm": DRILL["#6-32"]})
 for (x, y) in psu_anchors:
-    assert 6 <= x <= W - 6 and 6 <= y <= D - 6, ("PSU anchor too near the deck edge", x, y)
-    drill.append({"part": "PSU bracket M4 anchor", "xy_mm": [round(x, 2), round(y, 2)], "diameter_mm": 5.0})
+    drill.append({"part": "PSU bracket M4 anchor", "xy_mm": [round(x, 2), round(y, 2)], "diameter_mm": DRILL["M4"]})
 for place in placements:
     for y in place["post_y_mm"]:
-        drill.append({"part": f"{place['card']} post M3", "xy_mm": [POST_X, y], "diameter_mm": 3.5})
-for tag, anchors in (("A", ANCHORS_A), ("B", ANCHORS_B)):
-    for x, y in anchors:
-        drill.append({"part": f"baseboard {tag} M4 anchor", "xy_mm": [round(x, 2), round(y, 2)], "diameter_mm": 4.5})
+        drill.append({"part": f"{place['card']} post M3", "xy_mm": [POST_X, y], "diameter_mm": DRILL["M3"]})
+    for x, y in riser_holes[place["riser"]]:
+        drill.append({"part": f"riser {place['riser']} standoff, M3 from below (photo-estimate: drill from the measured board)",
+                      "xy_mm": [round(x, 2), round(y, 2)], "diameter_mm": DRILL["M3"]})
+for hole in drill:
+    x, y = hole["xy_mm"]
+    assert HOLE_EDGE_MIN <= x <= W - HOLE_EDGE_MIN and HOLE_EDGE_MIN <= y <= D - HOLE_EDGE_MIN, ("hole too near the deck edge", hole)
+for a_i, a in enumerate(drill):  # holes stay apart so the steel between them is not torn out
+    for b in drill[a_i + 1 :]:
+        web = math.dist(a["xy_mm"], b["xy_mm"]) - (a["diameter_mm"] + b["diameter_mm"]) / 2
+        assert web >= 3.0, ("deck holes too close", a["part"], b["part"], round(web, 2))
 deck = box(0, 0, -T, W, D, T)
 for hole in drill:
     deck = deck.cut(cq.Workplane("XY").center(*hole["xy_mm"]).circle(hole["diameter_mm"] / 2).extrude(T).translate((0, 0, -T)))
@@ -504,8 +474,6 @@ for name, shape in solids.items():
 shelf_report = hammond_shelf.add_to_assembly(assembly, W, D, T, OUT)
 assembly.save(str(paths.ASSEMBLY_STEP))
 
-export_print("gpulab_baseboard", BOARD_A.translate((-PLATE_X0, -SPAN_A[0], 0)), 2,
-             "13-position GPU baseboard: post holes and riser nut channels; two prints end to end")
 bom = classify_assembly(assembly)
 assert not bom["errors"], bom["errors"]
 
@@ -516,23 +484,20 @@ top = max(s.val().BoundingBox().zmax for s in solids.values())
 report = {
     "status": "design; nothing bought or fitted. Riser outline, host adapter envelope and card post offsets are not measured.",
     "deck_mm": [W, D], "positions": N, "pitch_mm": PITCH,
-    "board_mount": {"parts": list(SECTION_PART.values()), "source": "AIPC library models, hwkit.components.atx_mobo_mount",
-                    "io_edge_y_mm": round(BY, 2), "pcb_bottom_z_mm": BZ, "rail_beyond_io_edge_mm": round(io_reach, 2),
-                    "bars_beyond_far_edge_mm": round(far_reach, 2), "free_to_baseboard_A_mm": round(mount_free, 2),
-                    "riser_1_free_to_board_edge_mm": round(riser_free, 2),
-                    "unused_rail_post_holes": "the rail keeps Berserk's eight V100 post holes; the host adapters use none",
-                    "anchors_xy_mm": [[round(x, 2), round(y, 2)] for x, y in mount_anchors]},
+    "board_mount": {"standoffs": "keystone-1451b x 8, straight on the steel deck", "io_edge_y_mm": round(BY, 2),
+                    "pcb_bottom_z_mm": BZ, "riser_1_free_to_board_edge_mm": round(riser_free, 2),
+                    "standoff_xy_mm": {site: [round(x, 2), round(y, 2)] for site, (x, y) in standoff_sites.items()},
+                    "screw_stack": board_stack},
+    "riser_mount": {"standoffs": "wurth-970160321 x 4 per riser, straight on the steel deck", "pcb_bottom_z_mm": RISER_Z,
+                    "hole_x_mm": [round(x, 2) for x in HOLE_X], "screw_stack": riser_stack,
+                    "hole_basis": "riser hole positions are photo estimates: mark the deck from the measured board or C-Payne's 3D model"},
     "psu": {"ac_face_y_mm": PSU_Y, "modular_face_y_mm": PSU_FACE_Y, "bracket": "psu_bracket (AIPC), turned 180 degrees",
             "bracket_anchors_xy_mm": [[round(x, 2), round(y, 2)] for x, y in psu_anchors],
             "lie_on": "the same side as AIPC's PSUs, so the two upper rear-face #6-32 holes meet the bracket"},
-    "baseboard": {"count": 2, "positions_each": POSITIONS_PER_BOARD,
-                  "size_mm": [round(PLATE_X1 - PLATE_X0, 2), round(SPAN_A[1] - SPAN_A[0], 2), PLATE_T],
-                  "spans_y_mm": [[round(v, 2) for v in SPAN_A], [round(v, 2) for v in SPAN_B]], "seam_mm": round(seam, 2),
-                  "x_mm": [round(PLATE_X0, 2), round(PLATE_X1, 2)], "nut_channel_x_mm": [round(x, 2) for x in HOLE_X],
-                  "post_x_mm": POST_X, "post_y_mm": [round(y, 2) for y in post_y]},
+    "card_positions": {"count": N, "post_x_mm": POST_X, "post_y_mm": [round(y, 2) for y in post_y]},
     "card_heights": {"riser_pcb_top_z_mm": RISER_TOP, "card_flange_z_mm": round(card_flange_z, 3), "post_seat_z_mm": post_seat_z,
                      "flange_minus_seat_mm": round(card_flange_z - post_seat_z, 3),
-                     "basis": "AIPC survey: flange 123.875 mm above an H12D PCB on 6 mm rail + 3/8 in standoffs (the riser PCB stands in for it); OBT rod length is an allowance"},
+                     "basis": "AIPC survey: flange 123.875 mm above an H12D PCB on 6 mm rail + 3/8 in standoffs (the riser PCB on its 16 mm standoffs stands in for it); OBT rod length is an allowance"},
     "cards": placements, "first_position_used": first_free, "rear_card_free_to_deck_end_mm": round(rear_free, 1), "positions_used": next_free - first_free, "mcio_routes": routes,
     "max_component_z_mm": round(top, 1),
     "power_cables": cables, "power_cable_basis": "approximate orthogonal routes; connector positions and bundle diameters are allowances; "

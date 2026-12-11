@@ -15,15 +15,10 @@ A second board is needed unless Berserk's is moved here. x8x8 bifurcation is
 not in the manual, but the vendor's BIOS 2.2 image has a per-slot x8x8 setting
 (Advanced -> Board Configuration -> PCIE Configuration; see the library spec).
 Confirm it in Berserk's menu and test one slot split before buying adapters.
-It sits on the same two printed sections as Berserk (AIPC), turned 180 degrees
-so the I/O edge faces the rack front.
+It sits on eight 3/8 in standoffs screwed straight to the steel deck, turned
+180 degrees from Berserk so the I/O edge faces the rack front.
 
 ![Part in the assembly](../models/renders/parts/huananzhi-h12d-8d.png)
-
-## Changes for this build
-
-- requires `mobo-front-section`: sets value ATX, count 1, evidence listing
-- requires `mobo-rear-rail`: sets value H12D-8D slot positions, count 1, evidence listing
 
 ## Assembly
 
@@ -33,14 +28,10 @@ so the I/O edge faces the rack front.
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 20.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (52% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| BLOCKED | budget | `shelf-load` | load 19.6 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
 | provisional | value | `board-standoff` | huananzhi-h12d-8d needs #6-32 F/F; provided by keystone-1451b |
 | provisional | count | `board-standoff` | need 8 x board-standoff=#6-32 f/f, have 8 |
 | provisional | budget | `dc-power` | load 2205.0 W of 3000.0 W x derate 0.8 = 2400.0 W (74% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2755.0 W |
-| provisional | value | `mobo-front-section` | huananzhi-h12d-8d needs ATX; provided by atx_mobo_adapter_front |
-| provisional | count | `mobo-front-section` | need 1 x mobo-front-section=atx, have 1 |
-| provisional | value | `mobo-rear-rail` | huananzhi-h12d-8d needs H12D-8D slot positions; provided by h12d_mobo_adapter_rail |
-| provisional | count | `mobo-rear-rail` | need 1 x mobo-rear-rail=h12d-8d slot positions, have 1 |
 | provisional | count | `pcie-bifurcation-x8x8` | need 4 x pcie-bifurcation-x8x8, have 4 |
 | provisional | value | `pcie-x16-slot` | cpayne-cp0120-mcio-host-adapter needs PCIe x16; provided by huananzhi-h12d-8d |
 | provisional | count | `pcie-x16-slot` | need 4 x pcie-x16-slot=pcie x16, have 4 |

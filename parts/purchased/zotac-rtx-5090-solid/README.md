@@ -17,7 +17,7 @@ Open-air, three axial fans: heat goes into the surrounding air. Reviews call it 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
 | [aipc](../../../aipc/parts/zotac-rtx-5090-solid.md) | 1 | owned | Kenshin GPU |
-| [gpulab](../../../gpulab/parts/zotac-rtx-5090-solid.md) | 1 | candidate | GPU under test (open-air cooler), 5 baseboard positions |
+| [gpulab](../../../gpulab/parts/zotac-rtx-5090-solid.md) | 1 | candidate | GPU under test (open-air cooler), 5 deck positions |
 
 ## Model
 

@@ -130,7 +130,7 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 - **fasteners**: no datasheet recorded. Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks.
 - **flex-duct-6in**: no datasheet recorded. Not selected; any 152 mm ID wire-supported duct.
 - **heat-set-insert-m4x8-1**: no datasheet recorded. Both makers publish the dimension table only on shop pages (3DJake); no manufacturer drawing found. The two tables agree.
-- **keystone-1451b**: no datasheet recorded. Only the DigiKey listing is recorded; add Keystone's drawing.
+- **keystone-1451b**: no datasheet recorded. Keystone's 1451 drawing was not reachable; the values come from Keystone's data as listed on GlobalSpec and DigiKey.
 - **obt-pcie-support**: no datasheet recorded. Open Benchtable publishes no drawing; the stud length is an owner measurement.
 - **pcie-8pin-90-adapter**: no datasheet recorded. No product chosen yet; the 18 mm projection is a design target, not a product dimension.
 - **qsfp28-passive-dac**: no datasheet recorded. No cable chosen yet. The plug and cable dimensions are generic QSFP28 allowances; replace them with the chosen cable's drawing (for example an NVIDIA MCP1600 100GbE passive DAC, which the ConnectX-4 Lx runs at 50GbE).
@@ -168,7 +168,7 @@ Dimensions not backed by a datasheet, standard or measurement, by part:
 - hammond-rsus1931bk1: 1 allowance, 10 datasheet, 3 photo-estimate, 1 unknown
 - heat-set-insert-m4x8-1: 1 assumed, 4 listing
 - huananzhi-h12d-8d: 2 allowance, 2 assumed, 2 datasheet, 2 photo-estimate, 2 standard
-- keystone-1451b: 1 assumed, 1 listing
+- keystone-1451b: 1 assumed, 2 listing
 - lian-li-ga2-lite-360: 1 allowance, 1 assumed, 6 datasheet, 1 standard
 - linkreal-lrfc6911n: 1 allowance, 3 assumed, 3 datasheet, 7 measured, 9 photo-estimate
 - micron-3400-2tb: 2 assumed, 5 datasheet

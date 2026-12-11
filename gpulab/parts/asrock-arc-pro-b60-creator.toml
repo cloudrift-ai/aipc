@@ -1,5 +1,5 @@
 part = "purchased/asrock-arc-pro-b60-creator"
-role = "GPU under test (blower cooler), 3 baseboard positions"
+role = "GPU under test (blower cooler), 3 deck positions"
 status = "candidate"
 quantity = 1
 systems = ["node"]

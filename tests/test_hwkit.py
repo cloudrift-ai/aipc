@@ -69,13 +69,13 @@ def test_usage_interface_changes_merge_by_type():
     changes = [
         {"type": "riser-x16-slot", "replaces": "pcie-x16-slot", "note": "riser"},
         {"type": "dc-power", "load_limited": 400.0},
-        {"type": "gpu-baseboard-position", "count": 5},
+        {"type": "gpu-deck-position", "count": 5},
     ]
     merged = spec._merge_interfaces(base, changes, "test")
     assert merged == [
         {"type": "riser-x16-slot", "value": "PCIe x16", "note": "riser"},
         {"type": "dc-power", "load": 575.0, "load_limited": 400.0},
-        {"type": "gpu-baseboard-position", "count": 5},
+        {"type": "gpu-deck-position", "count": 5},
     ]
     assert base[1] == {"type": "dc-power", "load": 575.0}, "the library entry must not change"
     assert spec._merge_interfaces(base, [{"type": "dc-power", "remove": True}], "test") == base[:1]

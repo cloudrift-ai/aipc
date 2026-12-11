@@ -5,6 +5,13 @@ quantity = 1
 systems = ["shelf", "rack"]
 on_shelf = false
 
+[[provides]]
+type = "gpu-deck-position"
+count = 26
+systems = ["node"]
+evidence = "allowance"
+note = "26 card positions on one 20.32 mm pitch drilled along the deck behind the board (cad/layout.py): two post holes and four riser standoff holes per card"
+
 [assembly]
 match = ["^Hammond_", "^RSUS1931BK1_drill_plan_deck"]
 count_check = false

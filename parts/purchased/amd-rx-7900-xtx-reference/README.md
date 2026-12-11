@@ -18,7 +18,7 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/amd-rx-7900-xtx-reference.md) | 1 | candidate | GPU under test (open-air cooler), 4 baseboard positions |
+| [gpulab](../../../gpulab/parts/amd-rx-7900-xtx-reference.md) | 1 | candidate | GPU under test (open-air cooler), 4 deck positions |
 
 ## Model
 
@@ -45,7 +45,7 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 ## Interfaces
 
 - requires `riser-x16-slot` value PCIe x16 count 1 (datasheet) — PCIe 4.0 x16 card on an x8 riser link
-- requires `gpu-baseboard-position` count 4 (allowance)
+- requires `gpu-deck-position` count 4 (allowance)
 - requires `pcie-8pin` count 2 (datasheet) — 2 x 8-pin PCIe
 - requires `dc-power` load 355 load_limited 320 (datasheet) — stock board power, including the 75 W slot power drawn through the riser; capped to 320 W for the 2800 W PSU budget: rocm-smi -d <gpu> --setpoweroverdrive 320, set at boot and confirm the driver accepts it
 

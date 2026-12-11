@@ -8,21 +8,9 @@ A second board is needed unless Berserk's is moved here. x8x8 bifurcation is
 not in the manual, but the vendor's BIOS 2.2 image has a per-slot x8x8 setting
 (Advanced -> Board Configuration -> PCIE Configuration; see the library spec).
 Confirm it in Berserk's menu and test one slot split before buying adapters.
-It sits on the same two printed sections as Berserk (AIPC), turned 180 degrees
-so the I/O edge faces the rack front.
+It sits on eight 3/8 in standoffs screwed straight to the steel deck, turned
+180 degrees from Berserk so the I/O edge faces the rack front.
 """
-
-[[requires]]
-type = "mobo-front-section"
-value = "ATX"
-count = 1
-evidence = "listing"
-
-[[requires]]
-type = "mobo-rear-rail"
-value = "H12D-8D slot positions"
-count = 1
-evidence = "listing"
 
 [assembly]
 match = ["^H12D_8D_board$"]

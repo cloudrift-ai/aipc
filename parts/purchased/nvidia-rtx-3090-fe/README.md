@@ -18,7 +18,7 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/nvidia-rtx-3090-fe.md) | 1 | candidate | GPU under test (flow-through cooler), 4 baseboard positions |
+| [gpulab](../../../gpulab/parts/nvidia-rtx-3090-fe.md) | 1 | candidate | GPU under test (flow-through cooler), 4 deck positions |
 
 ## Model
 
@@ -45,7 +45,7 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 ## Interfaces
 
 - requires `riser-x16-slot` value PCIe x16 count 1 (datasheet) — PCIe 4.0 x16 card on an x8 riser link
-- requires `gpu-baseboard-position` count 4 (allowance)
+- requires `gpu-deck-position` count 4 (allowance)
 - requires `12v-2x6` count 1 (datasheet) — NVIDIA 12-pin socket; a 12V-2x6/12VHPWR cable fits it (sense pins unused), or NVIDIA's 2 x 8-pin adapter
 - requires `dc-power` load 350 load_limited 250 (datasheet) — stock board power, including the 75 W slot power drawn through the riser; capped to 250 W for the 2800 W PSU budget: nvidia-smi -i <gpu> -pl 250, set at boot and confirm the driver accepts it
 

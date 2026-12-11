@@ -7,7 +7,7 @@ Notes for coding agents working in this repo. This file is the single list of re
 | Path | What it is |
 | --- | --- |
 | [aipc/](aipc/README.md) | AIPC build: two AI workstations (Berserk, Kenshin) on one rack shelf. Fit prototype |
-| [gpulab/](gpulab/README.md) | GPU lab build: seven mixed GPUs on cabled x8 risers from one H12D-8D, two printed 13-position baseboards. Design |
+| [gpulab/](gpulab/README.md) | GPU lab build: seven mixed GPUs on cabled x8 risers from one H12D-8D, board and risers on standoffs on the deck. Design |
 | [rack/](rack/README.md) | Rack cooling build: eight 200 mm cabinet fans and an Aqua Computer QUADRO controller. Design |
 | [parts/](parts/README.md) | Shared parts library: one folder per part with its spec (`part.toml`), generated README, model, render and fetched datasheets. Builds only reference it |
 | [hwkit/](hwkit) | Shared Python package: part specs, compatibility, assembly registry, export, renders, plates, printers, slicing, shared component models (`hwkit/components`: Hammond shelf, PCIe posts, the AIPC motherboard mount and PSU bracket), and the `hwkit` CLI |
@@ -96,7 +96,7 @@ Before buying parts, before drilling the shelf or printing a release, or when th
 Two AI workstations (Berserk, Kenshin) on one Hammond sliding shelf. Generators: `aipc/cad/shelf_layout.py` (assembly, checks, reports) and `aipc/cad/print_jobs.py` (plates).
 
 - `cad/shelf_layout.py` asserts on collisions, fastener access, slot travel, cable routes and hole counts; `hwkit.registry` asserts on assembly coverage.
-- The motherboard mount sections and the PSU bracket are built in `hwkit/components/atx_mobo_mount.py` and `atx_psu_bracket.py`, because gpulab reuses them. AIPC owns and exports their library models; a change there changes gpulab too, so run `make all` for both builds.
+- The motherboard mount sections and the PSU bracket are built in `hwkit/components/atx_mobo_mount.py` and `atx_psu_bracket.py`. AIPC owns and exports their library models. gpulab reuses the PSU bracket, so a change to it changes gpulab too: run `make all` for both builds.
 - Keep one model per unique printed part. Identical copies share a model; the quantity lives in `parts/<name>.toml`, and `export_print(...)` and the plate `copies` in `cad/print_jobs.py` must agree with it.
 - Print plates, profiles and fit-test results are in [aipc/print/README.md](aipc/print/README.md).
 - Keep [aipc/parts.xlsx](aipc/parts.xlsx) to parts the build actually uses, in step with `aipc/parts/`.
@@ -104,13 +104,12 @@ Two AI workstations (Berserk, Kenshin) on one Hammond sliding shelf. Generators:
 
 ### gpulab
 
-Seven mixed GPUs on cabled x8 risers from one H12D-8D, on two printed 13-position baseboards.
+Seven mixed GPUs on cabled x8 risers from one H12D-8D. The board and the risers stand on metal standoffs screwed to the deck; the only printed part is AIPC's PSU bracket.
 
-- [gpulab/cad/layout.py](gpulab/cad/layout.py) is the only geometry generator. It asserts on collisions, air gaps, riser screws in the baseboard slots, cards on the deck and MCIO cable reach.
-- Card order, air gaps and the start position live in `cad/layout.py`. Each GPU's `gpu-baseboard-position` count in `gpulab/parts/<id>.toml` is the most positions it may take; keep the two in step.
-- The H12D mount sections and the PSU bracket are AIPC library parts built by `hwkit.components.atx_mobo_mount` and `atx_psu_bracket`. The layout rebuilds them and asserts they match the library models; it never exports them. Change their design in hwkit and regenerate AIPC first.
-- Both baseboards are one model (`quantity = 2`); baseboard B is a translated copy of A, and the generator asserts it.
-- The riser board outline and holes are photo estimates. Replace them in the library's [part.toml](parts/purchased/cpayne-cp0231-mcio-device-adapter/part.toml) from C-Payne's 3D model or a measured board before printing.
+- [gpulab/cad/layout.py](gpulab/cad/layout.py) is the only geometry generator. It asserts on collisions, air gaps, standoff screw stacks, deck hole spacing, cards on the deck and MCIO cable reach.
+- Card order, air gaps and the start position live in `cad/layout.py`. Each GPU's `gpu-deck-position` count in `gpulab/parts/<id>.toml` is the most positions it may take; keep the two in step.
+- The PSU bracket is an AIPC library part built by `hwkit.components.atx_psu_bracket`. The layout rebuilds it and asserts it matches the library model; it never exports it. Change its design in hwkit and regenerate AIPC first.
+- The riser board outline and holes are photo estimates. Replace them in the library's [part.toml](parts/purchased/cpayne-cp0231-mcio-device-adapter/part.toml) from C-Payne's 3D model or a measured board before drilling the riser standoff holes.
 - The power budget passes only with each GPU's `load_limited` cap (in `gpulab/parts/<id>.toml`; see [gpulab/README.md](gpulab/README.md#power)). Changing a card or a cap means rechecking the 2,400 W budget; never drop a cap to make a card fit.
 
 ### rack

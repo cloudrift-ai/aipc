@@ -6,7 +6,7 @@ Library spec: [parts/purchased/fasteners](../../parts/purchased/fasteners/README
 
 | | |
 | --- | --- |
-| Role | post, board, baseboard and riser fasteners |
+| Role | post, board, riser and PSU bracket fasteners |
 | Status | candidate |
 | Quantity | 1 |
 | Systems | node, shelf |
@@ -23,11 +23,11 @@ M3/M4/#6-32 hardware; lengths from the stacks in models/gpulab-fit-report.json.
 
 ## Assembly
 
-- 105 instances in the assembly
+- 66 instances in the assembly
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 20.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (52% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| BLOCKED | budget | `shelf-load` | load 19.6 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
 

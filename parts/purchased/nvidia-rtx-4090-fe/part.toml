@@ -34,7 +34,7 @@ count = 1
 note = "PCIe 4.0 x16 card on an x8 riser link"
 
 [[requires]]
-type = "gpu-baseboard-position"
+type = "gpu-deck-position"
 count = 4
 evidence = "allowance"
 

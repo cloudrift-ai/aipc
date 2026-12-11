@@ -15,7 +15,6 @@
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
 | [aipc](../../../aipc/parts/h12d_mobo_adapter_rail.md) | 1 | design | Berserk rear rail with GPU post holes for four dual-slot V100s |
-| [gpulab](../../../gpulab/parts/h12d_mobo_adapter_rail.md) | 1 | design | H12D-8D mount section with the I/O-side rail, reused from AIPC (Berserk); its V100 post holes stay empty |
 
 ## Model
 

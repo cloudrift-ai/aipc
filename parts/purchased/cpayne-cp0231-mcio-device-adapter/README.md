@@ -13,8 +13,8 @@ Two MCIO 8i inputs on the underside; with one cable the slot runs x8 (use the
 input nearest the power plug). 12 V power is mandatory (PEG, not EPS). C-Payne
 publishes a 3D model (https://a360.co/3TxrU7w) but no 2D drawing: the PCB
 outline, hole positions and slot position here are scaled from the product
-photo and must be replaced from the 3D model or a measurement before printing.
-Slot orientation (which end faces the bracket) is assumed.
+photo and must be replaced from the 3D model or a measurement before the
+standoff holes are drilled. Slot orientation (which end faces the bracket) is assumed.
 
 ![Part views](render.png)
 
@@ -57,6 +57,6 @@ Slot orientation (which end faces the bracket) is assumed.
 - provides `riser-x16-slot` value PCIe x16 count 1 (datasheet)
 - requires `mcio-8i-cable` count 1 (photo-estimate)
 - requires `pcie-8pin` count 1 (photo-estimate) — 2x3 power footprint in the photo: a PCIe 6-pin, fed from a 6+2 lead
-- requires `riser-standoff` value M3 F/F 10 mm count 4 (photo-estimate)
+- requires `riser-standoff` value M3 count 4 (photo-estimate) — four plated M3-class holes; the standoff length is the build's choice
 - requires `dc-power` load 5 (allowance) — 3.3 V buck for the slot; GPU slot 12 V counted in each GPU's board power
 

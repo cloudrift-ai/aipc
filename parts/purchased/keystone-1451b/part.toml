@@ -2,13 +2,24 @@ id = "keystone-1451b"
 name = "Keystone 1451B #6-32 F/F brass standoff, 3/8 in"
 category = "purchased"
 evidence = "listing"
-no_datasheet_reason = "Only the DigiKey listing is recorded; add Keystone's drawing."
+no_datasheet_reason = "Keystone's 1451 drawing was not reachable; the values come from Keystone's data as listed on GlobalSpec and DigiKey."
+notes = """
+Keystone 1451 series: 1/4 in hex, #6-32 female both ends, brass, zinc and clear
+chromate; A is the 1/4 in length, B 3/8 in, E 3/4 in. The thread depth is not
+listed; screw stacks assume it is threaded through, so check one before relying
+on a stack with less than 1 mm between the screw tips.
+"""
+
+[links]
+listing = "https://www.digikey.com/en/products/detail/keystone-electronics/1451B/303586"
+data = "https://datasheets.globalspec.com/ds/keystone-electronics/1451b/0c56e47c-63f2-4faa-a098-69eefeccebb8"
 
 [model]
 source = "constructed"
 
 [dims]
 length = { value = 9.525, evidence = "listing", source = "part number 3/8 in" }
+across_flats = { value = 6.35, evidence = "listing", source = "GlobalSpec Keystone 1451B: OD .250 in hex" }
 mass = { value = 0.002, unit = "kg", evidence = "assumed" }
 
 [[provides]]

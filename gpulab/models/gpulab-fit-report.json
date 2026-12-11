@@ -7,40 +7,79 @@
   "positions": 26,
   "pitch_mm": 20.32,
   "board_mount": {
-    "parts": [
-      "h12d_mobo_adapter_rail",
-      "atx_mobo_adapter_front"
-    ],
-    "source": "AIPC library models, hwkit.components.atx_mobo_mount",
-    "io_edge_y_mm": 16.5,
-    "pcb_bottom_z_mm": 15.525,
-    "rail_beyond_io_edge_mm": 16.5,
-    "bars_beyond_far_edge_mm": 13.5,
-    "free_to_baseboard_A_mm": 1.41,
-    "riser_1_free_to_board_edge_mm": 1.72,
-    "unused_rail_post_holes": "the rail keeps Berserk's eight V100 post holes; the host adapters use none",
-    "anchors_xy_mm": [
-      [
-        358.46,
-        29.5
+    "standoffs": "keystone-1451b x 8, straight on the steel deck",
+    "io_edge_y_mm": 5.0,
+    "pcb_bottom_z_mm": 9.525,
+    "riser_1_free_to_board_edge_mm": 13.22,
+    "standoff_xy_mm": {
+      "A": [
+        396.15,
+        15.16
       ],
-      [
-        302.66,
-        29.5
+      "C": [
+        271.69,
+        15.16
       ],
-      [
-        302.66,
-        250.99
+      "F": [
+        114.21,
+        38.02
       ],
-      [
-        194.66,
-        267.0
+      "G": [
+        396.15,
+        170.1
       ],
-      [
-        115.66,
-        267.0
+      "H": [
+        271.69,
+        170.1
+      ],
+      "K": [
+        396.15,
+        242.49
+      ],
+      "L": [
+        271.69,
+        242.49
+      ],
+      "M": [
+        114.21,
+        242.49
       ]
-    ]
+    },
+    "screw_stack": {
+      "standoff": "keystone-1451b",
+      "standoff_length_mm": 9.525,
+      "screw_from_below_mm": 4.762,
+      "screw_from_above_mm": 6.35,
+      "deck_mm": 1.52,
+      "washer_below_mm": 0.0,
+      "pcb_mm": 1.6,
+      "engagement_below_mm": 3.24,
+      "engagement_above_mm": 4.75,
+      "tip_gap_mm": 1.53,
+      "basis": "nominal lengths; standoff threaded through; physical fit not verified"
+    }
+  },
+  "riser_mount": {
+    "standoffs": "wurth-970160321 x 4 per riser, straight on the steel deck",
+    "pcb_bottom_z_mm": 16.0,
+    "hole_x_mm": [
+      257.56,
+      366.56
+    ],
+    "screw_stack": {
+      "standoff": "wurth-970160321",
+      "standoff_length_mm": 16.0,
+      "screw_from_below_mm": 6.0,
+      "screw_from_above_mm": 6.0,
+      "deck_mm": 1.52,
+      "washer_below_mm": 0.5,
+      "pcb_mm": 1.6,
+      "engagement_below_mm": 3.98,
+      "engagement_above_mm": 4.4,
+      "tip_gap_mm": 7.62,
+      "basis": "nominal lengths; standoff threaded through; physical fit not verified"
+    },
+    "hole_basis": "riser hole positions are photo estimates: mark the deck from the measured board or C-Payne's 3D model"
   },
   "psu": {
     "ac_face_y_mm": 31.0,
@@ -58,33 +97,8 @@
     ],
     "lie_on": "the same side as AIPC's PSUs, so the two upper rear-face #6-32 holes meet the bracket"
   },
-  "baseboard": {
-    "count": 2,
-    "positions_each": 13,
-    "size_mm": [
-      172.76,
-      257.84,
-      6.0
-    ],
-    "spans_y_mm": [
-      [
-        264.9,
-        522.74
-      ],
-      [
-        529.06,
-        786.9
-      ]
-    ],
-    "seam_mm": 6.32,
-    "x_mm": [
-      247.36,
-      420.12
-    ],
-    "nut_channel_x_mm": [
-      257.56,
-      366.56
-    ],
+  "card_positions": {
+    "count": 26,
     "post_x_mm": 412.656,
     "post_y_mm": [
       271.9,
@@ -120,7 +134,7 @@
     "card_flange_z_mm": 141.475,
     "post_seat_z_mm": 141.0,
     "flange_minus_seat_mm": 0.475,
-    "basis": "AIPC survey: flange 123.875 mm above an H12D PCB on 6 mm rail + 3/8 in standoffs (the riser PCB stands in for it); OBT rod length is an allowance"
+    "basis": "AIPC survey: flange 123.875 mm above an H12D PCB on 6 mm rail + 3/8 in standoffs (the riser PCB on its 16 mm standoffs stands in for it); OBT rod length is an allowance"
   },
   "cards": [
     {
@@ -444,57 +458,57 @@
       "card": "nvidia-rtx-3090-fe",
       "host_slot": 2,
       "host_port": 1,
-      "route_mm": 706,
+      "route_mm": 712,
       "cable_mm": 750.0,
-      "spare_mm": 44
+      "spare_mm": 38
     },
     {
       "card": "asrock-arc-pro-b60-creator",
       "host_slot": 2,
       "host_port": 2,
-      "route_mm": 675,
+      "route_mm": 681,
       "cable_mm": 750.0,
-      "spare_mm": 75
+      "spare_mm": 69
     },
     {
       "card": "intel-arc-pro-b70",
       "host_slot": 3,
       "host_port": 1,
-      "route_mm": 618,
+      "route_mm": 624,
       "cable_mm": 750.0,
-      "spare_mm": 132
+      "spare_mm": 126
     },
     {
       "card": "amd-radeon-ai-pro-r9700",
       "host_slot": 3,
       "host_port": 2,
-      "route_mm": 587,
+      "route_mm": 593,
       "cable_mm": 750.0,
-      "spare_mm": 163
+      "spare_mm": 157
     },
     {
       "card": "amd-rx-7900-xtx-reference",
       "host_slot": 1,
       "host_port": 1,
-      "route_mm": 483,
+      "route_mm": 488,
       "cable_mm": 750.0,
-      "spare_mm": 267
+      "spare_mm": 262
     },
     {
       "card": "nvidia-rtx-4090-fe",
       "host_slot": 1,
       "host_port": 2,
-      "route_mm": 431,
+      "route_mm": 437,
       "cable_mm": 750.0,
-      "spare_mm": 319
+      "spare_mm": 313
     },
     {
       "card": "zotac-rtx-5090-solid",
       "host_slot": 4,
       "host_port": 1,
-      "route_mm": 334,
+      "route_mm": 339,
       "cable_mm": 750.0,
-      "spare_mm": 416
+      "spare_mm": 411
     }
   ],
   "max_component_z_mm": 204.6,
@@ -575,8 +589,8 @@
       "cable": "cable_riser_1_pcie_6pin",
       "kind": "riser",
       "to": "riser_1_CP0231",
-      "route_mm": 367,
-      "buy_at_least_mm": 403,
+      "route_mm": 384,
+      "buy_at_least_mm": 422,
       "stock_mm": 750.0,
       "extension_needed": false
     },
@@ -584,8 +598,8 @@
       "cable": "cable_riser_2_pcie_6pin",
       "kind": "riser",
       "to": "riser_2_CP0231",
-      "route_mm": 463,
-      "buy_at_least_mm": 510,
+      "route_mm": 480,
+      "buy_at_least_mm": 528,
       "stock_mm": 750.0,
       "extension_needed": false
     },
@@ -593,8 +607,8 @@
       "cable": "cable_riser_3_pcie_6pin",
       "kind": "riser",
       "to": "riser_3_CP0231",
-      "route_mm": 541,
-      "buy_at_least_mm": 595,
+      "route_mm": 557,
+      "buy_at_least_mm": 613,
       "stock_mm": 750.0,
       "extension_needed": false
     },
@@ -602,8 +616,8 @@
       "cable": "cable_riser_4_pcie_6pin",
       "kind": "riser",
       "to": "riser_4_CP0231",
-      "route_mm": 620,
-      "buy_at_least_mm": 682,
+      "route_mm": 636,
+      "buy_at_least_mm": 700,
       "stock_mm": 750.0,
       "extension_needed": false
     },
@@ -611,8 +625,8 @@
       "cable": "cable_riser_5_pcie_6pin",
       "kind": "riser",
       "to": "riser_5_CP0231",
-      "route_mm": 696,
-      "buy_at_least_mm": 765,
+      "route_mm": 712,
+      "buy_at_least_mm": 784,
       "stock_mm": 750.0,
       "extension_needed": true
     },
@@ -620,8 +634,8 @@
       "cable": "cable_riser_6_pcie_6pin",
       "kind": "riser",
       "to": "riser_6_CP0231",
-      "route_mm": 748,
-      "buy_at_least_mm": 823,
+      "route_mm": 765,
+      "buy_at_least_mm": 841,
       "stock_mm": 750.0,
       "extension_needed": true
     },
@@ -629,8 +643,8 @@
       "cable": "cable_riser_7_pcie_6pin",
       "kind": "riser",
       "to": "riser_7_CP0231",
-      "route_mm": 801,
-      "buy_at_least_mm": 882,
+      "route_mm": 818,
+      "buy_at_least_mm": 900,
       "stock_mm": 750.0,
       "extension_needed": true
     },
@@ -638,8 +652,8 @@
       "cable": "cable_board_atx_24pin_1",
       "kind": "atx-24pin",
       "to": "H12D_8D_board",
-      "route_mm": 202,
-      "buy_at_least_mm": 222,
+      "route_mm": 197,
+      "buy_at_least_mm": 216,
       "stock_mm": 610.0,
       "extension_needed": false
     },
@@ -647,8 +661,8 @@
       "cable": "cable_board_eps_8pin_cpu_1",
       "kind": "eps-8pin-cpu",
       "to": "H12D_8D_board",
-      "route_mm": 351,
-      "buy_at_least_mm": 386,
+      "route_mm": 346,
+      "buy_at_least_mm": 380,
       "stock_mm": 650.0,
       "extension_needed": false
     },
@@ -656,55 +670,79 @@
       "cable": "cable_board_eps_8pin_cpu_2",
       "kind": "eps-8pin-cpu",
       "to": "H12D_8D_board",
-      "route_mm": 363,
-      "buy_at_least_mm": 399,
+      "route_mm": 358,
+      "buy_at_least_mm": 393,
       "stock_mm": 650.0,
       "extension_needed": false
     }
   ],
   "power_cable_basis": "approximate orthogonal routes; connector positions and bundle diameters are allowances; stock_mm is the PSU's published cable length (8-pin GPU inputs to the first connector of a dual cable, 600 mm)",
-  "shelf_mass_kg": 20.1,
+  "shelf_mass_kg": 19.55,
   "shelf_rating_kg": 39.0,
   "drill_plan": [
     {
-      "part": "H12D mount M3 anchor",
+      "part": "H12D standoff A, #6-32 from below",
       "xy_mm": [
-        358.46,
-        29.5
+        396.15,
+        15.16
       ],
-      "diameter_mm": 3.5
+      "diameter_mm": 3.7
     },
     {
-      "part": "H12D mount M3 anchor",
+      "part": "H12D standoff C, #6-32 from below",
       "xy_mm": [
-        302.66,
-        29.5
+        271.69,
+        15.16
       ],
-      "diameter_mm": 3.5
+      "diameter_mm": 3.7
     },
     {
-      "part": "H12D mount M3 anchor",
+      "part": "H12D standoff F, #6-32 from below",
       "xy_mm": [
-        302.66,
-        250.99
+        114.21,
+        38.02
       ],
-      "diameter_mm": 3.5
+      "diameter_mm": 3.7
     },
     {
-      "part": "H12D mount M3 anchor",
+      "part": "H12D standoff G, #6-32 from below",
       "xy_mm": [
-        194.66,
-        267.0
+        396.15,
+        170.1
       ],
-      "diameter_mm": 3.5
+      "diameter_mm": 3.7
     },
     {
-      "part": "H12D mount M3 anchor",
+      "part": "H12D standoff H, #6-32 from below",
       "xy_mm": [
-        115.66,
-        267.0
+        271.69,
+        170.1
       ],
-      "diameter_mm": 3.5
+      "diameter_mm": 3.7
+    },
+    {
+      "part": "H12D standoff K, #6-32 from below",
+      "xy_mm": [
+        396.15,
+        242.49
+      ],
+      "diameter_mm": 3.7
+    },
+    {
+      "part": "H12D standoff L, #6-32 from below",
+      "xy_mm": [
+        271.69,
+        242.49
+      ],
+      "diameter_mm": 3.7
+    },
+    {
+      "part": "H12D standoff M, #6-32 from below",
+      "xy_mm": [
+        114.21,
+        242.49
+      ],
+      "diameter_mm": 3.7
     },
     {
       "part": "PSU bracket M4 anchor",
@@ -739,6 +777,38 @@
       "diameter_mm": 3.5
     },
     {
+      "part": "riser 1 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        257.56,
+        276.82
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 1 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        257.56,
+        297.62
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 1 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        366.56,
+        276.82
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 1 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        366.56,
+        297.62
+      ],
+      "diameter_mm": 3.5
+    },
+    {
       "part": "nvidia-rtx-4090-fe post M3",
       "xy_mm": [
         412.656,
@@ -751,6 +821,38 @@
       "xy_mm": [
         412.656,
         414.14
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 2 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        257.56,
+        378.42
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 2 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        257.56,
+        399.22
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 2 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        366.56,
+        378.42
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 2 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        366.56,
+        399.22
       ],
       "diameter_mm": 3.5
     },
@@ -771,6 +873,38 @@
       "diameter_mm": 3.5
     },
     {
+      "part": "riser 3 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        257.56,
+        459.7
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 3 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        257.56,
+        480.5
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 3 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        366.56,
+        459.7
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 3 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        366.56,
+        480.5
+      ],
+      "diameter_mm": 3.5
+    },
+    {
       "part": "amd-radeon-ai-pro-r9700 post M3",
       "xy_mm": [
         412.656,
@@ -783,6 +917,38 @@
       "xy_mm": [
         412.656,
         576.7
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 4 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        257.56,
+        540.98
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 4 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        257.56,
+        561.78
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 4 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        366.56,
+        540.98
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 4 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        366.56,
+        561.78
       ],
       "diameter_mm": 3.5
     },
@@ -803,6 +969,38 @@
       "diameter_mm": 3.5
     },
     {
+      "part": "riser 5 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        257.56,
+        601.94
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 5 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        257.56,
+        622.74
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 5 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        366.56,
+        601.94
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 5 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        366.56,
+        622.74
+      ],
+      "diameter_mm": 3.5
+    },
+    {
       "part": "asrock-arc-pro-b60-creator post M3",
       "xy_mm": [
         412.656,
@@ -815,6 +1013,38 @@
       "xy_mm": [
         412.656,
         698.62
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 6 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        257.56,
+        662.9
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 6 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        257.56,
+        683.7
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 6 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        366.56,
+        662.9
+      ],
+      "diameter_mm": 3.5
+    },
+    {
+      "part": "riser 6 standoff, M3 from below (photo-estimate: drill from the measured board)",
+      "xy_mm": [
+        366.56,
+        683.7
       ],
       "diameter_mm": 3.5
     },
@@ -835,55 +1065,39 @@
       "diameter_mm": 3.5
     },
     {
-      "part": "baseboard A M4 anchor",
+      "part": "riser 7 standoff, M3 from below (photo-estimate: drill from the measured board)",
       "xy_mm": [
-        312.06,
-        284.9
+        257.56,
+        723.86
       ],
-      "diameter_mm": 4.5
+      "diameter_mm": 3.5
     },
     {
-      "part": "baseboard A M4 anchor",
+      "part": "riser 7 standoff, M3 from below (photo-estimate: drill from the measured board)",
       "xy_mm": [
-        312.06,
-        393.82
+        257.56,
+        744.66
       ],
-      "diameter_mm": 4.5
+      "diameter_mm": 3.5
     },
     {
-      "part": "baseboard A M4 anchor",
+      "part": "riser 7 standoff, M3 from below (photo-estimate: drill from the measured board)",
       "xy_mm": [
-        312.06,
-        502.74
+        366.56,
+        723.86
       ],
-      "diameter_mm": 4.5
+      "diameter_mm": 3.5
     },
     {
-      "part": "baseboard B M4 anchor",
+      "part": "riser 7 standoff, M3 from below (photo-estimate: drill from the measured board)",
       "xy_mm": [
-        312.06,
-        549.06
+        366.56,
+        744.66
       ],
-      "diameter_mm": 4.5
-    },
-    {
-      "part": "baseboard B M4 anchor",
-      "xy_mm": [
-        312.06,
-        657.98
-      ],
-      "diameter_mm": 4.5
-    },
-    {
-      "part": "baseboard B M4 anchor",
-      "xy_mm": [
-        312.06,
-        766.9
-      ],
-      "diameter_mm": 4.5
+      "diameter_mm": 3.5
     }
   ],
-  "collision_pairs_checked": 245,
+  "collision_pairs_checked": 134,
   "hammond": {
     "static_boolean_pairs_checked": 0,
     "continuous_travel_envelope_pairs_checked": 0

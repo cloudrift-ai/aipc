@@ -13,6 +13,10 @@ Library spec: [parts/purchased/hammond-rsus1931bk1](../../parts/purchased/hammon
 
 ![Part in the assembly](../models/renders/parts/hammond-rsus1931bk1.png)
 
+## Changes for this build
+
+- provides `gpu-deck-position`: sets count 26, systems ['node'], evidence allowance — 26 card positions on one 20.32 mm pitch drilled along the deck behind the board (cad/layout.py): two post holes and four riser standoff holes per card
+
 ## Assembly
 
 - 11 instances in the assembly
@@ -22,6 +26,7 @@ Library spec: [parts/purchased/hammond-rsus1931bk1](../../parts/purchased/hammon
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
 | BLOCKED | value | `rack-post-depth` | hammond-rsus1931bk1 needs 457.2..711.2; provider value unknown |
-| BLOCKED | budget | `shelf-load` | load 20.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (52% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| BLOCKED | budget | `shelf-load` | load 19.6 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| provisional | count | `gpu-deck-position` | need 26 x gpu-deck-position, have 26 |
 | pass | value | `rack-standard` | hammond-rsus1931bk1 needs EIA-310 19 in; provided by rack-cabinet |
 
