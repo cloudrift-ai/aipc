@@ -14,15 +14,16 @@ fitting the fan.
 
 Fan pin 3 (tach, yellow) and pin 4 (PWM, brown) go to a motherboard 4-pin fan
 header's pins 3 and 4, and header pin 1 (ground) to the fan ground; header pin 2
-(+12 V) stays unconnected, so the header never carries motor current. Leaving
-the PWM lead unconnected runs the fan at 100% while the header still reads the
-tach. The 12 V rail is off while the PC is off, so the fan runs only with it.
+(+12 V) stays unconnected, so the header never carries motor current. The
+header's duty sets the speed and 0% stops the fan. Opening the PWM joint runs it
+at 100%, so that joint goes in a lever connector as a manual fallback. The 12 V rail is off while the PC is off, so the fan runs only with it.
 
 The San Ace 9GV1412P1G001 draws 4.6 A at full speed and several times that
 briefly at start-up (catalog p.616): confirm the start current is within the
 fuse's slow-blow curve.
 
-Parts (DigiKey, chosen 2026-12-02; not ordered):
+Parts (DigiKey, chosen 2026-12-02; the two extensions and the fuse holder
+arrived 2026-12-09, owner photos):
 - StarTech PCIEPOWEXT 6-pin PCIe extension, 20 cm: keep the end the PSU cable
   plugs into (it carries the PCIe keying), cut off the other.
 - Littelfuse FHAC0001ZXJ inline ATO holder, 20 A / 32 V, 16 AWG leads.
@@ -37,7 +38,8 @@ Parts (DigiKey, chosen 2026-12-02; not ordered):
   joint takes four wires (three PCIe +12 V and the fuse lead), so it needs a
   4- or 5-way, not a 3-way; the ground joint takes five (three PCIe grounds,
   fan black, header pin 1), a 5-way. Fuse to fan red, tach and PWM are
-  two-wire joints (2-way, or solder and heat shrink).
+  two-wire joints (2-way, or solder and heat shrink; PWM stays a 2-way lever
+  connector).
 """
 
 [model]

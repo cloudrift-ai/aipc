@@ -11,8 +11,9 @@
 (catalog p.185). The highest-speed 12 V model of the San Ace 140 9GV type: same
 frame, holes, leads and 630 g mass as the 9GV1412P1S001 (3.1 A, 272 CFM,
 480 Pa) it replaced, which had an 18-week lead time (2026-12-02). Motor fed from
-the PSU by fan-power-harness; PWM from the QUADRO. An open PWM line runs it at
-100%; at 20% duty it draws 0.26 A at 2300 min-1. The catalog warns that start-up
+the PSU by fan-power-harness. An open PWM line runs it at its 100% speed and 0%
+duty stops it (catalog p.185 note); at 20% duty it draws 0.26 A at 2300 min-1.
+Leads: red +, black -, yellow sensor (tach), brown control (PWM). The catalog warns that start-up
 current is several times the rated current (p.616): size the fuse for it.
 
 ![Part views](render.png)

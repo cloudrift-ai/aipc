@@ -13,8 +13,9 @@ Library spec: [parts/purchased/sanyo-denki-9gv1412p1g001](../../parts/purchased/
 
 Replaces the 9GV1412P1S001 (owner, 2026-12-02): same frame, so the hood and
 flanges are unchanged; more pressure and airflow, but 4.6 A, so the harness
-fuse is 7.5 A. Run it at full speed (PWM lead open, tach to an H12D fan header)
-until loaded GPU temperatures are measured.
+fuse is 7.5 A. Tach and PWM go to an H12D fan header. Linux runs it only while
+the MI50s are under load and stops it otherwise; stopping it is safe (owner,
+2026-12-10).
 
 ![Part in the assembly](../models/renders/parts/sanyo-denki-9gv1412p1g001.png)
 
