@@ -1,17 +1,20 @@
 # Python
 venv/
+.venv/
 *.egg-info/
 __pycache__/
 *.pyc
 
 # Sliced toolpaths: regenerate with `make gcode` in the build folder
-/*/print/gcode/
+**/print/gcode/
 
 # Manufacturer datasheets: fetched by `make datasheets`, not redistributed
 /parts/*/*/datasheets/
 
-# Scratch output
+# Scratch output (cad/ holds generators; their outputs go to models/ and print/)
 tmp/
+/*/cad/*.step
+/*/cad/*.stl
 
 # Editor / OS
 .idea/
