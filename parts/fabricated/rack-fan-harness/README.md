@@ -22,12 +22,12 @@ intake fans sit on it.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../projects/rack/parts/rack-fan-harness.md) | 1 | design | cable routing and ties; the extension is noctua-na-sec3 and the setup cable aquacomputer-usb-cable-53213 |
+| [airack](../../../projects/airack/parts/rack-fan-harness.md) | 1 | design | cable routing and ties; the extension is noctua-na-sec3 and the setup cable aquacomputer-usb-cable-53213 |
 
 ## Model
 
 - Source: constructed
-- Written by the `rack` build's generator
+- Written by the `airack` build's generator
 
 ## Datasheets
 

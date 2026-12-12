@@ -34,7 +34,7 @@ url = "https://office.sysracks.com/storage/files/files/2918/12u600x900-soundproo
 
 [model]
 source = "constructed"
-notes = "AIPC models only a provisional inner-ceiling patch at Z400; the rack build models the outer shell from the drawing."
+notes = "AIPC models only a provisional inner-ceiling patch at Z400; the airack build models the outer shell from the drawing."
 
 [dims]
 outer_width = { value = 600.0, evidence = "datasheet", source = "SysRacks drawing title 600*900", note = "product page says 26 in (660 mm); measure" }

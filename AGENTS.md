@@ -8,7 +8,7 @@ Notes for coding agents working in this repo. This file is the single list of re
 | --- | --- |
 | [projects/aipc/](projects/aipc/README.md) | AIPC build: two AI workstations (Berserk, Kenshin) on one rack shelf. Fit prototype |
 | [projects/gpulab/](projects/gpulab/README.md) | GPU lab build: seven mixed GPUs from one H12D-8D, one straight in a slot and six on cabled x8 risers, board and risers on standoffs on the deck. Design |
-| [projects/rack/](projects/rack/README.md) | Rack cooling build: eight 200 mm cabinet fans and an Aqua Computer QUADRO controller. Design |
+| [projects/airack/](projects/airack/README.md) | AI rack cooling build: eight 200 mm cabinet fans and an Aqua Computer QUADRO controller. Design |
 | [parts/](parts/README.md) | Shared parts library: one folder per part with its spec (`part.toml`), generated README, model, render and fetched datasheets. Builds only reference it |
 | [hwkit/](hwkit) | Shared Python package: part specs, compatibility, assembly registry, export, renders, plates, printers, slicing, shared component models (`hwkit/components`: Hammond shelf, PCIe posts, the AIPC motherboard mount and PSU bracket), and the `hwkit` CLI |
 | [hwkit/printers/](hwkit/printers) | Printer definitions (`printer.toml`), vendored OrcaSlicer base presets and shared slicer profiles |
@@ -113,12 +113,12 @@ Seven mixed GPUs from one H12D-8D: the R9700 straight in slot 3, six on cabled x
 - The riser geometry is from C-Payne's 3D model (`mcio_x16_bottom_rev3`), recorded in the library [part.toml](parts/purchased/cpayne-cp0231-mcio-device-adapter/part.toml); the layout maps it with `riser_xy`. Cards are modeled with coolers from `COOLER_ABOVE_RISER` (12 mm, an allowance the riser's 11.4 mm header needs); never lower it to clear something.
 - The power budget passes only with each GPU's `load_limited` cap (in `projects/gpulab/parts/<id>.toml`; see [projects/gpulab/README.md](projects/gpulab/README.md#power)). Changing a card or a cap means rechecking the 2,400 W budget; never drop a cap to make a card fit.
 
-### rack
+### airack
 
 Cabinet cooling shared by whatever runs in the rack: two 2 x 2 banks of Thermaltake CT200 PWM fans (daisy-chained per bank), an Aqua Computer QUADRO (one output per bank, curves on one exhaust sensor) and a 12 V + 5 V adapter.
 
-- [projects/rack/cad/layout.py](projects/rack/cad/layout.py) is the only geometry generator. It asserts on collisions, the bank count, the fans' daisy-chain pass-through, the current per controller output and the sensor lead reach, and writes `models/cooling-report.json` (cutout pattern, airflow and heat estimate, electrical load, cable runs).
+- [projects/airack/cad/layout.py](projects/airack/cad/layout.py) is the only geometry generator. It asserts on collisions, the bank count, the fans' daisy-chain pass-through, the current per controller output and the sensor lead reach, and writes `models/cooling-report.json` (cutout pattern, airflow and heat estimate, electrical load, cable runs).
 - The cabinet is the SysRacks SP 12.900 ([rack-cabinet](parts/purchased/rack-cabinet/part.toml)): exhaust bank under the inner top at the rear, intake bank under the floor at the front, controller and supply under the lid. Outer dims are from the SysRacks drawing; wall, lid and floor values are assumptions. Replace them with measurements in the library spec, never in `layout.py`.
-- The heat load in [projects/rack/system.toml](projects/rack/system.toml) is blank on purpose (generic). The fan spec's `cabinet-heat-removal` derate (0.5) is an allowance; replace it with the airflow measured from the intake-to-exhaust temperature rise.
-- The fan curves live in the QUADRO, set once in aquasuite; keep them in step with [projects/rack/docs/wiring.md](projects/rack/docs/wiring.md#setup-once) and the design notes.
+- The heat load in [projects/airack/system.toml](projects/airack/system.toml) is blank on purpose (generic). The fan spec's `cabinet-heat-removal` derate (0.5) is an allowance; replace it with the airflow measured from the intake-to-exhaust temperature rise.
+- The fan curves live in the QUADRO, set once in aquasuite; keep them in step with [projects/airack/docs/wiring.md](projects/airack/docs/wiring.md#setup-once) and the design notes.
 - No printed parts yet; `cad/print_jobs.py` writes an empty job list.

@@ -17,12 +17,12 @@ but ends in a motherboard internal-header plug instead.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../projects/rack/parts/aquacomputer-usb-cable-53213.md) | 1 | selected | one-time QUADRO setup from a Windows laptop |
+| [airack](../../../projects/airack/parts/aquacomputer-usb-cable-53213.md) | 1 | selected | one-time QUADRO setup from a Windows laptop |
 
 ## Model
 
 - Source: constructed
-- Written by the `rack` build's generator
+- Written by the `airack` build's generator
 
 ## Datasheets
 

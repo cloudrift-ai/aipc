@@ -32,13 +32,13 @@ What the outputs do when a sensor fails is not documented.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../projects/rack/parts/aquacomputer-quadro.md) | 1 | selected | fan controller: two outputs, one per bank, both on curves of the exhaust temperature |
+| [airack](../../../projects/airack/parts/aquacomputer-quadro.md) | 1 | selected | fan controller: two outputs, one per bank, both on curves of the exhaust temperature |
 
 ## Model
 
 - [aquacomputer-quadro.step](aquacomputer-quadro.step)
 - Source: constructed. Case envelope only; rack is the only build that models it.
-- Written by the `rack` build's generator
+- Written by the `airack` build's generator
 
 ## Datasheets
 

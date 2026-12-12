@@ -21,8 +21,8 @@ heat at 3 kW). Ambient 0-40 C, batteries best at 25 C or below.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../projects/aipc/parts/eaton-5px3000irt2ug2.md) | 1 | planned | 240 V stage: UPS for both PSUs, shared with the rack (see projects/rack/parts/eaton-5px3000irt2ug2.toml) |
-| [rack](../../../projects/rack/parts/eaton-5px3000irt2ug2.md) | 1 | planned | 240 V stage: UPS for everything in the rack (AIPC, the switch and the fan controller) |
+| [aipc](../../../projects/aipc/parts/eaton-5px3000irt2ug2.md) | 1 | planned | 240 V stage: UPS for both PSUs, shared with the rack (see projects/airack/parts/eaton-5px3000irt2ug2.toml) |
+| [airack](../../../projects/airack/parts/eaton-5px3000irt2ug2.md) | 1 | planned | 240 V stage: UPS for everything in the rack (AIPC, the switch and the fan controller) |
 
 ## Model
 

@@ -30,13 +30,13 @@ above the shelf and the post depth stay unknown until then.
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
 | [aipc](../../../projects/aipc/parts/rack-cabinet.md) | 1 | selected | cabinet that receives the shelf and the roof exhaust |
+| [airack](../../../projects/airack/parts/rack-cabinet.md) | 1 | selected | acoustic cabinet: exhaust fans replace the stock roof fans, intake fans under the floor, controller and supply under the lid |
 | [gpulab](../../../projects/gpulab/parts/rack-cabinet.md) | 1 | selected | cabinet that receives the GPU lab shelf |
-| [rack](../../../projects/rack/parts/rack-cabinet.md) | 1 | selected | acoustic cabinet: exhaust fans replace the stock roof fans, intake fans under the floor, controller and supply under the lid |
 
 ## Model
 
 - [rack-cabinet.step](rack-cabinet.step)
-- Source: constructed. AIPC models only a provisional inner-ceiling patch at Z400; the rack build models the outer shell from the drawing.
+- Source: constructed. AIPC models only a provisional inner-ceiling patch at Z400; the airack build models the outer shell from the drawing.
 - Written by the `aipc` build's generator
 
 ## Datasheets

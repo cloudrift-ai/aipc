@@ -16,12 +16,12 @@ mass and mounting hardware are not published; measure on arrival.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../projects/rack/parts/ubiquiti-uacc-pro-max-16-rm.md) | 1 | selected | 1U rack kit for the Pro Max 16 switch |
+| [airack](../../../projects/airack/parts/ubiquiti-uacc-pro-max-16-rm.md) | 1 | selected | 1U rack kit for the Pro Max 16 switch |
 
 ## Model
 
 - Source: constructed
-- Written by the `rack` build's generator
+- Written by the `airack` build's generator
 
 ## Datasheets
 

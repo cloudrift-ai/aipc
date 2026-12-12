@@ -6,7 +6,7 @@ Library spec: [parts/purchased/eaton-5px3000irt2ug2](../../../parts/purchased/ea
 
 | | |
 | --- | --- |
-| Role | 240 V stage: UPS for both PSUs, shared with the rack (see projects/rack/parts/eaton-5px3000irt2ug2.toml) |
+| Role | 240 V stage: UPS for both PSUs, shared with the rack (see projects/airack/parts/eaton-5px3000irt2ug2.toml) |
 | Status | planned |
 | Quantity | 1 |
 | Systems | rack |

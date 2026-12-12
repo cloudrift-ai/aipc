@@ -16,7 +16,7 @@ These parts have not been chosen, so nothing that depends on them can be checked
 
 These parts belong to a later stage of the build and are left out of the checks below:
 
-- [eaton-5px3000irt2ug2](../parts/eaton-5px3000irt2ug2.md): 240 V stage: UPS for both PSUs, shared with the rack (see projects/rack/parts/eaton-5px3000irt2ug2.toml)
+- [eaton-5px3000irt2ug2](../parts/eaton-5px3000irt2ug2.md): 240 V stage: UPS for both PSUs, shared with the rack (see projects/airack/parts/eaton-5px3000irt2ug2.toml)
 
 ## Compatibility
 

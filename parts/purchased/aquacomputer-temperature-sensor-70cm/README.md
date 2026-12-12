@@ -18,13 +18,13 @@ plug. A thicker third-party plug may not fit beside the QUADRO's other sensor in
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../projects/rack/parts/aquacomputer-temperature-sensor-70cm.md) | 1 | selected | exhaust air temperature, the input to both fan curves |
+| [airack](../../../projects/airack/parts/aquacomputer-temperature-sensor-70cm.md) | 1 | selected | exhaust air temperature, the input to both fan curves |
 
 ## Model
 
 - [aquacomputer-temperature-sensor-70cm.step](aquacomputer-temperature-sensor-70cm.step)
 - Source: constructed. Sensor tip envelope only; the lead is not modeled.
-- Written by the `rack` build's generator
+- Written by the `airack` build's generator
 
 ## Datasheets
 

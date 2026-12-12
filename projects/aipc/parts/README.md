@@ -16,7 +16,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [corsair-cmp64gx5m4b6400c32](corsair-cmp64gx5m4b6400c32.md) | 1 | owned | kenshin | provisional | Kenshin memory |
 | [corsair-h115i](corsair-h115i.md) | 1 | owned | berserk | provisional | Berserk CPU cooler, front of shelf |
 | [corsair-hx1200i](corsair-hx1200i.md) | 1 | owned | kenshin | BLOCKED | Kenshin PSU |
-| [eaton-5px3000irt2ug2](eaton-5px3000irt2ug2.md) | 1 | planned | rack | - | 240 V stage: UPS for both PSUs, shared with the rack (see projects/rack/parts/eaton-5px3000irt2ug2.toml) |
+| [eaton-5px3000irt2ug2](eaton-5px3000irt2ug2.md) | 1 | planned | rack | - | 240 V stage: UPS for both PSUs, shared with the rack (see projects/airack/parts/eaton-5px3000irt2ug2.toml) |
 | [fasteners](fasteners.md) | 1 | candidate | berserk, kenshin, shelf | - | 45 shelf joints plus radiator, fan, flange and roof screws |
 | [flex-duct-6in](flex-duct-6in.md) | 1 | candidate | berserk | provisional | GPU exhaust to cabinet ceiling |
 | [gigabyte-x870e-aorus-pro](gigabyte-x870e-aorus-pro.md) | 1 | owned | kenshin | provisional | Kenshin motherboard |

@@ -15,12 +15,12 @@ be chained for a total of 1.8 m. Standard 4-pin PWM connectors.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../projects/rack/parts/noctua-na-sec3.md) | 1 | selected | carry QUADRO output 2 down to the intake bank under the floor |
+| [airack](../../../projects/airack/parts/noctua-na-sec3.md) | 1 | selected | carry QUADRO output 2 down to the intake bank under the floor |
 
 ## Model
 
 - Source: constructed
-- Written by the `rack` build's generator
+- Written by the `airack` build's generator
 
 ## Datasheets
 
@@ -39,5 +39,5 @@ be chained for a total of 1.8 m. Standard 4-pin PWM connectors.
 ## Interfaces
 
 - provides `fan-header-4pin` value 12 V 4-pin PWM count 1 (datasheet) — the far end of the chained run
-- requires `fan-header-4pin` value 12 V 4-pin PWM count 1 (datasheet) — per chained run; one run in the rack build
+- requires `fan-header-4pin` value 12 V 4-pin PWM count 1 (datasheet) — per chained run; one run in the airack build
 

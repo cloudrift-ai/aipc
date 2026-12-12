@@ -22,12 +22,12 @@ Max 25 W, 85.3 BTU/hr; ambient -5 to 40 C, which the cabinet air must stay under
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../projects/rack/parts/ubiquiti-usw-pro-max-16.md) | 1 | selected | rack network switch: AIPC onboard Ethernet and BMC, 10G SFP+ uplink to the home UniFi network |
+| [airack](../../../projects/airack/parts/ubiquiti-usw-pro-max-16.md) | 1 | selected | rack network switch: AIPC onboard Ethernet and BMC, 10G SFP+ uplink to the home UniFi network |
 
 ## Model
 
 - Source: constructed. Case envelope only.
-- Written by the `rack` build's generator
+- Written by the `airack` build's generator
 
 ## Datasheets
 

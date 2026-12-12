@@ -25,13 +25,13 @@ PWM (minimum 500 rpm or stop) is not stated: set a minimum power on the controll
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../projects/rack/parts/thermaltake-ct200-pwm.md) | 8 | selected | cabinet fans: four intake under the floor at the front, four exhaust under the inner top at the rear |
+| [airack](../../../projects/airack/parts/thermaltake-ct200-pwm.md) | 8 | selected | cabinet fans: four intake under the floor at the front, four exhaust under the inner top at the rear |
 
 ## Model
 
 - [thermaltake-ct200-pwm.step](thermaltake-ct200-pwm.step)
 - Source: constructed. Square frame envelope with the rotor area cut out; the bore diameter is not published, so the cut is illustrative.
-- Written by the `rack` build's generator
+- Written by the `airack` build's generator
 
 ## Datasheets
 

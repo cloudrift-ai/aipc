@@ -16,12 +16,12 @@ bends to the cutout radius.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../projects/rack/parts/u-channel-edge-trim.md) | 1 | candidate | edge trim around the eight cut fan openings |
+| [airack](../../../projects/airack/parts/u-channel-edge-trim.md) | 1 | candidate | edge trim around the eight cut fan openings |
 
 ## Model
 
 - Source: constructed. Not modeled: follows the cutout edge.
-- Written by the `rack` build's generator
+- Written by the `airack` build's generator
 
 ## Datasheets
 

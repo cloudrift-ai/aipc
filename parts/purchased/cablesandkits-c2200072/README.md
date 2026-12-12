@@ -18,12 +18,12 @@ outlet.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../projects/rack/parts/cablesandkits-c2200072.md) | 1 | planned | 240 V stage: UPS C13 outlet to the Coolerguys fan adapter's C8 inlet |
+| [airack](../../../projects/airack/parts/cablesandkits-c2200072.md) | 1 | planned | 240 V stage: UPS C13 outlet to the Coolerguys fan adapter's C8 inlet |
 
 ## Model
 
 - Source: constructed
-- Written by the `rack` build's generator
+- Written by the `airack` build's generator
 
 ## Datasheets
 

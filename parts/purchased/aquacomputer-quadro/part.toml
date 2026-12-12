@@ -37,7 +37,7 @@ url = "https://docs.kernel.org/hwmon/aquacomputer_d5next.html"
 
 [model]
 source = "constructed"
-build = "rack"
+build = "airack"
 notes = "Case envelope only; rack is the only build that models it."
 
 [dims]

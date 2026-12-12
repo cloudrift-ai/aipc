@@ -27,7 +27,7 @@ mass = { value = 0.05, unit = "kg", evidence = "assumed" }
 type = "fan-header-4pin"
 value = "12 V 4-pin PWM"
 count = 1
-note = "per chained run; one run in the rack build"
+note = "per chained run; one run in the airack build"
 
 [[provides]]
 type = "fan-header-4pin"
