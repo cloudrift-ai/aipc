@@ -45,16 +45,13 @@ drill-guide DXF (holes 0.05 in from the edge, 0.1 in apart).
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/pololu-d24v10f5.md) | 1 | selected | 12 V to 5 V regulator for the DevKit, lying flat on its own header |
+- No build references this part.
 
 ## Model
 
 - [pololu-d24v10f5.step](pololu-d24v10f5.step)
 - Source: constructed. Dimensioned envelope: PCB, component block and five pins, built from the dims below.
 - Vendor CAD: https://www.pololu.com/file/0J1375/pololu-1a-step-down-voltage-regulator-d24v10fx.step
-- Written by the `fanctl` build's generator
 
 ## Datasheets
 

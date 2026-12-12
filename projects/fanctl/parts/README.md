@@ -11,7 +11,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [adafruit-381-ds18b20-probe](adafruit-381-ds18b20-probe.md) | 1 | selected | controller | - | exhaust air temperature probe on port 1 (the default sensor for the fan curve); a second on port 2 is optional |
 | [analog-devices-ds18b20](analog-devices-ds18b20.md) | 1 | selected | controller | - | onboard temperature sensor U3: the air inside the box, on its own 1-Wire bus (GPIO8) |
 | [espressif-esp32-s3-devkitc-1](espressif-esp32-s3-devkitc-1.md) | 1 | selected | controller | pass | controller running ESPHome: four PWM outputs, four tach counters and the 1-Wire probe, all on header J1 |
-| [fasteners](fasteners.md) | 1 | candidate | controller | - | screws for the PCB and the lid (into printed pilots), and two for the mounting ears |
+| [fasteners](fasteners.md) | 1 | candidate | controller | - | screws for the PCB and the lid (into printed pilots), and four for the mounting ears |
 | [infineon-irf4905pbf](infineon-irf4905pbf.md) | 1 | selected | controller | - | Q5: reverse-polarity protection, high side in the +12 V input after the fuse |
 | [littelfuse-37215000411](littelfuse-37215000411.md) | 1 | selected | controller | pass | F1: 5 A time-lag fuse in the +12 V input, between the jack and the reverse-polarity MOSFET |
 | [littelfuse-56000001009](littelfuse-56000001009.md) | 1 | selected | controller | pass | F1's TR5 socket, so the fuse plugs out for replacement |
@@ -20,9 +20,10 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [molex-22-01-3047](molex-22-01-3047.md) | 4 | selected | controller | pass | KK 2695 housings the fan cables are re-pinned into, so they mate with the right-angle headers |
 | [molex-22-05-7038](molex-22-05-7038.md) | 2 | selected | controller | pass | two right-angle 3-pin temperature-probe headers on the board's back edge, facing out through the back wall |
 | [molex-22-05-7048](molex-22-05-7048.md) | 4 | selected | controller | pass | four right-angle 4-pin fan headers on the board's front edge, facing out through the front wall |
+| [onsemi-1n5817](onsemi-1n5817.md) | 1 | selected | controller | - | D1: Schottky between U2's 5 V output and the DevKit's 5V pin, so USB on the DevKit can't feed back into the regulator |
 | [onsemi-2n3904](onsemi-2n3904.md) | 4 | selected | controller | - | one per channel: pulls the fan's PWM line low; off means full speed |
 | [panasonic-eeu-fr1e471](panasonic-eeu-fr1e471.md) | 1 | selected | controller | - | C1, bulk capacitor across the 12 V input, next to the regulator |
-| [pololu-d24v10f5](pololu-d24v10f5.md) | 1 | selected | controller | provisional | 12 V to 5 V regulator for the DevKit, lying flat on its own header |
+| [recom-r-78e5-0-1-0](recom-r-78e5-0-1-0.md) | 1 | selected | controller | provisional | U2: 12 V to 5 V for the DevKit, a 1 A switching regulator in a 3-pin SIP |
 | [same-sky-pj-005a](same-sky-pj-005a.md) | 1 | selected | controller | provisional | 12 V input jack in the enclosure's right wall, wired to the board by two short leads |
 | [sullins-pptc221lfbn-rc](sullins-pptc221lfbn-rc.md) | 2 | selected | controller | pass | sockets for the DevKit's two header rows, so the board can be swapped |
 | [yageo-cfr-25jb-52-10k](yageo-cfr-25jb-52-10k.md) | 5 | selected | controller | - | tach pull-ups R5-R8 to 3.3 V, and R12, the reverse-polarity MOSFET's gate to ground |

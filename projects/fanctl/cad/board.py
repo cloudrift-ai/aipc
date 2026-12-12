@@ -52,7 +52,8 @@ FIRMWARE = paths.ROOT / "firmware"
 BOARD = spec.get("fanctl-pcb")  # custom 2-layer PCB on the PAD2 layout it replaced
 DEVKIT = spec.get("espressif-esp32-s3-devkitc-1")
 SOCKET = spec.get("sullins-pptc221lfbn-rc")
-BUCK = spec.get("pololu-d24v10f5")
+BUCK = spec.get("recom-r-78e5-0-1-0")  # 5 V, 1 A switching regulator in a 3-pin SIP
+DIODE = spec.get(DIODE_ID := "onsemi-1n5817")  # Schottky in the 5 V path: USB on the DevKit can't feed back into the regulator
 HEADER = spec.get("molex-22-05-7048")  # right-angle KK 254 header with friction lock
 HOUSING = spec.get("molex-22-01-3047")  # KK 2695 housing the fan cables are re-pinned into
 HEADER3 = spec.get("molex-22-05-7038")  # its 3-pin version, for the temperature probes
@@ -113,6 +114,10 @@ FET_TJ_FACTOR = "rds_on_factor_75c"  # on-resistance at about 75 C junction: the
 FUSE_AIR_MAX = 60.0  # C: the fuse's rerating is read at 60 C, above the box's hottest inside air
 DC_PLUG_D, DC_PLUG_L = 12.0, 45.0  # plug overmould and strain relief outside the wall, until measured
 CABLE_OUT = 20.0  # fan or probe cable leaving its plug straight out, before it bends
+# A Micro-B plug in the DevKit's UART port, flashing or logging with the lid off: overmould width, height and
+# length from the receptacle's face, and its axis above the DevKit's PCB. Allowances until measured.
+USB_PLUG = (11.0, 8.5, 24.0)
+USB_AXIS = 1.5
 DEVKIT_W = 0.8  # DevKit running continuously: ESP32-S3 receiving on Wi-Fi (about 0.1 A at 3.3 V), the LDO's drop, CP2102N, LEDs
 CONTACT_OHM = 0.02  # per power contact (jack, KK pin), until measured; neither datasheet gives one
 PCB_LOOP_OHM = 0.04  # +12 V and ground copper from the jack pads to the fan headers; pcb/make_pcb.py checks the routed board
@@ -174,10 +179,12 @@ def add(comp: Comp) -> Comp:
 
 
 # --- Footprints ------------------------------------------------------------------------------
-def axial(ref, part, c, r, axis, label):
-    """Axial resistor flat on the board, leads bent to its lead pitch; pin "1" at (c, r)."""
-    span = round(part.dim("lead_pitch") / P)
-    assert abs(span * P - part.dim("lead_pitch")) < 0.05, (ref, "lead pitch off the grid")
+def axial(ref, part, c, r, axis, label, pitch=None, names=("1", "2")):
+    """Axial part flat on the board, leads bent to its lead pitch (or `pitch`); pin names[0] at (c, r)."""
+    pitch = pitch or part.dim("lead_pitch")
+    span = round(pitch / P)
+    assert abs(span * P - pitch) < 0.05, (ref, "lead pitch off the grid")
+    assert pitch >= part.dim("body_length") + 2 * 1.5, (ref, "leads bent too close to the body")
     c2, r2 = (c + span, r) if axis == "x" else (c, r + span)
     (x1, y1), (x2, y2) = grid_xy(c, r), grid_xy(c2, r2)
     d, length = part.dim("body_diameter"), part.dim("body_length")
@@ -186,7 +193,7 @@ def axial(ref, part, c, r, axis, label):
         body = cyl_axis(mid[0] - length / 2, mid[1], T + d / 2, length, d, "x")
     else:
         body = cyl_axis(mid[0], mid[1] - length / 2, T + d / 2, length, d, "y")
-    return add(Comp(ref, part.id, {"1": (c, r), "2": (c2, r2)}, body, part.dim("lead_diameter"), label))
+    return add(Comp(ref, part.id, {names[0]: (c, r), names[1]: (c2, r2)}, body, part.dim("lead_diameter"), label))
 
 
 def to92(ref, part, c, r, label, names, flat):
@@ -287,25 +294,24 @@ def socket(ref, c, r, label):
 
 
 def regulator(ref, c, r, label):
-    """D24V10F5 flat on its header, pin edge toward the back, board reaching toward the front.
+    """3-pin SIP regulator standing on the board, pins in row r from column c, its deeper side toward the front.
 
-    Seen from the component side with the pin edge toward the viewer, the pins are PG,
-    SHDN, VIN, GND, VOUT left to right (VOUT at the inductor end). With the pin edge
-    away from the front, VOUT is at the left, column c.
+    Seen from its marked face, the pins are 1, 2, 3 left to right (+Vin, GND, +Vout). The marked face points
+    toward the back or the front, whichever leaves the deeper side of the body in front of the pins: from the
+    back, left is the highest X, so pin 1 sits at column c + 2; from the front, at column c.
     """
-    names = ["VOUT", "GND", "VIN", "SHDN", "PG"]
-    assert len(names) == int(BUCK.dim("pin_count"))
-    pins = {n: (c + i, r) for i, n in enumerate(names)}
-    x0 = grid_xy(c, r)[0] - BUCK.dim("pin_first_offset")
-    y_edge = grid_xy(c, r)[1] + BUCK.dim("pin_row_offset")
-    z0 = T + BUCK.dim("header_spacer_height")
-    pcb = box(x0, x0 + BUCK.dim("width"), y_edge - BUCK.dim("length"), y_edge, z0, z0 + BUCK.dim("pcb_thickness"))
-    parts_top = box(x0, x0 + BUCK.dim("width"), y_edge - BUCK.dim("length"), y_edge, z0 + BUCK.dim("pcb_thickness"),
-                    z0 + BUCK.dim("pcb_thickness") + BUCK.dim("height"))
-    spacer = box(x0, x0 + BUCK.dim("width"), y_edge - 2 * BUCK.dim("pin_row_offset"), y_edge, T, z0)
-    body = pcb.union(parts_top).union(spacer)
-    pin_diag = math.hypot(BUCK.dim("header_pin_size"), BUCK.dim("header_pin_size"))
-    return add(Comp(ref, BUCK.id, pins, body, pin_diag, label, nc={"SHDN", "PG"}))
+    assert int(BUCK.dim("pin_count")) == 3 and abs(BUCK.dim("pin_pitch") - P) < 0.05, "regulator pins off the grid"
+    front_face, back_face = BUCK.dim("pin_row_to_front_face"), BUCK.dim("pin_row_to_back_face")
+    mark_back = back_face > front_face  # marked face toward the board's back, so the deep side faces the front
+    d_minus, d_plus = (back_face, front_face) if mark_back else (front_face, back_face)  # body below / above the pin row in Y
+    cols = [c + 2, c + 1, c] if mark_back else [c, c + 1, c + 2]
+    pins = dict(zip(["VIN", "GND", "VOUT"], ((cc, r) for cc in cols)))
+    xm, y = grid_xy(c + 1, r)
+    w, z0 = BUCK.dim("body_width"), T + BUCK.dim("standoff")
+    body = box(xm - w / 2, xm + w / 2, y - d_minus, y + d_plus, z0, z0 + BUCK.dim("body_height"))
+    legs = box(grid_xy(c, r)[0] - 0.4, grid_xy(c + 2, r)[0] + 0.4, y - 0.4, y + 0.4, T, z0 + 0.01)
+    lead = math.hypot(BUCK.dim("pin_width"), BUCK.dim("pin_thickness"))
+    return add(Comp(ref, BUCK.id, pins, body.union(legs), lead, label))
 
 
 # --- Placement -------------------------------------------------------------------------------
@@ -332,22 +338,26 @@ for k in range(CHANNELS):
     })
 sock_j1 = socket("socket_j1", DK_COL, J1_ROW, "J1 socket")
 sock_j3 = socket("socket_j3", DK_COL, J3_ROW, "J3 socket")
-reg = regulator("regulator", 28, 20, "U2 5 V")
-cap = radial_cap("cap_bulk", 33, 24, "C1")  # a column in from the right, clear of the jack turning in its slot
+# U2 in front of the DevKit's UART port, so a USB plug there passes over nothing taller than D1 (asserted below).
+reg = regulator("regulator", 29, 15, "U2 5 V")
+# D1 between U2's output and the DevKit's 5V pin, just left of U2 and clear of the DevKit's end: anode toward U2.
+d_5v = axial("diode_5v", DIODE, 26, 16, "y", "D1", pitch=10.16, names=("A", "K"))  # 2 mm clear of U2
+cap = radial_cap("cap_bulk", 32, 23, "C1")  # 2 mm clear of R11 and the jack's pads, and of the jack turning in its slot
 # Temperature: the onboard sensor at the front left, away from the regulator and the ESP32 module,
 # flat face toward the front; its pull-up one row clear of the J1 socket's courtyard. The two probe
 # headers on the back edge, mirroring the fan headers (tails in the second row from the edge), each
 # with its pull-up in front of it, starting a column right of the DevKit's USB end.
 PROBE_ROW = ROWS - 2
-sensor = to92("onboard_sensor", SENSOR, 0, 9, "U3 onboard", ["GND", "DQ", "VDD"], -1)
-r_wire = axial("r_onewire", R_WIRE, 3, 11, "y", "R9")
+sensor = to92("onboard_sensor", SENSOR, 1, 9, "U3 onboard", ["GND", "DQ", "VDD"], -1)  # a column in from the edge
+r_wire = axial("r_onewire", R_WIRE, 4, 11, "y", "R9")
 probes = [{"header": kk_header(f"probe_header_{n}", HEADER3, c, PROBE_ROW, f"PROBE{n}", +1),
            "r_pull": axial(f"r_probe_{n}", R_WIRE, c + 2, PROBE_ROW - 2, "x", f"R{9 + n}")}
           for n, c in ((1, 23), (2, 29))]
 # Power entry at the right edge: the reverse-polarity MOSFET lying flat in front of the regulator, its body
 # toward the front and its gate resistor ahead of it; the fuse behind it; the jack's pads behind the fuse.
 fet = to220_flat("reverse_fet", FET, 35, 13, "Q5")
-r_gate = axial("r_gate", R_PULL, 33, 4, "x", "R12")
+# R12, Q5's gate pull-down, carries no current: it sits in open board left of U2, its gate end toward Q5.
+r_gate = axial("r_gate", R_PULL, 22, 13, "x", "R12", names=("2", "1"))
 fuse = fuse_socket("fuse_socket", 36, 15, "F1")
 # Leads from outside the board: the jack in the right wall.
 # They sit where the jack body, even turned in its slot, clears both the fuse and C1 (asserted below).
@@ -376,7 +386,8 @@ NETS: dict[str, list[tuple[str, str]]] = {
     "+12V": [pin(fet, "S"), pin(cap, "+"), pin(reg, "VIN")],
     "GND": [("jack", "-"), pin(cap, "-"), pin(reg, "GND"), pin(sock_j1, str(j1_pin["GND"])), pin(sensor, "GND"), pin(r_gate, "2"),
             *[pin(sock_j3, str(n)) for n in J3_GND]],
-    "+5V": [pin(reg, "VOUT"), pin(sock_j1, str(j1_pin["5V"]))],
+    "+5V-REG": [pin(reg, "VOUT"), pin(d_5v, "A")],
+    "+5V": [pin(d_5v, "K"), pin(sock_j1, str(j1_pin["5V"]))],
     "+3V3": [pin(sock_j1, str(j1_pin["3V3"])), pin(r_wire, "2"), pin(sensor, "VDD")],
     "OW-BOARD": [pin(sock_j1, str(j1_pin[ONEWIRE_GPIO["onboard"]])), pin(r_wire, "1"), pin(sensor, "DQ")],
 }
@@ -714,6 +725,11 @@ colors.update({"pcb": cq.Color(0.15, 0.45, 0.2), "devkit": cq.Color(0.1, 0.2, 0.
 
 keepouts = {f"screw_head_{i}": at_board(s) for i, s in enumerate(screw_heads, start=1)}
 keepouts["dc_plug"] = cq.Workplane("YZ").circle(DC_PLUG_D / 2).extrude(DC_PLUG_L).translate((bushing_end, jack_y, jack_z))
+# The UART port's USB plug, straight out of the DevKit's USB end (the lid is off while it's plugged in).
+usb_x0 = dk_right + DEVKIT.dim("usb_overhang")
+usb_y, usb_z = dk_front + DEVKIT.dim("usb_port_1_offset"), dk_z1 + USB_AXIS
+keepouts["usb_plug_uart"] = at_board(box(usb_x0, usb_x0 + USB_PLUG[2], usb_y - USB_PLUG[0] / 2, usb_y + USB_PLUG[0] / 2,
+                                         usb_z - USB_PLUG[1] / 2, usb_z + USB_PLUG[1] / 2))
 for i, (hx, hy) in enumerate(EAR_HOLES, start=1):  # straight driver path down to each ear screw
     keepouts[f"ear_driver_{i}"] = cyl_z(hx, hy, EAR[2], 80.0, 8.0)
 # Mated housings, and their cables leaving straight out: the fans through the front, the probes through the back.
@@ -724,7 +740,7 @@ for group, housing, seat, s, cuts in ((fans, HOUSING, BY + face_c, -1, FAN_CUTS)
         ref = g["header"].ref
         keepouts[f"housing_{ref}"] = box(xc - hx, xc + hx, *sorted((seat, seat + s * hl)), hz0, hz1)
         keepouts[f"cable_{ref}"] = box(xc - hx, xc + hx, *sorted((seat + s * hl, seat + s * (hl + CABLE_OUT))), hz0, hz1)
-KEEP = ("screw_head", "dc_plug", "ear_driver", "housing_", "cable_")
+KEEP = ("screw_head", "dc_plug", "ear_driver", "housing_", "cable_", "usb_plug")
 for name, shape in solids.items():
     assert shape.val().isValid(), name
 # The jack has no flat, so only its nut stops it turning: its body, swept round its axis, must clear F1 and C1
@@ -740,6 +756,8 @@ for (a, sa), (b, sb) in itertools.combinations({**solids, **keepouts}.items(), 2
         continue
     if a.startswith("housing_") and b == a[len("housing_"):] or b.startswith("housing_") and a == b[len("housing_"):]:
         continue  # a housing mates over its own header's pins, inside its lock wall
+    if {a, b} & {"usb_plug_uart"} and {a, b} & {"enclosure_lid"}:
+        continue  # the lid is off while USB is plugged in
     vol = sum(s.Volume() for s in sa.intersect(sb).solids().vals())
     assert vol < 1e-3, ("collision", a, b, round(vol, 3))
 assert min(grip, grip_b) >= GRIP_MIN - 1e-6, ("housing too short to grip outside the wall", round(grip, 2), round(grip_b, 2))
@@ -867,6 +885,16 @@ for site, cfg in SITES.items():
 # regulator plus I2R in the jack, the fuse and the reverse-polarity MOSFET (all the input current), and the fan
 # current's I2R in the KK contacts and the board's power copper.
 area = (OL * OW + 2 * (OL + OW) * (OH + LID)) / 1e6
+# The regulator runs at the DevKit's light load, where a switcher is least efficient: use its 12 V figure there.
+REG_EFF = BUCK.dim("efficiency_12v_light")
+REG_EFF = REG_EFF / 100 if REG_EFF > 1 else REG_EFF
+# D1 drops Vf between the regulator and the DevKit: the regulator delivers K times the DevKit's power.
+V5 = BUCK.dim("output_voltage")
+D_K = V5 / (V5 - DIODE.dim("vf_light"))
+REG_EFF /= D_K  # from here on, "efficiency" is 12 V in to the DevKit's 5V pin, D1's loss included
+assert 0.5 < REG_EFF < 1.0, ("regulator efficiency out of range", REG_EFF)
+assert BUCK.dim("input_min") <= SUPPLY.dim("output_voltage") and SUPPLY.dim("overvoltage_trip_max") <= BUCK.dim("input_max"), \
+    "regulator input range doesn't cover the supply, its over-voltage trip included"
 module_max = DEVKIT.dim("module_ambient_max")
 heat = {}
 for site, cfg in SITES.items():
@@ -874,7 +902,7 @@ for site, cfg in SITES.items():
     amps = fan.dims["current"].value if "current" in fan.dims else fan.dim("current_max")  # running, not start-up
     ch = [n * amps for _, n in cfg["channels"].values()]
     total = sum(ch)
-    controller_w = DEVKIT_W / (BUCK.dim("efficiency_12v") / 100)
+    controller_w = DEVKIT_W / REG_EFF
     total_in = total + controller_w / SUPPLY.dim("output_voltage")
     q = {"devkit_and_regulator": controller_w,
          "jack": 2 * total_in ** 2 * CONTACT_OHM,
@@ -886,7 +914,7 @@ for site, cfg in SITES.items():
     dt = 0.21 * q_w / area + 0.6
     assert AMBIENT_MAX + dt + 5.0 <= module_max, (site, "vents needed: inside within 5 C of the module's rating", round(dt, 1))
     q_max = (module_max - 5.0 - AMBIENT_MAX - 0.6) * area / 0.21  # inside power that uses up the margin
-    devkit_max = (q_max - (q_w - q["devkit_and_regulator"])) * BUCK.dim("efficiency_12v") / 100
+    devkit_max = (q_max - (q_w - q["devkit_and_regulator"])) * REG_EFF
     heat[site] = {"inside_w": {k: round(v, 2) for k, v in q.items()}, "total_w": round(q_w, 2), "rise_c": round(dt, 1),
                   "inside_c_at_ambient_max": round(AMBIENT_MAX + dt, 1), "devkit_w_allowed": round(devkit_max, 2),
                   "devkit_ma_at_5v_allowed": round(devkit_max / 5.0 * 1000)}
@@ -897,7 +925,7 @@ for site, cfg in SITES.items():
 # plus the most the DevKit may draw under the heat budget. The MOSFET takes the supply's over-voltage trip on
 # its drain and gate, so the gate needs no zener clamp.
 load_cont = max(sum(n * fan_figures(cfg["fan"])["amps"] for _, n in cfg["channels"].values())
-                + heat[site]["devkit_w_allowed"] / (BUCK.dim("efficiency_12v") / 100) / SUPPLY.dim("output_voltage")
+                + heat[site]["devkit_w_allowed"] / REG_EFF / SUPPLY.dim("output_voltage")
                 for site, cfg in SITES.items())
 load_max = max(v["total_12v_current_a"] for v in report_sites.values())  # with the regulator at its full 6 W
 fuse_hot = FUSE.dim("current_rating") * FUSE.dim("rerating_60c")
@@ -913,11 +941,19 @@ fuse_dc = FUSE.dims.get("voltage_rating_dc")
 fuse_dc_v = fuse_dc.value if fuse_dc is not None and fuse_dc.value != "" else None
 if fuse_dc_v is not None:
     assert fuse_dc_v >= SUPPLY.dim("overvoltage_trip_max"), "fuse's DC rating under the supply's over-voltage trip"
+# The DevKit's 5V pin at the worst: the regulator at its low tolerance, less D1's maximum drop (its 1 A figure, for
+# any load up to the DevKit's 0.5 A). Its LDO needs 3.3 V plus its dropout at 0.5 A.
+acc = BUCK.dim("output_accuracy")
+v5_pin_min = V5 * (1 - (acc / 100 if acc > 1 else acc)) - DIODE.dim("vf_max_1a")
+assert v5_pin_min >= 3.3 + DEVKIT.dim("ldo_dropout_500ma"), ("DevKit's 5V pin too low for its LDO", round(v5_pin_min, 2))
 protection = {
     "fuse": {"part": FUSE.id, "socket": FUSE_SOCKET.id, "rating_a": FUSE.dim("current_rating"),
              "rating_at_60c_a": round(fuse_hot, 2), "continuous_at_60c_a": round(fuse_cont, 2),
              "largest_continuous_load_a": round(load_cont, 2), "largest_load_a": load_max,
              "dc_rating_v": fuse_dc_v if fuse_dc_v is not None else "not rated for DC by the maker"},
+    "devkit_5v": {"diode": DIODE.id, "vf_at_light_load_v": DIODE.dim("vf_light"), "pin_min_v": round(v5_pin_min, 2), "ldo_needs_v": round(3.3 + DEVKIT.dim("ldo_dropout_500ma"), 2),
+                  "why": "D1 blocks USB on the DevKit from feeding back into the regulator; with USB and 12 V both on, the "
+                         "DevKit's own USB Schottkys and D1 share the 5V net as a diode-OR"},
     "reverse_fet": {"part": FET.id, "rds_on_hot_ohm": round(FET.dim("rds_on_max") * FET.dim(FET_TJ_FACTOR), 4),
                     "vgs_max_v": abs(FET.dim("vgs_max")), "supply_overvoltage_trip_max_v": SUPPLY.dim("overvoltage_trip_max"),
                     "gate": "to ground through 10 kOhm; no zener: the gate never sees more than the supply's over-voltage trip"},
@@ -931,7 +967,8 @@ PAD_MAPS = {
     SOCKET.id: lambda pins: {k: k for k in pins},
     NPN.id: lambda pins: {"1": "E", "2": "B", "3": "C"},  # KiCad TO-92 with 2N3904's E-B-C
     CAP.id: lambda pins: {"1": "+", "2": "-"},
-    BUCK.id: lambda pins: {"1": "VOUT", "2": "GND", "3": "VIN", "4": "SHDN", "5": "PG"},
+    BUCK.id: lambda pins: {"1": "VIN", "2": "GND", "3": "VOUT"},
+    DIODE.id: lambda pins: {"1": "K", "2": "A"},  # KiCad's diode footprints: pad 1 is the cathode
     HEADER.id: lambda pins: {k: k for k in pins},
     HEADER3.id: lambda pins: {k: k for k in pins},
     SENSOR.id: lambda pins: {"1": "GND", "2": "DQ", "3": "VDD"},  # KiCad TO-92 pad 1 is the left lead seen from the flat face
@@ -945,7 +982,8 @@ FOOTPRINTS = {
     SOCKET.id: "Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical",
     NPN.id: "Package_TO_SOT_THT:TO-92_Inline_Wide",
     CAP.id: "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
-    BUCK.id: "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+    BUCK.id: "Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT",  # the same 11.6 x 8.5 x 10.4 mm SIP-3
+    DIODE.id: "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
     HEADER.id: "custom:kk254_right_angle_1x04",
     HEADER3.id: "custom:kk254_right_angle_1x03",
     SENSOR.id: "Package_TO_SOT_THT:TO-92_Inline_Wide",
@@ -961,10 +999,14 @@ for comp in COMPS:
     pin_map = PAD_MAPS[comp.part](comp.pins)
     pads = {pad: {"pin": pin, "xy": [round(v, 4) for v in grid_xy(*comp.pins[pin])], "net": seen.get((comp.ref, pin))}
             for pad, pin in pin_map.items()}
+    bb = comp.body.val().BoundingBox()
     entry = {"ref": comp.label.split()[0], "name": comp.ref, "part": comp.part, "footprint": FOOTPRINTS[comp.part],
+             "height": round(bb.zmax - T, 2),  # above the board's top, for the tall-part spacing rule
+             # Edge connectors and the DevKit's sockets sit at the board edge by design.
+             "edge_exempt": bool(comp.facing) or comp.part == SOCKET.id,
              "symmetric": comp.part in SYMMETRIC, "min_drill": round(comp.lead + LEAD_TOL + 0.25, 2), "pads": pads}
     maker_hole = LIBRARY[comp.part].dims.get("pcb_hole_diameter")
-    if maker_hole is not None and maker_hole.value != "":  # the maker's recommended hole wins (docs/pcb.md)
+    if maker_hole is not None and maker_hole.value not in ("", None):  # the maker's recommended hole wins (docs/pcb.md)
         entry["hole"] = maker_hole.value
     if comp.facing:  # right-angle header: body toward its board edge, seating face past it
         hp = spec.get(comp.part)
@@ -977,9 +1019,6 @@ for comp in COMPS:
     if comp is cap:  # its label to its left, clear of R11 behind it
         cx = (grid_xy(*comp.pins["+"])[0] + grid_xy(*comp.pins["-"])[0]) / 2
         entry["ref_at"] = [round(cx - CAP.dim("diameter") / 2 - 1.8, 3), round(grid_xy(*comp.pins["+"])[1], 3)]
-    if comp is r_gate:  # its label below it, toward the front edge: Q5's tab outline is just behind it
-        (x1, y1), (x2, _) = grid_xy(*comp.pins["1"]), grid_xy(*comp.pins["2"])
-        entry["ref_at"] = [round((x1 + x2) / 2, 3), round(y1 - 2.3, 3)]
     if comp.part == FET.id:  # KiCad's outline and courtyard follow the body out to the real bend
         entry["body_shift"] = [0.0, round(-(FET_BEND - KICAD_TO220_BEND), 3)]
         assert P - FET_PAD[0] >= MASK_WEB_MIN and (FET_PAD[0] - FET_HOLE) / 2 >= RING_MIN_X, "Q5 pads: mask web or ring too small"
@@ -989,11 +1028,16 @@ for comp in COMPS:
         entry["silk_letters"] = {"G": "G", "D": "D", "S": "S"}
         gx, gy = grid_xy(*comp.pins["G"])
         entry["ref_at"] = [round(gx - 3.0, 3), round(gy, 3)]  # beside the gate pin, clear of the long pads
-    if comp.part == BUCK.id:
-        entry["module_outline"] = [round(v, 3) for v in (lambda bb: (bb.xmin, bb.ymin, bb.xmax, bb.ymax))(comp.body.val().BoundingBox())]
+    if comp.part == BUCK.id:  # pin names on its shallow side, readable once it's fitted
+        bb = comp.body.val().BoundingBox()
+        y_pin = grid_xy(*comp.pins["VIN"])[1]
+        y_text = bb.ymax + 1.2 if bb.ymax - y_pin < y_pin - bb.ymin else bb.ymin - 1.2
+        entry["pin_text"] = {name: [round(grid_xy(*h)[0], 3), round(y_text, 3)] for name, h in
+                             zip(("IN", "G", "5V"), (comp.pins["VIN"], comp.pins["GND"], comp.pins["VOUT"]))}
     pcb_components.append(entry)
 lead_pads = {
-    "jack": {"drill": 1.3, "pad": 2.6, "labels": {"+": "+12V red", "-": "GND blk"}, "label_dy": {"-": -0.85},  # clear of C1
+    # Labels in front of the + pad and behind the - pad: to their left is C1.
+    "jack": {"drill": 1.3, "pad": 2.6, "labels": {"+": "+12V red", "-": "GND blk"}, "label_at": {"+": [0.0, -2.5], "-": [0.0, 2.5]},
              "note": "20 AWG leads to the panel jack: centre pin +, sleeve -"},
 }
 pcb_input = {

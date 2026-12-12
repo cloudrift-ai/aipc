@@ -23,7 +23,7 @@ In both, the intake channel runs 5 points above the exhaust channel, and channel
 
 1. Install ESPHome on any computer: `pip install esphome` (or use the ESPHome dashboard).
 2. Copy [secrets.example.yaml](secrets.example.yaml) to `secrets.yaml` (git ignores it) and fill in your Wi-Fi and a fresh API key.
-3. With the 12 V supply unplugged and the lid off, plug the DevKit's **UART** Micro-USB port (the one on the J1 side) into the computer and flash once:
+3. With the lid off, plug the DevKit's **UART** Micro-USB port (the one on the J1 side) into the computer and flash once. The 12 V can be on or off: the board's D1 keeps USB from feeding its regulator.
 
    ```bash
    esphome run garage.yaml
@@ -35,7 +35,7 @@ In both, the intake channel runs 5 points above the exhaust channel, and channel
 6. Hold the probe in your hand or warm it: the duty rises along the curve.
 7. After an hour's running with the lid on, compare the onboard sensor with the probe hanging in the same room air. Set `onboard_offset` in the rack's file to the probe's reading minus the onboard one (negative, since the box runs warm) and flash again.
 8. For the garage rack's Orion fans, check they start and keep turning at the floor (20 %). If one doesn't, raise `duty_min` in `garage.yaml` and flash again.
-9. Measure the current into the board's 12 V jack with the fans unplugged, then multiply by 12 V and by 0.9 for the regulator. The heat estimate assumes the DevKit draws about 0.8 W; the box stays within its margin up to 1.22 W, which is 244 mA at 5 V. If the DevKit draws more, mount the box in cooler air.
+9. Measure the current into the board's 12 V jack with the fans unplugged, then multiply by 12 V and by 0.80 for the regulator and D1. The heat estimate assumes the DevKit draws about 0.8 W; the box stays within its margin up to 0.92 W, which is 184 mA at 5 V. If the DevKit draws more, mount the box in cooler air.
 
 ## Changing it
 

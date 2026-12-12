@@ -20,7 +20,7 @@ The draw includes the controller. The generator checks both racks against the bo
 - **Plugs in from outside.** The fans plug into right-angle headers through notches in the front wall, the temperature probes into two 3-pin headers in the back wall, and the 12 V supply into a jack in the right wall, all with the lid on. The fan cables and probe leads need KK housings instead of standard fan plugs (see [docs/assembly.md](docs/assembly.md#fan-plugs)).
 - **Three temperature sensors.** A DS18B20 on the board reads the air in the box; two probe ports take DS18B20 probes. Each is on its own 1-Wire pin, so a reading is always known by its port.
 - **Four channels.** Each has a 4-pin header wired to Intel's fan pinout. +12 V and ground come straight from the supply. PWM is pulled low by an NPN transistor, and tach is pulled up to 3.3 V into a hardware pulse counter.
-- **No vents.** A sealed-box estimate puts the inside at about 56 °C in 45 °C air, under the ESP32 module's 65 °C limit.
+- **No vents.** A sealed-box estimate puts the inside at about 59 °C in 45 °C air, under the ESP32 module's 65 °C limit.
 - **Protected input.** A 5 A time-lag fuse and a reverse-polarity MOSFET sit between the 12 V jack and everything else, so a swapped jack lead or a bigger supply can't damage the board.
 - **Fails to full speed.** The transistors only pull the PWM lines low. If the ESP32 hangs, reboots or loses power, every fan runs flat out.
 - **Sensor fault.** If the chosen sensor stops reading, the curve follows the hottest sensor still reading and an alarm turns on. With no reading at all, every channel goes to 100 %.
@@ -33,9 +33,10 @@ See [docs/design.md](docs/design.md) for the circuit, pins and budgets, and [fir
 
 | Part | Qty | Role |
 | --- | ---: | --- |
-| [Espressif ESP32-S3-DevKitC-1](parts/espressif-esp32-s3-devkitc-1.md) | 1 | Controller (Espressif's v1.1 board with Micro-USB; not a USB-C clone) |
+| [Espressif ESP32-S3-DevKitC-1](parts/espressif-esp32-s3-devkitc-1.md) | 1 | Controller (Espressif's own board, v1.1 or v1.0, with Micro-USB; not a USB-C clone) |
 | [Sullins PPTC221LFBN-RC](parts/sullins-pptc221lfbn-rc.md) | 2 | 1 × 22 sockets, so the DevKit plugs in and out |
-| [Pololu D24V10F5](parts/pololu-d24v10f5.md) | 1 | 12 V to 5 V for the DevKit |
+| [RECOM R-78E5.0-1.0](parts/recom-r-78e5-0-1-0.md) | 1 | 12 V to 5 V for the DevKit, a 3-pin switching regulator |
+| [onsemi 1N5817G](parts/onsemi-1n5817.md) | 1 | D1, Schottky between the regulator and the DevKit, so its USB is safe to use in the board |
 | [fanctl PCB](parts/fanctl-pcb.md) | 1 | 100 × 82.72 mm, 2 layers, 2 oz copper; order it from the Gerbers in [pcb/](pcb/README.md) |
 | [Infineon IRF4905PbF](parts/infineon-irf4905pbf.md) | 1 | Q5, reverse-polarity protection (P-channel MOSFET, TO-220, lying flat) |
 | [Littelfuse 37215000411](parts/littelfuse-37215000411.md) | 1 (+ spares) | F1, 5 A time-lag TR5 fuse |

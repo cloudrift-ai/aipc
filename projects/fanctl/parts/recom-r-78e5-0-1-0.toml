@@ -1,0 +1,15 @@
+part = "purchased/recom-r-78e5-0-1-0"
+role = "U2: 12 V to 5 V for the DevKit, a 1 A switching regulator in a 3-pin SIP"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+notes = """
+Stands upright in the U2 holes, its marked face (the dot, above pin 1) toward the board's back, so
+its deeper side sits in front of the pins: pin 1 +Vin at the right seen from the front, then GND and
++Vout. RECOM's optional 10 uF input and output capacitors aren't fitted: C1 (470 uF) is on the
+input rail, and the DevKit has its own on the 5 V side. D1 (1N5817G) sits between its output and
+the DevKit, so USB on the DevKit can't feed back into it.
+"""
+
+[assembly]
+match = ["^regulator$"]

@@ -41,7 +41,7 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 
 - **fasteners**: no datasheet recorded. Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks.
 
-Not fetched locally (run `make datasheets`): adafruit-381-ds18b20-probe, analog-devices-ds18b20, espressif-esp32-s3-devkitc-1, infineon-irf4905pbf, littelfuse-37215000411, littelfuse-56000001009, meanwell-gst60a12-p1j, molex-22-01-3037, molex-22-01-3047, molex-22-05-7038, molex-22-05-7048, onsemi-2n3904, panasonic-eeu-fr1e471, pololu-d24v10f5, same-sky-pj-005a, sullins-pptc221lfbn-rc, yageo-cfr-25jb-52-10k, yageo-cfr-25jb-52-1k, yageo-cfr-25jb-52-4k7.
+Not fetched locally (run `make datasheets`): adafruit-381-ds18b20-probe, analog-devices-ds18b20, espressif-esp32-s3-devkitc-1, infineon-irf4905pbf, littelfuse-37215000411, littelfuse-56000001009, meanwell-gst60a12-p1j, molex-22-01-3037, molex-22-01-3047, molex-22-05-7038, molex-22-05-7048, onsemi-1n5817, onsemi-2n3904, panasonic-eeu-fr1e471, recom-r-78e5-0-1-0, same-sky-pj-005a, sullins-pptc221lfbn-rc, yageo-cfr-25jb-52-10k, yageo-cfr-25jb-52-1k, yageo-cfr-25jb-52-4k7.
 
 ## Weak-evidence dimensions
 
@@ -49,7 +49,7 @@ Dimensions not backed by a datasheet, standard or measurement, by part:
 
 - adafruit-381-ds18b20-probe: 7 datasheet, 5 listing, 1 unknown
 - analog-devices-ds18b20: 20 datasheet, 1 unknown
-- espressif-esp32-s3-devkitc-1: 2 allowance, 1 assumed, 21 datasheet, 4 unknown
+- espressif-esp32-s3-devkitc-1: 2 allowance, 1 assumed, 22 datasheet, 4 unknown
 - fanctl-pcb: 13 allowance, 1 assumed
 - fanctl_enclosure_base: 1 allowance
 - fanctl_enclosure_lid: 1 allowance
@@ -61,8 +61,9 @@ Dimensions not backed by a datasheet, standard or measurement, by part:
 - meanwell-gst60a12-p1j: 19 datasheet, 5 photo-estimate
 - molex-22-01-3037: 29 datasheet, 6 photo-estimate, 1 unknown
 - molex-22-01-3047: 29 datasheet, 6 photo-estimate, 1 unknown
+- onsemi-1n5817: 1 allowance, 24 datasheet
 - onsemi-2n3904: 17 datasheet, 1 unknown
-- pololu-d24v10f5: 1 allowance, 1 assumed, 18 datasheet
+- recom-r-78e5-0-1-0: 35 datasheet, 1 unknown
 - same-sky-pj-005a: 2 allowance, 17 datasheet, 1 standard, 2 unknown
 - sullins-pptc221lfbn-rc: 15 datasheet, 1 unknown
 - yageo-cfr-25jb-52-10k: 1 allowance, 8 datasheet, 1 unknown

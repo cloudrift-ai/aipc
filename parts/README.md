@@ -68,16 +68,18 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [nvidia-rtx-4090-fe](purchased/nvidia-rtx-4090-fe/README.md) | NVIDIA GeForce RTX 4090 Founders Edition | [gpulab](../projects/gpulab/parts/nvidia-rtx-4090-fe.md) |
 | [nvidia-v100-pcie-16gb](purchased/nvidia-v100-pcie-16gb/README.md) | NVIDIA Tesla V100 PCIe 16 GB | none |
 | [obt-pcie-support](purchased/obt-pcie-support/README.md) | Open Benchtable PCI-E support rod with nut | [aipc](../projects/aipc/parts/obt-pcie-support.md), [gpulab](../projects/gpulab/parts/obt-pcie-support.md) |
+| [onsemi-1n5817](purchased/onsemi-1n5817/README.md) | onsemi 1N5817G Schottky barrier rectifier, 20 V, 1 A, DO-41 axial (case 59-10) | [fanctl](../projects/fanctl/parts/onsemi-1n5817.md) |
 | [onsemi-2n3904](purchased/onsemi-2n3904/README.md) | onsemi 2N3904 NPN general-purpose transistor, TO-92 (2N3904BU / 2N3904TA) | [fanctl](../projects/fanctl/parts/onsemi-2n3904.md) |
 | [orion-od254ap-12lb10a](purchased/orion-od254ap-12lb10a/README.md) | Orion Fans OD254AP-12LB10A 254 x 89 mm DC fan, 12 V low speed, PWM and tach | none |
 | [panasonic-eeu-fr1e471](purchased/panasonic-eeu-fr1e471/README.md) | Panasonic EEU-FR1E471 aluminium electrolytic capacitor, 470 uF 25 V, 10 x 12.5 mm radial (FR-A series) | [fanctl](../projects/fanctl/parts/panasonic-eeu-fr1e471.md) |
 | [pcie-8pin-90-adapter](purchased/pcie-8pin-90-adapter/README.md) | 90 degree PCIe 8-pin power adapter (low profile) | [aipc](../projects/aipc/parts/pcie-8pin-90-adapter.md) |
 | [pcie-8pin-splitter](purchased/pcie-8pin-splitter/README.md) | PCIe 8-pin (female) to 2 x 6+2-pin splitter cable | [gpulab](../projects/gpulab/parts/pcie-8pin-splitter.md) |
-| [pololu-d24v10f5](purchased/pololu-d24v10f5/README.md) | Pololu D24V10F5 5 V 1 A step-down voltage regulator (item 2831) | [fanctl](../projects/fanctl/parts/pololu-d24v10f5.md) |
+| [pololu-d24v10f5](purchased/pololu-d24v10f5/README.md) | Pololu D24V10F5 5 V 1 A step-down voltage regulator (item 2831) | none |
 | [psu-modular-cables](purchased/psu-modular-cables/README.md) | Super Flower Leadex 2800W modular cable set (approximate routes) | [gpulab](../projects/gpulab/parts/psu-modular-cables.md) |
 | [qsfp28-passive-dac](purchased/qsfp28-passive-dac/README.md) | QSFP28 passive copper direct-attach cable, 1 m (not chosen) | [aipc](../projects/aipc/parts/qsfp28-passive-dac.md) |
 | [rack-adapter-mains-cords](purchased/rack-adapter-mains-cords/README.md) | Mains cord from the rack UPS to the switch adapter (not chosen) | [airack](../projects/airack/parts/rack-adapter-mains-cords.md) |
 | [rack-cabinet](purchased/rack-cabinet/README.md) | SysRacks SP 12.900 12U soundproof cabinet (600 x 900) | [aipc](../projects/aipc/parts/rack-cabinet.md), [airack](../projects/airack/parts/rack-cabinet.md), [gpulab](../projects/gpulab/parts/rack-cabinet.md) |
+| [recom-r-78e5-0-1-0](purchased/recom-r-78e5-0-1-0/README.md) | RECOM R-78E5.0-1.0 5 V 1 A switching regulator, SIP3 (R-78E-1.0 series) | [fanctl](../projects/fanctl/parts/recom-r-78e5-0-1-0.md) |
 | [rosewill-hercules-1600](purchased/rosewill-hercules-1600/README.md) | Rosewill Hercules 1600 W PSU (reused) | [aipc](../projects/aipc/parts/rosewill-hercules-1600.md) |
 | [same-sky-pj-005a](purchased/same-sky-pj-005a/README.md) | Same Sky (CUI Devices) PJ-005A panel-mount DC power jack, 2.0 mm pin, 5 A | [fanctl](../projects/fanctl/parts/same-sky-pj-005a.md) |
 | [samsung-990-pro-4tb](purchased/samsung-990-pro-4tb/README.md) | Samsung 990 PRO 4 TB NVMe | [aipc](../projects/aipc/parts/samsung-990-pro-4tb.md) |

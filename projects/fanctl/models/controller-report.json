@@ -6,7 +6,7 @@
       39,
       31
     ],
-    "nets": 26,
+    "nets": 27,
     "solder_joints": 119
   },
   "pins": {
@@ -95,33 +95,33 @@
     "sites": {
       "airack": {
         "inside_w": {
-          "devkit_and_regulator": 0.88,
+          "devkit_and_regulator": 0.99,
           "jack": 0.07,
           "fuse": 0.02,
           "reverse_fet": 0.05,
           "kk_contacts": 0.03,
           "pcb_copper": 0.07
         },
-        "total_w": 1.11,
-        "rise_c": 9.4,
-        "inside_c_at_ambient_max": 54.4,
-        "devkit_w_allowed": 1.45,
-        "devkit_ma_at_5v_allowed": 289
+        "total_w": 1.23,
+        "rise_c": 10.3,
+        "inside_c_at_ambient_max": 55.3,
+        "devkit_w_allowed": 1.28,
+        "devkit_ma_at_5v_allowed": 255
       },
       "garage": {
         "inside_w": {
-          "devkit_and_regulator": 0.88,
+          "devkit_and_regulator": 0.99,
           "jack": 0.21,
           "fuse": 0.05,
           "reverse_fet": 0.13,
           "kk_contacts": 0.1,
           "pcb_copper": 0.19
         },
-        "total_w": 1.56,
-        "rise_c": 12.9,
-        "inside_c_at_ambient_max": 57.9,
-        "devkit_w_allowed": 1.05,
-        "devkit_ma_at_5v_allowed": 209
+        "total_w": 1.67,
+        "rise_c": 13.8,
+        "inside_c_at_ambient_max": 58.8,
+        "devkit_w_allowed": 0.92,
+        "devkit_ma_at_5v_allowed": 184
       }
     },
     "vents": "none needed: every site stays 5 C or more under the module's rating"
@@ -213,6 +213,13 @@
       "largest_continuous_load_a": 3.1,
       "largest_load_a": 3.5,
       "dc_rating_v": "not rated for DC by the maker"
+    },
+    "devkit_5v": {
+      "diode": "onsemi-1n5817",
+      "vf_at_light_load_v": 0.295,
+      "pin_min_v": 4.3,
+      "ldo_needs_v": 3.68,
+      "why": "D1 blocks USB on the DevKit from feeding back into the regulator; with USB and 12 V both on, the DevKit's own USB Schottkys and D1 share the 5V net as a diode-OR"
     },
     "reverse_fet": {
       "part": "infineon-irf4905pbf",

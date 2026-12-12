@@ -33,6 +33,7 @@
   "+12V-IN",
   "+3V3",
   "+5V",
+  "+5V-REG",
   "BASE1",
   "BASE2",
   "BASE3",
@@ -122,6 +123,8 @@
    "name": "fan_header_1",
    "part": "molex-22-05-7048",
    "footprint": "custom:kk254_right_angle_1x04",
+   "height": 5.8,
+   "edge_exempt": true,
    "symmetric": true,
    "min_drill": 1.21,
    "pads": {
@@ -174,6 +177,8 @@
    "name": "npn_1",
    "part": "onsemi-2n3904",
    "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "height": 6.33,
+   "edge_exempt": false,
    "symmetric": false,
    "min_drill": 1.06,
    "pads": {
@@ -208,6 +213,8 @@
    "name": "r_base_1",
    "part": "yageo-cfr-25jb-52-1k",
    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "height": 2.4,
+   "edge_exempt": false,
    "symmetric": true,
    "min_drill": 0.85,
    "pads": {
@@ -234,6 +241,8 @@
    "name": "r_tach_1",
    "part": "yageo-cfr-25jb-52-10k",
    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "height": 2.4,
+   "edge_exempt": false,
    "symmetric": true,
    "min_drill": 0.85,
    "pads": {
@@ -260,6 +269,8 @@
    "name": "fan_header_2",
    "part": "molex-22-05-7048",
    "footprint": "custom:kk254_right_angle_1x04",
+   "height": 5.8,
+   "edge_exempt": true,
    "symmetric": true,
    "min_drill": 1.21,
    "pads": {
@@ -312,6 +323,8 @@
    "name": "npn_2",
    "part": "onsemi-2n3904",
    "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "height": 6.33,
+   "edge_exempt": false,
    "symmetric": false,
    "min_drill": 1.06,
    "pads": {
@@ -346,6 +359,8 @@
    "name": "r_base_2",
    "part": "yageo-cfr-25jb-52-1k",
    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "height": 2.4,
+   "edge_exempt": false,
    "symmetric": true,
    "min_drill": 0.85,
    "pads": {
@@ -372,6 +387,8 @@
    "name": "r_tach_2",
    "part": "yageo-cfr-25jb-52-10k",
    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "height": 2.4,
+   "edge_exempt": false,
    "symmetric": true,
    "min_drill": 0.85,
    "pads": {
@@ -398,6 +415,8 @@
    "name": "fan_header_3",
    "part": "molex-22-05-7048",
    "footprint": "custom:kk254_right_angle_1x04",
+   "height": 5.8,
+   "edge_exempt": true,
    "symmetric": true,
    "min_drill": 1.21,
    "pads": {
@@ -450,6 +469,8 @@
    "name": "npn_3",
    "part": "onsemi-2n3904",
    "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "height": 6.33,
+   "edge_exempt": false,
    "symmetric": false,
    "min_drill": 1.06,
    "pads": {
@@ -484,6 +505,8 @@
    "name": "r_base_3",
    "part": "yageo-cfr-25jb-52-1k",
    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "height": 2.4,
+   "edge_exempt": false,
    "symmetric": true,
    "min_drill": 0.85,
    "pads": {
@@ -510,6 +533,8 @@
    "name": "r_tach_3",
    "part": "yageo-cfr-25jb-52-10k",
    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "height": 2.4,
+   "edge_exempt": false,
    "symmetric": true,
    "min_drill": 0.85,
    "pads": {
@@ -536,6 +561,8 @@
    "name": "fan_header_4",
    "part": "molex-22-05-7048",
    "footprint": "custom:kk254_right_angle_1x04",
+   "height": 5.8,
+   "edge_exempt": true,
    "symmetric": true,
    "min_drill": 1.21,
    "pads": {
@@ -588,6 +615,8 @@
    "name": "npn_4",
    "part": "onsemi-2n3904",
    "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "height": 6.33,
+   "edge_exempt": false,
    "symmetric": false,
    "min_drill": 1.06,
    "pads": {
@@ -622,6 +651,8 @@
    "name": "r_base_4",
    "part": "yageo-cfr-25jb-52-1k",
    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "height": 2.4,
+   "edge_exempt": false,
    "symmetric": true,
    "min_drill": 0.85,
    "pads": {
@@ -648,6 +679,8 @@
    "name": "r_tach_4",
    "part": "yageo-cfr-25jb-52-10k",
    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "height": 2.4,
+   "edge_exempt": false,
    "symmetric": true,
    "min_drill": 0.85,
    "pads": {
@@ -674,6 +707,8 @@
    "name": "socket_j1",
    "part": "sullins-pptc221lfbn-rc",
    "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical",
+   "height": 8.5,
+   "edge_exempt": true,
    "symmetric": false,
    "min_drill": 1.15,
    "pads": {
@@ -861,6 +896,8 @@
    "name": "socket_j3",
    "part": "sullins-pptc221lfbn-rc",
    "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical",
+   "height": 8.5,
+   "edge_exempt": true,
    "symmetric": false,
    "min_drill": 1.15,
    "pads": {
@@ -1046,87 +1083,111 @@
   {
    "ref": "U2",
    "name": "regulator",
-   "part": "pololu-d24v10f5",
-   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+   "part": "recom-r-78e5-0-1-0",
+   "footprint": "Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT",
+   "height": 10.4,
+   "edge_exempt": false,
    "symmetric": false,
-   "min_drill": 1.21,
+   "min_drill": 1.15,
    "pads": {
     "1": {
+     "pin": "VIN",
+     "xy": [
+      80.48,
+      41.36
+     ],
+     "net": "+12V"
+    },
+    "2": {
+     "pin": "GND",
+     "xy": [
+      77.94,
+      41.36
+     ],
+     "net": "GND"
+    },
+    "3": {
      "pin": "VOUT",
      "xy": [
-      72.86,
+      75.4,
+      41.36
+     ],
+     "net": "+5V-REG"
+    }
+   },
+   "pin_text": {
+    "IN": [
+     80.48,
+     44.56
+    ],
+    "G": [
+     77.94,
+     44.56
+    ],
+    "5V": [
+     75.4,
+     44.56
+    ]
+   }
+  },
+  {
+   "ref": "D1",
+   "name": "diode_5v",
+   "part": "onsemi-1n5817",
+   "footprint": "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal",
+   "height": 2.7,
+   "edge_exempt": false,
+   "symmetric": false,
+   "min_drill": 1.16,
+   "pads": {
+    "1": {
+     "pin": "K",
+     "xy": [
+      67.78,
       54.06
      ],
      "net": "+5V"
     },
     "2": {
-     "pin": "GND",
+     "pin": "A",
      "xy": [
-      75.4,
-      54.06
+      67.78,
+      43.9
      ],
-     "net": "GND"
-    },
-    "3": {
-     "pin": "VIN",
-     "xy": [
-      77.94,
-      54.06
-     ],
-     "net": "+12V"
-    },
-    "4": {
-     "pin": "SHDN",
-     "xy": [
-      80.48,
-      54.06
-     ],
-     "net": null
-    },
-    "5": {
-     "pin": "PG",
-     "xy": [
-      83.02,
-      54.06
-     ],
-     "net": null
+     "net": "+5V-REG"
     }
-   },
-   "module_outline": [
-    71.59,
-    37.53,
-    84.29,
-    55.33
-   ]
+   }
   },
   {
    "ref": "C1",
    "name": "cap_bulk",
    "part": "panasonic-eeu-fr1e471",
    "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+   "height": 13.5,
+   "edge_exempt": false,
    "symmetric": false,
    "min_drill": 0.9,
    "pads": {
     "1": {
      "pin": "+",
      "xy": [
-      85.56,
-      64.22
+      83.02,
+      61.68
      ],
      "net": "+12V"
     },
     "2": {
      "pin": "-",
      "xy": [
-      90.64,
-      64.22
+      88.1,
+      61.68
      ],
      "net": "GND"
     }
    },
    "ref_at": [
-    81.3,
-    64.22
+    78.76,
+    61.68
    ]
   },
   {
@@ -1134,13 +1195,15 @@
    "name": "onboard_sensor",
    "part": "analog-devices-ds18b20",
    "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "height": 5.95,
+   "edge_exempt": false,
    "symmetric": false,
    "min_drill": 1.05,
    "pads": {
     "1": {
      "pin": "GND",
      "xy": [
-      1.74,
+      4.28,
       26.12
      ],
      "net": "GND"
@@ -1148,7 +1211,7 @@
     "2": {
      "pin": "DQ",
      "xy": [
-      4.28,
+      6.82,
       26.12
      ],
      "net": "OW-BOARD"
@@ -1156,7 +1219,7 @@
     "3": {
      "pin": "VDD",
      "xy": [
-      6.82,
+      9.36,
       26.12
      ],
      "net": "+3V3"
@@ -1168,13 +1231,15 @@
    "name": "r_onewire",
    "part": "yageo-cfr-25jb-52-4k7",
    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "height": 2.4,
+   "edge_exempt": false,
    "symmetric": true,
    "min_drill": 0.85,
    "pads": {
     "1": {
      "pin": "1",
      "xy": [
-      9.36,
+      11.9,
       31.2
      ],
      "net": "OW-BOARD"
@@ -1182,7 +1247,7 @@
     "2": {
      "pin": "2",
      "xy": [
-      9.36,
+      11.9,
       41.36
      ],
      "net": "+3V3"
@@ -1194,6 +1259,8 @@
    "name": "probe_header_1",
    "part": "molex-22-05-7038",
    "footprint": "custom:kk254_right_angle_1x03",
+   "height": 5.8,
+   "edge_exempt": true,
    "symmetric": true,
    "min_drill": 1.21,
    "pads": {
@@ -1237,6 +1304,8 @@
    "name": "r_probe_1",
    "part": "yageo-cfr-25jb-52-4k7",
    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "height": 2.4,
+   "edge_exempt": false,
    "symmetric": true,
    "min_drill": 0.85,
    "pads": {
@@ -1263,6 +1332,8 @@
    "name": "probe_header_2",
    "part": "molex-22-05-7038",
    "footprint": "custom:kk254_right_angle_1x03",
+   "height": 5.8,
+   "edge_exempt": true,
    "symmetric": true,
    "min_drill": 1.21,
    "pads": {
@@ -1306,6 +1377,8 @@
    "name": "r_probe_2",
    "part": "yageo-cfr-25jb-52-4k7",
    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "height": 2.4,
+   "edge_exempt": false,
    "symmetric": true,
    "min_drill": 0.85,
    "pads": {
@@ -1332,6 +1405,8 @@
    "name": "reverse_fet",
    "part": "infineon-irf4905pbf",
    "footprint": "Package_TO_SOT_THT:TO-220-3_Horizontal_TabUp",
+   "height": 4.83,
+   "edge_exempt": false,
    "symmetric": false,
    "min_drill": 1.48,
    "pads": {
@@ -1385,36 +1460,36 @@
    "name": "r_gate",
    "part": "yageo-cfr-25jb-52-10k",
    "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "height": 2.4,
+   "edge_exempt": false,
    "symmetric": true,
    "min_drill": 0.85,
    "pads": {
     "1": {
      "pin": "1",
      "xy": [
-      85.56,
-      13.42
+      67.78,
+      36.28
      ],
      "net": "GATE"
     },
     "2": {
      "pin": "2",
      "xy": [
-      95.72,
-      13.42
+      57.62,
+      36.28
      ],
      "net": "GND"
     }
-   },
-   "ref_at": [
-    90.64,
-    11.12
-   ]
+   }
   },
   {
    "ref": "F1",
    "name": "fuse_socket",
    "part": "littelfuse-56000001009",
    "footprint": "Fuse:Fuseholder_TR5_Littelfuse_No560_No460",
+   "height": 13.6,
+   "edge_exempt": false,
    "symmetric": true,
    "min_drill": 0.8,
    "pads": {
@@ -1446,8 +1521,15 @@
     "+": "+12V red",
     "-": "GND blk"
    },
-   "label_dy": {
-    "-": -0.85
+   "label_at": {
+    "+": [
+     0.0,
+     -2.5
+    ],
+    "-": [
+     0.0,
+     2.5
+    ]
    },
    "note": "20 AWG leads to the panel jack: centre pin +, sleeve -",
    "pads": {

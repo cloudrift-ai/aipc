@@ -221,6 +221,19 @@
         "fan_header_4"
       ]
     },
+    "onsemi-1n5817": {
+      "name": "onsemi 1N5817G Schottky barrier rectifier, 20 V, 1 A, DO-41 axial (case 59-10)",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 1,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "diode_5v"
+      ]
+    },
     "onsemi-2n3904": {
       "name": "onsemi 2N3904 NPN general-purpose transistor, TO-92 (2N3904BU / 2N3904TA)",
       "category": "purchased",
@@ -250,8 +263,8 @@
         "cap_bulk"
       ]
     },
-    "pololu-d24v10f5": {
-      "name": "Pololu D24V10F5 5 V 1 A step-down voltage regulator (item 2831)",
+    "recom-r-78e5-0-1-0": {
+      "name": "RECOM R-78E5.0-1.0 5 V 1 A switching regulator, SIP3 (R-78E-1.0 series)",
       "category": "purchased",
       "quantity": 1,
       "state": "modeled",

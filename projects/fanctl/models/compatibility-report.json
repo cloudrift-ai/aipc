@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "summary": {
     "BLOCKED": 9,
     "PROVISIONAL": 4,
@@ -41,11 +41,11 @@
       "status": "PROVISIONAL",
       "detail": "load 42.0 W of 60.0 W x derate 0.8 = 48.0 W (70% of rating)",
       "contributors": [
-        "pololu-d24v10f5",
+        "recom-r-78e5-0-1-0",
         "system"
       ],
       "weak_evidence": [
-        "pololu-d24v10f5:dc-12v(allowance)"
+        "recom-r-78e5-0-1-0:dc-12v(allowance)"
       ]
     },
     {
@@ -55,7 +55,7 @@
       ],
       "requirers": [],
       "providers": [
-        "pololu-d24v10f5"
+        "recom-r-78e5-0-1-0"
       ],
       "rule": "budget",
       "status": "PROVISIONAL",
@@ -507,6 +507,11 @@
       "detail": "not fetched locally: https://static.rapidonline.com/pdf/05-3254_v1.pdf (run make datasheets)"
     },
     {
+      "part": "onsemi-1n5817",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf (run make datasheets)"
+    },
+    {
       "part": "onsemi-2n3904",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf (run make datasheets)"
@@ -527,24 +532,14 @@
       "detail": "not fetched locally: https://na.industrial.panasonic.com/products/capacitors/aluminum-electrolytic-capacitors/series/83367/model/83716 (run make datasheets)"
     },
     {
-      "part": "pololu-d24v10f5",
+      "part": "recom-r-78e5-0-1-0",
       "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.pololu.com/product/2831 (run make datasheets)"
+      "detail": "not fetched locally: https://recom-power.com/pdf/Innoline/R-78E-1.0.pdf (run make datasheets)"
     },
     {
-      "part": "pololu-d24v10f5",
+      "part": "recom-r-78e5-0-1-0",
       "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.pololu.com/file/0J1662/d24v10fx-step-down-voltage-regulator-dimensions.pdf (run make datasheets)"
-    },
-    {
-      "part": "pololu-d24v10f5",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.pololu.com/file/0J843/step-down-voltage-regulator-d24v10fx-schematic-diagram.pdf (run make datasheets)"
-    },
-    {
-      "part": "pololu-d24v10f5",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.pololu.com/file/0J842/isl85410-datasheet.pdf (run make datasheets)"
+      "detail": "not fetched locally: https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf (run make datasheets)"
     },
     {
       "part": "same-sky-pj-005a",
@@ -588,7 +583,7 @@
       "unknown": 1
     },
     "espressif-esp32-s3-devkitc-1": {
-      "datasheet": 21,
+      "datasheet": 22,
       "allowance": 2,
       "unknown": 4,
       "assumed": 1
@@ -634,14 +629,17 @@
       "photo-estimate": 6,
       "unknown": 1
     },
+    "onsemi-1n5817": {
+      "datasheet": 24,
+      "allowance": 1
+    },
     "onsemi-2n3904": {
       "datasheet": 17,
       "unknown": 1
     },
-    "pololu-d24v10f5": {
-      "datasheet": 18,
-      "allowance": 1,
-      "assumed": 1
+    "recom-r-78e5-0-1-0": {
+      "datasheet": 35,
+      "unknown": 1
     },
     "same-sky-pj-005a": {
       "datasheet": 17,

@@ -186,6 +186,7 @@ revision (RGB LED pin) and the module variant.
 | input_5v_current | **unknown**  | unknown | user guide gives no board input current; see module_supply_current_min |
 | module_supply_current_min | 0.5 A | datasheet | WROOM-1 datasheet v1.8 Table 6-2: current delivered by external power supply, min 0.5 A at 3.3 V |
 | module_tx_peak_current | 0.355 A | datasheet | WROOM-1 datasheet v1.8 Table 6-4: peak 355 mA, 802.11b 1 Mbps at 20.5 dBm, 3.3 V |
+| ldo_dropout_500ma | 0.38 V | datasheet | SG Micro SGM2212 datasheet Rev A.2 (July 2023), electrical characteristics: dropout 380 mV max at 500 mA over TJ -40 to +125 C (the DevKit's 3.3 V LDO, U2 on Espressif's schematic); read from the Endrich distributor mirror https://www.endrich.com/Datenbl%C3%A4tter/Aktive%20Komponenten/1690103353.pdf |
 | module_ambient_max | 65 C | datasheet | WROOM-1 datasheet v1.8 Table 1-1: R8 modules (N8R8, N16R8) -40 to 65 C; N8 and N8R2 -40 to 85 C |
 
 ## Interfaces

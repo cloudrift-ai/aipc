@@ -11,10 +11,11 @@ Library spec: [parts/purchased/espressif-esp32-s3-devkitc-1](../../../parts/purc
 | Quantity | 1 |
 | Systems | controller |
 
-Espressif's own v1.1 board (two Micro-USB ports, not USB-C); a clone has another
+Espressif's own board, v1.1 or v1.0 (two Micro-USB ports, not USB-C); a clone has another
 outline and pinout. Plugs into two sockets with J1 toward the fan headers and the
-antenna end over the board's left edge. Powered from the regulator through its 5V
-pin: don't plug USB in while the 12 V supply is on.
+antenna end over the board's left edge. Powered from the regulator through D1 into its 5V
+pin. USB can be plugged into its UART port (the J1 side) with the 12 V on or off; the other
+port's plug would run into C1.
 
 ![Part in the assembly](../models/renders/parts/espressif-esp32-s3-devkitc-1.png)
 

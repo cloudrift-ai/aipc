@@ -98,6 +98,37 @@ Standard two-layer FR-4 limits, from [JLCPCB's capabilities](https://jlcpcb.com/
   - A part that overhangs the edge (right-angle header, antenna) gets its courtyard past the edge and a keep-out on both layers where its body or keep-out crosses the board.
   - The 3D collision checks in the generator cover bodies above the board; the courtyards cover the footprints.
 
+## Layout for soldering and assembly
+
+Lay the board out for the person holding the iron. A board that passes DRC can still be miserable to build: a resistor boxed in by tall parts, a diode whose pad sits against a module, a part that has to come out before another can be reworked. These are house rules, sized for hand assembly with fine tweezers and a 1–2 mm chisel tip. They are not fab limits.
+
+- **No cramming.**
+  - Keep every part's courtyard at least **1.0 mm** from every other's. KiCad's courtyards already stand 0.25 mm off the body and pads, so bodies end up about 1.5 mm apart. That leaves room for tweezers and fingers while fitting, for bending leads, and for a solder sucker or wick during rework.
+  - Keep **2.0 mm** around any part standing more than 8 mm above the board: electrolytics, upright regulators, fuse sockets, module sockets. A tall neighbour blocks the iron, the tweezers and your view of the joint.
+  - Spread out when there's room. Board area is cheap; a clear layout is quicker to build and to check.
+- **Fit order is lowest first.** Plan placement so that order works:
+  - axial parts lying flat, then TO-92s, sockets and headers, then the tall parts;
+  - no low part in a pocket that the tall parts close in on (the 2 mm rule covers this);
+  - each part removable without lifting another.
+- **Pads.**
+  - Keep at least 1.0 mm between the pads of different parts, edge to edge, so a joint can't bridge to a neighbour.
+  - Within a part, keep at least 0.5 mm of mask between pads (see Pad size above). Where a lead needs a big hole, use long oval pads instead of wide ones.
+  - Leave the iron a clear approach to every joint on the solder side: no joint ringed by others closer than the pad rule.
+- **Board edge.** Keep every part's courtyard at least 1.0 mm inside the board edge, except the connectors the enclosure plugs through and module sockets whose module overhangs the edge by design. A part right at the edge gets knocked while the board is handled, and its joint is the hardest to reach.
+- **Orientation and marks.**
+  - Put parts of one kind in the same orientation where the layout allows: resistors parallel, transistors' flats one way, diodes' bands one way.
+  - Keep polarity marks, pin 1 and references outside the body outline, so they can still be read once the part is fitted.
+- **Leads.**
+  - Axial parts: a lead pitch of at least the body plus 1.5 mm each side, so the leads bend clear of the body's end seal.
+  - TO-92s spread to 2.54 mm.
+  - Parts with wide lead shoulders (TO-220) bend past the shoulder.
+- **Under modules.** Put nothing under a plug-in module except its sockets, unless there's no other room. If something must go there, fit it before the sockets and make sure it will never need rework.
+- **Service parts.** Fuses, socketed modules and anything else replaced in service must be reachable with the board in its enclosure and the lid off, without removing other parts.
+- **Plug paths.** Keep tall parts out of the path of any plug used with the board in place, such as a module's USB port for flashing, and model that plug in the generator's collision checks.
+- **Support.** Tall or heavy parts sit near a mounting hole or on a supported part of the board. Parts pushed on in use (connectors, sockets) need through-hole pins and support beneath, as in the enclosure rules.
+
+The build checks the spacing rules automatically: courtyard rules in the board's `.kicad_dru` for the 1 mm and 2 mm gaps, and a courtyard-to-edge check in the PCB script. A reviewer still checks the rest: fit order, pockets, orientation and access.
+
 ## Mechanical
 
 - **One set of coordinates.** The outline, mounting holes and every connector position come from the same generator that builds the enclosure: in fanctl, [cad/board.py](../projects/fanctl/cad/board.py) writes `models/pcb-input.json`. The PCB script reads them and never redraws them. Assert that every pad lands on its pin's position.
@@ -118,9 +149,11 @@ Standard two-layer FR-4 limits, from [JLCPCB's capabilities](https://jlcpcb.com/
 4. **Required checks**, all automatic, all failing the build:
    - the generator's assertions (grid, nets, firmware pins, enclosure fit) and the PCB script's (every pad on its hole with its net, power widths, copper loss);
    - **DRC against the fab's rules.** Set the board constraints (or a `.kicad_dru` file) to the house rules above, then run `kicad-cli pcb drc --refill-zones --severity-all --exit-code-violations`. KiCad's defaults (0.8 mm text, 0.1 mm via ring, no silk-to-pad clearance) pass boards the fab rejects. Require zero errors and zero unconnected items; fix each warning, or justify it in writing in the script. No check is set to ignore without a reason.
+   - **Assembly spacing** (see Layout for soldering and assembly): courtyard gaps in the board's `.kicad_dru`, and courtyards inside the board edge.
    - **An independent netlist read-back.** Export the routed board's netlist (`kicad-cli pcb export ipcd356`) and compare every pad's net with the generator's netlist, in code separate from the PCB script. DRC only proves the copper matches the nets the script assigned.
    - **Pin maps checked against datasheets.** The map from a part's pins to KiCad's pad numbers (for example a TO-92's E-B-C) is code, not evidence. Check each against the part's datasheet once and note the source beside it.
    - **A Gerber render.** Render the exported Gerbers, not KiCad's 3D view, and look at every layer, the drills and the outline.
+   - **No necked tracks.** Autorouters narrow a track to squeeze it onto a pin (Freerouting does this automatically and has no switch for it). Route with some extra clearance and restore the width afterwards, or the DRC's minimum track width catches it. Never lower the minimum to let a neck through.
    - **A reproducible route.** Pin the KiCad and router versions, the router's seed and its thread count, so a rebuild with no change gives the same copper.
 5. **Independent PCB review before ordering.** A fresh-context agent gets the generator, the PCB script, the `.kicad_pcb`, the full-severity DRC report, the fab zip, the renders, the parts' datasheets and this file, but not the author's conclusions. It reports must-fix, should-fix and notes with measured evidence, against the checklist below. Fix every must-fix, decide each should-fix with a reason, and rerun the checks.
 6. **Prototype and bring-up.** Order the minimum quantity, and mark the board provisional until it passes these:
@@ -140,7 +173,7 @@ The independent PCB reviewer checks each new or changed board against everything
 2. **Netlist and pinouts.** Every pad's net against the generator's netlist and the firmware's pins. Every footprint's pin map, pitch, hole and polarity against the part's datasheet. Each connector's pinout against the mating cable's standard (for example Intel's 4-pin fan header). No pour shorts, no unconnected items.
 3. **Power path.** Trace each high-current path from the entry to each load on both layers. Report the narrowest width, the vias, the spokes on its pads, its IPC-2152 rise, and its loss at the hottest copper temperature against the heat budget.
 4. **Ground.** Pour connectivity on both layers, islands, single-spoke or necked regions, stitching, and the return path beside each power track.
-5. **Hand assembly.** Hole-to-lead fit at the tolerance limits, pad sizes, bridging gaps, thermal reliefs and iron access. Silkscreen completeness (references, polarity, pin 1, pinouts, wire colours, revision). A recorded reason for each SMT part, and its land pattern.
+5. **Hand assembly.** Hole-to-lead fit at the tolerance limits, pad sizes, bridging gaps, thermal reliefs and iron access. Silkscreen completeness (references, polarity, pin 1, pinouts, wire colours, revision). A recorded reason for each SMT part, and its land pattern. Spacing (1 mm between courtyards, 2 mm around parts over 8 mm, 1 mm inside the board edge), fit order lowest first, no part boxed in by taller ones, each part removable without lifting another, and service parts reachable in the enclosure.
 6. **Mechanical.** The outline, holes and connector positions against the enclosure generator. Keep-outs under the screw heads and over the bosses. Connector seating faces against the board edge. Courtyards and overhangs.
 7. **Radio.** The antenna's overhang or cut-out, the copper keep-out on both layers, the distance to the enclosure walls, lid and nearby metal, and USB and UART routing.
 8. **Protection and test.** Fuse, reverse-polarity and TVS decisions recorded. Test points on every rail and on every probed signal.

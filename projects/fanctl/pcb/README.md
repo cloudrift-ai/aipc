@@ -15,7 +15,7 @@ Upload [fanctl-gerbers.zip](fanctl-gerbers.zip) to JLCPCB. The Gerbers carry X2 
 | Layers | 2 |
 | Size | 100 × 82.72 mm (read from the outline) |
 | Material and thickness | FR-4, 1.6 mm |
-| **Outer copper** | **2 oz** (the power tracks and the heat budget rely on it) |
+| **Outer copper** | **2 oz** (the power tracks and the heat budget rely on it; the Gerber job file doesn't carry it, so set it on the form, and the silkscreen title says 2 oz Cu as a check) |
 | Surface finish | HASL lead-free (or ENIG) |
 | Solder mask and silkscreen | any colour; white silkscreen reads best on green |
 | Quantity | the minimum (usually 5) |
@@ -44,10 +44,11 @@ projects/fanctl/pcb/build.sh
    - sets the rules: 0.3 mm signal tracks, a 2 mm power class for the +12 V nets and GND, the board's DRC minimums at the house rules, and the silkscreen minimums; a missing courtyard is a DRC error;
    - sizes each hole to the maker's recommendation where there is one, otherwise the largest lead plus 0.25 mm, with every pad at least its hole plus 0.7 mm;
    - keeps copper 3.6 mm from each mounting hole;
+   - checks every part's courtyard is 1 mm inside the board edge, and writes `fanctl.kicad_dru` with the assembly spacing from [docs/pcb.md](../../../docs/pcb.md#layout-for-soldering-and-assembly): 1 mm between courtyards, 2 mm around parts taller than 8 mm;
    - gives Q5 narrow 2.0 × 3.0 mm pads so 0.54 mm of mask stays between them, and drops its tab hole;
    - keeps copper 3.5 mm clear of each mounting hole;
    - draws the silkscreen and exports a Specctra DSN.
-2. **The Freerouting CLI** routes the DSN with one optimizer thread, so a rebuild routes the same way. Its usage analytics are on by default; build.sh turns them off for each run.
+2. **The Freerouting CLI** routes the DSN with one optimizer thread, so a rebuild routes the same way. Signals are routed with 0.1 mm more clearance than the house rule, because Freerouting necks a track down to squeeze it onto a pin; `finish` widens any such neck back to 0.3 mm, which fits in the extra clearance. Its usage analytics are on by default; build.sh turns them off for each run.
 3. **`make_pcb.py finish`**:
    - imports the routes, removes any via the router left joined on one layer only, stitches ground with vias on a 7.62 mm grid where they clear everything, and pours ground on both layers, dropping any stitch a pour doesn't reach;
    - asserts that no power track is narrower than IPC-2221 needs for 3.5 A at a 10 °C rise (0.85 mm in 2 oz), and that the copper loop from the jack through the fuse and the MOSFET to the farthest fan header, counted at 70 °C, stays under the 40 mΩ the heat budget in `cad/board.py` assumes;
@@ -55,7 +56,7 @@ projects/fanctl/pcb/build.sh
    - writes [pcb-report.json](pcb-report.json).
 4. **`kicad-cli`** refills the zones and runs DRC at every severity. Any error, warning or unrouted connection fails the build. The one exception is "footprint not in a library" on the KK and lead-pad footprints, which make_pcb.py builds itself. Then it exports the Gerbers, with the silkscreen clipped wherever the mask opens, plus the drill files and renders.
 
-Committed: `fanctl.kicad_pcb`, `fanctl.kicad_pro`, `pcb-report.json`, `fanctl-gerbers.zip` and `renders/`. Scratch files (DSN, SES, DRC report, loose Gerbers) go to `build/`; git ignores it and KiCad's per-user `fanctl.kicad_prl`. The Gerbers carry their creation date, so the zip changes on every rebuild even when the board doesn't. Don't edit the board in KiCad by hand: change `cad/board.py` or `make_pcb.py` and rebuild.
+Committed: `fanctl.kicad_pcb`, `fanctl.kicad_pro`, `fanctl.kicad_dru`, `pcb-report.json`, `fanctl-gerbers.zip` and `renders/`. Scratch files (DSN, SES, DRC report, loose Gerbers) go to `build/`; git ignores it and KiCad's per-user `fanctl.kicad_prl`. The Gerbers carry their creation date, so the zip changes on every rebuild even when the board doesn't. Don't edit the board in KiCad by hand: change `cad/board.py` or `make_pcb.py` and rebuild.
 
 ### Tools
 

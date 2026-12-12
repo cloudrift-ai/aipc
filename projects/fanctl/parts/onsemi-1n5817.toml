@@ -1,0 +1,14 @@
+part = "purchased/onsemi-1n5817"
+role = "D1: Schottky between U2's 5 V output and the DevKit's 5V pin, so USB on the DevKit can't feed back into the regulator"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+notes = """
+Order 1N5817G (bulk) or 1N5817RLG (tape); the non-G parts are obsolete. Lies flat just left of
+U2, leads bent to 10.16 mm, the band (cathode) toward the back, away from U2. With D1, U2's output
+and the DevKit's own USB Schottkys share the 5V net as a diode-OR, so USB can be plugged in with
+the DevKit in the board, the 12 V on or off.
+"""
+
+[assembly]
+match = ["^diode_5v$"]
