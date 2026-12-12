@@ -60,8 +60,8 @@
   "TACH3": 102.4,
   "TACH4": 118.5
  },
- "vias": 73,
- "ground_stitching_vias": 69,
+ "vias": 69,
+ "ground_stitching_vias": 65,
  "ground": "pours on both layers only, thermal spokes on every ground pad",
  "ground_pour_pieces": 6,
  "ground_pour_min_ties": 2,

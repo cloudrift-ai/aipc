@@ -24,7 +24,7 @@ The draw includes the controller. The generator checks both racks against the bo
 - **Protected input.** A series Schottky diode sits between the 12 V jack and everything else, so a centre-negative adapter can't damage the board. There is no fuse: the Mean Well supply's own overload and short-circuit protection limits a fault (see [docs/design.md](docs/design.md#power-entry)).
 - **Fails to full speed.** The transistors only pull the PWM lines low. If the ESP32 hangs, reboots or loses power, every fan runs flat out.
 - **Sensor fault.** If the chosen sensor stops reading, the curve follows the hottest one still reading and an alarm turns on. With no reading at all, every channel goes to 100 %.
-- **Status light.** The DevKit's RGB LED, through a hole in the lid: green all well, amber on a fallback sensor, red no reading or a stalled fan, blue no Wi-Fi.
+- **Status light.** The DevKit's RGB LED, through a 2.5 mm hole in the lid: green all well, amber on a fallback sensor, red no reading or a stalled fan, blue no Wi-Fi.
 - **Stall alarm.** A channel in use that reads under 200 rpm raises an alarm.
 - **Positive pressure.** The intake channel runs 5 points above the exhaust channel.
 
@@ -53,7 +53,7 @@ See [docs/design.md](docs/design.md) for the circuit, pins and budgets, and [fir
 | [Same Sky PJ-102AH](parts/same-sky-pj-102ah.md) | 1 | J2, right-angle 12 V jack on the board's right edge |
 | [Adafruit 381 DS18B20 probe](parts/adafruit-381-ds18b20-probe.md) | 1 | Exhaust temperature on PROBE1; a second on PROBE2 is optional |
 | [Mean Well GST40A12-P1J](parts/meanwell-gst40a12-p1j.md) | 1 | 12 V 3.34 A supply (needs a C13 cord, or a C14-to-C13 jumper from a rack power strip) |
-| [Enclosure tray](parts/fanctl_enclosure_base.md) and [lid](parts/fanctl_enclosure_lid.md) | 1 + 1 | Printed PETG, two plates (about 16.5 h, 125 g), after a test-piece plate (6.5 h, 41 g) |
+| [Enclosure tray](parts/fanctl_enclosure_base.md) and [lid](parts/fanctl_enclosure_lid.md) | 1 + 1 | Printed PETG, two plates (about 16.5 h, 125 g), after a test-piece plate (7.5 h, 50 g) |
 | [Fasteners](parts/fasteners.md) | | 4 × M3 × 6 and washers (board), 4 × M3 × 10 (lid), 4 × M4 or #8 with 12 mm washers (ears) |
 
 ## Files

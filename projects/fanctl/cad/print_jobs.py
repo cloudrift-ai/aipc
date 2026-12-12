@@ -47,15 +47,20 @@ def main():
 
     for stale in (*OUT.glob("*.3mf"), *OUT.glob("*.svg"), *((OUT / "gcode").glob("*.gcode")), *((OUT / "gcode").glob("manifest.json"))):
         stale.unlink()
-    jobs = {"00_test_pieces": ["fanctl_test_front", "fanctl_test_back", "fanctl_test_left", "fanctl_test_lid"],
-            "01_enclosure_tray": ["fanctl_enclosure_base"], "02_enclosure_lid": ["fanctl_enclosure_lid"]}
+    # Each plate in rows: the parts in a row side by side, the rows one behind the other, MIN_GAP apart.
+    jobs = {"00_test_pieces": [["fanctl_test_lid", "fanctl_test_back", "fanctl_test_left"], ["fanctl_test_front"]],
+            "01_enclosure_tray": [["fanctl_enclosure_base"]], "02_enclosure_lid": [["fanctl_enclosure_lid"]]}
     summary, counts = {}, Counter()
-    for job, parts in jobs.items():
-        row, x = [], 0.0  # side by side, MIN_GAP apart
-        for part in parts:
-            row.append((part, x, 0.0))
-            x += meshes[part][2][0] + MIN_GAP
-        placements = center_group(row, meshes, PRINTER.bed)
+    for job, rows in jobs.items():
+        parts = [part for row in rows for part in row]
+        group, y = [], 0.0
+        for row in rows:
+            x = 0.0
+            for part in row:
+                group.append((part, x, y))
+                x += meshes[part][2][0] + MIN_GAP
+            y += max(meshes[part][2][1] for part in row) + MIN_GAP
+        placements = center_group(group, meshes, PRINTER.bed)
         for part, x, y in placements:
             w, d, h = meshes[part][2]
             assert x >= EDGE_MARGIN and y >= EDGE_MARGIN, (part, "inside the bed edge margin")

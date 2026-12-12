@@ -32,5 +32,5 @@ Test piece cut from the fan controller tray: its back-right corner, an L, with b
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| mass | 0.0174 kg | allowance | share by volume of the OrcaSlicer 2.5 estimate for plate 00_test_pieces, 41.48 g PETG, 2026-12-12 |
+| mass | 0.017 kg | allowance | share by volume of the OrcaSlicer 2.5 estimate for plate 00_test_pieces, 49.58 g PETG, 2026-12-12 |
 

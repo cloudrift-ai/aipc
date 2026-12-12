@@ -659,6 +659,21 @@ def drop_dangling_vias(board) -> int:
     return len(dead)
 
 
+def silk_text_boxes(board) -> list:
+    """Each silkscreen text's box in board mm (x0, y0, x1, y1), footprint labels included."""
+    texts = [d for d in board.GetDrawings() if isinstance(d, pcbnew.PCB_TEXT)]
+    for fp in board.GetFootprints():
+        texts += [t for t in (fp.Reference(), fp.Value()) if t.IsVisible()]
+        texts += [i for i in fp.GraphicalItems() if isinstance(i, pcbnew.PCB_TEXT)]
+    boxes = []
+    for t in texts:
+        if t.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+            bb = t.GetBoundingBox()
+            (ax, ay), (bx, by) = back(bb.GetOrigin()), back(bb.GetEnd())
+            boxes.append((min(ax, bx), min(ay, by), max(ax, bx), max(ay, by)))
+    return boxes
+
+
 def stitch_ground(board, pitch: float = STITCH_PITCH, inside=None) -> list:
     """Ground vias on a grid of the given pitch, midway between placement holes, wherever one clears every pad,
     track, hole keep-out and edge (and lies where `inside` says, if given). They tie the two pours together; any
@@ -671,6 +686,7 @@ def stitch_ground(board, pitch: float = STITCH_PITCH, inside=None) -> list:
     tracks = [(back(t.GetStart()), back(t.GetEnd()), pcbnew.ToMM(t.GetWidth()), t.GetNetname())
               for t in board.GetTracks() if t.GetClass() == "PCB_TRACK"]
     vias = [back(t.GetPosition()) for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]
+    silk = silk_text_boxes(board)  # a via in a label breaks it up
     x0 = SPEC["components"][0]["pads"]["1"]["xy"][0] % 2.54 + 1.27
     y0 = SPEC["components"][0]["pads"]["1"]["xy"][1] % 2.54 + 1.27
     added, placed = [], []
@@ -686,6 +702,9 @@ def stitch_ground(board, pitch: float = STITCH_PITCH, inside=None) -> list:
                 continue
             ax0, ay0, ax1, ay1 = SPEC["devkit"]["antenna_keepout"]
             if ax0 - via_r - 0.2 < x < ax1 + via_r + 0.2 and ay0 - via_r - 0.2 < y < ay1 + via_r + 0.2:
+                continue
+            m = via_r + 0.1
+            if any(sx0 - m < x < sx1 + m and sy0 - m < y < sy1 + m for sx0, sy0, sx1, sy1 in silk):
                 continue
             if any(math.hypot(x - px, y - py) < r + via_r + POWER_CLEAR for (px, py), r in pads):
                 continue

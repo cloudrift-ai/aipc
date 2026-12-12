@@ -116,7 +116,10 @@ CABLE_OUT = 20.0  # fan or probe cable leaving its plug straight out, before it 
 # overmoulds run about 8-12.5 mm wide and 5-7 mm thick; a top-mount receptacle's axis is about 1.6 mm up.
 USB_PLUG = (12.5, 8.5, 24.0)
 USB_AXIS = 1.6
-LED_HOLE = 5.0  # lid hole over the DevKit's RGB LED: its drawing position is +-0.2 mm and the DevKit moves in its sockets
+# Lid hole over the DevKit's RGB LED: no wider than a vent slot, so a 2.5 mm probe can't enter (docs/printing.md,
+# IP3X), and wide enough that the LED's die stays inside it with its drawing position (+-0.2 mm) and the DevKit's
+# play in its sockets (LED_POS_TOL together).
+LED_HOLE, LED_POS_TOL = 2.5, 0.5
 ANTENNA_CLEAR = 5.0  # copper keepout on the board past the module's antenna and beside it
 DEVKIT_W = 0.8  # DevKit running continuously: ESP32-C6 receiving on Wi-Fi (about 0.08 A at 3.3 V), the LDO's drop, CP2102N, LEDs
 CONTACT_OHM = 0.02  # per KK power contact, until measured; Molex gives none (the jack's comes from its datasheet)
@@ -500,6 +503,7 @@ for uy in usb_ys.values():
 usb_y, usb_z = usb_ys["uart"], dk_z1 + USB_AXIS  # the UART port, reached through the left wall
 # The RGB LED, under the lid's hole.
 led_xy = (dk_left + DEVKIT.dim("rgb_led_from_usb_end"), dk_back - DEVKIT.dim("rgb_led_from_j1_edge"))
+assert LED_HOLE <= 2.5 and LED_HOLE / 2 - LED_POS_TOL >= 0.5, "LED window too wide for a probe, or too narrow for the LED's tolerance"
 # The antenna: over the board, so no copper under it or within ANTENNA_CLEAR past its tip and beside it, and no pin
 # there (WROOM-1 datasheet section 11.2: keep the base board's interference with the antenna small).
 ANTENNA_KEEPOUT = (dk_right, mod_y0 - ANTENNA_CLEAR, min(antenna_tip + ANTENNA_CLEAR, BL), mod_y1 + ANTENNA_CLEAR)
@@ -856,15 +860,16 @@ lid_print = to_origin(LID_ASM.rotate((0, 0, 0), (1, 0, 0), 180))  # outer face o
 #   plug notch, the corner post and the board boss;
 # - the lid's right-hand edge, a C: both skirts from over a web to their ends, the jack tab, the lip and both
 #   right-hand screw holes.
-# - the tray's left wall around the USB notch, with a strip of floor, to fit a USB-C plug's overmould.
+# - the tray's back-left corner: the left wall with the USB notch, the corner post, the back-left board boss and an
+#   ear, so with the front and back pieces the board stands on three bosses at its real height, and a USB-C plug
+#   in the seated DevKit's UART port can be tried through the notch.
 # Each fits against the real parts and against the others before the full tray and lid are printed.
 fx0 = FAN_CUTS[-1][0] - FAN_CUTS[-1][1] / 2 - 6.0
 leg_x0 = BX + MOUNTS[3][0] - BOSS_R - 1.0  # the whole back-right boss and post, so the board screws down at both right bosses
 bx0 = BSKIRT_X0 - 10.0  # far enough past PROBE1's notch that its side isn't a free-standing column
 COUPONS = {
     "fanctl_test_front": BASE.intersect(box(fx0, OL + EAR[1] + 1, -1, BY + MOUNTS[0][1] + BOSS_R + 3.0, -1, OH + 1)),
-    # Stops 4.5 mm past each side of the USB notch, short of the back-left boss's corner block.
-    "fanctl_test_left": BASE.intersect(box(-1, WALL + 8.0, USB_NOTCH[0] - USB_NOTCH[1] / 2 - 4.5, USB_NOTCH[0] + USB_NOTCH[1] / 2 + 4.5,
+    "fanctl_test_left": BASE.intersect(box(-EAR[1] - 1, BX + MOUNTS[1][0] + BOSS_R + 1.0, USB_NOTCH[0] - USB_NOTCH[1] / 2 - 4.5, OW + 1,
                                            -1, OH + 1)),
     "fanctl_test_back": BASE.intersect(box(bx0, OL, OW - 8.0, OW + 1, -1, OH + 1)
                                        .union(box(leg_x0, OL, jack_y - 15.0, OW + 1, -1, OH + 1))),
@@ -884,7 +889,7 @@ print_rows = [
     export_print("fanctl_test_back", to_origin(COUPONS["fanctl_test_back"]), 1,
                  "test piece: tray back-right corner with both probe notches, the plug notch, post and boss; floor down"),
     export_print("fanctl_test_left", to_origin(COUPONS["fanctl_test_left"]), 1,
-                 "test piece: tray left wall around the USB notch, with a strip of floor; floor down"),
+                 "test piece: tray back-left corner with the USB notch, post, boss and ear; floor down"),
     export_print("fanctl_test_lid", to_origin(COUPONS["fanctl_test_lid"].rotate((0, 0, 0), (1, 0, 0), 180)), 1,
                  "test piece: lid right-hand edge with both skirt ends, the jack tab, lip and two screw holes; outer face down"),
 ]

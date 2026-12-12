@@ -52,7 +52,7 @@
         24.11,
         72.78
       ],
-      "diameter": 5.0
+      "diameter": 2.5
     },
     "jack_pedestal": {
       "x": [
@@ -312,11 +312,11 @@
       "part": "fanctl_test_left",
       "quantity": 1,
       "bounding_box_mm": [
-        10.5,
-        22.5,
+        38.53,
+        37.52,
         29.05
       ],
-      "purpose": "test piece: tray left wall around the USB notch, with a strip of floor; floor down"
+      "purpose": "test piece: tray back-left corner with the USB notch, post, boss and ear; floor down"
     },
     {
       "part": "fanctl_test_lid",

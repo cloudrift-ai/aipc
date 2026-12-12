@@ -17,18 +17,18 @@
       "supports_required": false,
       "copies": 1,
       "items": {
-        "fanctl_test_front": 1,
+        "fanctl_test_lid": 1,
         "fanctl_test_back": 1,
         "fanctl_test_left": 1,
-        "fanctl_test_lid": 1
+        "fanctl_test_front": 1
       },
       "count": 4,
       "highest_part_mm": 29.05,
       "occupied_bounds_mm": [
-        21.535,
-        50.02,
-        248.46499999999997,
-        149.98
+        41.845,
+        34.685,
+        228.155,
+        165.315
       ]
     },
     "01_enclosure_tray": {

@@ -12,4 +12,4 @@ source = "generated"
 notes = "Exported by projects/fanctl/cad/board.py at its own origin, in print orientation."
 
 [dims]
-mass = { value = 0.012, unit = "kg", evidence = "allowance", note = "share by volume of the OrcaSlicer 2.5 estimate for plate 00_test_pieces, 41.48 g PETG, 2026-12-12" }
+mass = { value = 0.0117, unit = "kg", evidence = "allowance", note = "share by volume of the OrcaSlicer 2.5 estimate for plate 00_test_pieces, 49.58 g PETG, 2026-12-12" }

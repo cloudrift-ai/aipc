@@ -1,6 +1,6 @@
 # Print plates
 
-Three plates for the first-generation **Qidi X-Plus** (270 × 200 mm bed, 0.4 mm nozzle), centred on the bed: the test pieces side by side, then the tray and the lid one part each. Each `.3mf` holds geometry and placement only; the slicer settings are in [manifest.json](manifest.json).
+Three plates for the first-generation **Qidi X-Plus** (270 × 200 mm bed, 0.4 mm nozzle), centred on the bed: the test pieces in two rows, then the tray and the lid one part each. Each `.3mf` holds geometry and placement only; the slicer settings are in [manifest.json](manifest.json).
 
 G-code is not committed. Generate it with OrcaSlicer 2.5.x from the repo root:
 
@@ -10,9 +10,9 @@ make gcode BUILD=fanctl
 
 | Plate | Contents | Prints | Material | Orca estimate |
 | --- | --- | ---: | --- | --- |
-| [00_test_pieces](00_test_pieces.3mf) | Test pieces, print first: the tray's front-right corner (FAN4 notch, post, boss, ear), its back-right corner (both probe notches, plug notch with its collar and the jack pedestal, post, boss), its left wall around the USB notch, and the lid's right-hand edge (skirts from over a web to their ends, jack tab, lip, two holes) | 1 | PETG | 6h 21m 10s, 41.48 g |
+| [00_test_pieces](00_test_pieces.3mf) | Test pieces, print first: the tray's front-right corner (FAN4 notch, post, boss, ear), its back-right corner (both probe notches, plug notch with its collar and the jack pedestal, post, boss), its back-left corner (USB notch, post, boss, ear), and the lid's right-hand edge (skirts from over a web to their ends, jack tab, lip, two holes) | 1 | PETG | 7h 37m 57s, 49.58 g |
 | [01_enclosure_tray](01_enclosure_tray.3mf) | Tray, 128 × 100 × 29 mm, 156 mm across the ears | 1 | PETG | 11h 24m 39s, 82.96 g |
-| [02_enclosure_lid](02_enclosure_lid.3mf) | Lid with its front and back skirts, lip, jack tab and LED window, 128 × 100 × 14.6 mm as printed | 1 | PETG | 5h 9m 15s, 41.69 g |
+| [02_enclosure_lid](02_enclosure_lid.3mf) | Lid with its front and back skirts, lip, jack tab and LED window, 128 × 100 × 14.6 mm as printed | 1 | PETG | 5h 9m 36s, 41.72 g |
 
 The estimates come from OrcaSlicer 2.5 with the shared PETG profile: Duramic PETG at 240 °C / 75 °C, 0.20 mm layers, four walls, 40 % gyroid infill and a 3 mm brim. Each part's spec records its plate's estimate as its mass; the test pieces share theirs by volume.
 
@@ -90,8 +90,8 @@ The recheck of these fixes found no must-fix or should-fix: no unsupported mater
 
 | Finding | Decision |
 | --- | --- |
-| The 5 mm LED hole is open over the DevKit, so dust can fall in (docs/printing.md: openings matter in a rack or garage) | Kept open, as the owner asked for a cutout; an unused fan notch is a larger opening. The design notes give the alternatives: two bed layers of light PETG over it, or a clear light pipe |
-| No test piece checks the USB notch's height, which rests on allowances (header spacer, DevKit board, port axis, a 12.5 × 8.5 mm overmould); 0.55 mm under and 0.35 mm over the plug as printed | Measure the seated DevKit's port height and the real cable's overmould before printing the tray (Before printing, below); the left test piece checks the width |
+| The 5 mm LED hole is open over the DevKit, so dust can fall in (docs/printing.md: openings matter in a rack or garage) | Now 2.5 mm, the vent-slot limit that keeps a 2.5 mm probe out; still a cutout, as the owner asked, and the LED's die stays inside it with 0.5 mm of position tolerance |
+| No test piece checks the USB notch's height, which rests on allowances (header spacer, DevKit board, port axis, a 12.5 × 8.5 mm overmould); 0.55 mm under and 0.35 mm over the plug as printed | The left test piece is now the tray's back-left corner with its board boss: on it and the two right-hand pieces the board stands at its real height, so a real cable can be tried in the seated DevKit's port (Before printing, below) |
 | The lid's lip left a 5.7 mm stub between the USB notch and the back-left post that locates nothing | Removed: the lip stops at the notch |
 | The lid tab rule (height up to 3 × thickness) had no minimum thickness and didn't say why the skirts are exempt | A 2 mm minimum added; the generator notes the skirts are long unloaded walls joined to the lip. The jack tab is 6.5 mm on a 6.25 mm block, in compression under the plug |
 
@@ -113,7 +113,7 @@ These are fit prototypes. Print the test pieces first and check them against the
 - **Probe housings:** a 3-pin KK housing on a probe header through each notch in the back piece.
 - **Plug notch:** the Mean Well plug's moulding in the back piece's 11.9 mm plug notch and collar: it should sit in it without binding, and the lid piece's tab should close above it. Measure the moulding 1–7.5 mm behind the barrel's shoulder and set `PLUG_CLEAR` in `cad/board.py` from it (0.25–0.3 mm a side); the moulding's size is a photo estimate.
 - **Jack pedestal:** with the board on the right-hand bosses, the jack's overhang should sit just clear of the back piece's pedestal (0.15 mm in CAD): a push down on the plug should stop on it.
-- **USB notch:** a real USB-C cable's overmould in the left piece's 13.5 mm notch, which is sized from a 12.5 × 8.5 mm allowance plus 0.5 mm a side. The piece checks the width only: it has no board to set the height. For the height, seat the DevKit in its sockets on the bare PCB and measure the board's top to the UART port's axis (the model has 14.2 mm), and the overmould's thickness (8.5 mm allowed). If either differs, change the spec or `USB_AXIS` / `USB_PLUG` in `cad/board.py` and rebuild before printing the tray: they set the notch's floor (19.6 mm as printed) and the box's height.
+- **USB notch:** stand the board on the three tray pieces' bosses (front-right, back-right and back-left), screwed down, with the DevKit seated, and plug the USB-C cable you'll use into the UART port through the back-left piece's notch. Each piece hangs on one screw and can turn about it, which would use up the notch's 0.5 mm side clearance after about 2°: square the back-left piece first, its left wall's inner face 11.5 mm from the board's left edge at both ends. A straightedge across the piece's wall top shows the plug's clearance under the lid (0.35 mm as printed). The notch is sized from a 12.5 × 8.5 mm overmould and the DevKit's stack, partly allowances: the plug should go in fully without touching the notch's floor or sides, and the lid piece isn't needed for this. If it binds, measure the board's top to the port's axis (the model has 14.2 mm) and the overmould, fix the spec or `USB_AXIS` / `USB_PLUG` in `cad/board.py`, and rebuild before printing the tray.
 - **Board screws:** the board on the two pieces' right-hand bosses with M3 × 6 screws, so the fan and probe headers sit at their real height in their notches.
 - **Ear:** an M4 or #8 screw with its 12 mm washer in the front piece's ear.
 - **Lid:** the lid piece on the two tray pieces: its lip, skirt ends and jack tab seat, the skirts sit 0.4 mm above the webs between the notches, and an M3 × 10 screw pulls it down into each post.
