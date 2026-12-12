@@ -32,9 +32,9 @@ connector of its own dual cable; the second connectors feed riser pairs.
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
 | BLOCKED | budget | `ac-power` | load 3260.0 W; capacity unknown |
-| BLOCKED | budget | `shelf-load` | load 19.6 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
-| provisional | budget | `dc-power` | load 2205.0 W of 3000.0 W x derate 0.8 = 2400.0 W (74% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2755.0 W |
-| provisional | count | `pcie-8pin` | need 14 x pcie-8pin, have 14 |
+| BLOCKED | budget | `shelf-load` | load 19.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| provisional | budget | `dc-power` | load 2200.0 W of 3000.0 W x derate 0.8 = 2400.0 W (73% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2750.0 W |
+| provisional | count | `pcie-8pin` | need 12 x pcie-8pin, have 12 |
 | provisional | value | `psu-restraint` | corsair-ws3000 needs ATX 150 x 86 face; provided by psu_bracket |
 | provisional | count | `psu-restraint` | need 1 x psu-restraint=atx 150 x 86 face, have 1 |
 | pass | count | `12v-2x6` | need 4 x 12v-2x6, have 4 |

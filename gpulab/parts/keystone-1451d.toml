@@ -1,0 +1,13 @@
+part = "purchased/keystone-1451d"
+role = "H12D-8D motherboard standoffs, screwed from below through the steel deck"
+status = "selected"
+quantity = 8
+systems = ["node"]
+notes = """
+5/8 in, not the 3/8 in 1451B: the board top then sits 17.5 mm above the steel,
+level with the riser boards (17.6 mm), so the R9700 in slot 3 seats its bracket
+on the same 14 mm post bases and OBT rods as the cards on the risers.
+"""
+
+[assembly]
+match = ["^H12D_6_32_standoff_[A-Z]$"]

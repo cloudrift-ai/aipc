@@ -8,10 +8,10 @@ Library spec: [parts/purchased/pcie-8pin-splitter](../../parts/purchased/pcie-8p
 | --- | --- |
 | Role | feeds two riser boards (75 W each) from one PSU 6+2 lead |
 | Status | candidate |
-| Quantity | 3 |
+| Quantity | 2 |
 | Systems | node |
 
-The WS3000's eight 6+2 connectors cover the four GPU 8-pin inputs and four riser feeds; three splitters turn three of those into riser pairs.
+The WS3000's eight 6+2 connectors cover the four GPU 8-pin inputs and four riser feeds; two splitters turn two of those into riser pairs for the six risers.
 
 ## Assembly
 
@@ -21,6 +21,6 @@ The WS3000's eight 6+2 connectors cover the four GPU 8-pin inputs and four riser
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 19.6 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
-| provisional | count | `pcie-8pin` | need 14 x pcie-8pin, have 14 |
+| BLOCKED | budget | `shelf-load` | load 19.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| provisional | count | `pcie-8pin` | need 12 x pcie-8pin, have 12 |
 

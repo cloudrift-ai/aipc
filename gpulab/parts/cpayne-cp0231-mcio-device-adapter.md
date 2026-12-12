@@ -8,31 +8,30 @@ Library spec: [parts/purchased/cpayne-cp0231-mcio-device-adapter](../../parts/pu
 | --- | --- |
 | Role | GPU riser: MCIO 8i in, x16 slot (x8 electrical) for one GPU |
 | Status | candidate |
-| Quantity | 7 |
+| Quantity | 6 |
 | Systems | node |
 
 ![Part in the assembly](../models/renders/parts/cpayne-cp0231-mcio-device-adapter.png)
 
 ## Assembly
 
-- 7 instances in the assembly
+- 6 instances in the assembly
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 19.6 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
-| provisional | budget | `dc-power` | load 2205.0 W of 3000.0 W x derate 0.8 = 2400.0 W (74% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2755.0 W |
-| provisional | count | `mcio-8i-cable` | need 7 x mcio-8i-cable, have 7 |
-| provisional | count | `pcie-8pin` | need 14 x pcie-8pin, have 14 |
-| provisional | value | `riser-standoff` | cpayne-cp0231-mcio-device-adapter needs M3; provided by wurth-970160321 |
-| provisional | count | `riser-standoff` | need 28 x riser-standoff=m3, have 28 |
-| pass | value | `riser-x16-slot` | amd-radeon-ai-pro-r9700 needs PCIe x16; provided by cpayne-cp0231-mcio-device-adapter |
+| BLOCKED | budget | `shelf-load` | load 19.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| provisional | budget | `dc-power` | load 2200.0 W of 3000.0 W x derate 0.8 = 2400.0 W (73% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2750.0 W |
+| provisional | count | `mcio-8i-cable` | need 6 x mcio-8i-cable, have 6 |
+| provisional | count | `pcie-8pin` | need 12 x pcie-8pin, have 12 |
+| pass | value | `riser-standoff` | cpayne-cp0231-mcio-device-adapter needs M3; provided by wurth-970160321 |
+| pass | count | `riser-standoff` | need 24 x riser-standoff=m3, have 24 |
 | pass | value | `riser-x16-slot` | amd-rx-7900-xtx-reference needs PCIe x16; provided by cpayne-cp0231-mcio-device-adapter |
 | pass | value | `riser-x16-slot` | asrock-arc-pro-b60-creator needs PCIe x16; provided by cpayne-cp0231-mcio-device-adapter |
 | pass | value | `riser-x16-slot` | intel-arc-pro-b70 needs PCIe x16; provided by cpayne-cp0231-mcio-device-adapter |
 | pass | value | `riser-x16-slot` | nvidia-rtx-3090-fe needs PCIe x16; provided by cpayne-cp0231-mcio-device-adapter |
 | pass | value | `riser-x16-slot` | nvidia-rtx-4090-fe needs PCIe x16; provided by cpayne-cp0231-mcio-device-adapter |
 | pass | value | `riser-x16-slot` | zotac-rtx-5090-solid needs PCIe x16; provided by cpayne-cp0231-mcio-device-adapter |
-| pass | count | `riser-x16-slot` | need 7 x riser-x16-slot=pcie x16, have 7 |
+| pass | count | `riser-x16-slot` | need 6 x riser-x16-slot=pcie x16, have 6 |
 

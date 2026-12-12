@@ -7,7 +7,7 @@ Notes for coding agents working in this repo. This file is the single list of re
 | Path | What it is |
 | --- | --- |
 | [aipc/](aipc/README.md) | AIPC build: two AI workstations (Berserk, Kenshin) on one rack shelf. Fit prototype |
-| [gpulab/](gpulab/README.md) | GPU lab build: seven mixed GPUs on cabled x8 risers from one H12D-8D, board and risers on standoffs on the deck. Design |
+| [gpulab/](gpulab/README.md) | GPU lab build: seven mixed GPUs from one H12D-8D, one straight in a slot and six on cabled x8 risers, board and risers on standoffs on the deck. Design |
 | [rack/](rack/README.md) | Rack cooling build: eight 200 mm cabinet fans and an Aqua Computer QUADRO controller. Design |
 | [parts/](parts/README.md) | Shared parts library: one folder per part with its spec (`part.toml`), generated README, model, render and fetched datasheets. Builds only reference it |
 | [hwkit/](hwkit) | Shared Python package: part specs, compatibility, assembly registry, export, renders, plates, printers, slicing, shared component models (`hwkit/components`: Hammond shelf, PCIe posts, the AIPC motherboard mount and PSU bracket), and the `hwkit` CLI |
@@ -104,12 +104,13 @@ Two AI workstations (Berserk, Kenshin) on one Hammond sliding shelf. Generators:
 
 ### gpulab
 
-Seven mixed GPUs on cabled x8 risers from one H12D-8D. The board and the risers stand on metal standoffs screwed to the deck; the only printed part is AIPC's PSU bracket.
+Seven mixed GPUs from one H12D-8D: the R9700 straight in slot 3, six on cabled x8 risers from host adapters in slots 1, 2 and 4. Board at the front left, PSU at the front right, riser cards turned round (brackets on the left, coolers toward the front) so each CP-0231's MCIO input faces the host. The board and the risers stand on metal standoffs screwed to the deck; the only printed part is AIPC's PSU bracket.
 
-- [gpulab/cad/layout.py](gpulab/cad/layout.py) is the only geometry generator. It asserts on collisions, air gaps, standoff screw stacks, deck hole spacing, cards on the deck and MCIO cable reach.
+- [gpulab/cad/layout.py](gpulab/cad/layout.py) is the only geometry generator. It asserts on collisions (MCIO ribbons included), air gaps, standoff screw stacks, deck hole spacing, cards on the deck and MCIO cable reach; the reach check runs last, after the fit report is written. Each riser gets the shortest MCIO cable that reaches it and ports are assigned to need the fewest long cables, so the two cable parts' quantities in `gpulab/parts/` must match what the layout picks (the assembly count check enforces it).
+- The slot card must be a two-slot card so the next slot stays usable; its bracket posts in front of the I/O edge set how far the board sits from the deck front. The board's 5/8 in standoffs keep it level with the risers, so every card uses the same posts.
 - Card order, air gaps and the start position live in `cad/layout.py`. Each GPU's `gpu-deck-position` count in `gpulab/parts/<id>.toml` is the most positions it may take; keep the two in step.
 - The PSU bracket is an AIPC library part built by `hwkit.components.atx_psu_bracket`. The layout rebuilds it and asserts it matches the library model; it never exports it. Change its design in hwkit and regenerate AIPC first.
-- The riser board outline and holes are photo estimates. Replace them in the library's [part.toml](parts/purchased/cpayne-cp0231-mcio-device-adapter/part.toml) from C-Payne's 3D model or a measured board before drilling the riser standoff holes.
+- The riser geometry is from C-Payne's 3D model (`mcio_x16_bottom_rev3`), recorded in the library [part.toml](parts/purchased/cpayne-cp0231-mcio-device-adapter/part.toml); the layout maps it with `riser_xy`. Cards are modeled with coolers from `COOLER_ABOVE_RISER` (12 mm, an allowance the riser's 11.4 mm header needs); never lower it to clear something.
 - The power budget passes only with each GPU's `load_limited` cap (in `gpulab/parts/<id>.toml`; see [gpulab/README.md](gpulab/README.md#power)). Changing a card or a cap means rechecking the 2,400 W budget; never drop a cap to make a card fit.
 
 ### rack

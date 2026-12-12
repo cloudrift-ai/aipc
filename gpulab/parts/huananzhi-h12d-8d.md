@@ -28,14 +28,15 @@ It sits on eight 3/8 in standoffs screwed straight to the steel deck, turned
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 19.6 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
-| provisional | value | `board-standoff` | huananzhi-h12d-8d needs #6-32 F/F; provided by keystone-1451b |
+| BLOCKED | budget | `shelf-load` | load 19.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| provisional | value | `board-standoff` | huananzhi-h12d-8d needs #6-32 F/F; provided by keystone-1451d |
 | provisional | count | `board-standoff` | need 8 x board-standoff=#6-32 f/f, have 8 |
-| provisional | budget | `dc-power` | load 2205.0 W of 3000.0 W x derate 0.8 = 2400.0 W (74% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2755.0 W |
-| provisional | count | `pcie-bifurcation-x8x8` | need 4 x pcie-bifurcation-x8x8, have 4 |
+| provisional | budget | `dc-power` | load 2200.0 W of 3000.0 W x derate 0.8 = 2400.0 W (73% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2750.0 W |
+| provisional | count | `pcie-bifurcation-x8x8` | need 3 x pcie-bifurcation-x8x8, have 4 |
 | provisional | value | `pcie-x16-slot` | cpayne-cp0120-mcio-host-adapter needs PCIe x16; provided by huananzhi-h12d-8d |
 | provisional | count | `pcie-x16-slot` | need 4 x pcie-x16-slot=pcie x16, have 4 |
 | pass | count | `atx-24pin` | need 1 x atx-24pin, have 1 |
 | pass | value | `cpu-socket` | amd-epyc-7702p needs SP3; provided by huananzhi-h12d-8d |
 | pass | count | `eps-8pin-cpu` | need 2 x eps-8pin-cpu, have 2 |
+| pass | value | `pcie-x16-slot` | amd-radeon-ai-pro-r9700 needs PCIe x16; provided by huananzhi-h12d-8d |
 

@@ -1,7 +1,7 @@
 part = "purchased/wurth-970160321"
 role = "riser board standoffs, screwed from below through the steel deck"
 status = "candidate"
-quantity = 28
+quantity = 24
 systems = ["node"]
 notes = "Four per riser board. Puts the riser PCB bottom 16 mm above the deck, where the printed baseboard and its 10 mm standoffs had it."
 

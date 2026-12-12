@@ -2,20 +2,38 @@ id = "cpayne-mcio-8i-cable-0p75m"
 name = "C-Payne MCIO 8i to MCIO 8i cable, 0.75 m, 85 ohm (305-CAB-MCIO/MCIO-8i-P0.75M-11-85)"
 category = "purchased"
 evidence = "datasheet"
-notes = "Gen5 32G, AWG30 twinax. C-Payne sells 0.45 m and 0.75 m only; the layout's route lengths are in models/gpulab-fit-report.json."
+notes = """
+Gen5 32G, 85 ohm, silver-plated AWG30 twinax, all differential pairs. C-Payne
+sells 0.45 m and 0.75 m only; the layout's route lengths are in
+models/gpulab-fit-report.json.
+
+The product photo shows a flat black ribbon between two straight plugs with pull
+tabs; the ribbon bends easily across its thickness and twists along its length,
+but turning it within its own plane needs a fold. C-Payne publishes no drawing,
+and 3M's MCIO assembly sheet was not reachable, so the plug and ribbon sizes
+below are allowances: measure a cable before relying on a clearance under a
+few millimetres.
+"""
 
 [links]
-product = "https://c-payne.com/products/mcio-pcie-gen5-host-adapter-x16-passive"
+product = "https://c-payne.com/products/mcio-sff-ta-1016-8i-cable-pcie-gen5"
 
 [[datasheets]]
-title = "C-Payne MCIO cable listing (same product family page)"
-url = "https://c-payne.com/products/mcio-pcie-gen5-host-adapter-x16-passive"
+title = "C-Payne MCIO SFF-TA-1016 8i cable product page"
+url = "https://c-payne.com/products/mcio-sff-ta-1016-8i-cable-pcie-gen5"
 
 [model]
 source = "constructed"
+notes = "Plugs and a flat ribbon of straight segments along each modeled route; twists and folds at the corners are not modeled."
 
 [dims]
-length = { value = 750.0, evidence = "datasheet", source = "part number P0.75M" }
+length = { value = 750.0, evidence = "datasheet", source = "part number P0.75M; product page lengths 45 cm and 75 cm" }
+plug_width = { value = 27.0, evidence = "allowance", note = "straight plug overmold across the latch; the G97R22312HR socket it mates is 25.8 mm wide" }
+plug_thickness = { value = 8.0, evidence = "allowance", note = "overmold thickness, lying on the board face beside the socket" }
+plug_length = { value = 30.0, evidence = "allowance", note = "socket mating face to where the ribbon leaves the overmold, pull tab folded along the ribbon" }
+ribbon_width = { value = 24.0, evidence = "allowance", note = "flat ribbon, a little narrower than the plug in the product photo" }
+ribbon_thickness = { value = 3.0, evidence = "allowance" }
+bend_radius = { value = 10.0, evidence = "allowance", note = "least inside radius across the ribbon thickness; not published" }
 mass = { value = 0.05, unit = "kg", evidence = "assumed" }
 
 [[provides]]

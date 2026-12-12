@@ -18,7 +18,7 @@ WA-SSTII steel spacer stud, gloss zinc, M3 internal thread through the full
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/wurth-970160321.md) | 28 | candidate | riser board standoffs, screwed from below through the steel deck |
+| [gpulab](../../../gpulab/parts/wurth-970160321.md) | 24 | candidate | riser board standoffs, screwed from below through the steel deck |
 
 ## Model
 

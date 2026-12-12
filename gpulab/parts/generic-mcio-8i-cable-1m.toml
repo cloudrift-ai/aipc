@@ -1,0 +1,14 @@
+part = "purchased/generic-mcio-8i-cable-1m"
+role = "x8 link from a host adapter port to one of the two rearmost riser boards, beyond the reach of C-Payne's 0.75 m cable"
+status = "candidate"
+quantity = 2
+systems = ["node"]
+notes = """
+The layout gives each riser the shortest cable that reaches it: with the cards
+spread over the deck, the B60's and the 3090's risers need about 777 and
+847 mm (ribbon path, both plugs and 60 mm slack). Check the PCIe 4.0 link on
+these two before buying the rest.
+"""
+
+[assembly]
+match = ["^mcio_cable_1m_\\d+$"]

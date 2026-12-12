@@ -6,31 +6,49 @@
 | --- | --- |
 | ID | `cpayne-mcio-8i-cable-0p75m` |
 | Category | purchased |
-| Product | <https://c-payne.com/products/mcio-pcie-gen5-host-adapter-x16-passive> |
+| Product | <https://c-payne.com/products/mcio-sff-ta-1016-8i-cable-pcie-gen5> |
 
-Gen5 32G, AWG30 twinax. C-Payne sells 0.45 m and 0.75 m only; the layout's route lengths are in models/gpulab-fit-report.json.
+Gen5 32G, 85 ohm, silver-plated AWG30 twinax, all differential pairs. C-Payne
+sells 0.45 m and 0.75 m only; the layout's route lengths are in
+models/gpulab-fit-report.json.
+
+The product photo shows a flat black ribbon between two straight plugs with pull
+tabs; the ribbon bends easily across its thickness and twists along its length,
+but turning it within its own plane needs a fold. C-Payne publishes no drawing,
+and 3M's MCIO assembly sheet was not reachable, so the plug and ribbon sizes
+below are allowances: measure a cable before relying on a clearance under a
+few millimetres.
+
+![Part views](render.png)
 
 ## Used in
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/cpayne-mcio-8i-cable-0p75m.md) | 7 | candidate | x8 link from a host adapter port to a riser board |
+| [gpulab](../../../gpulab/parts/cpayne-mcio-8i-cable-0p75m.md) | 4 | candidate | x8 link from a host adapter port to a riser board, for the four risers within 0.75 m |
 
 ## Model
 
-- Source: constructed
+- [cpayne-mcio-8i-cable-0p75m.step](cpayne-mcio-8i-cable-0p75m.step)
+- Source: constructed. Plugs and a flat ribbon of straight segments along each modeled route; twists and folds at the corners are not modeled.
 - Written by the `gpulab` build's generator
 
 ## Datasheets
 
-- [C-Payne MCIO cable listing (same product family page)](https://c-payne.com/products/mcio-pcie-gen5-host-adapter-x16-passive)
+- [C-Payne MCIO SFF-TA-1016 8i cable product page](https://c-payne.com/products/mcio-sff-ta-1016-8i-cable-pcie-gen5)
 - Local copies: `datasheets/` after `make datasheets` (not committed)
 
 ## Dimensions
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| length | 750 mm | datasheet | part number P0.75M |
+| length | 750 mm | datasheet | part number P0.75M; product page lengths 45 cm and 75 cm |
+| plug_width | 27 mm | allowance | straight plug overmold across the latch; the G97R22312HR socket it mates is 25.8 mm wide |
+| plug_thickness | 8 mm | allowance | overmold thickness, lying on the board face beside the socket |
+| plug_length | 30 mm | allowance | socket mating face to where the ribbon leaves the overmold, pull tab folded along the ribbon |
+| ribbon_width | 24 mm | allowance | flat ribbon, a little narrower than the plug in the product photo |
+| ribbon_thickness | 3 mm | allowance |  |
+| bend_radius | 10 mm | allowance | least inside radius across the ribbon thickness; not published |
 | mass | 0.05 kg | assumed |  |
 
 ## Interfaces

@@ -9,9 +9,18 @@
 | Product | <https://c-payne.com/products/mcio-pcie-gen5-host-adapter-x16-passive> |
 
 Passive; needs x8x8 bifurcation on the H12D slot. Whether each port gets its
-own REFCLK/PERST is not documented: ask C-Payne before buying. The card
-envelope is an allowance until the 3D model or a measurement is available.
-Fallback for unstable links: CP-0131/0132 retimer version.
+own REFCLK/PERST is not documented: ask C-Payne before buying. Fallback for
+unstable links: CP-0131/0132 retimer version.
+
+A low-profile card. Its outline and socket positions are scaled from C-Payne's
+product photo (120-MCIO_host_PASSIVE_1) using the x16 edge finger (PCIe CEM,
+pin 1 to pin 82, about 84.9 mm); C-Payne publishes no drawing or 3D file for
+this card. The two MCIO 8i sockets are Amphenol G97R22312HR right-angle parts
+(marked on the photo). Their body size and mating face come from C-Payne's
+STEP of its retimer host adapter (mcio_retimer_x16_rev2, 2023-07-13, supplied
+by the owner 2026-12-11), which uses the same connector: the opening faces the
+card's top edge, so each cable plugs in from above, lies along the component
+side and leaves upward past the top edge.
 
 ![Part views](render.png)
 
@@ -19,12 +28,12 @@ Fallback for unstable links: CP-0131/0132 retimer version.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/cpayne-cp0120-mcio-host-adapter.md) | 4 | candidate | host adapter: one H12D x16 slot to two MCIO 8i ports (x8x8) |
+| [gpulab](../../../gpulab/parts/cpayne-cp0120-mcio-host-adapter.md) | 3 | candidate | host adapter: one H12D x16 slot to two MCIO 8i ports (x8x8), in slots 1, 2 and 4 |
 
 ## Model
 
 - [cpayne-cp0120-mcio-host-adapter.step](cpayne-cp0120-mcio-host-adapter.step)
-- Source: constructed
+- Source: constructed. PCB outline and the two MCIO sockets from the dims; edge finger, bracket and small parts not modeled.
 - Written by the `gpulab` build's generator
 
 ## Datasheets
@@ -36,9 +45,16 @@ Fallback for unstable links: CP-0131/0132 retimer version.
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| length | 120 mm | allowance | card length past the bracket; unmeasured |
-| height | 69 mm | allowance | low-profile class; unmeasured |
-| thickness | 18 mm | allowance | MCIO connectors plus cable latch |
+| pcb_length | 145.2 mm | photo-estimate | product photo 120-MCIO_host_PASSIVE_1: 732 px at 5.04 px/mm (x16 edge finger 429 px = 84.9 mm), bracket end to far end |
+| pcb_height | 69 mm | photo-estimate | product photo: top edge to the bottom of the edge finger, 348 px; low-profile class (PCIe CEM 68.9 mm) |
+| pcb_thickness | 1.57 mm | standard | PCIe CEM add-in card thickness |
+| mcio_1_center | 77 mm | photo-estimate | product photo: socket nearer the bracket, centre 77.0 mm from the PCB bracket end |
+| mcio_2_center | 114.5 mm | photo-estimate | product photo: second socket, centre 114.5 mm from the PCB bracket end |
+| mcio_mating_above_edge | 20.2 mm | photo-estimate | product photo: socket mating face 20.2 mm above the bottom of the edge finger (body 7.9-20.2 mm) |
+| mcio_socket_width | 25.82 mm | datasheet | C-Payne STEP mcio_retimer_x16_rev2: Amphenol G97R22312HR body width |
+| mcio_socket_depth | 11.64 mm | datasheet | C-Payne STEP mcio_retimer_x16_rev2: G97R22312HR body, rear face to mating face |
+| mcio_socket_height | 7.46 mm | datasheet | C-Payne STEP mcio_retimer_x16_rev2: G97R22312HR top 9.06 mm over a 1.6 mm PCB |
+| mcio_axis_above_pcb | 3 mm | datasheet | C-Payne STEP mcio_retimer_x16_rev2: G97R22312HR mating slot 3.9-5.4 mm above the PCB underside |
 | mass | 0.05 kg | assumed |  |
 
 ## Interfaces

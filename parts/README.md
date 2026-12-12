@@ -31,12 +31,14 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [eaton-5px3000irt2ug2](purchased/eaton-5px3000irt2ug2/README.md) | Eaton 5PX 3000i RT2U G2 UPS (5PX3000IRT2UG2), 3000 VA / 3000 W, 230 V | [aipc](../aipc/parts/eaton-5px3000irt2ug2.md), [rack](../rack/parts/eaton-5px3000irt2ug2.md) |
 | [fasteners](purchased/fasteners/README.md) | Shelf and component fasteners (metric and UNC screws, washers, nuts) | [aipc](../aipc/parts/fasteners.md), [gpulab](../gpulab/parts/fasteners.md), [rack](../rack/parts/fasteners.md) |
 | [flex-duct-6in](purchased/flex-duct-6in/README.md) | 6 in wire-supported flexible duct, uninsulated | [aipc](../aipc/parts/flex-duct-6in.md) |
+| [generic-mcio-8i-cable-1m](purchased/generic-mcio-8i-cable-1m/README.md) | MCIO 8i to MCIO 8i cable, 1 m, 85 ohm, straight (unbranded, Newegg item 9SIC8J6M934941) | [gpulab](../gpulab/parts/generic-mcio-8i-cable-1m.md) |
 | [gigabyte-x870e-aorus-pro](purchased/gigabyte-x870e-aorus-pro/README.md) | Gigabyte X870E AORUS PRO (ATX) | [aipc](../aipc/parts/gigabyte-x870e-aorus-pro.md) |
 | [hammond-rsus1931bk1](purchased/hammond-rsus1931bk1/README.md) | Hammond RSUS1931BK1 solid sliding shelf with factory slides | [aipc](../aipc/parts/hammond-rsus1931bk1.md), [gpulab](../gpulab/parts/hammond-rsus1931bk1.md) |
 | [heat-set-insert-m4x8-1](purchased/heat-set-insert-m4x8-1/README.md) | M4 x 8.1 mm brass heat-set insert (CNC Kitchen or ruthex standard) | [aipc](../aipc/parts/heat-set-insert-m4x8-1.md) |
 | [huananzhi-h12d-8d](purchased/huananzhi-h12d-8d/README.md) | HUANANZHI H12D-8D motherboard with BMC | [aipc](../aipc/parts/huananzhi-h12d-8d.md), [gpulab](../gpulab/parts/huananzhi-h12d-8d.md) |
 | [intel-arc-pro-b70](purchased/intel-arc-pro-b70/README.md) | Intel Arc Pro B70 32 GB (Intel reference) | [gpulab](../gpulab/parts/intel-arc-pro-b70.md) |
-| [keystone-1451b](purchased/keystone-1451b/README.md) | Keystone 1451B #6-32 F/F brass standoff, 3/8 in | [aipc](../aipc/parts/keystone-1451b.md), [gpulab](../gpulab/parts/keystone-1451b.md) |
+| [keystone-1451b](purchased/keystone-1451b/README.md) | Keystone 1451B #6-32 F/F brass standoff, 3/8 in | [aipc](../aipc/parts/keystone-1451b.md) |
+| [keystone-1451d](purchased/keystone-1451d/README.md) | Keystone 1451D #6-32 F/F brass standoff, 5/8 in | [gpulab](../gpulab/parts/keystone-1451d.md) |
 | [lian-li-ga2-lite-360](purchased/lian-li-ga2-lite-360/README.md) | Lian Li GA II LITE Performance 360 (GA2L36PB) | [aipc](../aipc/parts/lian-li-ga2-lite-360.md) |
 | [linkreal-lrfc6911n](purchased/linkreal-lrfc6911n/README.md) | Linkreal (LR-Link) LRFC6911N, 1 x SFF-8643 to PCIe x16 slot (x4) adapter | [aipc](../aipc/parts/linkreal-lrfc6911n.md) |
 | [mains-power](purchased/mains-power/README.md) | Mains circuit, UPS and PDU (not specified) | [aipc](../aipc/parts/mains-power.md), [gpulab](../gpulab/parts/mains-power.md), [rack](../rack/parts/mains-power.md) |

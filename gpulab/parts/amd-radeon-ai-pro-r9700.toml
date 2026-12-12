@@ -1,8 +1,24 @@
 part = "purchased/amd-radeon-ai-pro-r9700"
-role = "GPU under test (blower cooler), 3 deck positions"
+role = "GPU under test (blower cooler), straight in H12D slot 3 at x16"
 status = "candidate"
 quantity = 1
 systems = ["node"]
+notes = """
+The only card in a board slot: a two-slot blower leaves slot 4 free beside it
+(the thicker cards would cover the next slot). It runs at PCIe 4.0 x16 instead
+of x8, and its blower exhausts through the bracket toward the rack front.
+"""
+
+[[requires]]
+type = "pcie-x16-slot"
+replaces = "riser-x16-slot"
+value = "PCIe x16"
+count = 1
+note = "PCIe 5.0 x16 card in an H12D PCIe 4.0 x16 slot"
+
+[[requires]]
+type = "gpu-deck-position"
+remove = true
 
 [assembly]
 match = ["^GPU_amd_radeon_ai_pro_r9700$"]

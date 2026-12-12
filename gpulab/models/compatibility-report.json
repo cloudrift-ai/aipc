@@ -1,9 +1,9 @@
 {
   "date": "2026-12-11",
   "summary": {
-    "BLOCKED": 8,
-    "PROVISIONAL": 13,
-    "PASS": 16
+    "BLOCKED": 7,
+    "PROVISIONAL": 12,
+    "PASS": 17
   },
   "lint": [],
   "assembly_errors": [],
@@ -71,7 +71,7 @@
       ],
       "rule": "budget",
       "status": "BLOCKED",
-      "detail": "load 19.6 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700']",
+      "detail": "load 19.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700']",
       "contributors": [
         "amd-epyc-7702p",
         "amd-radeon-ai-pro-r9700",
@@ -82,9 +82,10 @@
         "cpayne-cp0231-mcio-device-adapter",
         "cpayne-mcio-8i-cable-0p75m",
         "fasteners",
+        "generic-mcio-8i-cable-1m",
         "huananzhi-h12d-8d",
         "intel-arc-pro-b70",
-        "keystone-1451b",
+        "keystone-1451d",
         "nvidia-rtx-3090-fe",
         "nvidia-rtx-4090-fe",
         "obt-pcie-support",
@@ -105,9 +106,10 @@
         "cpayne-cp0231-mcio-device-adapter:shelf-load(assumed)",
         "cpayne-mcio-8i-cable-0p75m:shelf-load(assumed)",
         "fasteners:shelf-load(assumed)",
+        "generic-mcio-8i-cable-1m:shelf-load(assumed)",
         "huananzhi-h12d-8d:shelf-load(assumed)",
         "intel-arc-pro-b70:shelf-load(review)",
-        "keystone-1451b:shelf-load(assumed)",
+        "keystone-1451d:shelf-load(assumed)",
         "nvidia-rtx-3090-fe:shelf-load(review)",
         "nvidia-rtx-4090-fe:shelf-load(review)",
         "obt-pcie-support:shelf-load(assumed)",
@@ -128,15 +130,15 @@
         "huananzhi-h12d-8d"
       ],
       "providers": [
-        "keystone-1451b"
+        "keystone-1451d"
       ],
       "rule": "value",
       "status": "PROVISIONAL",
-      "detail": "huananzhi-h12d-8d needs #6-32 F/F; provided by keystone-1451b",
+      "detail": "huananzhi-h12d-8d needs #6-32 F/F; provided by keystone-1451d",
       "note": "populated sites A/C/F/G/H/K/L/M",
       "weak_evidence": [
         "huananzhi-h12d-8d:board-standoff(photo-estimate)",
-        "keystone-1451b:board-standoff(listing)"
+        "keystone-1451d:board-standoff(listing)"
       ]
     },
     {
@@ -148,14 +150,14 @@
         "huananzhi-h12d-8d"
       ],
       "providers": [
-        "keystone-1451b"
+        "keystone-1451d"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
       "detail": "need 8 x board-standoff=#6-32 f/f, have 8",
       "weak_evidence": [
         "huananzhi-h12d-8d:board-standoff(photo-estimate)",
-        "keystone-1451b:board-standoff(listing)"
+        "keystone-1451d:board-standoff(listing)"
       ]
     },
     {
@@ -169,7 +171,7 @@
       ],
       "rule": "budget",
       "status": "PROVISIONAL",
-      "detail": "load 2205.0 W of 3000.0 W x derate 0.8 = 2400.0 W (74% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2755.0 W",
+      "detail": "load 2200.0 W of 3000.0 W x derate 0.8 = 2400.0 W (73% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2750.0 W",
       "contributors": [
         "amd-epyc-7702p",
         "amd-radeon-ai-pro-r9700",
@@ -193,7 +195,6 @@
         "node"
       ],
       "requirers": [
-        "amd-radeon-ai-pro-r9700",
         "amd-rx-7900-xtx-reference",
         "asrock-arc-pro-b60-creator",
         "intel-arc-pro-b70",
@@ -206,9 +207,8 @@
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 26 x gpu-deck-position, have 26",
+      "detail": "need 23 x gpu-deck-position, have 26",
       "weak_evidence": [
-        "amd-radeon-ai-pro-r9700:gpu-deck-position(allowance)",
         "amd-rx-7900-xtx-reference:gpu-deck-position(allowance)",
         "asrock-arc-pro-b60-creator:gpu-deck-position(allowance)",
         "hammond-rsus1931bk1:gpu-deck-position(allowance)",
@@ -227,13 +227,33 @@
         "cpayne-cp0231-mcio-device-adapter"
       ],
       "providers": [
-        "cpayne-mcio-8i-cable-0p75m"
+        "cpayne-mcio-8i-cable-0p75m",
+        "generic-mcio-8i-cable-1m"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 7 x mcio-8i-cable, have 7",
+      "detail": "need 6 x mcio-8i-cable, have 6",
       "weak_evidence": [
-        "cpayne-cp0231-mcio-device-adapter:mcio-8i-cable(photo-estimate)"
+        "generic-mcio-8i-cable-1m:mcio-8i-cable(listing)"
+      ]
+    },
+    {
+      "type": "mcio-8i-port",
+      "systems": [
+        "node"
+      ],
+      "requirers": [
+        "cpayne-mcio-8i-cable-0p75m",
+        "generic-mcio-8i-cable-1m"
+      ],
+      "providers": [
+        "cpayne-cp0120-mcio-host-adapter"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 6 x mcio-8i-port, have 6",
+      "weak_evidence": [
+        "generic-mcio-8i-cable-1m:mcio-8i-port(listing)"
       ]
     },
     {
@@ -254,9 +274,8 @@
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 14 x pcie-8pin, have 14",
+      "detail": "need 12 x pcie-8pin, have 12",
       "weak_evidence": [
-        "cpayne-cp0231-mcio-device-adapter:pcie-8pin(photo-estimate)",
         "pcie-8pin-splitter:pcie-8pin(allowance)"
       ]
     },
@@ -273,7 +292,7 @@
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 4 x pcie-bifurcation-x8x8, have 4",
+      "detail": "need 3 x pcie-bifurcation-x8x8, have 4",
       "weak_evidence": [
         "cpayne-cp0120-mcio-host-adapter:pcie-bifurcation-x8x8(photo-estimate)",
         "huananzhi-h12d-8d:pcie-bifurcation-x8x8(listing)"
@@ -304,6 +323,7 @@
         "node"
       ],
       "requirers": [
+        "amd-radeon-ai-pro-r9700",
         "cpayne-cp0120-mcio-host-adapter"
       ],
       "providers": [
@@ -351,43 +371,6 @@
       "detail": "need 1 x psu-restraint=atx 150 x 86 face, have 1",
       "weak_evidence": [
         "psu_bracket:psu-restraint(allowance)"
-      ]
-    },
-    {
-      "type": "riser-standoff",
-      "systems": [
-        "node"
-      ],
-      "requirers": [
-        "cpayne-cp0231-mcio-device-adapter"
-      ],
-      "providers": [
-        "wurth-970160321"
-      ],
-      "rule": "value",
-      "status": "PROVISIONAL",
-      "detail": "cpayne-cp0231-mcio-device-adapter needs M3; provided by wurth-970160321",
-      "note": "four plated M3-class holes; the standoff length is the build's choice",
-      "weak_evidence": [
-        "cpayne-cp0231-mcio-device-adapter:riser-standoff(photo-estimate)"
-      ]
-    },
-    {
-      "type": "riser-standoff",
-      "systems": [
-        "node"
-      ],
-      "requirers": [
-        "cpayne-cp0231-mcio-device-adapter"
-      ],
-      "providers": [
-        "wurth-970160321"
-      ],
-      "rule": "count",
-      "status": "PROVISIONAL",
-      "detail": "need 28 x riser-standoff=m3, have 28",
-      "weak_evidence": [
-        "cpayne-cp0231-mcio-device-adapter:riser-standoff(photo-estimate)"
       ]
     },
     {
@@ -459,19 +442,20 @@
       "weak_evidence": []
     },
     {
-      "type": "mcio-8i-port",
+      "type": "pcie-x16-slot",
       "systems": [
         "node"
       ],
       "requirers": [
-        "cpayne-mcio-8i-cable-0p75m"
+        "amd-radeon-ai-pro-r9700"
       ],
       "providers": [
-        "cpayne-cp0120-mcio-host-adapter"
+        "huananzhi-h12d-8d"
       ],
-      "rule": "count",
+      "rule": "value",
       "status": "PASS",
-      "detail": "need 7 x mcio-8i-port, have 8",
+      "detail": "amd-radeon-ai-pro-r9700 needs PCIe x16; provided by huananzhi-h12d-8d",
+      "note": "PCIe 5.0 x16 card in an H12D PCIe 4.0 x16 slot",
       "weak_evidence": []
     },
     {
@@ -525,20 +509,36 @@
       "weak_evidence": []
     },
     {
-      "type": "riser-x16-slot",
+      "type": "riser-standoff",
       "systems": [
         "node"
       ],
       "requirers": [
-        "amd-radeon-ai-pro-r9700"
+        "cpayne-cp0231-mcio-device-adapter"
       ],
       "providers": [
-        "cpayne-cp0231-mcio-device-adapter"
+        "wurth-970160321"
       ],
       "rule": "value",
       "status": "PASS",
-      "detail": "amd-radeon-ai-pro-r9700 needs PCIe x16; provided by cpayne-cp0231-mcio-device-adapter",
-      "note": "PCIe 5.0 x16 card on an x8 riser link",
+      "detail": "cpayne-cp0231-mcio-device-adapter needs M3; provided by wurth-970160321",
+      "note": "four 3.75 mm holes (C-Payne 3D model); the standoff length is the build's choice",
+      "weak_evidence": []
+    },
+    {
+      "type": "riser-standoff",
+      "systems": [
+        "node"
+      ],
+      "requirers": [
+        "cpayne-cp0231-mcio-device-adapter"
+      ],
+      "providers": [
+        "wurth-970160321"
+      ],
+      "rule": "count",
+      "status": "PASS",
+      "detail": "need 24 x riser-standoff=m3, have 24",
       "weak_evidence": []
     },
     {
@@ -649,7 +649,6 @@
         "node"
       ],
       "requirers": [
-        "amd-radeon-ai-pro-r9700",
         "amd-rx-7900-xtx-reference",
         "asrock-arc-pro-b60-creator",
         "intel-arc-pro-b70",
@@ -662,16 +661,11 @@
       ],
       "rule": "count",
       "status": "PASS",
-      "detail": "need 7 x riser-x16-slot=pcie x16, have 7",
+      "detail": "need 6 x riser-x16-slot=pcie x16, have 6",
       "weak_evidence": []
     }
   ],
   "coverage": [
-    {
-      "part": "cpayne-mcio-8i-cable-0p75m",
-      "status": "BLOCKED",
-      "detail": "not in the assembly: flexible cable; route length checked in models/gpulab-fit-report.json"
-    },
     {
       "part": "mains-power",
       "status": "BLOCKED",
@@ -706,7 +700,12 @@
       "detail": "Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks."
     },
     {
-      "part": "keystone-1451b",
+      "part": "generic-mcio-8i-cable-1m",
+      "status": "BLOCKED",
+      "detail": "Marketplace cable (seller Ruian Bazaar on Newegg, 2026-12-11, $36.68); no maker, part number or drawing is given. C-Payne (0.45 / 0.75 m), 10Gtek's own store (up to 0.75 m) and Supermicro (up to 70 cm) sell no 1 m MCIO-to-MCIO 8i cable."
+    },
+    {
+      "part": "keystone-1451d",
       "status": "BLOCKED",
       "detail": "Keystone's 1451 drawing was not reachable; the values come from Keystone's data as listed on GlobalSpec and DigiKey."
     },
@@ -766,19 +765,26 @@
       "listing": 1
     },
     "cpayne-cp0120-mcio-host-adapter": {
-      "allowance": 3,
+      "photo-estimate": 5,
+      "standard": 1,
+      "datasheet": 4,
       "assumed": 1
     },
     "cpayne-cp0231-mcio-device-adapter": {
-      "photo-estimate": 8,
-      "assumed": 2,
-      "allowance": 1
+      "datasheet": 25,
+      "assumed": 1
     },
     "cpayne-mcio-8i-cable-0p75m": {
       "datasheet": 1,
+      "allowance": 6,
       "assumed": 1
     },
     "fasteners": {
+      "assumed": 1
+    },
+    "generic-mcio-8i-cable-1m": {
+      "listing": 1,
+      "allowance": 6,
       "assumed": 1
     },
     "hammond-rsus1931bk1": {
@@ -799,7 +805,7 @@
       "review": 3,
       "allowance": 1
     },
-    "keystone-1451b": {
+    "keystone-1451d": {
       "listing": 2,
       "assumed": 1
     },

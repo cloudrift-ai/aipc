@@ -1,0 +1,42 @@
+id = "generic-mcio-8i-cable-1m"
+name = "MCIO 8i to MCIO 8i cable, 1 m, 85 ohm, straight (unbranded, Newegg item 9SIC8J6M934941)"
+category = "purchased"
+evidence = "listing"
+no_datasheet_reason = "Marketplace cable (seller Ruian Bazaar on Newegg, 2026-12-11, $36.68); no maker, part number or drawing is given. C-Payne (0.45 / 0.75 m), 10Gtek's own store (up to 0.75 m) and Supermicro (up to 70 cm) sell no 1 m MCIO-to-MCIO 8i cable."
+notes = """
+The listing gives MCIO SFF-TA-1016 8i (74-pin) on both ends, straight, 85 ohm,
+silver-plated AWG30 twinax, fully shielded, PCIe Gen5, 1 m (3.3 ft): the same
+description as the 10Gtek / C-Payne cable, which may share its maker. Nothing
+about the plug or ribbon is stated, so their sizes repeat the C-Payne cable's
+allowances; check one cable when it arrives.
+
+At 1 m the link carries more loss than C-Payne's 0.75 m. The H12D-8D runs
+PCIe 4.0, which is easier than the Gen5 the cable is sold for, but check the
+link on the real setup (negotiated speed and width, no corrected errors under
+load) before relying on it; C-Payne's retimer host adapter is the fallback.
+"""
+
+[links]
+listing = "https://www.newegg.com/p/238-00FG-000F3"
+
+[model]
+source = "constructed"
+notes = "Plugs and a flat ribbon of straight segments along each modeled route; twists and folds at the corners are not modeled."
+
+[dims]
+length = { value = 1000.0, evidence = "listing", source = "Newegg listing title: 1m(3.3ft)" }
+plug_width = { value = 27.0, evidence = "allowance", note = "as the C-Payne cable; not stated in the listing" }
+plug_thickness = { value = 8.0, evidence = "allowance", note = "as the C-Payne cable; not stated in the listing" }
+plug_length = { value = 30.0, evidence = "allowance", note = "as the C-Payne cable; not stated in the listing" }
+ribbon_width = { value = 24.0, evidence = "allowance", note = "as the C-Payne cable; not stated in the listing" }
+ribbon_thickness = { value = 3.0, evidence = "allowance", note = "as the C-Payne cable; not stated in the listing" }
+bend_radius = { value = 10.0, evidence = "allowance", note = "as the C-Payne cable; not stated in the listing" }
+mass = { value = 0.06, unit = "kg", evidence = "assumed" }
+
+[[provides]]
+type = "mcio-8i-cable"
+count = 1
+
+[[requires]]
+type = "mcio-8i-port"
+count = 1

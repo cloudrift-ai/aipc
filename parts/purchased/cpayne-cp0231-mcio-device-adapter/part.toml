@@ -1,14 +1,25 @@
 id = "cpayne-cp0231-mcio-device-adapter"
 name = "C-Payne CP-0231 MCIO PCIe gen5 Device Adapter x8/x16 (BOTTOM)"
 category = "purchased"
-evidence = "photo-estimate"
+evidence = "datasheet"
 notes = """
 Two MCIO 8i inputs on the underside; with one cable the slot runs x8 (use the
-input nearest the power plug). 12 V power is mandatory (PEG, not EPS). C-Payne
-publishes a 3D model (https://a360.co/3TxrU7w) but no 2D drawing: the PCB
-outline, hole positions and slot position here are scaled from the product
-photo and must be replaced from the 3D model or a measurement before the
-standoff holes are drilled. Slot orientation (which end faces the bracket) is assumed.
+input nearest the power plug). 12 V power is mandatory (PEG, not EPS).
+
+Every dimension below is read from C-Payne's own 3D model of the board
+(mcio_x16_bottom_rev3, the "Bottom" model linked from the product page,
+supplied by the owner 2026-12-11), in the model's frame: x along the slot from
+the board's tail-side end, y across from the long edge next to the slot, z up
+from the PCB underside. The x16 slot sits 6 mm from one long edge with its key
+toward the high-x end, so that end faces the card's bracket. By the PCIe pin-out
+the card's component (cooler) side then faces +y: the board lies under its own
+card, reaching 6 mm behind the card's PCB and 34 mm under its cooler.
+
+The two MCIO 8i inputs are Amphenol right-angle sockets (G97R22) under the
+board; each opens toward the long edge away from the slot. The 6-pin power
+input is a right-angle Mini-Fit header on top, 11.4 mm tall, under the card's
+cooler near the bracket end; its plug goes in from the tail side (-x). Every
+card's cooler must clear it.
 """
 
 [links]
@@ -22,18 +33,34 @@ url = "https://c-payne.com/products/mcio-pcie-gen5-device-adapter-x8-x16"
 [model]
 source = "constructed"
 vendor_cad = "https://a360.co/3TxrU7w"
+notes = "PCB, x16 slot, the MCIO input used at x8 and the 6-pin header as boxes from C-Payne's 3D model."
 
 [dims]
-pcb_length = { value = 140.0, evidence = "photo-estimate", source = "product photo, scaled to a ~40 mm board width" }
-pcb_width = { value = 40.0, evidence = "photo-estimate", source = "product photo; similar boards are 38 mm" }
-pcb_thickness = { value = 1.6, evidence = "assumed" }
-hole_diameter = { value = 3.2, evidence = "photo-estimate", source = "plated holes in the product photo, M3 class" }
-hole_x_inner = { value = 24.0, evidence = "photo-estimate", source = "from the power-plug end" }
-hole_x_outer = { value = 133.0, evidence = "photo-estimate", source = "from the power-plug end" }
-hole_y_near = { value = 13.6, evidence = "photo-estimate", source = "from the long edge away from the MCIO cable entry" }
-hole_y_far = { value = 34.4, evidence = "photo-estimate", source = "product photo, same edge as hole_y_near" }
-slot_bracket_end_x = { value = 128.0, evidence = "photo-estimate", source = "slot body seen past the PCB edge" }
-mcio_height_below_pcb = { value = 7.0, evidence = "allowance", note = "receptacle plus latch; unmeasured" }
+pcb_length = { value = 125.0, evidence = "datasheet", source = "C-Payne 3D model mcio_x16_bottom_rev3: board 125 x 40 mm" }
+pcb_width = { value = 40.0, evidence = "datasheet", source = "C-Payne 3D model mcio_x16_bottom_rev3: board 125 x 40 mm" }
+pcb_thickness = { value = 1.57, evidence = "datasheet", source = "C-Payne 3D model mcio_x16_bottom_rev3" }
+slot_x0 = { value = 9.5, evidence = "datasheet", source = "C-Payne 3D model: x16 slot body x 9.5-100.5" }
+slot_x1 = { value = 100.5, evidence = "datasheet", source = "C-Payne 3D model: x16 slot body x 9.5-100.5" }
+slot_center_y = { value = 6.0, evidence = "datasheet", source = "C-Payne 3D model: x16 slot body y 1.4-10.6" }
+slot_width = { value = 9.2, evidence = "datasheet", source = "C-Payne 3D model: x16 slot body y 1.4-10.6" }
+slot_height = { value = 11.0, evidence = "datasheet", source = "C-Payne 3D model: slot top 12.57 over a 1.57 mm PCB" }
+key_x = { value = 85.0, evidence = "datasheet", source = "C-Payne 3D model: key rib in the slot channel at x 84.5-85.8" }
+hole_x0 = { value = 5.0, evidence = "datasheet", source = "C-Payne 3D model: four 3.75 mm holes at x 5 and 105, y 5.5 and 25.82" }
+hole_x1 = { value = 105.0, evidence = "datasheet", source = "C-Payne 3D model: four 3.75 mm holes at x 5 and 105, y 5.5 and 25.82" }
+hole_y0 = { value = 5.5, evidence = "datasheet", source = "C-Payne 3D model: four 3.75 mm holes at x 5 and 105, y 5.5 and 25.82" }
+hole_y1 = { value = 25.82, evidence = "datasheet", source = "C-Payne 3D model: four 3.75 mm holes at x 5 and 105, y 5.5 and 25.82" }
+hole_diameter = { value = 3.75, evidence = "datasheet", source = "C-Payne 3D model" }
+mcio_x0 = { value = 52.09, evidence = "datasheet", source = "C-Payne 3D model: MCIO input CN1 (nearest the power header) x 52.09-77.91" }
+mcio_x1 = { value = 77.91, evidence = "datasheet", source = "C-Payne 3D model: MCIO input CN1 x 52.09-77.91" }
+mcio_y0 = { value = 12.96, evidence = "datasheet", source = "C-Payne 3D model: CN1 y 12.96-24.60" }
+mcio_y1 = { value = 24.6, evidence = "datasheet", source = "C-Payne 3D model: CN1 mating face at y 24.60, open toward +y" }
+mcio_below = { value = 7.47, evidence = "datasheet", source = "C-Payne 3D model: CN1 bottom 7.47 mm below the PCB underside" }
+mcio_axis_below = { value = 4.65, evidence = "datasheet", source = "C-Payne 3D model: CN1 mating slot 2.7-6.6 mm below the PCB underside" }
+power_x0 = { value = 78.35, evidence = "datasheet", source = "C-Payne 3D model: MINIFIT-6PIN-90DEG CN4 x 78.35-98.29, mating face at x 78.35" }
+power_x1 = { value = 98.29, evidence = "datasheet", source = "C-Payne 3D model: CN4 x 78.35-98.29" }
+power_y0 = { value = 23.7, evidence = "datasheet", source = "C-Payne 3D model: CN4 y 23.70-37.90" }
+power_y1 = { value = 37.9, evidence = "datasheet", source = "C-Payne 3D model: CN4 y 23.70-37.90" }
+power_height = { value = 11.4, evidence = "datasheet", source = "C-Payne 3D model: CN4 top 12.97 over a 1.57 mm PCB" }
 mass = { value = 0.05, unit = "kg", evidence = "assumed" }
 
 [[provides]]
@@ -49,15 +76,15 @@ count = 1
 [[requires]]
 type = "pcie-8pin"
 count = 1
-evidence = "photo-estimate"
-note = "2x3 power footprint in the photo: a PCIe 6-pin, fed from a 6+2 lead"
+evidence = "datasheet"
+note = "6-pin Mini-Fit right-angle header (C-Payne 3D model), fed from a 6+2 lead"
 
 [[requires]]
 type = "riser-standoff"
 value = "M3"
 count = 4
-evidence = "photo-estimate"
-note = "four plated M3-class holes; the standoff length is the build's choice"
+evidence = "datasheet"
+note = "four 3.75 mm holes (C-Payne 3D model); the standoff length is the build's choice"
 
 [[requires]]
 type = "dc-power"

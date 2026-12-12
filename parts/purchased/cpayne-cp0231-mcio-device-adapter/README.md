@@ -10,11 +10,22 @@
 | Vendor_cad | <https://a360.co/3TxrU7w> |
 
 Two MCIO 8i inputs on the underside; with one cable the slot runs x8 (use the
-input nearest the power plug). 12 V power is mandatory (PEG, not EPS). C-Payne
-publishes a 3D model (https://a360.co/3TxrU7w) but no 2D drawing: the PCB
-outline, hole positions and slot position here are scaled from the product
-photo and must be replaced from the 3D model or a measurement before the
-standoff holes are drilled. Slot orientation (which end faces the bracket) is assumed.
+input nearest the power plug). 12 V power is mandatory (PEG, not EPS).
+
+Every dimension below is read from C-Payne's own 3D model of the board
+(mcio_x16_bottom_rev3, the "Bottom" model linked from the product page,
+supplied by the owner 2026-12-11), in the model's frame: x along the slot from
+the board's tail-side end, y across from the long edge next to the slot, z up
+from the PCB underside. The x16 slot sits 6 mm from one long edge with its key
+toward the high-x end, so that end faces the card's bracket. By the PCIe pin-out
+the card's component (cooler) side then faces +y: the board lies under its own
+card, reaching 6 mm behind the card's PCB and 34 mm under its cooler.
+
+The two MCIO 8i inputs are Amphenol right-angle sockets (G97R22) under the
+board; each opens toward the long edge away from the slot. The 6-pin power
+input is a right-angle Mini-Fit header on top, 11.4 mm tall, under the card's
+cooler near the bracket end; its plug goes in from the tail side (-x). Every
+card's cooler must clear it.
 
 ![Part views](render.png)
 
@@ -22,12 +33,12 @@ standoff holes are drilled. Slot orientation (which end faces the bracket) is as
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/cpayne-cp0231-mcio-device-adapter.md) | 7 | candidate | GPU riser: MCIO 8i in, x16 slot (x8 electrical) for one GPU |
+| [gpulab](../../../gpulab/parts/cpayne-cp0231-mcio-device-adapter.md) | 6 | candidate | GPU riser: MCIO 8i in, x16 slot (x8 electrical) for one GPU |
 
 ## Model
 
 - [cpayne-cp0231-mcio-device-adapter.step](cpayne-cp0231-mcio-device-adapter.step)
-- Source: constructed
+- Source: constructed. PCB, x16 slot, the MCIO input used at x8 and the 6-pin header as boxes from C-Payne's 3D model.
 - Vendor CAD: https://a360.co/3TxrU7w
 - Written by the `gpulab` build's generator
 
@@ -40,23 +51,38 @@ standoff holes are drilled. Slot orientation (which end faces the bracket) is as
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| pcb_length | 140 mm | photo-estimate | product photo, scaled to a ~40 mm board width |
-| pcb_width | 40 mm | photo-estimate | product photo; similar boards are 38 mm |
-| pcb_thickness | 1.6 mm | assumed |  |
-| hole_diameter | 3.2 mm | photo-estimate | plated holes in the product photo, M3 class |
-| hole_x_inner | 24 mm | photo-estimate | from the power-plug end |
-| hole_x_outer | 133 mm | photo-estimate | from the power-plug end |
-| hole_y_near | 13.6 mm | photo-estimate | from the long edge away from the MCIO cable entry |
-| hole_y_far | 34.4 mm | photo-estimate | product photo, same edge as hole_y_near |
-| slot_bracket_end_x | 128 mm | photo-estimate | slot body seen past the PCB edge |
-| mcio_height_below_pcb | 7 mm | allowance | receptacle plus latch; unmeasured |
+| pcb_length | 125 mm | datasheet | C-Payne 3D model mcio_x16_bottom_rev3: board 125 x 40 mm |
+| pcb_width | 40 mm | datasheet | C-Payne 3D model mcio_x16_bottom_rev3: board 125 x 40 mm |
+| pcb_thickness | 1.57 mm | datasheet | C-Payne 3D model mcio_x16_bottom_rev3 |
+| slot_x0 | 9.5 mm | datasheet | C-Payne 3D model: x16 slot body x 9.5-100.5 |
+| slot_x1 | 100.5 mm | datasheet | C-Payne 3D model: x16 slot body x 9.5-100.5 |
+| slot_center_y | 6 mm | datasheet | C-Payne 3D model: x16 slot body y 1.4-10.6 |
+| slot_width | 9.2 mm | datasheet | C-Payne 3D model: x16 slot body y 1.4-10.6 |
+| slot_height | 11 mm | datasheet | C-Payne 3D model: slot top 12.57 over a 1.57 mm PCB |
+| key_x | 85 mm | datasheet | C-Payne 3D model: key rib in the slot channel at x 84.5-85.8 |
+| hole_x0 | 5 mm | datasheet | C-Payne 3D model: four 3.75 mm holes at x 5 and 105, y 5.5 and 25.82 |
+| hole_x1 | 105 mm | datasheet | C-Payne 3D model: four 3.75 mm holes at x 5 and 105, y 5.5 and 25.82 |
+| hole_y0 | 5.5 mm | datasheet | C-Payne 3D model: four 3.75 mm holes at x 5 and 105, y 5.5 and 25.82 |
+| hole_y1 | 25.82 mm | datasheet | C-Payne 3D model: four 3.75 mm holes at x 5 and 105, y 5.5 and 25.82 |
+| hole_diameter | 3.75 mm | datasheet | C-Payne 3D model |
+| mcio_x0 | 52.09 mm | datasheet | C-Payne 3D model: MCIO input CN1 (nearest the power header) x 52.09-77.91 |
+| mcio_x1 | 77.91 mm | datasheet | C-Payne 3D model: MCIO input CN1 x 52.09-77.91 |
+| mcio_y0 | 12.96 mm | datasheet | C-Payne 3D model: CN1 y 12.96-24.60 |
+| mcio_y1 | 24.6 mm | datasheet | C-Payne 3D model: CN1 mating face at y 24.60, open toward +y |
+| mcio_below | 7.47 mm | datasheet | C-Payne 3D model: CN1 bottom 7.47 mm below the PCB underside |
+| mcio_axis_below | 4.65 mm | datasheet | C-Payne 3D model: CN1 mating slot 2.7-6.6 mm below the PCB underside |
+| power_x0 | 78.35 mm | datasheet | C-Payne 3D model: MINIFIT-6PIN-90DEG CN4 x 78.35-98.29, mating face at x 78.35 |
+| power_x1 | 98.29 mm | datasheet | C-Payne 3D model: CN4 x 78.35-98.29 |
+| power_y0 | 23.7 mm | datasheet | C-Payne 3D model: CN4 y 23.70-37.90 |
+| power_y1 | 37.9 mm | datasheet | C-Payne 3D model: CN4 y 23.70-37.90 |
+| power_height | 11.4 mm | datasheet | C-Payne 3D model: CN4 top 12.97 over a 1.57 mm PCB |
 | mass | 0.05 kg | assumed |  |
 
 ## Interfaces
 
 - provides `riser-x16-slot` value PCIe x16 count 1 (datasheet)
-- requires `mcio-8i-cable` count 1 (photo-estimate)
-- requires `pcie-8pin` count 1 (photo-estimate) — 2x3 power footprint in the photo: a PCIe 6-pin, fed from a 6+2 lead
-- requires `riser-standoff` value M3 count 4 (photo-estimate) — four plated M3-class holes; the standoff length is the build's choice
+- requires `mcio-8i-cable` count 1 (datasheet)
+- requires `pcie-8pin` count 1 (datasheet) — 6-pin Mini-Fit right-angle header (C-Payne 3D model), fed from a 6+2 lead
+- requires `riser-standoff` value M3 count 4 (datasheet) — four 3.75 mm holes (C-Payne 3D model); the standoff length is the build's choice
 - requires `dc-power` load 5 (allowance) — 3.3 V buck for the slot; GPU slot 12 V counted in each GPU's board power
 

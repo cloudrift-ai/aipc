@@ -6,24 +6,24 @@ Library spec: [parts/purchased/cpayne-cp0120-mcio-host-adapter](../../parts/purc
 
 | | |
 | --- | --- |
-| Role | host adapter: one H12D x16 slot to two MCIO 8i ports (x8x8) |
+| Role | host adapter: one H12D x16 slot to two MCIO 8i ports (x8x8), in slots 1, 2 and 4 |
 | Status | candidate |
-| Quantity | 4 |
+| Quantity | 3 |
 | Systems | node |
 
 ![Part in the assembly](../models/renders/parts/cpayne-cp0120-mcio-host-adapter.png)
 
 ## Assembly
 
-- 4 instances in the assembly
+- 3 instances in the assembly
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 19.6 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
-| provisional | count | `pcie-bifurcation-x8x8` | need 4 x pcie-bifurcation-x8x8, have 4 |
+| BLOCKED | budget | `shelf-load` | load 19.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| provisional | count | `mcio-8i-port` | need 6 x mcio-8i-port, have 6 |
+| provisional | count | `pcie-bifurcation-x8x8` | need 3 x pcie-bifurcation-x8x8, have 4 |
 | provisional | value | `pcie-x16-slot` | cpayne-cp0120-mcio-host-adapter needs PCIe x16; provided by huananzhi-h12d-8d |
 | provisional | count | `pcie-x16-slot` | need 4 x pcie-x16-slot=pcie x16, have 4 |
-| pass | count | `mcio-8i-port` | need 7 x mcio-8i-port, have 8 |
 

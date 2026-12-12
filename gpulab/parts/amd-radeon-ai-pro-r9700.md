@@ -6,12 +6,21 @@ Library spec: [parts/purchased/amd-radeon-ai-pro-r9700](../../parts/purchased/am
 
 | | |
 | --- | --- |
-| Role | GPU under test (blower cooler), 3 deck positions |
+| Role | GPU under test (blower cooler), straight in H12D slot 3 at x16 |
 | Status | candidate |
 | Quantity | 1 |
 | Systems | node |
 
+The only card in a board slot: a two-slot blower leaves slot 4 free beside it
+(the thicker cards would cover the next slot). It runs at PCIe 4.0 x16 instead
+of x8, and its blower exhausts through the bracket toward the rack front.
+
 ![Part in the assembly](../models/renders/parts/amd-radeon-ai-pro-r9700.png)
+
+## Changes for this build
+
+- requires `pcie-x16-slot`: replaces `riser-x16-slot`, sets value PCIe x16, count 1 — PCIe 5.0 x16 card in an H12D PCIe 4.0 x16 slot
+- requires `gpu-deck-position`: removed
 
 ## Assembly
 
@@ -21,10 +30,9 @@ Library spec: [parts/purchased/amd-radeon-ai-pro-r9700](../../parts/purchased/am
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 19.6 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
-| provisional | budget | `dc-power` | load 2205.0 W of 3000.0 W x derate 0.8 = 2400.0 W (74% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2755.0 W |
-| provisional | count | `gpu-deck-position` | need 26 x gpu-deck-position, have 26 |
+| BLOCKED | budget | `shelf-load` | load 19.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| provisional | budget | `dc-power` | load 2200.0 W of 3000.0 W x derate 0.8 = 2400.0 W (73% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2750.0 W |
+| provisional | count | `pcie-x16-slot` | need 4 x pcie-x16-slot=pcie x16, have 4 |
 | pass | count | `12v-2x6` | need 4 x 12v-2x6, have 4 |
-| pass | value | `riser-x16-slot` | amd-radeon-ai-pro-r9700 needs PCIe x16; provided by cpayne-cp0231-mcio-device-adapter |
-| pass | count | `riser-x16-slot` | need 7 x riser-x16-slot=pcie x16, have 7 |
+| pass | value | `pcie-x16-slot` | amd-radeon-ai-pro-r9700 needs PCIe x16; provided by huananzhi-h12d-8d |
 
