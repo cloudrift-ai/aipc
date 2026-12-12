@@ -70,6 +70,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [obt-pcie-support](purchased/obt-pcie-support/README.md) | Open Benchtable PCI-E support rod with nut | [aipc](../projects/aipc/parts/obt-pcie-support.md), [gpulab](../projects/gpulab/parts/obt-pcie-support.md) |
 | [onsemi-1n5817](purchased/onsemi-1n5817/README.md) | onsemi 1N5817G Schottky barrier rectifier, 20 V, 1 A, DO-41 axial (case 59-10) | [fanctl](../projects/fanctl/parts/onsemi-1n5817.md) |
 | [onsemi-2n3904](purchased/onsemi-2n3904/README.md) | onsemi 2N3904 NPN general-purpose transistor, TO-92 (2N3904BU / 2N3904TA) | [fanctl](../projects/fanctl/parts/onsemi-2n3904.md) |
+| [orion-oa280ec-22-1tb24a](purchased/orion-oa280ec-22-1tb24a/README.md) | Orion Fans OA280EC-22-1TB24A 280 x 90 mm EC fan, 230 VAC, 0-10 V / PWM and tach, terminals | none |
 | [orion-od254ap-12lb10a](purchased/orion-od254ap-12lb10a/README.md) | Orion Fans OD254AP-12LB10A 254 x 89 mm DC fan, 12 V low speed, PWM and tach | none |
 | [panasonic-eeu-fr1e471](purchased/panasonic-eeu-fr1e471/README.md) | Panasonic EEU-FR1E471 aluminium electrolytic capacitor, 470 uF 25 V, 10 x 12.5 mm radial (FR-A series) | [fanctl](../projects/fanctl/parts/panasonic-eeu-fr1e471.md) |
 | [pcie-8pin-90-adapter](purchased/pcie-8pin-90-adapter/README.md) | 90 degree PCIe 8-pin power adapter (low profile) | [aipc](../projects/aipc/parts/pcie-8pin-90-adapter.md) |
