@@ -18,7 +18,7 @@ that on 2026-11-06.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/corsair-h115i.md) | 1 | owned | Berserk CPU cooler, front of shelf |
+| [aipc](../../../projects/aipc/parts/corsair-h115i.md) | 1 | owned | Berserk CPU cooler, front of shelf |
 
 ## Model
 

@@ -8,100 +8,100 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 
 | Part | Name | Used in |
 | --- | --- | --- |
-| [ac-power-cords](purchased/ac-power-cords/README.md) | AC power cords | [aipc](../aipc/parts/ac-power-cords.md) |
-| [amd-epyc-7702p](purchased/amd-epyc-7702p/README.md) | AMD EPYC 7702P | [aipc](../aipc/parts/amd-epyc-7702p.md), [gpulab](../gpulab/parts/amd-epyc-7702p.md) |
-| [amd-instinct-mi50-32gb](purchased/amd-instinct-mi50-32gb/README.md) | AMD Radeon Instinct MI50 32 GB | [aipc](../aipc/parts/amd-instinct-mi50-32gb.md) |
-| [amd-radeon-ai-pro-r9700](purchased/amd-radeon-ai-pro-r9700/README.md) | AMD Radeon AI PRO R9700 32 GB (reference blower) | [gpulab](../gpulab/parts/amd-radeon-ai-pro-r9700.md) |
-| [amd-rx-7900-xtx-reference](purchased/amd-rx-7900-xtx-reference/README.md) | AMD Radeon RX 7900 XTX (AMD reference) | [gpulab](../gpulab/parts/amd-rx-7900-xtx-reference.md) |
-| [amd-ryzen-9-9950x3d](purchased/amd-ryzen-9-9950x3d/README.md) | AMD Ryzen 9 9950X3D | [aipc](../aipc/parts/amd-ryzen-9-9950x3d.md) |
-| [aquacomputer-quadro](purchased/aquacomputer-quadro/README.md) | Aquacomputer QUADRO fan controller (53256) | [rack](../rack/parts/aquacomputer-quadro.md) |
-| [aquacomputer-temperature-sensor-70cm](purchased/aquacomputer-temperature-sensor-70cm/README.md) | Aqua Computer temperature sensor 70 cm (art. 53026) | [rack](../rack/parts/aquacomputer-temperature-sensor-70cm.md) |
-| [aquacomputer-usb-cable-53213](purchased/aquacomputer-usb-cable-53213/README.md) | Aqua Computer USB cable, A-plug to 5-pin miniature connector, 200 cm (art. 53213) | [rack](../rack/parts/aquacomputer-usb-cable-53213.md) |
-| [asetek-tr4-bracket](purchased/asetek-tr4-bracket/README.md) | Asetek TR4/SP3 mounting bracket for round-pump AIOs | [aipc](../aipc/parts/asetek-tr4-bracket.md) |
-| [asrock-arc-pro-b60-creator](purchased/asrock-arc-pro-b60-creator/README.md) | ASRock Intel Arc Pro B60 Creator 24 GB (B60 CT 24G) | [gpulab](../gpulab/parts/asrock-arc-pro-b60-creator.md) |
-| [cablesandkits-c2200072](purchased/cablesandkits-c2200072/README.md) | CablesAndKits AC power cord, C14 to C7, 18 AWG, 6 ft (C2200072) | [rack](../rack/parts/cablesandkits-c2200072.md) |
-| [coolerguys-12v-5v-2a-molex](purchased/coolerguys-12v-5v-2a-molex/README.md) | Coolerguys 100-240V AC to 12V & 5V DC power supply with 4-pin Molex (2A) | [rack](../rack/parts/coolerguys-12v-5v-2a-molex.md) |
-| [corsair-cmp64gx5m4b6400c32](purchased/corsair-cmp64gx5m4b6400c32/README.md) | Corsair CMP64GX5M4B6400C32 DDR5 kit, 4 x 16 GB | [aipc](../aipc/parts/corsair-cmp64gx5m4b6400c32.md) |
-| [corsair-h115i](purchased/corsair-h115i/README.md) | Corsair Hydro H115i 280 mm AIO (reused) | [aipc](../aipc/parts/corsair-h115i.md) |
-| [corsair-hx1200i](purchased/corsair-hx1200i/README.md) | Corsair HX1200i PSU | [aipc](../aipc/parts/corsair-hx1200i.md) |
-| [corsair-ws3000](purchased/corsair-ws3000/README.md) | Corsair WS3000 3000 W ATX 3.1 workstation PSU (CP-9020312) | [gpulab](../gpulab/parts/corsair-ws3000.md) |
-| [cpayne-cp0120-mcio-host-adapter](purchased/cpayne-cp0120-mcio-host-adapter/README.md) | C-Payne CP-0120 MCIO PCIe gen5 Host Adapter x16 (passive) | [gpulab](../gpulab/parts/cpayne-cp0120-mcio-host-adapter.md) |
-| [cpayne-cp0231-mcio-device-adapter](purchased/cpayne-cp0231-mcio-device-adapter/README.md) | C-Payne CP-0231 MCIO PCIe gen5 Device Adapter x8/x16 (BOTTOM) | [gpulab](../gpulab/parts/cpayne-cp0231-mcio-device-adapter.md) |
-| [cpayne-mcio-8i-cable-0p75m](purchased/cpayne-mcio-8i-cable-0p75m/README.md) | C-Payne MCIO 8i to MCIO 8i cable, 0.75 m, 85 ohm (305-CAB-MCIO/MCIO-8i-P0.75M-11-85) | [gpulab](../gpulab/parts/cpayne-mcio-8i-cable-0p75m.md) |
-| [eaton-5px3000irt2ug2](purchased/eaton-5px3000irt2ug2/README.md) | Eaton 5PX 3000i RT2U G2 UPS (5PX3000IRT2UG2), 3000 VA / 3000 W, 230 V | [aipc](../aipc/parts/eaton-5px3000irt2ug2.md), [rack](../rack/parts/eaton-5px3000irt2ug2.md) |
-| [fasteners](purchased/fasteners/README.md) | Shelf and component fasteners (metric and UNC screws, washers, nuts) | [aipc](../aipc/parts/fasteners.md), [gpulab](../gpulab/parts/fasteners.md), [rack](../rack/parts/fasteners.md) |
-| [flex-duct-6in](purchased/flex-duct-6in/README.md) | 6 in wire-supported flexible duct, uninsulated | [aipc](../aipc/parts/flex-duct-6in.md) |
-| [generic-mcio-8i-cable-1m](purchased/generic-mcio-8i-cable-1m/README.md) | MCIO 8i to MCIO 8i cable, 1 m, 85 ohm, straight (unbranded, Newegg item 9SIC8J6M934941) | [gpulab](../gpulab/parts/generic-mcio-8i-cable-1m.md) |
-| [gigabyte-x870e-aorus-pro](purchased/gigabyte-x870e-aorus-pro/README.md) | Gigabyte X870E AORUS PRO (ATX) | [aipc](../aipc/parts/gigabyte-x870e-aorus-pro.md) |
-| [hammond-rsus1931bk1](purchased/hammond-rsus1931bk1/README.md) | Hammond RSUS1931BK1 solid sliding shelf with factory slides | [aipc](../aipc/parts/hammond-rsus1931bk1.md), [gpulab](../gpulab/parts/hammond-rsus1931bk1.md) |
-| [heat-set-insert-m4x8-1](purchased/heat-set-insert-m4x8-1/README.md) | M4 x 8.1 mm brass heat-set insert (CNC Kitchen or ruthex standard) | [aipc](../aipc/parts/heat-set-insert-m4x8-1.md) |
-| [huananzhi-h12d-8d](purchased/huananzhi-h12d-8d/README.md) | HUANANZHI H12D-8D motherboard with BMC | [aipc](../aipc/parts/huananzhi-h12d-8d.md), [gpulab](../gpulab/parts/huananzhi-h12d-8d.md) |
-| [intel-arc-pro-b70](purchased/intel-arc-pro-b70/README.md) | Intel Arc Pro B70 32 GB (Intel reference) | [gpulab](../gpulab/parts/intel-arc-pro-b70.md) |
-| [keystone-1451b](purchased/keystone-1451b/README.md) | Keystone 1451B #6-32 F/F brass standoff, 3/8 in | [aipc](../aipc/parts/keystone-1451b.md) |
-| [keystone-1451d](purchased/keystone-1451d/README.md) | Keystone 1451D #6-32 F/F brass standoff, 5/8 in | [gpulab](../gpulab/parts/keystone-1451d.md) |
-| [lian-li-ga2-lite-360](purchased/lian-li-ga2-lite-360/README.md) | Lian Li GA II LITE Performance 360 (GA2L36PB) | [aipc](../aipc/parts/lian-li-ga2-lite-360.md) |
-| [linkreal-lrfc6911n](purchased/linkreal-lrfc6911n/README.md) | Linkreal (LR-Link) LRFC6911N, 1 x SFF-8643 to PCIe x16 slot (x4) adapter | [aipc](../aipc/parts/linkreal-lrfc6911n.md) |
-| [mains-power](purchased/mains-power/README.md) | Mains circuit, UPS and PDU (not specified) | [aipc](../aipc/parts/mains-power.md), [gpulab](../gpulab/parts/mains-power.md), [rack](../rack/parts/mains-power.md) |
-| [mcmaster-53185k52](purchased/mcmaster-53185k52/README.md) | McMaster-Carr 53185K52 lever-release hose clamp | [aipc](../aipc/parts/mcmaster-53185k52.md) |
-| [micron-3400-2tb](purchased/micron-3400-2tb/README.md) | Micron 3400 2 TB NVMe (MTFDKBA2T0TFH) | [aipc](../aipc/parts/micron-3400-2tb.md) |
-| [micron-3500-2tb](purchased/micron-3500-2tb/README.md) | Micron 3500 2 TB NVMe (MTFDKBA2T0TGD) | [aipc](../aipc/parts/micron-3500-2tb.md) |
-| [micron-mta36asf4g72pz-2g9](purchased/micron-mta36asf4g72pz-2g9/README.md) | Micron 32 GB DDR4-2933 ECC RDIMM (MTA36ASF4G72PZ-2G9E2UI) | [aipc](../aipc/parts/micron-mta36asf4g72pz-2g9.md) |
+| [ac-power-cords](purchased/ac-power-cords/README.md) | AC power cords | [aipc](../projects/aipc/parts/ac-power-cords.md) |
+| [amd-epyc-7702p](purchased/amd-epyc-7702p/README.md) | AMD EPYC 7702P | [aipc](../projects/aipc/parts/amd-epyc-7702p.md), [gpulab](../projects/gpulab/parts/amd-epyc-7702p.md) |
+| [amd-instinct-mi50-32gb](purchased/amd-instinct-mi50-32gb/README.md) | AMD Radeon Instinct MI50 32 GB | [aipc](../projects/aipc/parts/amd-instinct-mi50-32gb.md) |
+| [amd-radeon-ai-pro-r9700](purchased/amd-radeon-ai-pro-r9700/README.md) | AMD Radeon AI PRO R9700 32 GB (reference blower) | [gpulab](../projects/gpulab/parts/amd-radeon-ai-pro-r9700.md) |
+| [amd-rx-7900-xtx-reference](purchased/amd-rx-7900-xtx-reference/README.md) | AMD Radeon RX 7900 XTX (AMD reference) | [gpulab](../projects/gpulab/parts/amd-rx-7900-xtx-reference.md) |
+| [amd-ryzen-9-9950x3d](purchased/amd-ryzen-9-9950x3d/README.md) | AMD Ryzen 9 9950X3D | [aipc](../projects/aipc/parts/amd-ryzen-9-9950x3d.md) |
+| [aquacomputer-quadro](purchased/aquacomputer-quadro/README.md) | Aquacomputer QUADRO fan controller (53256) | [rack](../projects/rack/parts/aquacomputer-quadro.md) |
+| [aquacomputer-temperature-sensor-70cm](purchased/aquacomputer-temperature-sensor-70cm/README.md) | Aqua Computer temperature sensor 70 cm (art. 53026) | [rack](../projects/rack/parts/aquacomputer-temperature-sensor-70cm.md) |
+| [aquacomputer-usb-cable-53213](purchased/aquacomputer-usb-cable-53213/README.md) | Aqua Computer USB cable, A-plug to 5-pin miniature connector, 200 cm (art. 53213) | [rack](../projects/rack/parts/aquacomputer-usb-cable-53213.md) |
+| [asetek-tr4-bracket](purchased/asetek-tr4-bracket/README.md) | Asetek TR4/SP3 mounting bracket for round-pump AIOs | [aipc](../projects/aipc/parts/asetek-tr4-bracket.md) |
+| [asrock-arc-pro-b60-creator](purchased/asrock-arc-pro-b60-creator/README.md) | ASRock Intel Arc Pro B60 Creator 24 GB (B60 CT 24G) | [gpulab](../projects/gpulab/parts/asrock-arc-pro-b60-creator.md) |
+| [cablesandkits-c2200072](purchased/cablesandkits-c2200072/README.md) | CablesAndKits AC power cord, C14 to C7, 18 AWG, 6 ft (C2200072) | [rack](../projects/rack/parts/cablesandkits-c2200072.md) |
+| [coolerguys-12v-5v-2a-molex](purchased/coolerguys-12v-5v-2a-molex/README.md) | Coolerguys 100-240V AC to 12V & 5V DC power supply with 4-pin Molex (2A) | [rack](../projects/rack/parts/coolerguys-12v-5v-2a-molex.md) |
+| [corsair-cmp64gx5m4b6400c32](purchased/corsair-cmp64gx5m4b6400c32/README.md) | Corsair CMP64GX5M4B6400C32 DDR5 kit, 4 x 16 GB | [aipc](../projects/aipc/parts/corsair-cmp64gx5m4b6400c32.md) |
+| [corsair-h115i](purchased/corsair-h115i/README.md) | Corsair Hydro H115i 280 mm AIO (reused) | [aipc](../projects/aipc/parts/corsair-h115i.md) |
+| [corsair-hx1200i](purchased/corsair-hx1200i/README.md) | Corsair HX1200i PSU | [aipc](../projects/aipc/parts/corsair-hx1200i.md) |
+| [corsair-ws3000](purchased/corsair-ws3000/README.md) | Corsair WS3000 3000 W ATX 3.1 workstation PSU (CP-9020312) | [gpulab](../projects/gpulab/parts/corsair-ws3000.md) |
+| [cpayne-cp0120-mcio-host-adapter](purchased/cpayne-cp0120-mcio-host-adapter/README.md) | C-Payne CP-0120 MCIO PCIe gen5 Host Adapter x16 (passive) | [gpulab](../projects/gpulab/parts/cpayne-cp0120-mcio-host-adapter.md) |
+| [cpayne-cp0231-mcio-device-adapter](purchased/cpayne-cp0231-mcio-device-adapter/README.md) | C-Payne CP-0231 MCIO PCIe gen5 Device Adapter x8/x16 (BOTTOM) | [gpulab](../projects/gpulab/parts/cpayne-cp0231-mcio-device-adapter.md) |
+| [cpayne-mcio-8i-cable-0p75m](purchased/cpayne-mcio-8i-cable-0p75m/README.md) | C-Payne MCIO 8i to MCIO 8i cable, 0.75 m, 85 ohm (305-CAB-MCIO/MCIO-8i-P0.75M-11-85) | [gpulab](../projects/gpulab/parts/cpayne-mcio-8i-cable-0p75m.md) |
+| [eaton-5px3000irt2ug2](purchased/eaton-5px3000irt2ug2/README.md) | Eaton 5PX 3000i RT2U G2 UPS (5PX3000IRT2UG2), 3000 VA / 3000 W, 230 V | [aipc](../projects/aipc/parts/eaton-5px3000irt2ug2.md), [rack](../projects/rack/parts/eaton-5px3000irt2ug2.md) |
+| [fasteners](purchased/fasteners/README.md) | Shelf and component fasteners (metric and UNC screws, washers, nuts) | [aipc](../projects/aipc/parts/fasteners.md), [gpulab](../projects/gpulab/parts/fasteners.md), [rack](../projects/rack/parts/fasteners.md) |
+| [flex-duct-6in](purchased/flex-duct-6in/README.md) | 6 in wire-supported flexible duct, uninsulated | [aipc](../projects/aipc/parts/flex-duct-6in.md) |
+| [generic-mcio-8i-cable-1m](purchased/generic-mcio-8i-cable-1m/README.md) | MCIO 8i to MCIO 8i cable, 1 m, 85 ohm, straight (unbranded, Newegg item 9SIC8J6M934941) | [gpulab](../projects/gpulab/parts/generic-mcio-8i-cable-1m.md) |
+| [gigabyte-x870e-aorus-pro](purchased/gigabyte-x870e-aorus-pro/README.md) | Gigabyte X870E AORUS PRO (ATX) | [aipc](../projects/aipc/parts/gigabyte-x870e-aorus-pro.md) |
+| [hammond-rsus1931bk1](purchased/hammond-rsus1931bk1/README.md) | Hammond RSUS1931BK1 solid sliding shelf with factory slides | [aipc](../projects/aipc/parts/hammond-rsus1931bk1.md), [gpulab](../projects/gpulab/parts/hammond-rsus1931bk1.md) |
+| [heat-set-insert-m4x8-1](purchased/heat-set-insert-m4x8-1/README.md) | M4 x 8.1 mm brass heat-set insert (CNC Kitchen or ruthex standard) | [aipc](../projects/aipc/parts/heat-set-insert-m4x8-1.md) |
+| [huananzhi-h12d-8d](purchased/huananzhi-h12d-8d/README.md) | HUANANZHI H12D-8D motherboard with BMC | [aipc](../projects/aipc/parts/huananzhi-h12d-8d.md), [gpulab](../projects/gpulab/parts/huananzhi-h12d-8d.md) |
+| [intel-arc-pro-b70](purchased/intel-arc-pro-b70/README.md) | Intel Arc Pro B70 32 GB (Intel reference) | [gpulab](../projects/gpulab/parts/intel-arc-pro-b70.md) |
+| [keystone-1451b](purchased/keystone-1451b/README.md) | Keystone 1451B #6-32 F/F brass standoff, 3/8 in | [aipc](../projects/aipc/parts/keystone-1451b.md) |
+| [keystone-1451d](purchased/keystone-1451d/README.md) | Keystone 1451D #6-32 F/F brass standoff, 5/8 in | [gpulab](../projects/gpulab/parts/keystone-1451d.md) |
+| [lian-li-ga2-lite-360](purchased/lian-li-ga2-lite-360/README.md) | Lian Li GA II LITE Performance 360 (GA2L36PB) | [aipc](../projects/aipc/parts/lian-li-ga2-lite-360.md) |
+| [linkreal-lrfc6911n](purchased/linkreal-lrfc6911n/README.md) | Linkreal (LR-Link) LRFC6911N, 1 x SFF-8643 to PCIe x16 slot (x4) adapter | [aipc](../projects/aipc/parts/linkreal-lrfc6911n.md) |
+| [mains-power](purchased/mains-power/README.md) | Mains circuit, UPS and PDU (not specified) | [aipc](../projects/aipc/parts/mains-power.md), [gpulab](../projects/gpulab/parts/mains-power.md), [rack](../projects/rack/parts/mains-power.md) |
+| [mcmaster-53185k52](purchased/mcmaster-53185k52/README.md) | McMaster-Carr 53185K52 lever-release hose clamp | [aipc](../projects/aipc/parts/mcmaster-53185k52.md) |
+| [micron-3400-2tb](purchased/micron-3400-2tb/README.md) | Micron 3400 2 TB NVMe (MTFDKBA2T0TFH) | [aipc](../projects/aipc/parts/micron-3400-2tb.md) |
+| [micron-3500-2tb](purchased/micron-3500-2tb/README.md) | Micron 3500 2 TB NVMe (MTFDKBA2T0TGD) | [aipc](../projects/aipc/parts/micron-3500-2tb.md) |
+| [micron-mta36asf4g72pz-2g9](purchased/micron-mta36asf4g72pz-2g9/README.md) | Micron 32 GB DDR4-2933 ECC RDIMM (MTA36ASF4G72PZ-2G9E2UI) | [aipc](../projects/aipc/parts/micron-mta36asf4g72pz-2g9.md) |
 | [moddiy-eps-90-extension](purchased/moddiy-eps-90-extension/README.md) | Low-profile 90 degree CPU/EPS 8-pin extension | none |
-| [noctua-na-fg1-20](purchased/noctua-na-fg1-20/README.md) | Noctua NA-FG1-20 200 mm fan grill | [rack](../rack/parts/noctua-na-fg1-20.md) |
-| [noctua-na-sec3](purchased/noctua-na-sec3/README.md) | Noctua NA-SEC3 extension cable set (3 x NA-EC3, 60 cm, 4-pin PWM) | [rack](../rack/parts/noctua-na-sec3.md) |
-| [nvidia-mcx4131a-gcat](purchased/nvidia-mcx4131a-gcat/README.md) | NVIDIA (Mellanox) ConnectX-4 Lx EN MCX4131A-GCAT, 50GbE single-port QSFP28 | [aipc](../aipc/parts/nvidia-mcx4131a-gcat.md) |
-| [nvidia-rtx-3090-fe](purchased/nvidia-rtx-3090-fe/README.md) | NVIDIA GeForce RTX 3090 Founders Edition | [gpulab](../gpulab/parts/nvidia-rtx-3090-fe.md) |
-| [nvidia-rtx-4090-fe](purchased/nvidia-rtx-4090-fe/README.md) | NVIDIA GeForce RTX 4090 Founders Edition | [gpulab](../gpulab/parts/nvidia-rtx-4090-fe.md) |
+| [noctua-na-fg1-20](purchased/noctua-na-fg1-20/README.md) | Noctua NA-FG1-20 200 mm fan grill | [rack](../projects/rack/parts/noctua-na-fg1-20.md) |
+| [noctua-na-sec3](purchased/noctua-na-sec3/README.md) | Noctua NA-SEC3 extension cable set (3 x NA-EC3, 60 cm, 4-pin PWM) | [rack](../projects/rack/parts/noctua-na-sec3.md) |
+| [nvidia-mcx4131a-gcat](purchased/nvidia-mcx4131a-gcat/README.md) | NVIDIA (Mellanox) ConnectX-4 Lx EN MCX4131A-GCAT, 50GbE single-port QSFP28 | [aipc](../projects/aipc/parts/nvidia-mcx4131a-gcat.md) |
+| [nvidia-rtx-3090-fe](purchased/nvidia-rtx-3090-fe/README.md) | NVIDIA GeForce RTX 3090 Founders Edition | [gpulab](../projects/gpulab/parts/nvidia-rtx-3090-fe.md) |
+| [nvidia-rtx-4090-fe](purchased/nvidia-rtx-4090-fe/README.md) | NVIDIA GeForce RTX 4090 Founders Edition | [gpulab](../projects/gpulab/parts/nvidia-rtx-4090-fe.md) |
 | [nvidia-v100-pcie-16gb](purchased/nvidia-v100-pcie-16gb/README.md) | NVIDIA Tesla V100 PCIe 16 GB | none |
-| [obt-pcie-support](purchased/obt-pcie-support/README.md) | Open Benchtable PCI-E support rod with nut | [aipc](../aipc/parts/obt-pcie-support.md), [gpulab](../gpulab/parts/obt-pcie-support.md) |
-| [pcie-8pin-90-adapter](purchased/pcie-8pin-90-adapter/README.md) | 90 degree PCIe 8-pin power adapter (low profile) | [aipc](../aipc/parts/pcie-8pin-90-adapter.md) |
-| [pcie-8pin-splitter](purchased/pcie-8pin-splitter/README.md) | PCIe 8-pin (female) to 2 x 6+2-pin splitter cable | [gpulab](../gpulab/parts/pcie-8pin-splitter.md) |
-| [psu-modular-cables](purchased/psu-modular-cables/README.md) | Super Flower Leadex 2800W modular cable set (approximate routes) | [gpulab](../gpulab/parts/psu-modular-cables.md) |
-| [qsfp28-passive-dac](purchased/qsfp28-passive-dac/README.md) | QSFP28 passive copper direct-attach cable, 1 m (not chosen) | [aipc](../aipc/parts/qsfp28-passive-dac.md) |
-| [rack-adapter-mains-cords](purchased/rack-adapter-mains-cords/README.md) | Mains cord from the rack UPS to the switch adapter (not chosen) | [rack](../rack/parts/rack-adapter-mains-cords.md) |
-| [rack-cabinet](purchased/rack-cabinet/README.md) | SysRacks SP 12.900 12U soundproof cabinet (600 x 900) | [aipc](../aipc/parts/rack-cabinet.md), [gpulab](../gpulab/parts/rack-cabinet.md), [rack](../rack/parts/rack-cabinet.md) |
-| [rosewill-hercules-1600](purchased/rosewill-hercules-1600/README.md) | Rosewill Hercules 1600 W PSU (reused) | [aipc](../aipc/parts/rosewill-hercules-1600.md) |
-| [samsung-990-pro-4tb](purchased/samsung-990-pro-4tb/README.md) | Samsung 990 PRO 4 TB NVMe | [aipc](../aipc/parts/samsung-990-pro-4tb.md) |
-| [sanyo-denki-9gv1412p1g001](purchased/sanyo-denki-9gv1412p1g001/README.md) | Sanyo Denki San Ace 9GV1412P1G001 140 x 38 mm fan | [aipc](../aipc/parts/sanyo-denki-9gv1412p1g001.md) |
-| [sff-8643-pcie-cable](purchased/sff-8643-pcie-cable/README.md) | 10Gtek CAB-8643/8643-P0.5M, SFF-8643 to SFF-8643 cable, 0.5 m, with sideband (2-pack) | [aipc](../aipc/parts/sff-8643-pcie-cable.md) |
-| [silicone-gasket-2mm](purchased/silicone-gasket-2mm/README.md) | 2 mm silicone foam gasket sheet, 200 x 200 mm | [aipc](../aipc/parts/silicone-gasket-2mm.md), [rack](../rack/parts/silicone-gasket-2mm.md) |
+| [obt-pcie-support](purchased/obt-pcie-support/README.md) | Open Benchtable PCI-E support rod with nut | [aipc](../projects/aipc/parts/obt-pcie-support.md), [gpulab](../projects/gpulab/parts/obt-pcie-support.md) |
+| [pcie-8pin-90-adapter](purchased/pcie-8pin-90-adapter/README.md) | 90 degree PCIe 8-pin power adapter (low profile) | [aipc](../projects/aipc/parts/pcie-8pin-90-adapter.md) |
+| [pcie-8pin-splitter](purchased/pcie-8pin-splitter/README.md) | PCIe 8-pin (female) to 2 x 6+2-pin splitter cable | [gpulab](../projects/gpulab/parts/pcie-8pin-splitter.md) |
+| [psu-modular-cables](purchased/psu-modular-cables/README.md) | Super Flower Leadex 2800W modular cable set (approximate routes) | [gpulab](../projects/gpulab/parts/psu-modular-cables.md) |
+| [qsfp28-passive-dac](purchased/qsfp28-passive-dac/README.md) | QSFP28 passive copper direct-attach cable, 1 m (not chosen) | [aipc](../projects/aipc/parts/qsfp28-passive-dac.md) |
+| [rack-adapter-mains-cords](purchased/rack-adapter-mains-cords/README.md) | Mains cord from the rack UPS to the switch adapter (not chosen) | [rack](../projects/rack/parts/rack-adapter-mains-cords.md) |
+| [rack-cabinet](purchased/rack-cabinet/README.md) | SysRacks SP 12.900 12U soundproof cabinet (600 x 900) | [aipc](../projects/aipc/parts/rack-cabinet.md), [gpulab](../projects/gpulab/parts/rack-cabinet.md), [rack](../projects/rack/parts/rack-cabinet.md) |
+| [rosewill-hercules-1600](purchased/rosewill-hercules-1600/README.md) | Rosewill Hercules 1600 W PSU (reused) | [aipc](../projects/aipc/parts/rosewill-hercules-1600.md) |
+| [samsung-990-pro-4tb](purchased/samsung-990-pro-4tb/README.md) | Samsung 990 PRO 4 TB NVMe | [aipc](../projects/aipc/parts/samsung-990-pro-4tb.md) |
+| [sanyo-denki-9gv1412p1g001](purchased/sanyo-denki-9gv1412p1g001/README.md) | Sanyo Denki San Ace 9GV1412P1G001 140 x 38 mm fan | [aipc](../projects/aipc/parts/sanyo-denki-9gv1412p1g001.md) |
+| [sff-8643-pcie-cable](purchased/sff-8643-pcie-cable/README.md) | 10Gtek CAB-8643/8643-P0.5M, SFF-8643 to SFF-8643 cable, 0.5 m, with sideband (2-pack) | [aipc](../projects/aipc/parts/sff-8643-pcie-cable.md) |
+| [silicone-gasket-2mm](purchased/silicone-gasket-2mm/README.md) | 2 mm silicone foam gasket sheet, 200 x 200 mm | [aipc](../projects/aipc/parts/silicone-gasket-2mm.md), [rack](../projects/rack/parts/silicone-gasket-2mm.md) |
 | [super-flower-leadex-2800w](purchased/super-flower-leadex-2800w/README.md) | Super Flower Leadex 2800W ATX 3.1 (SF-2800F14HP) | none |
-| [thermaltake-ct200-pwm](purchased/thermaltake-ct200-pwm/README.md) | Thermaltake CT200 PC Cooling Fan, 200 mm 4-pin PWM, black (CL-F177-PL20BL-A) | [rack](../rack/parts/thermaltake-ct200-pwm.md) |
-| [u-channel-edge-trim](purchased/u-channel-edge-trim/README.md) | U-channel push-on edge trim for sheet steel | [rack](../rack/parts/u-channel-edge-trim.md) |
-| [ubiquiti-uacc-pro-max-16-rm](purchased/ubiquiti-uacc-pro-max-16-rm/README.md) | Ubiquiti UACC-Pro-Max-16-RM 1U rack mount kit | [rack](../rack/parts/ubiquiti-uacc-pro-max-16-rm.md) |
-| [ubiquiti-usw-pro-max-16](purchased/ubiquiti-usw-pro-max-16/README.md) | Ubiquiti UniFi Pro Max 16 (USW-Pro-Max-16), 16-port managed switch | [rack](../rack/parts/ubiquiti-usw-pro-max-16.md) |
+| [thermaltake-ct200-pwm](purchased/thermaltake-ct200-pwm/README.md) | Thermaltake CT200 PC Cooling Fan, 200 mm 4-pin PWM, black (CL-F177-PL20BL-A) | [rack](../projects/rack/parts/thermaltake-ct200-pwm.md) |
+| [u-channel-edge-trim](purchased/u-channel-edge-trim/README.md) | U-channel push-on edge trim for sheet steel | [rack](../projects/rack/parts/u-channel-edge-trim.md) |
+| [ubiquiti-uacc-pro-max-16-rm](purchased/ubiquiti-uacc-pro-max-16-rm/README.md) | Ubiquiti UACC-Pro-Max-16-RM 1U rack mount kit | [rack](../projects/rack/parts/ubiquiti-uacc-pro-max-16-rm.md) |
+| [ubiquiti-usw-pro-max-16](purchased/ubiquiti-usw-pro-max-16/README.md) | Ubiquiti UniFi Pro Max 16 (USW-Pro-Max-16), 16-port managed switch | [rack](../projects/rack/parts/ubiquiti-usw-pro-max-16.md) |
 | [v100-eps-power-adapter](purchased/v100-eps-power-adapter/README.md) | Dual PCIe 8-pin to CPU/EPS 8-pin GPU adapter (030-0571-000 compatible) | none |
-| [v100-tail-support](purchased/v100-tail-support/README.md) | M4 F/F 20 mm metal spacer with 4 mm silicone pad | [aipc](../aipc/parts/v100-tail-support.md) |
-| [woanger-pvc-dust-mesh-sheet](purchased/woanger-pvc-dust-mesh-sheet/README.md) | Woanger DIY PC dust filter mesh sheet, PVC, 1000 x 300 mm, cut to size | [rack](../rack/parts/woanger-pvc-dust-mesh-sheet.md) |
-| [wurth-970140324](purchased/wurth-970140324/README.md) | Wurth 970140324 M3 F/F standoff, 14 mm, SW5.5 | [aipc](../aipc/parts/wurth-970140324.md), [gpulab](../gpulab/parts/wurth-970140324.md) |
-| [wurth-970160321](purchased/wurth-970160321/README.md) | Wurth 970160321 M3 F/F steel standoff, 16 mm, SW5.5 | [gpulab](../gpulab/parts/wurth-970160321.md) |
-| [xspc-wire-sensor-10k](purchased/xspc-wire-sensor-10k/README.md) | XSPC Flat 10k Sensor (Wire Sensor 10K) | [aipc](../aipc/parts/xspc-wire-sensor-10k.md) |
-| [zotac-rtx-5090-solid](purchased/zotac-rtx-5090-solid/README.md) | Zotac Gaming GeForce RTX 5090 Solid 32 GB | [aipc](../aipc/parts/zotac-rtx-5090-solid.md), [gpulab](../gpulab/parts/zotac-rtx-5090-solid.md) |
+| [v100-tail-support](purchased/v100-tail-support/README.md) | M4 F/F 20 mm metal spacer with 4 mm silicone pad | [aipc](../projects/aipc/parts/v100-tail-support.md) |
+| [woanger-pvc-dust-mesh-sheet](purchased/woanger-pvc-dust-mesh-sheet/README.md) | Woanger DIY PC dust filter mesh sheet, PVC, 1000 x 300 mm, cut to size | [rack](../projects/rack/parts/woanger-pvc-dust-mesh-sheet.md) |
+| [wurth-970140324](purchased/wurth-970140324/README.md) | Wurth 970140324 M3 F/F standoff, 14 mm, SW5.5 | [aipc](../projects/aipc/parts/wurth-970140324.md), [gpulab](../projects/gpulab/parts/wurth-970140324.md) |
+| [wurth-970160321](purchased/wurth-970160321/README.md) | Wurth 970160321 M3 F/F steel standoff, 16 mm, SW5.5 | [gpulab](../projects/gpulab/parts/wurth-970160321.md) |
+| [xspc-wire-sensor-10k](purchased/xspc-wire-sensor-10k/README.md) | XSPC Flat 10k Sensor (Wire Sensor 10K) | [aipc](../projects/aipc/parts/xspc-wire-sensor-10k.md) |
+| [zotac-rtx-5090-solid](purchased/zotac-rtx-5090-solid/README.md) | Zotac Gaming GeForce RTX 5090 Solid 32 GB | [aipc](../projects/aipc/parts/zotac-rtx-5090-solid.md), [gpulab](../projects/gpulab/parts/zotac-rtx-5090-solid.md) |
 
 ## Printed
 
 | Part | Name | Used in |
 | --- | --- | --- |
-| [atx_mobo_adapter_front](printed/atx_mobo_adapter_front/README.md) | atx_mobo_adapter_front | [aipc](../aipc/parts/atx_mobo_adapter_front.md) |
-| [atx_mobo_adapter_rail](printed/atx_mobo_adapter_rail/README.md) | atx_mobo_adapter_rail | [aipc](../aipc/parts/atx_mobo_adapter_rail.md) |
-| [berserk_nic_holder](printed/berserk_nic_holder/README.md) | berserk_nic_holder | [aipc](../aipc/parts/berserk_nic_holder.md) |
-| [fan120_aio_center_spacer](printed/fan120_aio_center_spacer/README.md) | fan120_aio_center_spacer | [aipc](../aipc/parts/fan120_aio_center_spacer.md) |
-| [fan120_aio_frame](printed/fan120_aio_frame/README.md) | fan120_aio_frame | [aipc](../aipc/parts/fan120_aio_frame.md) |
-| [fan140_aio_frame](printed/fan140_aio_frame/README.md) | fan140_aio_frame | [aipc](../aipc/parts/fan140_aio_frame.md) |
-| [fan140_aio_hose_brace](printed/fan140_aio_hose_brace/README.md) | fan140_aio_hose_brace | [aipc](../aipc/parts/fan140_aio_hose_brace.md) |
-| [gpu_exhaust_fan_flange](printed/gpu_exhaust_fan_flange/README.md) | gpu_exhaust_fan_flange | [aipc](../aipc/parts/gpu_exhaust_fan_flange.md) |
-| [gpu_exhaust_roof_flange](printed/gpu_exhaust_roof_flange/README.md) | gpu_exhaust_roof_flange | [aipc](../aipc/parts/gpu_exhaust_roof_flange.md) |
-| [gpu_rest](printed/gpu_rest/README.md) | gpu_rest | [aipc](../aipc/parts/gpu_rest.md) |
-| [h12d_mobo_adapter_rail](printed/h12d_mobo_adapter_rail/README.md) | h12d_mobo_adapter_rail | [aipc](../aipc/parts/h12d_mobo_adapter_rail.md) |
-| [psu_bracket](printed/psu_bracket/README.md) | psu_bracket | [aipc](../aipc/parts/psu_bracket.md), [gpulab](../gpulab/parts/psu_bracket.md) |
-| [tnut_fit_coupon](printed/tnut_fit_coupon/README.md) | tnut_fit_coupon | [aipc](../aipc/parts/tnut_fit_coupon.md) |
-| [v100_gpu_shroud](printed/v100_gpu_shroud/README.md) | v100_gpu_shroud | [aipc](../aipc/parts/v100_gpu_shroud.md) |
+| [atx_mobo_adapter_front](printed/atx_mobo_adapter_front/README.md) | atx_mobo_adapter_front | [aipc](../projects/aipc/parts/atx_mobo_adapter_front.md) |
+| [atx_mobo_adapter_rail](printed/atx_mobo_adapter_rail/README.md) | atx_mobo_adapter_rail | [aipc](../projects/aipc/parts/atx_mobo_adapter_rail.md) |
+| [berserk_nic_holder](printed/berserk_nic_holder/README.md) | berserk_nic_holder | [aipc](../projects/aipc/parts/berserk_nic_holder.md) |
+| [fan120_aio_center_spacer](printed/fan120_aio_center_spacer/README.md) | fan120_aio_center_spacer | [aipc](../projects/aipc/parts/fan120_aio_center_spacer.md) |
+| [fan120_aio_frame](printed/fan120_aio_frame/README.md) | fan120_aio_frame | [aipc](../projects/aipc/parts/fan120_aio_frame.md) |
+| [fan140_aio_frame](printed/fan140_aio_frame/README.md) | fan140_aio_frame | [aipc](../projects/aipc/parts/fan140_aio_frame.md) |
+| [fan140_aio_hose_brace](printed/fan140_aio_hose_brace/README.md) | fan140_aio_hose_brace | [aipc](../projects/aipc/parts/fan140_aio_hose_brace.md) |
+| [gpu_exhaust_fan_flange](printed/gpu_exhaust_fan_flange/README.md) | gpu_exhaust_fan_flange | [aipc](../projects/aipc/parts/gpu_exhaust_fan_flange.md) |
+| [gpu_exhaust_roof_flange](printed/gpu_exhaust_roof_flange/README.md) | gpu_exhaust_roof_flange | [aipc](../projects/aipc/parts/gpu_exhaust_roof_flange.md) |
+| [gpu_rest](printed/gpu_rest/README.md) | gpu_rest | [aipc](../projects/aipc/parts/gpu_rest.md) |
+| [h12d_mobo_adapter_rail](printed/h12d_mobo_adapter_rail/README.md) | h12d_mobo_adapter_rail | [aipc](../projects/aipc/parts/h12d_mobo_adapter_rail.md) |
+| [psu_bracket](printed/psu_bracket/README.md) | psu_bracket | [aipc](../projects/aipc/parts/psu_bracket.md), [gpulab](../projects/gpulab/parts/psu_bracket.md) |
+| [tnut_fit_coupon](printed/tnut_fit_coupon/README.md) | tnut_fit_coupon | [aipc](../projects/aipc/parts/tnut_fit_coupon.md) |
+| [v100_gpu_shroud](printed/v100_gpu_shroud/README.md) | v100_gpu_shroud | [aipc](../projects/aipc/parts/v100_gpu_shroud.md) |
 
 ## Fabricated
 
 | Part | Name | Used in |
 | --- | --- | --- |
-| [fan-power-harness](fabricated/fan-power-harness/README.md) | Fused PCIe-powered harness for the pressure fan | [aipc](../aipc/parts/fan-power-harness.md) |
-| [rack-fan-harness](fabricated/rack-fan-harness/README.md) | Rack fan and sensor cabling | [rack](../rack/parts/rack-fan-harness.md) |
+| [fan-power-harness](fabricated/fan-power-harness/README.md) | Fused PCIe-powered harness for the pressure fan | [aipc](../projects/aipc/parts/fan-power-harness.md) |
+| [rack-fan-harness](fabricated/rack-fan-harness/README.md) | Rack fan and sensor cabling | [rack](../projects/rack/parts/rack-fan-harness.md) |
 | [rear-aio-steel-extension](fabricated/rear-aio-steel-extension/README.md) | Rear AIO steel extension plate, 400 x 83 x 3 mm | none |
 

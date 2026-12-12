@@ -27,7 +27,7 @@ The Mouser copy of the brief blocks automated download; save it by hand.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/micron-3400-2tb.md) | 2 | owned | Berserk model storage, two of the three RAID 0 members |
+| [aipc](../../../projects/aipc/parts/micron-3400-2tb.md) | 2 | owned | Berserk model storage, two of the three RAID 0 members |
 
 ## Model
 

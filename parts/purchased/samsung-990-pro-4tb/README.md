@@ -11,7 +11,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/samsung-990-pro-4tb.md) | 2 | owned | Kenshin storage |
+| [aipc](../../../projects/aipc/parts/samsung-990-pro-4tb.md) | 2 | owned | Kenshin storage |
 
 ## Model
 

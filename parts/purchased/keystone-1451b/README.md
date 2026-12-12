@@ -20,7 +20,7 @@ on a stack with less than 1 mm between the screw tips.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/keystone-1451b.md) | 17 | selected | motherboard standoffs |
+| [aipc](../../../projects/aipc/parts/keystone-1451b.md) | 17 | selected | motherboard standoffs |
 
 ## Model
 

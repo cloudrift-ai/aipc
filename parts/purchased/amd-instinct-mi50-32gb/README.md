@@ -24,7 +24,7 @@ one you buy.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/amd-instinct-mi50-32gb.md) | 4 | selected | Berserk GPUs (passive, ducted) |
+| [aipc](../../../projects/aipc/parts/amd-instinct-mi50-32gb.md) | 4 | selected | Berserk GPUs (passive, ducted) |
 
 ## Model
 

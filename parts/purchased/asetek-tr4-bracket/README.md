@@ -18,7 +18,7 @@ CPU temperatures under all-core load and revisit if it throttles.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/asetek-tr4-bracket.md) | 1 | selected | mounts the H115i pump on the EPYC SP3 socket |
+| [aipc](../../../projects/aipc/parts/asetek-tr4-bracket.md) | 1 | selected | mounts the H115i pump on the EPYC SP3 socket |
 
 ## Model
 

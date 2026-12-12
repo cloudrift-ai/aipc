@@ -15,7 +15,7 @@ Pump position and hose ports are survey assumptions; the radiator mounting pitch
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/lian-li-ga2-lite-360.md) | 1 | owned | Kenshin CPU cooler, rear of shelf |
+| [aipc](../../../projects/aipc/parts/lian-li-ga2-lite-360.md) | 1 | owned | Kenshin CPU cooler, rear of shelf |
 
 ## Model
 

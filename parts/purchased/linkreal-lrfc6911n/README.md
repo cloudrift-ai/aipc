@@ -46,7 +46,7 @@ the SATA end, so the plug does not project past the board edge.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/linkreal-lrfc6911n.md) | 1 | selected | Berserk NIC slot: takes an H12D-8D SFF-8643 PCIe x4 port and provides an x16 slot for the ConnectX; lies flat in the printed berserk_nic_holder beside Kenshin's side AIO |
+| [aipc](../../../projects/aipc/parts/linkreal-lrfc6911n.md) | 1 | selected | Berserk NIC slot: takes an H12D-8D SFF-8643 PCIe x4 port and provides an x16 slot for the ConnectX; lies flat in the printed berserk_nic_holder beside Kenshin's side AIO |
 
 ## Model
 

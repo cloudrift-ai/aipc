@@ -27,7 +27,7 @@ bracket.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/berserk_nic_holder.md) | 1 | design | holds Berserk's LRFC6911N riser and ConnectX-4 Lx beside Kenshin's side AIO |
+| [aipc](../../../projects/aipc/parts/berserk_nic_holder.md) | 1 | design | holds Berserk's LRFC6911N riser and ConnectX-4 Lx beside Kenshin's side AIO |
 
 ## Model
 

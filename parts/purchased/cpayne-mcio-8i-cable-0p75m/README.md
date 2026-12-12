@@ -25,7 +25,7 @@ few millimetres.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/cpayne-mcio-8i-cable-0p75m.md) | 4 | candidate | x8 link from a host adapter port to a riser board, for the four risers within 0.75 m |
+| [gpulab](../../../projects/gpulab/parts/cpayne-mcio-8i-cable-0p75m.md) | 4 | candidate | x8 link from a host adapter port to a riser board, for the four risers within 0.75 m |
 
 ## Model
 

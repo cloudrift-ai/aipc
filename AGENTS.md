@@ -6,9 +6,9 @@ Notes for coding agents working in this repo. This file is the single list of re
 
 | Path | What it is |
 | --- | --- |
-| [aipc/](aipc/README.md) | AIPC build: two AI workstations (Berserk, Kenshin) on one rack shelf. Fit prototype |
-| [gpulab/](gpulab/README.md) | GPU lab build: seven mixed GPUs from one H12D-8D, one straight in a slot and six on cabled x8 risers, board and risers on standoffs on the deck. Design |
-| [rack/](rack/README.md) | Rack cooling build: eight 200 mm cabinet fans and an Aqua Computer QUADRO controller. Design |
+| [projects/aipc/](projects/aipc/README.md) | AIPC build: two AI workstations (Berserk, Kenshin) on one rack shelf. Fit prototype |
+| [projects/gpulab/](projects/gpulab/README.md) | GPU lab build: seven mixed GPUs from one H12D-8D, one straight in a slot and six on cabled x8 risers, board and risers on standoffs on the deck. Design |
+| [projects/rack/](projects/rack/README.md) | Rack cooling build: eight 200 mm cabinet fans and an Aqua Computer QUADRO controller. Design |
 | [parts/](parts/README.md) | Shared parts library: one folder per part with its spec (`part.toml`), generated README, model, render and fetched datasheets. Builds only reference it |
 | [hwkit/](hwkit) | Shared Python package: part specs, compatibility, assembly registry, export, renders, plates, printers, slicing, shared component models (`hwkit/components`: Hammond shelf, PCIe posts, the AIPC motherboard mount and PSU bracket), and the `hwkit` CLI |
 | [hwkit/printers/](hwkit/printers) | Printer definitions (`printer.toml`), vendored OrcaSlicer base presets and shared slicer profiles |
@@ -17,11 +17,11 @@ Notes for coding agents working in this repo. This file is the single list of re
 | [tests/](tests) | hwkit tests |
 | `Makefile`, `pyproject.toml` | Root build: `make setup` creates `venv/` and installs hwkit; every target runs per build |
 
-A build is a folder with a `build.toml` (name, assembly, printer, render sheets and its `[scripts]`). Its `cad/`, `models/`, `print/` and `docs/` belong to that build only. Its `parts/` holds one `<id>.toml` per part it uses: a reference to the library spec plus the build's quantity, role, status, systems, assembly mapping and any build-specific dims or interface changes (schema in [hwkit/spec.py](hwkit/spec.py)). Each build's own notes are under [Build notes](#build-notes) below; there are no per-build agent files.
+A build is a folder `projects/<build>/` with a `build.toml` (name, assembly, printer, render sheets and its `[scripts]`); below, `<build>/...` means a path inside it. Its `cad/`, `models/`, `print/` and `docs/` belong to that build only. Its `parts/` holds one `<id>.toml` per part it uses: a reference to the library spec plus the build's quantity, role, status, systems, assembly mapping and any build-specific dims or interface changes (schema in [hwkit/spec.py](hwkit/spec.py)). Each build's own notes are under [Build notes](#build-notes) below; there are no per-build agent files.
 
 ## Commands
 
-Run everything from the repo root. Targets run for every build, or one with `BUILD=<folder>`.
+Run everything from the repo root. Targets run for every build, or one with `BUILD=<build>` (its folder name under `projects/`).
 
 ```bash
 make setup                  # venv/ with hwkit, CadQuery and dev tools
@@ -30,7 +30,7 @@ make gcode BUILD=aipc       # slice with OrcaSlicer 2.5.x (PLATES="<plate> ..." 
 make lint test              # ruff and pytest for hwkit
 ```
 
-Inside a build folder, `../venv/bin/hwkit <cad|plates|render|check|datasheets|slice>` runs one step.
+Inside a build folder, `../../venv/bin/hwkit <cad|plates|render|check|datasheets|slice>` runs one step.
 
 ## Required steps
 
@@ -93,32 +93,32 @@ Before buying parts, before drilling the shelf or printing a release, or when th
 
 ### aipc
 
-Two AI workstations (Berserk, Kenshin) on one Hammond sliding shelf. Generators: `aipc/cad/shelf_layout.py` (assembly, checks, reports) and `aipc/cad/print_jobs.py` (plates).
+Two AI workstations (Berserk, Kenshin) on one Hammond sliding shelf. Generators: `projects/aipc/cad/shelf_layout.py` (assembly, checks, reports) and `projects/aipc/cad/print_jobs.py` (plates).
 
 - `cad/shelf_layout.py` asserts on collisions, fastener access, slot travel, cable routes and hole counts; `hwkit.registry` asserts on assembly coverage.
 - The motherboard mount sections and the PSU bracket are built in `hwkit/components/atx_mobo_mount.py` and `atx_psu_bracket.py`. AIPC owns and exports their library models. gpulab reuses the PSU bracket, so a change to it changes gpulab too: run `make all` for both builds.
 - Keep one model per unique printed part. Identical copies share a model; the quantity lives in `parts/<name>.toml`, and `export_print(...)` and the plate `copies` in `cad/print_jobs.py` must agree with it.
-- Print plates, profiles and fit-test results are in [aipc/print/README.md](aipc/print/README.md).
-- Keep [aipc/parts.xlsx](aipc/parts.xlsx) to parts the build actually uses, in step with `aipc/parts/`.
-- `aipc/host/` holds software installed on the machines themselves, such as Kenshin's [radiator fan service](aipc/host/kenshin-fancontrol/README.md). After changing it, reinstall it on the machine as its README says.
+- Print plates, profiles and fit-test results are in [projects/aipc/print/README.md](projects/aipc/print/README.md).
+- Keep [projects/aipc/parts.xlsx](projects/aipc/parts.xlsx) to parts the build actually uses, in step with `projects/aipc/parts/`.
+- `projects/aipc/host/` holds software installed on the machines themselves, such as Kenshin's [radiator fan service](projects/aipc/host/kenshin-fancontrol/README.md). After changing it, reinstall it on the machine as its README says.
 
 ### gpulab
 
 Seven mixed GPUs from one H12D-8D: the R9700 straight in slot 3, six on cabled x8 risers from host adapters in slots 1, 2 and 4. Board at the front left, PSU at the front right, riser cards turned round (brackets on the left, coolers toward the front) so each CP-0231's MCIO input faces the host. The board and the risers stand on metal standoffs screwed to the deck; the only printed part is AIPC's PSU bracket.
 
-- [gpulab/cad/layout.py](gpulab/cad/layout.py) is the only geometry generator. It asserts on collisions (MCIO ribbons included), air gaps, standoff screw stacks, deck hole spacing, cards on the deck and MCIO cable reach; the reach check runs last, after the fit report is written. Each riser gets the shortest MCIO cable that reaches it and ports are assigned to need the fewest long cables, so the two cable parts' quantities in `gpulab/parts/` must match what the layout picks (the assembly count check enforces it).
+- [projects/gpulab/cad/layout.py](projects/gpulab/cad/layout.py) is the only geometry generator. It asserts on collisions (MCIO ribbons included), air gaps, standoff screw stacks, deck hole spacing, cards on the deck and MCIO cable reach; the reach check runs last, after the fit report is written. Each riser gets the shortest MCIO cable that reaches it and ports are assigned to need the fewest long cables, so the two cable parts' quantities in `projects/gpulab/parts/` must match what the layout picks (the assembly count check enforces it).
 - The slot card must be a two-slot card so the next slot stays usable; its bracket posts in front of the I/O edge set how far the board sits from the deck front. The board's 5/8 in standoffs keep it level with the risers, so every card uses the same posts.
-- Card order, air gaps and the start position live in `cad/layout.py`. Each GPU's `gpu-deck-position` count in `gpulab/parts/<id>.toml` is the most positions it may take; keep the two in step.
+- Card order, air gaps and the start position live in `cad/layout.py`. Each GPU's `gpu-deck-position` count in `projects/gpulab/parts/<id>.toml` is the most positions it may take; keep the two in step.
 - The PSU bracket is an AIPC library part built by `hwkit.components.atx_psu_bracket`. The layout rebuilds it and asserts it matches the library model; it never exports it. Change its design in hwkit and regenerate AIPC first.
 - The riser geometry is from C-Payne's 3D model (`mcio_x16_bottom_rev3`), recorded in the library [part.toml](parts/purchased/cpayne-cp0231-mcio-device-adapter/part.toml); the layout maps it with `riser_xy`. Cards are modeled with coolers from `COOLER_ABOVE_RISER` (12 mm, an allowance the riser's 11.4 mm header needs); never lower it to clear something.
-- The power budget passes only with each GPU's `load_limited` cap (in `gpulab/parts/<id>.toml`; see [gpulab/README.md](gpulab/README.md#power)). Changing a card or a cap means rechecking the 2,400 W budget; never drop a cap to make a card fit.
+- The power budget passes only with each GPU's `load_limited` cap (in `projects/gpulab/parts/<id>.toml`; see [projects/gpulab/README.md](projects/gpulab/README.md#power)). Changing a card or a cap means rechecking the 2,400 W budget; never drop a cap to make a card fit.
 
 ### rack
 
 Cabinet cooling shared by whatever runs in the rack: two 2 x 2 banks of Thermaltake CT200 PWM fans (daisy-chained per bank), an Aqua Computer QUADRO (one output per bank, curves on one exhaust sensor) and a 12 V + 5 V adapter.
 
-- [rack/cad/layout.py](rack/cad/layout.py) is the only geometry generator. It asserts on collisions, the bank count, the fans' daisy-chain pass-through, the current per controller output and the sensor lead reach, and writes `models/cooling-report.json` (cutout pattern, airflow and heat estimate, electrical load, cable runs).
+- [projects/rack/cad/layout.py](projects/rack/cad/layout.py) is the only geometry generator. It asserts on collisions, the bank count, the fans' daisy-chain pass-through, the current per controller output and the sensor lead reach, and writes `models/cooling-report.json` (cutout pattern, airflow and heat estimate, electrical load, cable runs).
 - The cabinet is the SysRacks SP 12.900 ([rack-cabinet](parts/purchased/rack-cabinet/part.toml)): exhaust bank under the inner top at the rear, intake bank under the floor at the front, controller and supply under the lid. Outer dims are from the SysRacks drawing; wall, lid and floor values are assumptions. Replace them with measurements in the library spec, never in `layout.py`.
-- The heat load in [rack/system.toml](rack/system.toml) is blank on purpose (generic). The fan spec's `cabinet-heat-removal` derate (0.5) is an allowance; replace it with the airflow measured from the intake-to-exhaust temperature rise.
-- The fan curves live in the QUADRO, set once in aquasuite; keep them in step with [rack/docs/wiring.md](rack/docs/wiring.md#setup-once) and the design notes.
+- The heat load in [projects/rack/system.toml](projects/rack/system.toml) is blank on purpose (generic). The fan spec's `cabinet-heat-removal` derate (0.5) is an allowance; replace it with the airflow measured from the intake-to-exhaust temperature rise.
+- The fan curves live in the QUADRO, set once in aquasuite; keep them in step with [projects/rack/docs/wiring.md](projects/rack/docs/wiring.md#setup-once) and the design notes.
 - No printed parts yet; `cad/print_jobs.py` writes an empty job list.

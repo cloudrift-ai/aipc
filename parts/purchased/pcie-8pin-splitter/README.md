@@ -14,7 +14,7 @@ leads, never on a GPU's own connector: 2 x 75 W stays within one 150 W 8-pin rat
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/pcie-8pin-splitter.md) | 2 | candidate | feeds two riser boards (75 W each) from one PSU 6+2 lead |
+| [gpulab](../../../projects/gpulab/parts/pcie-8pin-splitter.md) | 2 | candidate | feeds two riser boards (75 W each) from one PSU 6+2 lead |
 
 ## Model
 

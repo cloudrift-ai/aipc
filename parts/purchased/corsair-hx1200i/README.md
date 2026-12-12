@@ -13,7 +13,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/corsair-hx1200i.md) | 1 | owned | Kenshin PSU |
+| [aipc](../../../projects/aipc/parts/corsair-hx1200i.md) | 1 | owned | Kenshin PSU |
 
 ## Model
 

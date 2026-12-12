@@ -14,7 +14,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/atx_mobo_adapter_front.md) | 2 | design | shelf-front motherboard section, common to both boards |
+| [aipc](../../../projects/aipc/parts/atx_mobo_adapter_front.md) | 2 | design | shelf-front motherboard section, common to both boards |
 
 ## Model
 

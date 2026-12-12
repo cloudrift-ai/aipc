@@ -25,7 +25,7 @@ load) before relying on it; C-Payne's retimer host adapter is the fallback.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/generic-mcio-8i-cable-1m.md) | 2 | candidate | x8 link from a host adapter port to one of the two rearmost riser boards, beyond the reach of C-Payne's 0.75 m cable |
+| [gpulab](../../../projects/gpulab/parts/generic-mcio-8i-cable-1m.md) | 2 | candidate | x8 link from a host adapter port to one of the two rearmost riser boards, beyond the reach of C-Payne's 0.75 m cable |
 
 ## Model
 

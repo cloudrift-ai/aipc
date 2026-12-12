@@ -20,7 +20,7 @@ a coupon first.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/heat-set-insert-m4x8-1.md) | 4 | selected | four fan-screw threads in the GPU hood's fan panel |
+| [aipc](../../../projects/aipc/parts/heat-set-insert-m4x8-1.md) | 4 | selected | four fan-screw threads in the GPU hood's fan panel |
 
 ## Model
 

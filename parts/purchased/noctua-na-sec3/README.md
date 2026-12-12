@@ -15,7 +15,7 @@ be chained for a total of 1.8 m. Standard 4-pin PWM connectors.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/noctua-na-sec3.md) | 1 | selected | carry QUADRO output 2 down to the intake bank under the floor |
+| [rack](../../../projects/rack/parts/noctua-na-sec3.md) | 1 | selected | carry QUADRO output 2 down to the intake bank under the floor |
 
 ## Model
 

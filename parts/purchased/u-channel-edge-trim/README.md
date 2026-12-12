@@ -16,7 +16,7 @@ bends to the cutout radius.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/u-channel-edge-trim.md) | 1 | candidate | edge trim around the eight cut fan openings |
+| [rack](../../../projects/rack/parts/u-channel-edge-trim.md) | 1 | candidate | edge trim around the eight cut fan openings |
 
 ## Model
 

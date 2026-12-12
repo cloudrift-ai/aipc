@@ -14,7 +14,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/atx_mobo_adapter_rail.md) | 1 | design | Kenshin rear rail with GPU post holes at standard ATX positions |
+| [aipc](../../../projects/aipc/parts/atx_mobo_adapter_rail.md) | 1 | design | Kenshin rear rail with GPU post holes at standard ATX positions |
 
 ## Model
 

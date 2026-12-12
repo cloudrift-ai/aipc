@@ -16,7 +16,7 @@ Turned 180 degrees on the shelf; rear I/O faces the centre corridor. M.2 count a
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/gigabyte-x870e-aorus-pro.md) | 1 | owned | Kenshin motherboard |
+| [aipc](../../../projects/aipc/parts/gigabyte-x870e-aorus-pro.md) | 1 | owned | Kenshin motherboard |
 
 ## Model
 

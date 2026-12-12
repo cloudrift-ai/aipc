@@ -20,7 +20,7 @@ leads. Cables may touch each other; they are checked only against rigid parts.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/psu-modular-cables.md) | 1 | candidate | power leads from the PSU to the GPUs, riser boards and board |
+| [gpulab](../../../projects/gpulab/parts/psu-modular-cables.md) | 1 | candidate | power leads from the PSU to the GPUs, riser boards and board |
 
 ## Model
 

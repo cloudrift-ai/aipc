@@ -11,7 +11,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/corsair-cmp64gx5m4b6400c32.md) | 1 | owned | Kenshin memory |
+| [aipc](../../../projects/aipc/parts/corsair-cmp64gx5m4b6400c32.md) | 1 | owned | Kenshin memory |
 
 ## Model
 

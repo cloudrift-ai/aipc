@@ -20,7 +20,7 @@ through; check one before buying the screws.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/keystone-1451d.md) | 8 | selected | H12D-8D motherboard standoffs, screwed from below through the steel deck |
+| [gpulab](../../../projects/gpulab/parts/keystone-1451d.md) | 8 | selected | H12D-8D motherboard standoffs, screwed from below through the steel deck |
 
 ## Model
 

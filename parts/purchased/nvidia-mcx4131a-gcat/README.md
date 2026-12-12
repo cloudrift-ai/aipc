@@ -30,7 +30,7 @@ NVIDIA lists the ConnectX-4 Lx line as end of life.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/nvidia-mcx4131a-gcat.md) | 2 | owned | Direct Berserk-Kenshin link over a QSFP28 DAC (one card per system) |
+| [aipc](../../../projects/aipc/parts/nvidia-mcx4131a-gcat.md) | 2 | owned | Direct Berserk-Kenshin link over a QSFP28 DAC (one card per system) |
 
 ## Model
 

@@ -17,7 +17,7 @@ but ends in a motherboard internal-header plug instead.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/aquacomputer-usb-cable-53213.md) | 1 | selected | one-time QUADRO setup from a Windows laptop |
+| [rack](../../../projects/rack/parts/aquacomputer-usb-cable-53213.md) | 1 | selected | one-time QUADRO setup from a Windows laptop |
 
 ## Model
 

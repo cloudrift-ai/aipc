@@ -13,8 +13,8 @@ __pycache__/
 
 # Scratch output (cad/ holds generators; their outputs go to models/ and print/)
 tmp/
-/*/cad/*.step
-/*/cad/*.stl
+/projects/*/cad/*.step
+/projects/*/cad/*.stl
 
 # Editor / OS
 .idea/

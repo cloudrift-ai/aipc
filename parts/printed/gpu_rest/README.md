@@ -14,7 +14,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/gpu_rest.md) | 1 | design | front-end rest for the RTX 5090 |
+| [aipc](../../../projects/aipc/parts/gpu_rest.md) | 1 | design | front-end rest for the RTX 5090 |
 
 ## Model
 

@@ -18,7 +18,7 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/amd-radeon-ai-pro-r9700.md) | 1 | candidate | GPU under test (blower cooler), straight in H12D slot 3 at x16 |
+| [gpulab](../../../projects/gpulab/parts/amd-radeon-ai-pro-r9700.md) | 1 | candidate | GPU under test (blower cooler), straight in H12D slot 3 at x16 |
 
 ## Model
 

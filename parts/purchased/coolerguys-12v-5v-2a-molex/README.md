@@ -27,7 +27,7 @@ Check the Molex pin order with a meter before connecting (1 +12 V, 2-3 GND, 4 +5
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/coolerguys-12v-5v-2a-molex.md) | 1 | selected | 12 V and 5 V for the QUADRO and, through it, the fans; plugged into the rack PDU |
+| [rack](../../../projects/rack/parts/coolerguys-12v-5v-2a-molex.md) | 1 | selected | 12 V and 5 V for the QUADRO and, through it, the fans; plugged into the rack PDU |
 
 ## Model
 

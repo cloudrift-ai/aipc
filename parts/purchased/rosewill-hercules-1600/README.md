@@ -21,7 +21,7 @@ did not ship with the unit.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/rosewill-hercules-1600.md) | 1 | owned | Berserk PSU |
+| [aipc](../../../projects/aipc/parts/rosewill-hercules-1600.md) | 1 | owned | Berserk PSU |
 
 ## Model
 

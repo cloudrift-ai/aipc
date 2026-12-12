@@ -17,7 +17,7 @@ cablesandkits-c2200072.)
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/rack-adapter-mains-cords.md) | 1 | planned | 240 V stage: connect the switch adapter to a UPS C13 outlet |
+| [rack](../../../projects/rack/parts/rack-adapter-mains-cords.md) | 1 | planned | 240 V stage: connect the switch adapter to a UPS C13 outlet |
 
 ## Model
 

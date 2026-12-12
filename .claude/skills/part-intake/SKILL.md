@@ -5,7 +5,7 @@ description: Add, select, replace or change a part in a build (for example AIPC)
 
 # Part intake
 
-This skill applies to every build in the repo. Part specs live in the shared `parts/` library at the repo root; the build's `parts/<id>.toml` references, `models/` and `docs/system-check.md` are inside the build folder (for example `aipc/`). Run `make <target> BUILD=<build>` from the repo root; the shared code is in `hwkit/`.
+This skill applies to every build in the repo. Part specs live in the shared `parts/` library at the repo root; the build's `parts/<id>.toml` references, `models/` and `docs/system-check.md` are inside the build folder (for example `projects/aipc/`). Run `make <target> BUILD=<build>` from the repo root; the shared code is in `hwkit/`.
 
 Every part's spec lives once in the library, `parts/<category>/<id>/part.toml` at the repo root (category: `purchased`, `printed`, `fabricated`; the folder name equals `id`). A build uses it through `<build>/parts/<id>.toml`. Read [docs/process.md](../../../docs/process.md) once for the rules.
 

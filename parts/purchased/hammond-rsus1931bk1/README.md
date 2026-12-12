@@ -23,8 +23,8 @@ envelopes in the assembly are illustrative, not factory CAD.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/hammond-rsus1931bk1.md) | 1 | selected | sliding shelf carrying both PCs |
-| [gpulab](../../../gpulab/parts/hammond-rsus1931bk1.md) | 1 | selected | sliding shelf carrying the GPU lab node |
+| [aipc](../../../projects/aipc/parts/hammond-rsus1931bk1.md) | 1 | selected | sliding shelf carrying both PCs |
+| [gpulab](../../../projects/gpulab/parts/hammond-rsus1931bk1.md) | 1 | selected | sliding shelf carrying the GPU lab node |
 
 ## Model
 

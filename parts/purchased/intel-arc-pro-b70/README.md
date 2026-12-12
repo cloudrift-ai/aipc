@@ -18,7 +18,7 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/intel-arc-pro-b70.md) | 1 | candidate | GPU under test (blower cooler), 3 deck positions |
+| [gpulab](../../../projects/gpulab/parts/intel-arc-pro-b70.md) | 1 | candidate | GPU under test (blower cooler), 3 deck positions |
 
 ## Model
 

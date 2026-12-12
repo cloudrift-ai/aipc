@@ -14,7 +14,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/fan140_aio_hose_brace.md) | 1 | design | hose-end brace for the 140 mm radiator |
+| [aipc](../../../projects/aipc/parts/fan140_aio_hose_brace.md) | 1 | design | hose-end brace for the 140 mm radiator |
 
 ## Model
 

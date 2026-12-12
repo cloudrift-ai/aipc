@@ -28,7 +28,7 @@ side and leaves upward past the top edge.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/cpayne-cp0120-mcio-host-adapter.md) | 3 | candidate | host adapter: one H12D x16 slot to two MCIO 8i ports (x8x8), in slots 1, 2 and 4 |
+| [gpulab](../../../projects/gpulab/parts/cpayne-cp0120-mcio-host-adapter.md) | 3 | candidate | host adapter: one H12D x16 slot to two MCIO 8i ports (x8x8), in slots 1, 2 and 4 |
 
 ## Model
 

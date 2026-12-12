@@ -14,7 +14,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/fan140_aio_frame.md) | 2 | design | 140 mm fan/radiator frame with bearing ledge (H115i) |
+| [aipc](../../../projects/aipc/parts/fan140_aio_frame.md) | 2 | design | 140 mm fan/radiator frame with bearing ledge (H115i) |
 
 ## Model
 

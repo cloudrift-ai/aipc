@@ -14,7 +14,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/gpu_exhaust_roof_flange.md) | 1 | design | duct to cabinet inner ceiling |
+| [aipc](../../../projects/aipc/parts/gpu_exhaust_roof_flange.md) | 1 | design | duct to cabinet inner ceiling |
 
 ## Model
 

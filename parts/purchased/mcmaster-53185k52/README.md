@@ -13,7 +13,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/mcmaster-53185k52.md) | 2 | selected | duct clamps |
+| [aipc](../../../projects/aipc/parts/mcmaster-53185k52.md) | 2 | selected | duct clamps |
 
 ## Model
 

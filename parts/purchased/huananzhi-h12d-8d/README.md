@@ -26,8 +26,8 @@ headers and inlet/outlet temperatures.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/huananzhi-h12d-8d.md) | 1 | owned | Berserk motherboard |
-| [gpulab](../../../gpulab/parts/huananzhi-h12d-8d.md) | 1 | selected | GPU lab host board: four x16 slots, each split x8x8 for two cabled GPUs |
+| [aipc](../../../projects/aipc/parts/huananzhi-h12d-8d.md) | 1 | owned | Berserk motherboard |
+| [gpulab](../../../projects/gpulab/parts/huananzhi-h12d-8d.md) | 1 | selected | GPU lab host board: four x16 slots, each split x8x8 for two cabled GPUs |
 
 ## Model
 

@@ -19,7 +19,7 @@ firmware compatibility list and links at 50GbE.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/qsfp28-passive-dac.md) | 1 | candidate | Direct Berserk-Kenshin 50GbE link between the two ConnectX-4 Lx cards |
+| [aipc](../../../projects/aipc/parts/qsfp28-passive-dac.md) | 1 | candidate | Direct Berserk-Kenshin 50GbE link between the two ConnectX-4 Lx cards |
 
 ## Model
 

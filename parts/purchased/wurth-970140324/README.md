@@ -14,8 +14,8 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/wurth-970140324.md) | 10 | selected | GPU post bases, bearing directly on the steel shelf |
-| [gpulab](../../../gpulab/parts/wurth-970140324.md) | 14 | selected | GPU post bases, bearing directly on the steel shelf |
+| [aipc](../../../projects/aipc/parts/wurth-970140324.md) | 10 | selected | GPU post bases, bearing directly on the steel shelf |
+| [gpulab](../../../projects/gpulab/parts/wurth-970140324.md) | 14 | selected | GPU post bases, bearing directly on the steel shelf |
 
 ## Model
 

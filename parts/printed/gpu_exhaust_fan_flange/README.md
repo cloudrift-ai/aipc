@@ -14,7 +14,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/gpu_exhaust_fan_flange.md) | 1 | design | fan outlet to 6 in duct |
+| [aipc](../../../projects/aipc/parts/gpu_exhaust_fan_flange.md) | 1 | design | fan outlet to 6 in duct |
 
 ## Model
 

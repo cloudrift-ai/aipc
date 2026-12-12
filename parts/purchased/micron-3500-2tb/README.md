@@ -25,7 +25,7 @@ The Arrow copy of the brief blocks automated download; save it by hand.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/micron-3500-2tb.md) | 1 | owned | Berserk model storage, one of the three RAID 0 members |
+| [aipc](../../../projects/aipc/parts/micron-3500-2tb.md) | 1 | owned | Berserk model storage, one of the three RAID 0 members |
 
 ## Model
 

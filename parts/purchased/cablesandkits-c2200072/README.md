@@ -18,7 +18,7 @@ outlet.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/cablesandkits-c2200072.md) | 1 | planned | 240 V stage: UPS C13 outlet to the Coolerguys fan adapter's C8 inlet |
+| [rack](../../../projects/rack/parts/cablesandkits-c2200072.md) | 1 | planned | 240 V stage: UPS C13 outlet to the Coolerguys fan adapter's C8 inlet |
 
 ## Model
 

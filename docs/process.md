@@ -1,6 +1,6 @@
 # Design process
 
-This process applies to every build in the repo (one folder per build, such as [aipc/](../aipc/README.md)). Part specs live once in the shared [parts library](../parts/README.md) at the repo root; paths such as `models/` and the build's `parts/<id>.toml` references are inside the build folder. Run `make` from the repo root with `BUILD=<build>`.
+This process applies to every build in the repo (one folder per build under `projects/`, such as [projects/aipc/](../projects/aipc/README.md)). Part specs live once in the shared [parts library](../parts/README.md) at the repo root; paths such as `models/` and the build's `parts/<id>.toml` references are inside the build folder. Run `make` from the repo root with `BUILD=<build>`.
 
 Most past mistakes came from a mismatch between the modeled part and the real one, for example a shelf and slides chosen without checking that they fit each other or the cabinet. This process makes every part and every interface explicit, sourced and checked before anything is bought, printed or drilled.
 
@@ -15,7 +15,7 @@ Most past mistakes came from a mismatch between the modeled part and the real on
    A build uses a part through `<build>/parts/<id>.toml`: `part = "<category>/<id>"`, the quantity, role, status and systems in this build, its `[assembly]` mapping, and optionally build `notes`, extra `[dims]` and `[[requires]]`/`[[provides]]` changes (merged into the library entry of the same type, or `replaces`/`remove` one). `make check` writes `<build>/parts/<id>.md` with the build's view and checks.
 2. **Render and inspect every part.** `make render` writes `render.png` (nine views) for each part. Look at each changed part before accepting it.
 3. **Model everything as one assembly and inspect it.** Every assembly instance must belong to a part the build references or a declared keepout, and every part must appear in the assembly with its full quantity, sit inside another part's envelope (`covered_by`), or state why it is `not_modeled`. `make cad` fails otherwise. `make render` writes `models/renders/assembly*.png` and `models/renders/parts/<id>.png` (the part highlighted in the assembly) for each part.
-4. **Check compatibility across the whole system before choosing a part.** Each part declares `[[provides]]` and `[[requires]]` interfaces taken from its datasheet. `make check` matches them across the build's systems (in AIPC: Berserk, Kenshin, the shelf and the rack), and writes the build's `docs/system-check.md` (for example [aipc/docs/system-check.md](../aipc/docs/system-check.md)).
+4. **Check compatibility across the whole system before choosing a part.** Each part declares `[[provides]]` and `[[requires]]` interfaces taken from its datasheet. `make check` matches them across the build's systems (in AIPC: Berserk, Kenshin, the shelf and the rack), and writes the build's `docs/system-check.md` (for example [aipc/docs/system-check.md](../projects/aipc/docs/system-check.md)).
 
 ## Evidence classes
 
@@ -61,6 +61,6 @@ Commands (`hwkit <command>`, run inside a build folder; the root Makefile wraps 
 
 ## Adding a build
 
-1. Create `<build>/build.toml` with `name`, `title`, `assembly_step`, `printer` and `[scripts]` (copy [aipc/build.toml](../aipc/build.toml)).
+1. Create `projects/<build>/build.toml` with `name`, `title`, `assembly_step`, `printer` and `[scripts]` (copy [projects/aipc/build.toml](../projects/aipc/build.toml)).
 2. Add `<build>/parts/<id>.toml` for every part (reuse library parts; add new ones to the library), `<build>/cad/` with the assembly generator and plate script, and `<build>/README.md`. Add the build's notes (generators, its own assertions, ownership of shared models) under Build notes in the root [AGENTS.md](../AGENTS.md#build-notes); builds have no agent files of their own.
-3. Run `make all BUILD=<build>`. The root Makefile picks up every folder with a `build.toml`.
+3. Run `make all BUILD=<build>`. The root Makefile picks up every `projects/<build>/` folder with a `build.toml`.

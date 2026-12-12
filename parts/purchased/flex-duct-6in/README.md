@@ -13,7 +13,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/flex-duct-6in.md) | 1 | candidate | GPU exhaust to cabinet ceiling |
+| [aipc](../../../projects/aipc/parts/flex-duct-6in.md) | 1 | candidate | GPU exhaust to cabinet ceiling |
 
 ## Model
 

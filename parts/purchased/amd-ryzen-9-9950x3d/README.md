@@ -11,7 +11,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/amd-ryzen-9-9950x3d.md) | 1 | owned | Kenshin CPU |
+| [aipc](../../../projects/aipc/parts/amd-ryzen-9-9950x3d.md) | 1 | owned | Kenshin CPU |
 
 ## Model
 

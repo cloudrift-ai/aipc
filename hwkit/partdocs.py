@@ -82,7 +82,7 @@ def library_readme(p, used_in) -> str:
     if used_in:
         L += ["| Build | Qty | Status | Role |", "| --- | ---: | --- | --- |"]
         for build, use in used_in:
-            page = _rel(paths.REPO / build / "parts" / f"{p.id}.md", p.dir)
+            page = _rel(paths.build_dir(build) / "parts" / f"{p.id}.md", p.dir)
             L.append(f"| [{build}]({page}) | {use.get('quantity', '')} | {use.get('status', '')} | {use.get('role', '')} |")
     else:
         L.append("- No build references this part.")
@@ -203,7 +203,7 @@ def write_library_docs():
             continue
         L += [f"## {category.capitalize()}", "", "| Part | Name | Used in |", "| --- | --- | --- |"]
         for p in parts:
-            builds = ", ".join(f"[{b}]({_rel(paths.REPO / b / 'parts' / f'{p.id}.md', paths.LIBRARY)})" for b in users.get(p.id, []))
+            builds = ", ".join(f"[{b}]({_rel(paths.build_dir(b) / 'parts' / f'{p.id}.md', paths.LIBRARY)})" for b in users.get(p.id, []))
             L.append(f"| [{p.id}]({category}/{p.id}/README.md) | {p.name} | {builds or 'none'} |")
         L.append("")
     (paths.LIBRARY / "README.md").write_text("\n".join(L) + "\n")

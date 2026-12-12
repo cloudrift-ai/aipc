@@ -14,7 +14,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/tnut_fit_coupon.md) | 1 | design | test print for the M4 hammer T-nut pocket (exhaust fan flange) and the M4 heat-set insert hole (hood fan panel) |
+| [aipc](../../../projects/aipc/parts/tnut_fit_coupon.md) | 1 | design | test print for the M4 hammer T-nut pocket (exhaust fan flange) and the M4 heat-set insert hole (hood fan panel) |
 
 ## Model
 

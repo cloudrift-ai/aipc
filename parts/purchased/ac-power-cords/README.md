@@ -22,7 +22,7 @@ a UPS C19 outlet later. Check both PSU labels say 100-240 V before the 240 V sta
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/ac-power-cords.md) | 2 | candidate | PSU mains cords: to the 120 V power strip now, from the rack UPS at 240 V |
+| [aipc](../../../projects/aipc/parts/ac-power-cords.md) | 2 | candidate | PSU mains cords: to the 120 V power strip now, from the rack UPS at 240 V |
 
 ## Model
 

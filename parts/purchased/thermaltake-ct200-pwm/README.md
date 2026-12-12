@@ -25,7 +25,7 @@ PWM (minimum 500 rpm or stop) is not stated: set a minimum power on the controll
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/thermaltake-ct200-pwm.md) | 8 | selected | cabinet fans: four intake under the floor at the front, four exhaust under the inner top at the rear |
+| [rack](../../../projects/rack/parts/thermaltake-ct200-pwm.md) | 8 | selected | cabinet fans: four intake under the floor at the front, four exhaust under the inner top at the rear |
 
 ## Model
 

@@ -14,8 +14,8 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/psu_bracket.md) | 2 | design | rear restraint for an 86 x 150 mm ATX PSU face |
-| [gpulab](../../../gpulab/parts/psu_bracket.md) | 1 | design | PSU restraint on the AC face, reused from AIPC and turned 180 degrees |
+| [aipc](../../../projects/aipc/parts/psu_bracket.md) | 2 | design | rear restraint for an 86 x 150 mm ATX PSU face |
+| [gpulab](../../../projects/gpulab/parts/psu_bracket.md) | 1 | design | PSU restraint on the AC face, reused from AIPC and turned 180 degrees |
 
 ## Model
 

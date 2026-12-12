@@ -19,7 +19,7 @@ declares no interfaces of its own: the card's pcie-8pin need is counted once.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/pcie-8pin-90-adapter.md) | 8 | candidate | keeps the MI50 power plugs low and clear of the front radiator |
+| [aipc](../../../projects/aipc/parts/pcie-8pin-90-adapter.md) | 8 | candidate | keeps the MI50 power plugs low and clear of the front radiator |
 
 ## Model
 

@@ -14,7 +14,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/fan120_aio_frame.md) | 2 | design | 120 mm fan/radiator frame with 33 mm feet inside the AIO footprint, bearing on the deck |
+| [aipc](../../../projects/aipc/parts/fan120_aio_frame.md) | 2 | design | 120 mm fan/radiator frame with 33 mm feet inside the AIO footprint, bearing on the deck |
 
 ## Model
 

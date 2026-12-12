@@ -21,7 +21,7 @@ The rear-face screw pattern is not published; ATX is assumed.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/corsair-ws3000.md) | 1 | selected | node PSU: board, CPU, GPUs and riser boards |
+| [gpulab](../../../projects/gpulab/parts/corsair-ws3000.md) | 1 | selected | node PSU: board, CPU, GPUs and riser boards |
 
 ## Model
 

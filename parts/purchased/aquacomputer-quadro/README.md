@@ -32,7 +32,7 @@ What the outputs do when a sensor fails is not documented.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/aquacomputer-quadro.md) | 1 | selected | fan controller: two outputs, one per bank, both on curves of the exhaust temperature |
+| [rack](../../../projects/rack/parts/aquacomputer-quadro.md) | 1 | selected | fan controller: two outputs, one per bank, both on curves of the exhaust temperature |
 
 ## Model
 

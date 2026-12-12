@@ -49,7 +49,7 @@ arrived 2026-12-09, owner photos):
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/fan-power-harness.md) | 1 | design | feeds the San Ace motor from a spare Hercules PCIe cable and passes PWM/tach to an H12D fan header |
+| [aipc](../../../projects/aipc/parts/fan-power-harness.md) | 1 | design | feeds the San Ace motor from a spare Hercules PCIe cable and passes PWM/tach to an H12D fan header |
 
 ## Model
 

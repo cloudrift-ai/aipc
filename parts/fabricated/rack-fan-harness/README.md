@@ -22,7 +22,7 @@ intake fans sit on it.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/rack-fan-harness.md) | 1 | design | cable routing and ties; the extension is noctua-na-sec3 and the setup cable aquacomputer-usb-cable-53213 |
+| [rack](../../../projects/rack/parts/rack-fan-harness.md) | 1 | design | cable routing and ties; the extension is noctua-na-sec3 and the setup cable aquacomputer-usb-cable-53213 |
 
 ## Model
 

@@ -21,7 +21,7 @@ CT200's 155 mm pattern.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/noctua-na-fg1-20.md) | 8 | selected | wire guard on the open side of every fan: below the intake bank, below the exhaust bank inside the cabinet |
+| [rack](../../../projects/rack/parts/noctua-na-fg1-20.md) | 8 | selected | wire guard on the open side of every fan: below the intake bank, below the exhaust bank inside the cabinet |
 
 ## Model
 

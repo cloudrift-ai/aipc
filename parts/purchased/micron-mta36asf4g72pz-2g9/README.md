@@ -20,7 +20,7 @@ A full memory test is still pending.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/micron-mta36asf4g72pz-2g9.md) | 8 | owned | Berserk memory, 8 x 32 GB |
+| [aipc](../../../projects/aipc/parts/micron-mta36asf4g72pz-2g9.md) | 8 | owned | Berserk memory, 8 x 32 GB |
 
 ## Model
 

@@ -18,7 +18,7 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/nvidia-rtx-4090-fe.md) | 1 | candidate | GPU under test (flow-through cooler), 4 deck positions |
+| [gpulab](../../../projects/gpulab/parts/nvidia-rtx-4090-fe.md) | 1 | candidate | GPU under test (flow-through cooler), 4 deck positions |
 
 ## Model
 

@@ -1,15 +1,15 @@
-# Hardware builds: one folder per build (a folder with build.toml), shared tooling in hwkit/.
-# Targets run for every build, or for one with BUILD=<folder>, e.g. `make all BUILD=aipc`.
+# Hardware builds: one folder per build under projects/ (a folder with build.toml), shared tooling in hwkit/.
+# Targets run for every build, or for one with BUILD=<name>, e.g. `make all BUILD=aipc` for projects/aipc/.
 
 PYTHON ?= python3.13
 VENV   := venv
 HWKIT  := $(CURDIR)/$(VENV)/bin/hwkit
-BUILDS := $(patsubst %/build.toml,%,$(wildcard */build.toml))
+BUILDS := $(patsubst projects/%/build.toml,%,$(wildcard projects/*/build.toml))
 BUILD  ?= $(BUILDS)
 
 # Runs `hwkit <command>` in each selected build folder.
 define hwkit
-	@for b in $(BUILD); do echo "== $$b: hwkit $(1)"; (cd $$b && $(HWKIT) $(1)) || exit 1; done
+	@for b in $(BUILD); do echo "== $$b: hwkit $(1)"; (cd projects/$$b && $(HWKIT) $(1)) || exit 1; done
 endef
 
 .PHONY: help setup lint format test all cad render check datasheets plates gcode clean-gcode clean
@@ -17,7 +17,7 @@ endef
 .NOTPARALLEL:
 
 help:
-	@echo "Builds: $(BUILDS)   (select one with BUILD=<folder>; default: all)"
+	@echo "Builds in projects/: $(BUILDS)   (select one with BUILD=<name>; default: all)"
 	@echo ""
 	@echo "make setup       - create $(VENV)/ and install hwkit with its CAD and dev dependencies"
 	@echo "make lint        - ruff check and format check of hwkit/ and tests/"
@@ -77,7 +77,7 @@ gcode: setup
 	$(call hwkit,slice $(PLATES))
 
 clean-gcode:
-	rm -rf $(addsuffix /print/gcode,$(BUILD))
+	rm -rf $(addprefix projects/,$(addsuffix /print/gcode,$(BUILD)))
 
 clean: clean-gcode
 	rm -rf $(VENV)

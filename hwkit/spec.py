@@ -321,7 +321,7 @@ def lint(parts: dict[str, Part] | None = None) -> list[str]:
         if model_build and model_build not in [b.name for b in paths.builds()]:
             problems.append(f"parts/{lib.category}/{lib.id}: [model] build '{model_build}' is not a build")
     for p in parts.values():
-        where = f"{paths.BUILD_ID}/parts/{p.id}.toml"
+        where = str((paths.PARTS / f"{p.id}.toml").relative_to(paths.REPO))
         if p.use_file.stem != p.id:
             problems.append(f"{where}: file name does not match part '{p.id}'")
         for key in USAGE_FIELDS:

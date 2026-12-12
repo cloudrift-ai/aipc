@@ -13,7 +13,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/v100-tail-support.md) | 4 | candidate | MI50 tail support |
+| [aipc](../../../projects/aipc/parts/v100-tail-support.md) | 4 | candidate | MI50 tail support |
 
 ## Model
 

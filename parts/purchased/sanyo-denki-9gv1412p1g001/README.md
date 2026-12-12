@@ -22,7 +22,7 @@ current is several times the rated current (p.616): size the fuse for it.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/sanyo-denki-9gv1412p1g001.md) | 1 | selected | pressure fan pulling air through the four MI50s |
+| [aipc](../../../projects/aipc/parts/sanyo-denki-9gv1412p1g001.md) | 1 | selected | pressure fan pulling air through the four MI50s |
 
 ## Model
 

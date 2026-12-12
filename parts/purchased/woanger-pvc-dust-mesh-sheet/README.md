@@ -19,7 +19,7 @@ in this build each square is clamped between a fan and its guard.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [rack](../../../rack/parts/woanger-pvc-dust-mesh-sheet.md) | 1 | candidate | dust filter for the intake bank: four squares cut from one sheet, each clamped between a fan and its guard |
+| [rack](../../../projects/rack/parts/woanger-pvc-dust-mesh-sheet.md) | 1 | candidate | dust filter for the intake bank: four squares cut from one sheet, each clamped between a fan and its guard |
 
 ## Model
 

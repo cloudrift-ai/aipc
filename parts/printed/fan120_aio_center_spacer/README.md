@@ -14,7 +14,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/fan120_aio_center_spacer.md) | 1 | design | keeps the middle 120 mm fan coplanar |
+| [aipc](../../../projects/aipc/parts/fan120_aio_center_spacer.md) | 1 | design | keeps the middle 120 mm fan coplanar |
 
 ## Model
 

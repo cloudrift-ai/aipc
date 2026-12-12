@@ -23,7 +23,7 @@ straight SFF-8643 cable rated for PCIe 4.0 was found.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/sff-8643-pcie-cable.md) | 1 | selected | PCIe x4 link from an H12D-8D SFF-8643 port to the Linkreal LRFC6911N riser |
+| [aipc](../../../projects/aipc/parts/sff-8643-pcie-cable.md) | 1 | selected | PCIe x4 link from an H12D-8D SFF-8643 port to the Linkreal LRFC6911N riser |
 
 ## Model
 

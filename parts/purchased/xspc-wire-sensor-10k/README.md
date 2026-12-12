@@ -20,7 +20,7 @@ air-exit side, or taped to the radiator end tank under a foam cover.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/xspc-wire-sensor-10k.md) | 2 | owned | Kenshin AIO coolant-temperature stand-in for the radiator fan curve, plus a second probe for intake air |
+| [aipc](../../../projects/aipc/parts/xspc-wire-sensor-10k.md) | 2 | owned | Kenshin AIO coolant-temperature stand-in for the radiator fan curve, plus a second probe for intake air |
 
 ## Model
 

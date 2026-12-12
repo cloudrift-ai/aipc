@@ -13,8 +13,8 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/amd-epyc-7702p.md) | 1 | owned | Berserk CPU |
-| [gpulab](../../../gpulab/parts/amd-epyc-7702p.md) | 1 | candidate | node CPU (same model as Berserk's) |
+| [aipc](../../../projects/aipc/parts/amd-epyc-7702p.md) | 1 | owned | Berserk CPU |
+| [gpulab](../../../projects/gpulab/parts/amd-epyc-7702p.md) | 1 | candidate | node CPU (same model as Berserk's) |
 
 ## Model
 

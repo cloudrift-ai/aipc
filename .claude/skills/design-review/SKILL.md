@@ -5,13 +5,13 @@ description: Visually inspect a build's part and assembly renders (for example A
 
 # Design review
 
-This skill applies to every build in the repo. Part specs live in the shared `parts/` library at the repo root; the build's `parts/<id>.toml` references, `models/` and `docs/system-check.md` are inside the build folder (for example `aipc/`). Run `make <target> BUILD=<build>` from the repo root; the shared code is in `hwkit/`.
+This skill applies to every build in the repo. Part specs live in the shared `parts/` library at the repo root; the build's `parts/<id>.toml` references, `models/` and `docs/system-check.md` are inside the build folder (for example `projects/aipc/`). Run `make <target> BUILD=<build>` from the repo root; the shared code is in `hwkit/`.
 
 A valid solid, a passing collision check or a clean slice is not a review. Look at the pictures.
 
 ## Steps
 
-1. `make cad render BUILD=<build>` (or, inside the build folder, `../venv/bin/hwkit render <part-id> ...` for just the changed parts; this still refreshes their assembly views).
+1. `make cad render BUILD=<build>` (or, inside the build folder, `../../venv/bin/hwkit render <part-id> ...` for just the changed parts; this still refreshes their assembly views).
 2. For each changed part, open with the Read tool:
    - `parts/<category>/<id>/render.png` in the library (for parts whose model the build owns): nine views (three isometric, top, bottom, front, rear, left, right), with the bounding box in the title.
    - `models/renders/parts/<id>.png` in the build: the part in orange with the rest of the assembly ghosted.

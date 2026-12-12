@@ -13,8 +13,8 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../aipc/parts/obt-pcie-support.md) | 10 | selected | GPU bracket posts (two per card) |
-| [gpulab](../../../gpulab/parts/obt-pcie-support.md) | 14 | selected | GPU bracket posts (two per card) |
+| [aipc](../../../projects/aipc/parts/obt-pcie-support.md) | 10 | selected | GPU bracket posts (two per card) |
+| [gpulab](../../../projects/gpulab/parts/obt-pcie-support.md) | 14 | selected | GPU bracket posts (two per card) |
 
 ## Model
 

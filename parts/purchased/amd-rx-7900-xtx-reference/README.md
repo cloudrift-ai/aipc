@@ -18,7 +18,7 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../gpulab/parts/amd-rx-7900-xtx-reference.md) | 1 | candidate | GPU under test (open-air cooler), 4 deck positions |
+| [gpulab](../../../projects/gpulab/parts/amd-rx-7900-xtx-reference.md) | 1 | candidate | GPU under test (open-air cooler), 4 deck positions |
 
 ## Model
 
