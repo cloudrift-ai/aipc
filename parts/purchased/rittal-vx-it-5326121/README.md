@@ -22,9 +22,9 @@ What the drawing (technical details, 11.2021) shows for ducting:
 - Roof: a 450 x 125 mm brush-strip cable entry at the rear (B10 x T11), and a cut-out
   for fan mounting plate 5502.010 under a cover plate. The supplied 50 mm spacers raise
   that plate for passive cooling; leave them out and seal the plate for a ducted cabinet.
-- The sister model 5326.131 (IP55) has a one-piece solid roof plate and a multi-piece
-  solid base tray with gland plate instead, and a foamed-in PU seal on the rear door:
-  the better-sealed choice for ducting, same size.
+- The sister model 5326.131 (rittal-vx-it-5326131, IP 55) has a one-piece solid roof
+  plate and a multi-piece solid base tray with gland plate instead: the better-sealed
+  choice for ducting, same size.
 
 Only one 19 in level, at the front: mounting angles screwed to the frame top and
 bottom, depth-variable (the drawing gives 150 mm in front of the level, at least

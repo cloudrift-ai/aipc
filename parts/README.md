@@ -81,6 +81,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [rack-cabinet](purchased/rack-cabinet/README.md) | SysRacks SP 12.900 12U soundproof cabinet (600 x 900) | [aipc](../projects/aipc/parts/rack-cabinet.md), [airack](../projects/airack/parts/rack-cabinet.md), [gpulab](../projects/gpulab/parts/rack-cabinet.md) |
 | [recom-r-78e5-0-1-0](purchased/recom-r-78e5-0-1-0/README.md) | RECOM R-78E5.0-1.0 5 V 1 A switching regulator, SIP3 (R-78E-1.0 series) | [fanctl](../projects/fanctl/parts/recom-r-78e5-0-1-0.md) |
 | [rittal-vx-it-5326121](purchased/rittal-vx-it-5326121/README.md) | Rittal VX IT 5326.121 24U network/server rack, glazed door (600 x 1200 x 600) | none |
+| [rittal-vx-it-5326131](purchased/rittal-vx-it-5326131/README.md) | Rittal VX IT 5326.131 24U network/server rack, glazed door, IP 55 (600 x 1200 x 600) | none |
 | [rosewill-hercules-1600](purchased/rosewill-hercules-1600/README.md) | Rosewill Hercules 1600 W PSU (reused) | [aipc](../projects/aipc/parts/rosewill-hercules-1600.md) |
 | [same-sky-pj-005a](purchased/same-sky-pj-005a/README.md) | Same Sky (CUI Devices) PJ-005A panel-mount DC power jack, 2.0 mm pin, 5 A | [fanctl](../projects/fanctl/parts/same-sky-pj-005a.md) |
 | [samsung-990-pro-4tb](purchased/samsung-990-pro-4tb/README.md) | Samsung 990 PRO 4 TB NVMe | [aipc](../projects/aipc/parts/samsung-990-pro-4tb.md) |
