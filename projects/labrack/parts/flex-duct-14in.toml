@@ -1,8 +1,0 @@
-part = "purchased/flex-duct-14in"
-role = "intake and exhaust runs from the wall hoods to the rear-door collars"
-status = "candidate"
-quantity = 2
-systems = ["rack"]
-
-[assembly]
-match = ["^duct_(intake|exhaust)$"]

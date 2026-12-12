@@ -1,0 +1,37 @@
+part = "purchased/sysracks-srf-22-6-8"
+role = "22U cabinet with its rear door off, pushed against the garage wall on a foam seal; the wall is its back"
+status = "selected"
+quantity = 1
+systems = ["rack"]
+notes = """
+Rear door removed: the foam seal (labrack-rear-seal) closes the open back against the
+wall. Seal everything else: cover the stock roof fan openings with sheet steel, tape
+the front glass door's vented strips, close the floor's cooling hole and all but one
+brush entry. The rails are set 686 mm apart, the cabinet's listed maximum, and the
+front rails 50 mm behind the glass door for right-angle plugs on the GPU lab's front
+edge. Door, frame, rail and caster positions below are allowances until the cabinet
+is assembled and measured.
+"""
+
+[dims]
+panel_thickness = { value = 1.5, unit = "mm", evidence = "allowance", note = "side, roof and floor sheet; measure" }
+front_door_depth = { value = 25.0, unit = "mm", evidence = "allowance", note = "outer front face to the inside of the glass door and its frame; measure" }
+rear_frame_width = { value = 50.0, unit = "mm", evidence = "allowance", note = "flat rear face of the frame round the open back, for the foam; measure" }
+underside_height = { value = 100.0, unit = "mm", evidence = "allowance", note = "garage floor to the cabinet's underside on its 2 in casters or M10 feet; measure" }
+rail_bottom_height = { value = 150.0, unit = "mm", evidence = "allowance", note = "bottom of U1 above the cabinet's underside; measure" }
+rail_sheet_thickness = { value = 2.0, unit = "mm", evidence = "allowance", note = "rail steel; measure" }
+rail_flange_width = { value = 16.0, unit = "mm", evidence = "allowance", note = "EIA-310 mounting flange beside the 450 mm opening" }
+
+[[provides]]
+type = "rack-post-depth"
+value = 686.0
+evidence = "listing"
+note = "rails set at the cabinet's listed maximum (product page 27 in); measure once assembled"
+
+[[requires]]
+type = "ac-power"
+remove = true
+
+[assembly]
+match = ["^cabinet_"]
+count_check = false

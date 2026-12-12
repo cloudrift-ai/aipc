@@ -41,13 +41,19 @@ to the door are unpublished: measure them before laying out the duct cutouts.
 Sysracks USA, West Sacramento CA: listed at 1,050 USD on sysracks.com
 (December 2026).
 
+![Part views](render.png)
+
 ## Used in
 
-- No build references this part.
+| Build | Qty | Status | Role |
+| --- | ---: | --- | --- |
+| [labrack](../../../projects/labrack/parts/sysracks-srf-22-6-8.md) | 1 | selected | 22U cabinet with its rear door off, pushed against the garage wall on a foam seal; the wall is its back |
 
 ## Model
 
-- Source: constructed. Not modeled yet: no build uses it. The build that adopts it models the shell from these dims.
+- [sysracks-srf-22-6-8.step](sysracks-srf-22-6-8.step)
+- Source: constructed. Panel envelope from the outer dims, written by the labrack layout: side panels, roof, floor, front door, rails and the rear frame; no rear door.
+- Written by the `labrack` build's generator
 
 ## Datasheets
 

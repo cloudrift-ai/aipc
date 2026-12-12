@@ -2,103 +2,107 @@
 
 ## Goal
 
-Run the GPU lab, and later the AIPC workstations, in a closed cabinet in the garage. Cool them with outside air rather than garage air. The garage has no conditioning, and the cabinet keeps dust and car exhaust off the hardware. The design target is the heat two 30 A 240 V circuits can feed, about 10 kW. The first occupant is the GPU lab node at 3.26 kW.
+Run the GPU lab, and later the AIPC workstations, in a closed cabinet in the garage. Cool them with outside air rather than garage air: the garage has no conditioning, and the cabinet keeps dust and car exhaust off the hardware. The first occupant is the GPU lab node at 3.26 kW. The garage hasn't the depth for a 1000 mm cabinet plus ducts, so the cabinet's back is the wall itself.
 
 All numbers below come from [models/labrack-report.json](../models/labrack-report.json), which `cad/layout.py` computes from the part specs. Values marked allowance are not measured.
 
 ![Assembly renders](../models/renders/assembly.png)
 
+## Depth
+
+| From the front | mm |
+| --- | --- |
+| Glass door and frame (allowance) | 25 |
+| Plug room in front of the deck: right-angle C19 cord and slim Ethernet | 50 |
+| Hammond deck | 787.4 |
+| Deck to wall | 12.6 |
+| **Front face of the cabinet to the wall** | **875** |
+
+The 800 mm cabinet stands 75 mm off the wall on the foam seal, and the shelf deck runs 62 mm out of its open back. The GPU lab's board I/O, the R9700's outputs and the WS3000's AC inlet all face the front of the deck. Their cables turn sideways in the 50 mm in front of the deck and run down the side to a hole in the wall. Straight plugs need about 100 mm; with them the cabinet would stand 125 mm off the wall, which is too much for the foam.
+
 ## Cabinet
 
-The [Sysracks SRF 22.6.10](../parts/sysracks-srf-22-6-10.md) is 600 × 1000 × 1243 mm with 22U of rail. It costs 887.50 USD at Sysracks USA (December 2026). It replaced the SRF 22.6.8 (600 × 800) because the Hammond shelf's 787.4 mm deck doesn't fit in an 800 mm cabinet once the doors and rails are counted.
-
-The cabinet is **sealed**, so all air goes through the two rear-door collars:
+The [Sysracks SRF 22.6.8](../parts/sysracks-srf-22-6-8.md) is 600 × 800 × 1243 mm with 22U of rail, about 1,050 USD at Sysracks USA. Its **rear door comes off**; everything else is sealed:
 
 - remove the four stock roof fans and their controller, and cover the openings with sheet steel;
 - tape or cover the front glass door's vented strips;
-- close the floor's adjustable cooling hole;
-- seal the brush entries, except one for the power and network cables.
+- close the floor's adjustable cooling hole and all but one brush entry.
 
-Rails are set 711.2 mm apart, the shelf's longest setting (the cabinet allows up to 864 mm). The front rails sit 100 mm behind the front face (allowance), which leaves a front plenum behind the glass door. The shelf deck then ends 111 mm short of the rear door.
+The rails are set 686 mm apart, the cabinet's listed maximum and inside the shelf's 457–711 mm range. Other Sysracks pages give 700 or 760 mm; any of these works. The front rails sit 75 mm behind the front face.
+
+## Seal
+
+The [rear seal](../parts/labrack-rear-seal.md) is a ring of closed-cell foam (EPDM sponge or cross-linked polyethylene, 2 × 2 in strip stacked two high, 102 mm free) glued to the rear frame. About 6.6 m of strip in all.
+
+- **Gap:** four 2 in square hardwood stop blocks, one in each corner of the ring, are 75 mm long. They set the cabinet-to-wall gap, so the foam is compressed 26 %, inside its 15–35 % sealing range, and pushing the cabinet in can't drive the deck into the wall.
+- **Bottom edge:** the ring's bottom strip is 100 mm above the floor (cabinet on casters, allowance). A baseboard or curb behind it must be cut out or packed out.
+- **Service:** unplug the cables, lift the levelling feet and roll the cabinet forward; the foam stays on the cabinet.
+
+## Fans in the wall
+
+| | Intake | Exhaust |
+| --- | --- | --- |
+| Opening, 12 × 12 in, centre above the garage floor | 353 mm | 1,090 mm |
+| Horizontal position | centred behind the cabinet | centred behind the cabinet |
+
+- Each [OA280EC](../parts/orion-oa280ec-22-1tb24a.md) (280 × 280 × 90 mm) sits in its opening with its body in the wall cavity (wall assumed 140 mm thick).
+- Its eight M6 holes on a 296 mm circle fall inside the 304.8 mm opening, so they can't reach the framing. It bolts to a [fan plate](../parts/labrack-fan-plate.md) screwed over the opening on the room side.
+- Line each opening with a sealed sleeve so outside air doesn't leak into the wall cavity, and keep the cable hole sealed with a brush grommet.
+- Both plates lie inside the foam ring with 10 mm to spare. The openings are 737 mm apart vertically; point the exhaust's exterior hood up or sideways so its warm air isn't drawn back in.
+- One 12 × 12 in opening is in a single stud bay. Locate the studs and shift the cabinet sideways if a stud falls behind its centre.
+- **One fan per side is all a 600 mm wide back takes.** Two side by side would span two stud bays, about 711 mm.
+
+## Air path
+
+1. The intake fan blows into the space behind the rear rails, below the [baffle](../parts/labrack-rear-baffle.md). That space spans the full inside width, from the rear rails to the wall.
+2. The baffle is 597 × 110 × 12 mm, with its top 576 mm above the floor and 5 mm under the deck's folds. A brush strip closes that 5 mm. The air can't go straight up to the exhaust, so it runs forward under the shelf through U1–U7.
+3. It rises past the shelf through the gaps round the deck:
+
+   | Gap | Area |
+   | --- | --- |
+   | Front, between the glass door and the deck | 0.32 ft² |
+   | Both sides, between the shelf and the side panels | 0.99 ft² |
+   | **Total** | **1.32 ft²**, against 0.62 ft² through one fan |
+
+4. It passes through the GPU lab node and back over the deck's rear edge into the exhaust zone, then out the exhaust fan.
+
+Most of the air will take the side gaps, past the cards' brackets and tails rather than through their coolers. If the cards run hot, close the side gaps with blanking strips along the rails so the air comes up the front. The R9700's blower exhausts out its bracket into the front gap, so its 300 W mixes into that rising air.
 
 ## Rack units
 
 | Units | Use |
 | --- | --- |
-| U1–U9 | Intake zone. Keep empty: the intake air enters here and spreads under the shelf |
-| U10–U15 | GPU lab: shelf brackets in U10–U11, node to 204.6 mm above the deck (deck top 608 mm, node top 813 mm above the cabinet's underside) |
-| U16–U22 | Free, 7U |
+| U1–U7 | Intake zone: keep empty |
+| U8–U13 | GPU lab: shelf brackets in U8–U9; deck top 619 mm and node top 824 mm above the floor |
+| U14–U22 | Free, 9U, in the exhaust zone |
 
-The layout picks the shelf's unit as the lowest one clear of the intake collar's top edge. The rail's bottom height (150 mm) is an allowance.
-
-## Fans outside the cabinet
-
-The fans are mounted outside the cabinet, in the garage wall:
-
-- Four 12 × 12 in openings, each in its own stud bay. The two openings of a pair are in adjacent bays at 16 in centres, ±203 mm either side of the cabinet's centre line. The 16 in framing is assumed; open the wall to confirm.
-- Each [OA280EC](../parts/orion-oa280ec-22-1tb24a.md) (280 × 280 × 90 mm) sits inside its opening with 12 mm all round. Its body is in the wall cavity, and the wall is assumed 140 mm thick.
-- The fan's eight M6 holes on its 296 mm circle fall inside the opening, so they can't reach the framing. Each fan bolts to the back plate of a [hood](../parts/labrack-fan-hood.md) screwed to the room-side face of the wall.
-- The hoods are 791 × 200 × 385 mm, over each pair of openings. Each has one 14 in spigot in its front face, level with its cabinet collar.
-- A straight 14 in [flex duct](../parts/flex-duct-14in.md) runs from each spigot to a [start collar](../parts/duct-start-collar-14in.md) on the rear door. The cabinet stands 450 mm from the wall, which leaves 100 mm of free duct between the two spigots.
-- The intake fans blow into the room-side hood and the exhaust fans out of it, so mount the two pairs facing opposite ways.
-
-| | Intake (low) | Exhaust (high) |
-| --- | --- | --- |
-| Collar and opening centre, above the cabinet's underside | 343 mm | 897 mm |
-| Rear-door hole | 362 mm, centred | 362 mm, centred |
-
-The collar heights come from the rear door's flat-steel allowances (120–1120 mm high, 480 mm wide) less half the 406 mm collar flange and a 20 mm margin. **Measure the door before cutting.** The low openings' bottom edges are 191 mm above the cabinet's underside. If the wall has a concrete curb there, raise the intake pair and add a duct elbow, or lower the cabinet's intake by turning the collar.
-
-Outside, each opening needs a louver hood with a backdraft damper and an insect screen. The intake also needs a filter. Point the exhaust hood up or sideways, away from the intake, so warm air isn't drawn back in. The two pairs are only 554 mm apart vertically.
-
-### Alternative: fans on the cabinet, into the wall
-
-The fans could instead bolt to the rear door and poke out into the wall openings, with no hoods or ducts. The rear door's flat steel (about 480 mm wide, allowance) takes one 280 mm fan per row, not two side by side. Its height fits at most three. That allows **one intake and one exhaust fan**, about 570 CFM by the same derate: 4.8 kW at a 15 °C rise, 6.4 kW at 20 °C. That covers the GPU lab (3.26 kW) but not the 10 kW target.
-
-It also ties the openings to the cabinet's position. The cabinet then has to stand against the wall with the fan bodies inside the openings, and can't roll out without unbolting them. Choose it only if the rack will stay below about 5 kW.
-
-## Air path inside
-
-The air enters low at the rear, under the shelf, and goes round the deck. The deck spans most of the cabinet's width and depth. The air then rises through the GPU lab node and leaves high at the rear. The gaps round the deck (gross, before rails, slides and cables):
-
-| Gap | Area |
-| --- | --- |
-| Front, between the front door and the front rails | 0.62 ft² |
-| Rear, between the deck and the rear door | 0.71 ft² |
-| Both sides, between the shelf and the side panels | 0.99 ft² |
-| **Total** | **2.33 ft²**, against 1.07 ft² for one 14 in duct |
-
-The layout asserts the total is at least the duct's area. The GPU lab's coolers face the front, so most of the air will rise through the front gap. Use blanking panels on the rack units below and above the shelf only if measurements show the air bypassing the node.
+The layout puts the shelf at the lowest unit that leaves room for the intake fan plate and the baffle below it. The rail's bottom height (150 mm above the cabinet's underside) is an allowance.
 
 ## Heat and airflow
 
-The intake and exhaust pairs run **in series**: the same air passes both, so their ratings don't add. One pair moves 2 × 1135 = 2270 CFM in free air. The 0.5 derate (an allowance) covers the louvers, filter, dampers, ducts and the shelf, which gives about **1135 CFM**. An earlier reading of the fan curve gave about 1,200 CFM through the system at 0.55 inH₂O.
+The intake and exhaust fans run **in series**: the same air passes both, so their ratings don't add. One fan moves 1,135 CFM in free air. The 0.5 derate (an allowance for louvers, filter, dampers and the shelf) gives about **570 CFM**.
 
 | Temperature rise, intake to exhaust | 10 °C | 15 °C | 20 °C |
 | --- | --- | --- | --- |
-| Heat removed at about 1135 CFM | 6.4 kW | 9.7 kW | 12.9 kW |
+| Heat removed at about 570 CFM | 3.2 kW | 4.8 kW | 6.4 kW |
 | CFM the GPU lab needs (3.26 kW) | 574 | 383 | 287 |
-| CFM the 10 kW target needs | 1760 | 1173 | 880 |
+| CFM a 10 kW load needs | 1,760 | 1,173 | 880 |
 
-The GPU lab needs about a third of the fans' capacity. The 10 kW target needs them at full speed with a 15–20 °C rise. These are estimates from the free-air rating; measure the rise once the rack runs.
+The GPU lab needs about two thirds of the fans' estimated airflow at a 15 °C rise. **This layout tops out near 5–6 kW.** Adding the AIPC workstations (about 2.8 kW) would take it to about 6 kW, at a 20 °C rise or more. The 10 kW goal needs two fans per side, which needs an 800 mm wide cabinet. These are estimates from the free-air rating; measure the rise once the rack runs.
 
-**Velocities.**
+**Louvers.** A 12 × 12 in exterior louver with 50 % free area gives 0.5 ft². That is 765 fpm at the GPU lab's load, over the 600 fpm limit where louvers whistle and pull in rain, and 1,135 fpm at full speed. Fit exterior hoods with at least 0.64 ft² free area for the GPU lab and 0.95 ft² for full speed: a 14 × 14 in louver face (about 0.68 ft² free) covers the GPU lab, a 17 × 17 in face (about 1 ft²) full speed.
 
-- **Duct:** 1062 fpm at 1135 CFM, below the 1200 fpm quiet limit (allowance).
-- **Louvers:** 12 × 12 in louver faces with 50 % free area give 1 ft² per pair. That is 383 fpm at the GPU lab's load, under the 600 fpm limit for rain and whistling. At full speed it is 1135 fpm, nearly twice the limit. For the 10 kW target, fit larger exterior hoods (about 17 × 17 in, 2 ft² free area per pair) over the 12 × 12 in openings.
+**Hot days.** The GPUs breathe outside air, so on a 35 °C day their inlet is at least 35 °C, plus whatever recirculates inside the cabinet, and the exhaust is 15–20 °C hotter. Cap GPU power on hot days, or accept throttling.
 
-**Hot days.** The GPUs breathe outside air, so on a 35 °C day their inlet is at least 35 °C, plus whatever heat recirculates inside the cabinet, and the exhaust is 15–20 °C hotter. Cap GPU power on hot days, or accept throttling.
-
-**Fan failure.** fanctl must alarm on a lost tach signal and shut the GPU lab down cleanly if the exhaust temperature keeps rising. A stalled intake pair also turns the exhaust into a vacuum on a sealed cabinet.
+**Fan failure.** fanctl must alarm on a lost tach signal and shut the GPU lab down cleanly if the exhaust temperature keeps rising.
 
 ## Fan control (assumed fanctl)
 
-The owner's assumption (2026-12-12) is that fanctl will run the four OA280EC fans. It is recorded in [system.toml](../system.toml) as an `ec-fan-control` provider with `assumed` evidence. fanctl's board, firmware and garage site are unchanged: its garage site still names 12 V Orion PC fans. What fanctl must do for these fans, from the OA280EC datasheet:
+The owner's assumption (2026-12-12) is that fanctl will run the two OA280EC fans. It is recorded in [system.toml](../system.toml) as an `ec-fan-control` provider with `assumed` evidence. fanctl's board, firmware and garage site are unchanged: its garage site still names 12 V Orion PC fans. What fanctl must do for these fans, from the OA280EC datasheet:
 
 - **Speed input:** pull it down with an open collector, PWM at 300 Hz to 30 kHz, against the fan's own 10 kΩ pull-up to its 10 V output. Sink at most 1 mA. fanctl's NPN pull-down at 25 kHz does this, with the firmware's inversion. 0 % duty stops the fan.
 - **Tach:** open collector, 3 pulses per revolution, pull-up at most 10 V. fanctl's 10 kΩ pull-up to 3.3 V is within that. The firmware's `pulses_per_rev` must be 3.
 - **Power:** the fans take mains (230 V, 150–270 VAC, 120 W each), not fanctl's 12 V. Only the signal ground joins fanctl. Whether terminals 1–5 are isolated from mains is not published: ask Orion (Knight Electronics, 214-340-0265) before wiring them to the ESP32.
-- **Channels:** one channel per pair is enough (intake, exhaust). The tach from one fan per channel, or all four, needs a channel each.
 
 ## Power
 
@@ -106,22 +110,24 @@ Two 30 A 240 V circuits are planned, each to one NEMA L6-30R and a 30 A 240 V ra
 
 | Circuit | Loads | Continuous |
 | --- | --- | --- |
-| A | GPU lab (Corsair WS3000, 3,260 W, 13.6 A) and the four wall fans (480 W, 2 A) | 3,740 W of 5,760 W |
+| A | GPU lab (Corsair WS3000, 3,260 W, 13.6 A) and the two wall fans (240 W, 1 A) | 3,500 W of 5,760 W |
 | B | Free: the AIPC workstations later (Berserk and Kenshin together about 11.6 A) | — |
 
-Put one big machine on each circuit. The GPU lab and the AIPC pair together (25.2 A) exceed one circuit. The WS3000 needs 220–240 V with a C19 inlet. Garage receptacles need GFCI protection (NEC 210.8(A)(2)). Check the PSUs' leakage current against the 5 mA trip before buying the breakers. The compatibility check pools both circuits; the layout asserts circuit A on its own.
+The WS3000 needs 220–240 V with a C19 inlet. Garage receptacles need GFCI protection (NEC 210.8(A)(2)): check the PSUs' leakage against the 5 mA trip before buying the breakers. Horizontal 1U PDUs fit in the free units above the GPU lab.
 
 ## Mass
 
-The cabinet (95 kg listed, perhaps the shipping weight) and the GPU lab (19.4 kg) total 114 kg, well under the 800 kg rating listed for the 800 mm series.
+The cabinet (80 kg listed) and the GPU lab (19.4 kg) total about 99 kg, well under the 800 kg rating listed for the series.
 
 ## Open items
 
-1. **Measure the cabinet** once assembled: rear door flat steel (width, top and bottom), sheet thickness, rail positions and the rail bottom height. Then re-run the layout before cutting the door.
-2. **Open the garage wall:** stud spacing, wall thickness, a curb or sill at the intake height, and wiring or plumbing in the four bays.
-3. **Exterior hoods:** louvers with backdraft dampers and screens, about 17 × 17 in or larger for the 10 kW target; intake filter. Not chosen.
-4. **Rack PDUs** (30 A 240 V, L6-30P, C13/C19 outlets with 20 A banks) and the circuits: not chosen. `mains-power` is BLOCKED in the check until they are.
-5. **fanctl for the OA280EC:** new garage site and firmware (3 PPR, channel roles), the fans' signal isolation, the stall alarm and the shutdown. fanctl is not changed yet.
-6. **Fan airflow direction** for each pair, and the fan wiring: a 240 V supply to each fan from the PDU, and signal cable runs to fanctl.
-7. **Measure the real airflow** from the intake-to-exhaust temperature rise at a known load. Then replace the 0.5 derate in the fan spec.
-8. **Condensation and dust:** cold, damp intake air in winter, and whether the intake duct needs insulation.
+1. **Measure the cabinet** once assembled: the front door's depth, the rear frame's flat width, rail positions and bottom height, the underside height on casters. Then rebuild the layout before cutting the wall.
+2. **Open the garage wall:** stud positions, wall thickness, and a curb, sill or baseboard at the seal's bottom edge.
+3. **Exterior hoods:** louvers with backdraft dampers and screens, at least 0.64 ft² free area each (0.95 ft² for full speed); an intake filter. Not chosen.
+4. **Rack PDUs** (30 A 240 V, L6-30P, C13/C19 outlets with 20 A banks) and the circuits. `mains-power` is BLOCKED in the check until they're chosen.
+5. **Right-angle C19 cord and slim Ethernet** for the 50 mm in front of the deck.
+6. **fanctl for the OA280EC:** new garage site and firmware (3 PPR, channel roles), the fans' signal isolation, the stall alarm and the shutdown. fanctl is not changed yet.
+7. **Foam:** choose a closed-cell strip and check its compression data at 75 mm from 102 mm.
+8. **Measure the real airflow** from the intake-to-exhaust temperature rise at a known load. Then replace the 0.5 derate in the fan spec.
+9. **Growth:** beyond about 5–6 kW, two fans per side need an 800 mm wide cabinet.
+10. **Condensation and dust:** cold, damp intake air in winter.

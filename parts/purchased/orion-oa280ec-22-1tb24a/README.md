@@ -47,7 +47,7 @@ Digi-Key (in stock per the owner). Out of stock elsewhere with a 22-week lead ti
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [labrack](../../../projects/labrack/parts/orion-oa280ec-22-1tb24a.md) | 4 | selected | wall fans: two intake in the low hood, two exhaust in the high hood, each in its own 12 x 12 in wall opening |
+| [labrack](../../../projects/labrack/parts/orion-oa280ec-22-1tb24a.md) | 2 | selected | wall fans embedded in the garage wall behind the cabinet: one intake below the shelf, one exhaust above it, each in a 12 x 12 in opening |
 
 ## Model
 

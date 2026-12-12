@@ -15,7 +15,7 @@ Planned, not installed. Each circuit: a 30 A 2-pole breaker, 10 AWG copper, one
 NEMA L6-30R (NEC 210.21(B)(3): a 30 A circuit takes 30 A receptacles) feeding a
 30 A 240 V rack PDU with 20 A breakered banks. 7,200 W per circuit, 5,760 W
 continuous. One big machine per circuit: the GPU lab node (WS3000, about 13.6 A)
-and the four wall fans (4 x 120 W, 2 A) on circuit A; circuit B free for the AIPC
+and the two wall fans (2 x 120 W, 1 A) on circuit A; circuit B free for the AIPC
 workstations later (Berserk and Kenshin together about 11.6 A). The compatibility
 check pools both circuits; the per-circuit split is in docs/design.md. Garage
 receptacles need GFCI protection (NEC 210.8(A)(2)): check the PSUs' leakage
@@ -33,5 +33,5 @@ against a 5 mA trip before buying the breakers. PDU not chosen.
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| provisional | budget | `ac-power` | load 3740.0 W of 14400.0 W x derate 0.8 = 11520.0 W (26% of rating) |
+| provisional | budget | `ac-power` | load 3500.0 W of 14400.0 W x derate 0.8 = 11520.0 W (24% of rating) |
 

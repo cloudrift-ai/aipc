@@ -50,7 +50,7 @@ url = "https://sracks-api.sysracks.com/storage/files/files/3223/design-drawing-3
 
 [model]
 source = "constructed"
-notes = "Not modeled yet: no build uses it. The build that adopts it models the shell from these dims."
+notes = "Panel envelope from the outer dims, written by the labrack layout: side panels, roof, floor, front door, rails and the rear frame; no rear door."
 
 [dims]
 outer_width = { value = 600.0, unit = "mm", evidence = "listing", source = "sysracks.com catalog: 600x800x1243 mm; product page: 24 in (61 cm)" }

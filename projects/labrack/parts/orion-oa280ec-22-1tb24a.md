@@ -6,14 +6,15 @@ Library spec: [parts/purchased/orion-oa280ec-22-1tb24a](../../../parts/purchased
 
 | | |
 | --- | --- |
-| Role | wall fans: two intake in the low hood, two exhaust in the high hood, each in its own 12 x 12 in wall opening |
+| Role | wall fans embedded in the garage wall behind the cabinet: one intake below the shelf, one exhaust above it, each in a 12 x 12 in opening |
 | Status | selected |
-| Quantity | 4 |
+| Quantity | 2 |
 | Systems | rack |
 
-Mounted outside the cabinet, in the garage wall: each fan bolts to its hood's back
-plate with its body in the wall opening. The two intake fans blow into the room-side
-hood, the two exhaust fans out of it; mount them facing opposite ways. 230 V from the
+Embedded in the garage wall, inside the cabinet's foam seal ring: each fan bolts to
+its plate on the room side of the opening with its body in the wall. The intake fan
+blows into the space behind the cabinet, the exhaust fan out of it; mount them facing
+opposite ways. One per side is all a 600 mm wide cabinet's back covers. 230 V from the
 rack's 240 V circuit (150-270 VAC). Speed and tach to fanctl, which is assumed to
 handle them (system.toml). The outside of each opening needs a louver hood with a
 backdraft damper and a screen, and the intake a filter; none is chosen yet.
@@ -22,16 +23,16 @@ backdraft damper and a screen, and the intake a filter; none is chosen yet.
 
 ## Assembly
 
-- 4 instances in the assembly
+- 2 instances in the assembly
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| provisional | budget | `ac-power` | load 3740.0 W of 14400.0 W x derate 0.8 = 11520.0 W (26% of rating) |
-| provisional | value | `cabinet-fan-opening` | orion-oa280ec-22-1tb24a needs 280 mm square fan, 8 x M6 on a 296 mm circle; provided by labrack-fan-hood |
-| provisional | count | `cabinet-fan-opening` | need 4 x cabinet-fan-opening=280 mm square fan, 8 x m6 on a 296 mm circle, have 4 |
-| provisional | budget | `cabinet-heat-removal` | load 3260.0 W of 19346.4 W x derate 0.5 = 9673.2 W (17% of rating) |
+| provisional | budget | `ac-power` | load 3500.0 W of 14400.0 W x derate 0.8 = 11520.0 W (24% of rating) |
+| provisional | value | `cabinet-fan-opening` | orion-oa280ec-22-1tb24a needs 280 mm square fan, 8 x M6 on a 296 mm circle; provided by labrack-fan-plate |
+| provisional | count | `cabinet-fan-opening` | need 2 x cabinet-fan-opening=280 mm square fan, 8 x m6 on a 296 mm circle, have 2 |
+| provisional | budget | `cabinet-heat-removal` | load 3260.0 W of 9673.2 W x derate 0.5 = 4836.6 W (34% of rating) |
 | provisional | value | `ec-fan-control` | orion-oa280ec-22-1tb24a needs PWM 300 Hz-30 kHz open-collector pull-down (or 0-10 V), open-collector tach 3 PPR, signal ground; provided by system |
-| provisional | count | `ec-fan-control` | need 4 x ec-fan-control=pwm 300 hz-30 khz open-collector pull-down (or 0-10 v), open-collector tach 3 ppr, signal ground, have 4 |
+| provisional | count | `ec-fan-control` | need 2 x ec-fan-control=pwm 300 hz-30 khz open-collector pull-down (or 0-10 v), open-collector tach 3 ppr, signal ground, have 2 |
 

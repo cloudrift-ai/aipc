@@ -3,7 +3,7 @@ role = "the GPU lab's sliding shelf, moved into this cabinet with the node on it
 status = "selected"
 quantity = 1
 systems = ["rack"]
-notes = "Same shelf as the gpulab build. Rails set 711.2 mm apart, the shelf's longest setting, so the 787.4 mm deck clears the rear door."
+notes = "The gpulab build's shelf, deck drilled as gpulab plans it. Rails 686 mm apart; the deck runs 101 mm past the rear rails, through the cabinet's open back, to 12 mm from the wall."
 
 [assembly]
 match = ["^Hammond_"]

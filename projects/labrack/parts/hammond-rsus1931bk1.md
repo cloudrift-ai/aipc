@@ -11,7 +11,7 @@ Library spec: [parts/purchased/hammond-rsus1931bk1](../../../parts/purchased/ham
 | Quantity | 1 |
 | Systems | rack |
 
-Same shelf as the gpulab build. Rails set 711.2 mm apart, the shelf's longest setting, so the 787.4 mm deck clears the rear door.
+The gpulab build's shelf, deck drilled as gpulab plans it. Rails 686 mm apart; the deck runs 101 mm past the rear rails, through the cabinet's open back, to 12 mm from the wall.
 
 ![Part in the assembly](../models/renders/parts/hammond-rsus1931bk1.png)
 
@@ -23,6 +23,6 @@ Same shelf as the gpulab build. Rails set 711.2 mm apart, the shelf's longest se
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| provisional | value | `rack-post-depth` | hammond-rsus1931bk1 needs 457.2..711.2; provided by sysracks-srf-22-6-10 |
-| pass | value | `rack-standard` | hammond-rsus1931bk1 needs EIA-310 19 in; provided by sysracks-srf-22-6-10 |
+| provisional | value | `rack-post-depth` | hammond-rsus1931bk1 needs 457.2..711.2; provided by sysracks-srf-22-6-8 |
+| pass | value | `rack-standard` | hammond-rsus1931bk1 needs EIA-310 19 in; provided by sysracks-srf-22-6-8 |
 

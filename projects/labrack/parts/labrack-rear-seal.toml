@@ -1,0 +1,9 @@
+part = "fabricated/labrack-rear-seal"
+role = "foam ring and stop blocks sealing the cabinet's open back to the garage wall"
+status = "design"
+quantity = 1
+systems = ["rack"]
+
+[assembly]
+match = ["^seal_(foam_(top|bottom|left|right)|stop_[1-4])$"]
+count_check = false

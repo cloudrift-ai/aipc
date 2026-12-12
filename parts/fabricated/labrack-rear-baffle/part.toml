@@ -1,0 +1,22 @@
+id = "labrack-rear-baffle"
+name = "Lab rack rear baffle: horizontal board at shelf height between the rear rails and the wall"
+category = "fabricated"
+evidence = "allowance"
+notes = """
+Splits the space behind the rear rails into an intake zone below the shelf and an
+exhaust zone above it, so intake air can't run straight up the back to the exhaust fan.
+A strip of 1/2 in foam board or plywood across the cabinet's full inside width, from the
+rear rails to the wall, just under the shelf deck's rear overhang, sitting on two
+angle brackets screwed to the rear frame. A brush or foam strip along its top edge
+closes the few mm to the deck's folds; the deck slides over it. Seal its ends to the
+side panels and its back edge to the wall with foam. Size comes from the labrack
+layout; nothing is cut.
+"""
+
+[model]
+source = "generated"
+notes = "Board from projects/labrack/cad/layout.py."
+
+[dims]
+thickness = { value = 12.0, unit = "mm", evidence = "allowance", note = "1/2 in foam board or plywood" }
+deck_clearance = { value = 5.0, unit = "mm", evidence = "allowance", note = "under the deck's downward folds, closed by the brush strip" }

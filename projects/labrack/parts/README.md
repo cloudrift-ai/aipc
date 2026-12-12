@@ -8,16 +8,16 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 
 | Part | Qty | Status | Systems | Worst check | Role |
 | --- | ---: | --- | --- | --- | --- |
-| [duct-start-collar-14in](duct-start-collar-14in.md) | 2 | candidate | rack | provisional | intake collar low and exhaust collar high on the cabinet's rear door |
-| [flex-duct-14in](flex-duct-14in.md) | 2 | candidate | rack | provisional | intake and exhaust runs from the wall hoods to the rear-door collars |
 | [hammond-rsus1931bk1](hammond-rsus1931bk1.md) | 1 | selected | rack | provisional | the GPU lab's sliding shelf, moved into this cabinet with the node on it |
 | [mains-power](mains-power.md) | 2 | unspecified | rack | provisional | two 30 A 240 V circuits, each to one NEMA L6-30R and a 30 A 240 V rack PDU |
-| [orion-oa280ec-22-1tb24a](orion-oa280ec-22-1tb24a.md) | 4 | selected | rack | provisional | wall fans: two intake in the low hood, two exhaust in the high hood, each in its own 12 x 12 in wall opening |
-| [sysracks-srf-22-6-10](sysracks-srf-22-6-10.md) | 1 | selected | rack | provisional | 22U cabinet against the garage wall; rear door takes the intake and exhaust duct collars |
+| [orion-oa280ec-22-1tb24a](orion-oa280ec-22-1tb24a.md) | 2 | selected | rack | provisional | wall fans embedded in the garage wall behind the cabinet: one intake below the shelf, one exhaust above it, each in a 12 x 12 in opening |
+| [sysracks-srf-22-6-8](sysracks-srf-22-6-8.md) | 1 | selected | rack | provisional | 22U cabinet with its rear door off, pushed against the garage wall on a foam seal; the wall is its back |
 
 ## Fabricated
 
 | Part | Qty | Status | Systems | Worst check | Role |
 | --- | ---: | --- | --- | --- | --- |
-| [labrack-fan-hood](labrack-fan-hood.md) | 2 | design | rack | provisional | room-side box over each pair of wall fans: intake hood low, exhaust hood high |
+| [labrack-fan-plate](labrack-fan-plate.md) | 2 | design | rack | provisional | mounting plate and sleeve for each wall fan, on the room side of its opening |
+| [labrack-rear-baffle](labrack-rear-baffle.md) | 1 | design | rack | - | splits the space behind the rear rails into the intake zone under the shelf and the exhaust zone above |
+| [labrack-rear-seal](labrack-rear-seal.md) | 1 | design | rack | - | foam ring and stop blocks sealing the cabinet's open back to the garage wall |
 

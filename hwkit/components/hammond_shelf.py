@@ -26,7 +26,14 @@ def box(w, d, h, x, y, z):
     return cq.Workplane("XY").box(w, d, h, centered=(False, False, False)).translate((x, y, z))
 
 
-def envelope_parts(width, depth, thickness):
+def envelope_parts(width, depth, thickness, rail_spacing=None):
+    """Shelf envelope in deck coordinates: X across the deck, Y back from its front edge, Z up from its top.
+
+    ``rail_spacing`` is the front-to-rear rack-rail distance the shelf is mounted at
+    (default: the longest the slides accept); it places the rear rack brackets.
+    """
+    rear = MOUNT_DEPTH_RANGE[1] if rail_spacing is None else rail_spacing
+    assert MOUNT_DEPTH_RANGE[0] <= rear <= MOUNT_DEPTH_RANGE[1], ("rail spacing outside the shelf's range", rear)
     # Published front view and isometric show folds below the deck. Internal
     # radius and steel thickness are provisional. Simple straight webs retain
     # the published outer envelope without inventing a vent or mounting pattern.
@@ -49,7 +56,7 @@ def envelope_parts(width, depth, thickness):
     for side, x in (("left", -rail_depth), ("right", width)):
         shapes[f"Hammond_{side}_factory_slide_envelope"] = box(rail_depth, rail_length, rail_height, x, rail_y, -34)
         bx = -margin if side == "left" else width + rail_depth
-        for end, y in (("front", rail_y), ("rear", rail_y + MOUNT_DEPTH_RANGE[1])):
+        for end, y in (("front", rail_y), ("rear", rail_y + rear)):
             shapes[f"Hammond_{side}_{end}_rack_bracket_envelope"] = box(margin - rail_depth, 2, OVERALL_HEIGHT, bx, y, -58)
     return shapes
 

@@ -10,10 +10,10 @@
 | Series | <https://sysracks.com/catalog/floor-standing-rack-cabinets/sysracks-srf-1000/> |
 
 22U, 39 in deep, 19 in floor-standing IT cabinet from the SRF series: the 1000 mm
-deep glass-door model of the 22U size, otherwise the same as the SRF 22.6.8. Chosen
-for the lab rack because the 800 mm model is shorter than the GPU lab's 787 mm Hammond
-shelf deck plus its doors and rails. Its rear door faces the garage wall and takes
-round duct collars (intake low, exhaust high).
+deep glass-door model of the 22U size, otherwise the same as the SRF 22.6.8. It takes
+the GPU lab's 787 mm Hammond shelf deck with its doors on. Considered for the lab rack
+(December 2026); the garage hasn't the depth, so the lab rack uses the SRF 22.6.8 with
+its rear door off instead.
 
 From Sysracks' series drawing, which is the 37U model's but is the drawing the
 22U product page links:
@@ -42,19 +42,13 @@ to the door are unpublished: measure them before laying out the duct cutouts.
 Sysracks USA, West Sacramento CA: 887.50 USD, in stock, on sysracks.com
 (December 2026).
 
-![Part views](render.png)
-
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [labrack](../../../projects/labrack/parts/sysracks-srf-22-6-10.md) | 1 | selected | 22U cabinet against the garage wall; rear door takes the intake and exhaust duct collars |
+- No build references this part.
 
 ## Model
 
-- [sysracks-srf-22-6-10.step](sysracks-srf-22-6-10.step)
-- Source: constructed. Panel envelope from the outer dims, written by the labrack layout; doors, frame and rails are simplified.
-- Written by the `labrack` build's generator
+- Source: constructed. Not modeled: no build uses it.
 
 ## Datasheets
 

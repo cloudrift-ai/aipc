@@ -1,8 +1,0 @@
-part = "fabricated/labrack-fan-hood"
-role = "room-side box over each pair of wall fans: intake hood low, exhaust hood high"
-status = "design"
-quantity = 2
-systems = ["rack"]
-
-[assembly]
-match = ["^hood_(intake|exhaust)$"]

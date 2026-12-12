@@ -1,0 +1,30 @@
+id = "labrack-fan-plate"
+name = "Lab rack wall fan plate: mounting plate and sleeve for one Orion OA280EC in a 12 x 12 in wall opening"
+category = "fabricated"
+evidence = "allowance"
+notes = """
+The OA280EC's eight M6 holes lie on a 296 mm circle, inside a 12 x 12 in (304.8 mm)
+opening, so the fan can't bolt to the framing. Each fan bolts to a plate (1/2 in
+plywood, or steel on a wood frame) screwed and sealed over the room-side face of its
+opening, with the fan's body in the wall. Line the opening with a sealed sleeve (sheet
+metal or plywood) from the plate to the outside face, so outside air can't leak into
+the wall cavity. The plate lies inside the cabinet's foam seal ring. Outside, each
+opening needs a louver hood with a backdraft damper and screen, and the intake a
+filter; none is chosen. Sizes come from the labrack layout.
+"""
+
+[model]
+source = "generated"
+notes = "Plate with its fan hole from projects/labrack/cad/layout.py; the sleeve and M6 holes are not modeled."
+
+[dims]
+thickness = { value = 12.0, unit = "mm", evidence = "allowance", note = "1/2 in plywood" }
+margin = { value = 40.0, unit = "mm", evidence = "allowance", note = "plate edge beyond the opening" }
+fan_hole_diameter = { value = 270.0, unit = "mm", evidence = "allowance", note = "the fan's open area; the OA280EC drawing does not give its venturi diameter" }
+
+[[provides]]
+type = "cabinet-fan-opening"
+value = "280 mm square fan, 8 x M6 on a 296 mm circle"
+count = 1
+evidence = "allowance"
+note = "fan hole and eight M6 clearance holes on the 296 mm circle, over a 12 x 12 in wall opening"

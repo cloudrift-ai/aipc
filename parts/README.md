@@ -31,11 +31,9 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [cpayne-cp0120-mcio-host-adapter](purchased/cpayne-cp0120-mcio-host-adapter/README.md) | C-Payne CP-0120 MCIO PCIe gen5 Host Adapter x16 (passive) | [gpulab](../projects/gpulab/parts/cpayne-cp0120-mcio-host-adapter.md) |
 | [cpayne-cp0231-mcio-device-adapter](purchased/cpayne-cp0231-mcio-device-adapter/README.md) | C-Payne CP-0231 MCIO PCIe gen5 Device Adapter x8/x16 (BOTTOM) | [gpulab](../projects/gpulab/parts/cpayne-cp0231-mcio-device-adapter.md) |
 | [cpayne-mcio-8i-cable-0p75m](purchased/cpayne-mcio-8i-cable-0p75m/README.md) | C-Payne MCIO 8i to MCIO 8i cable, 0.75 m, 85 ohm (305-CAB-MCIO/MCIO-8i-P0.75M-11-85) | [gpulab](../projects/gpulab/parts/cpayne-mcio-8i-cable-0p75m.md) |
-| [duct-start-collar-14in](purchased/duct-start-collar-14in/README.md) | 14 in round duct start collar (take-off), galvanized steel | [labrack](../projects/labrack/parts/duct-start-collar-14in.md) |
 | [eaton-5px3000irt2ug2](purchased/eaton-5px3000irt2ug2/README.md) | Eaton 5PX 3000i RT2U G2 UPS (5PX3000IRT2UG2), 3000 VA / 3000 W, 230 V | [aipc](../projects/aipc/parts/eaton-5px3000irt2ug2.md), [airack](../projects/airack/parts/eaton-5px3000irt2ug2.md) |
 | [espressif-esp32-s3-devkitc-1](purchased/espressif-esp32-s3-devkitc-1/README.md) | Espressif ESP32-S3-DevKitC-1 v1.1 development board | [fanctl](../projects/fanctl/parts/espressif-esp32-s3-devkitc-1.md) |
 | [fasteners](purchased/fasteners/README.md) | Shelf and component fasteners (metric and UNC screws, washers, nuts) | [aipc](../projects/aipc/parts/fasteners.md), [airack](../projects/airack/parts/fasteners.md), [fanctl](../projects/fanctl/parts/fasteners.md), [gpulab](../projects/gpulab/parts/fasteners.md) |
-| [flex-duct-14in](purchased/flex-duct-14in/README.md) | 14 in wire-supported flexible duct, uninsulated | [labrack](../projects/labrack/parts/flex-duct-14in.md) |
 | [flex-duct-6in](purchased/flex-duct-6in/README.md) | 6 in wire-supported flexible duct, uninsulated | [aipc](../projects/aipc/parts/flex-duct-6in.md) |
 | [generic-mcio-8i-cable-1m](purchased/generic-mcio-8i-cable-1m/README.md) | MCIO 8i to MCIO 8i cable, 1 m, 85 ohm, straight (unbranded, Newegg item 9SIC8J6M934941) | [gpulab](../projects/gpulab/parts/generic-mcio-8i-cable-1m.md) |
 | [gigabyte-x870e-aorus-pro](purchased/gigabyte-x870e-aorus-pro/README.md) | Gigabyte X870E AORUS PRO (ATX) | [aipc](../projects/aipc/parts/gigabyte-x870e-aorus-pro.md) |
@@ -93,8 +91,8 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [silicone-gasket-2mm](purchased/silicone-gasket-2mm/README.md) | 2 mm silicone foam gasket sheet, 200 x 200 mm | [aipc](../projects/aipc/parts/silicone-gasket-2mm.md), [airack](../projects/airack/parts/silicone-gasket-2mm.md) |
 | [sullins-pptc221lfbn-rc](purchased/sullins-pptc221lfbn-rc/README.md) | Sullins PPTC221LFBN-RC 1 x 22 female socket header, 2.54 mm, through-hole | [fanctl](../projects/fanctl/parts/sullins-pptc221lfbn-rc.md) |
 | [super-flower-leadex-2800w](purchased/super-flower-leadex-2800w/README.md) | Super Flower Leadex 2800W ATX 3.1 (SF-2800F14HP) | none |
-| [sysracks-srf-22-6-10](purchased/sysracks-srf-22-6-10/README.md) | Sysracks SRF 22.6.10 22U floor-standing cabinet (600 x 1000) | [labrack](../projects/labrack/parts/sysracks-srf-22-6-10.md) |
-| [sysracks-srf-22-6-8](purchased/sysracks-srf-22-6-8/README.md) | Sysracks SRF 22.6.8 22U floor-standing cabinet (600 x 800) | none |
+| [sysracks-srf-22-6-10](purchased/sysracks-srf-22-6-10/README.md) | Sysracks SRF 22.6.10 22U floor-standing cabinet (600 x 1000) | none |
+| [sysracks-srf-22-6-8](purchased/sysracks-srf-22-6-8/README.md) | Sysracks SRF 22.6.8 22U floor-standing cabinet (600 x 800) | [labrack](../projects/labrack/parts/sysracks-srf-22-6-8.md) |
 | [thermaltake-ct200-pwm](purchased/thermaltake-ct200-pwm/README.md) | Thermaltake CT200 PC Cooling Fan, 200 mm 4-pin PWM, black (CL-F177-PL20BL-A) | [airack](../projects/airack/parts/thermaltake-ct200-pwm.md) |
 | [u-channel-edge-trim](purchased/u-channel-edge-trim/README.md) | U-channel push-on edge trim for sheet steel | [airack](../projects/airack/parts/u-channel-edge-trim.md) |
 | [ubiquiti-uacc-pro-max-16-rm](purchased/ubiquiti-uacc-pro-max-16-rm/README.md) | Ubiquiti UACC-Pro-Max-16-RM 1U rack mount kit | [airack](../projects/airack/parts/ubiquiti-uacc-pro-max-16-rm.md) |
@@ -140,7 +138,9 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | --- | --- | --- |
 | [fan-power-harness](fabricated/fan-power-harness/README.md) | Fused PCIe-powered harness for the pressure fan | [aipc](../projects/aipc/parts/fan-power-harness.md) |
 | [fanctl-pcb](fabricated/fanctl-pcb/README.md) | Fan controller PCB, 2-layer through-hole, 100 x 82.72 mm | [fanctl](../projects/fanctl/parts/fanctl-pcb.md) |
-| [labrack-fan-hood](fabricated/labrack-fan-hood/README.md) | Lab rack wall fan hood: plywood or sheet-steel box over two wall fans, 14 in spigot | [labrack](../projects/labrack/parts/labrack-fan-hood.md) |
+| [labrack-fan-plate](fabricated/labrack-fan-plate/README.md) | Lab rack wall fan plate: mounting plate and sleeve for one Orion OA280EC in a 12 x 12 in wall opening | [labrack](../projects/labrack/parts/labrack-fan-plate.md) |
+| [labrack-rear-baffle](fabricated/labrack-rear-baffle/README.md) | Lab rack rear baffle: horizontal board at shelf height between the rear rails and the wall | [labrack](../projects/labrack/parts/labrack-rear-baffle.md) |
+| [labrack-rear-seal](fabricated/labrack-rear-seal/README.md) | Lab rack rear seal: closed-cell foam gasket round the cabinet's open back, with hardwood stop blocks | [labrack](../projects/labrack/parts/labrack-rear-seal.md) |
 | [rack-fan-harness](fabricated/rack-fan-harness/README.md) | Rack fan and sensor cabling | [airack](../projects/airack/parts/rack-fan-harness.md) |
 | [rear-aio-steel-extension](fabricated/rear-aio-steel-extension/README.md) | Rear AIO steel extension plate, 400 x 83 x 3 mm | none |
 

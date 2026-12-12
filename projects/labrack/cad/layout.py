@@ -1,24 +1,25 @@
-"""Lab rack: the Sysracks SRF 22.6.10 against the garage wall, cooled by outside air.
+"""Lab rack: a Sysracks SRF 22.6.8 with its rear door off, sealed to the garage wall and cooled by outside air.
 
 Run with ``hwkit cad`` (``make cad BUILD=labrack``). Builds the assembly, exports the
-library models this build owns, and writes models/labrack-report.json: rack units,
-duct and wall-opening positions, the air path around the shelf, the airflow and
-heat estimate, the louver and duct velocities and the electrical load.
+library models this build owns, and writes models/labrack-report.json: depth from the
+wall, rack units, wall-opening positions, the seal's compression, the air path round
+the shelf, the airflow and heat estimate, louver velocities and the electrical load.
 
-The cabinet is sealed. Four Orion OA280EC fans sit outside it, in four 12 x 12 in
-openings in the garage wall: two intake fans low and two exhaust fans high, each
-pair in adjacent stud bays under one room-side hood. Each hood has one 14 in spigot,
-and a short straight flex duct joins it to a 14 in collar on the cabinet's rear
-door. Air enters the rear of the cabinet low, below the shelf, goes round the shelf
-deck through the front, rear and side gaps, rises through the GPU lab node and
-leaves through the high collar.
+The garage wall is the cabinet's back. A ring of closed-cell foam on the cabinet's rear
+frame seals it to the wall, with hardwood stops in the corners setting the gap. Two
+Orion OA280EC fans are embedded in the wall inside that ring, in 12 x 12 in openings:
+the intake fan below the shelf, the exhaust fan above it. A horizontal baffle at shelf
+height, from the rear rails to the wall, splits the space behind the rails into an
+intake zone and an exhaust zone. Air comes in below the shelf, runs forward under the
+deck, rises through the front and side gaps and the GPU lab node, and leaves high at
+the back.
 
-The GPU lab node is not modeled here: it is a keepout box over the shelf deck, sized
-from the gpulab build's fit report. Its shelf (the Hammond RSUS1931BK1) is modeled
-from the shared hwkit component.
+The GPU lab node is imported whole from the gpulab build's assembly STEP and placed on
+the shelf; its parts belong to gpulab (a keepout here). The Hammond shelf envelope is
+rebuilt at this cabinet's rail spacing.
 
 Coordinates (mm): X across the cabinet from its left side seen from the front, Y from
-the cabinet's outer front face toward the wall, Z up from the cabinet's underside.
+the cabinet's outer front face toward the wall, Z up from the garage floor.
 """
 
 from __future__ import annotations
@@ -36,48 +37,30 @@ from hwkit.registry import classify_assembly
 
 OUT = paths.MODELS
 OUT.mkdir(parents=True, exist_ok=True)
+GPULAB = paths.PROJECTS / "gpulab"
 
-CAB = spec.get("sysracks-srf-22-6-10")
+CAB = spec.get("sysracks-srf-22-6-8")
 FAN = spec.get("orion-oa280ec-22-1tb24a")
 SHELF = spec.get("hammond-rsus1931bk1")
-HOOD = spec.get("labrack-fan-hood")
-COLLAR = spec.get("duct-start-collar-14in")
-DUCT = spec.get("flex-duct-14in")
+SEAL = spec.get("labrack-rear-seal")
+BAFFLE = spec.get("labrack-rear-baffle")
+PLATE = spec.get("labrack-fan-plate")
 MAINS = spec.get("mains-power")
 
 U = 44.45  # EIA-310 rack unit
 INCH = 25.4
 
-# --- Owner's layout decisions (not part dimensions) ---------------------------------------------
-WALL_OPENING = 12 * INCH  # 12 x 12 in fan openings, one per stud bay
-STUD_PITCH = 16 * INCH  # 16 in on-centre framing: the two openings of a pair sit in adjacent bays (assumed)
+# --- Owner's layout decisions and assumptions (not part dimensions) ---------------------------------
+PLUG_ROOM = 50.0  # deck front to the inside of the glass door: right-angle C19 and slim Ethernet plugs
+DECK_WALL_CLEAR_MIN = 10.0  # shelf deck's rear edge to the wall
+WALL_OPENING = 12 * INCH  # 12 x 12 in fan openings
 WALL_THICKNESS = 140.0  # 2x4 stud, sheathing, siding and drywall (assumed; measure the wall)
-REAR_GAP = 450.0  # cabinet rear face to the wall's room-side face: hood, duct and collar
-DOOR_MARGIN = 20.0  # collar flange to the edge of the rear door's flat steel
-DUCT_SLACK_MIN = 50.0  # free flex duct between the two spigot ends, so the cabinet can be pushed into place
-FANS_PER_SIDE = 2
-LOUVER_FREE_AREA = 0.5  # fraction of a 12 x 12 in louver face that is open (typical stamped louver, allowance)
+EDGE_MARGIN = 10.0  # fan plate to the foam ring, and plate to baffle
+FANS_PER_SIDE = 1  # a 600 mm wide back covers one 12 x 12 in opening per zone
+LOUVER_FREE_AREA = 0.5  # free fraction of a stamped louver face (allowance)
 LOUVER_VELOCITY_MAX = 600.0  # fpm: above this a louver whistles and pulls in rain
-DUCT_VELOCITY_MAX = 1200.0  # fpm: quiet residential duct limit (allowance)
-DESIGN_TARGET_W = 10000.0  # owner's goal: cool what the two 30 A circuits can feed
+DESIGN_TARGET_W = 10000.0  # owner's long-term goal: what the two 30 A circuits can feed
 CFM_PER_W_C = 1 / 1.76  # sea-level air: W = CFM x dT(C) / 1.76
-
-# --- Cabinet ----------------------------------------------------------------------------------------
-CW, CD, CH = CAB.dim("outer_width"), CAB.dim("outer_depth"), CAB.dim("outer_height")
-T = CAB.dim("panel_thickness")
-TD = CAB.dim("rear_door_sheet_thickness")
-RAIL_Z0 = CAB.dim("rail_bottom_height")
-RAIL_H = CAB.dim("rail_height")
-RAIL_OPEN = CAB.dim("rail_opening")
-RAIL_FLANGE = CAB.dim("rail_flange_width")
-RAIL_SHEET = CAB.dim("rail_sheet_thickness")
-YF = CAB.dim("front_rail_setback")
-POST_DEPTH = next(p for p in CAB.provides if p["type"] == "rack-post-depth")["value"]
-U_COUNT = int(CAB.dim("rack_units"))
-assert abs(U_COUNT * U - RAIL_H) < 0.5, ("rail height is not the cabinet's rack units", U_COUNT, RAIL_H)
-assert POST_DEPTH <= CAB.dim("rail_depth_max"), ("rails set deeper than the cabinet allows", POST_DEPTH)
-lo, hi = hammond_shelf.MOUNT_DEPTH_RANGE
-assert lo <= POST_DEPTH <= hi, ("rail spacing outside the shelf's range", POST_DEPTH, (lo, hi))
 
 
 def box(w, d, h, x, y, z):
@@ -89,156 +72,184 @@ def y_cylinder(diameter, length, x, y, z):
     return cq.Workplane("XZ", origin=(x, y, z)).circle(diameter / 2).extrude(-length)
 
 
-def y_tube(outer, inner, length, x, y, z):
-    return y_cylinder(outer, length, x, y, z).cut(y_cylinder(inner, length, x, y, z))
-
-
 solids: dict[str, cq.Workplane] = {}
 colors: dict[str, cq.Color] = {}
 STEEL = cq.Color(0.30, 0.31, 0.34, 0.25)
 
-assert HOOD.dim("fan_hole_diameter") / 2 + FAN.dim("mount_hole_thread") < FAN.dim("mount_hole_circle") / 2, (
-    "hood fan hole cuts the M6 holes"
-)
+# --- Cabinet ----------------------------------------------------------------------------------------
+CW, CD, CH = CAB.dim("outer_width"), CAB.dim("outer_depth"), CAB.dim("outer_height")
+T = CAB.dim("panel_thickness")
+FDOOR = CAB.dim("front_door_depth")
+RFW = CAB.dim("rear_frame_width")
+Z0 = CAB.dim("underside_height")
+RAIL_Z0 = Z0 + CAB.dim("rail_bottom_height")
+RAIL_H = CAB.dim("rail_height")
+RAIL_OPEN = CAB.dim("rail_opening")
+RAIL_FLANGE = CAB.dim("rail_flange_width")
+RS = CAB.dim("rail_sheet_thickness")
+POST = next(p for p in CAB.provides if p["type"] == "rack-post-depth")["value"]
+U_COUNT = int(CAB.dim("rack_units"))
+assert abs(U_COUNT * U - RAIL_H) < 0.5, ("rail height is not the cabinet's rack units", U_COUNT, RAIL_H)
+assert POST <= CAB.dim("rail_depth_max"), ("rails set deeper than the cabinet allows", POST)
+lo, hi = hammond_shelf.MOUNT_DEPTH_RANGE
+assert lo <= POST <= hi, ("rail spacing outside the shelf's range", POST, (lo, hi))
 
-solids["cabinet_side_left"] = box(T, CD, CH, 0, 0, 0)
-solids["cabinet_side_right"] = box(T, CD, CH, CW - T, 0, 0)
-solids["cabinet_roof"] = box(CW - 2 * T, CD, T, T, 0, CH - T)
-solids["cabinet_floor"] = box(CW - 2 * T, CD, T, T, 0, 0)
-solids["cabinet_front_door"] = box(CW - 2 * T, T, CH - 2 * T, T, 0, T)
-for n in ("side_left", "side_right", "roof", "floor", "front_door"):
+YF = FDOOR + PLUG_ROOM  # front rail plane = shelf deck front
+y_rear_rail = YF + POST + 2  # behind the shelf's 2 mm rear bracket
+assert y_rear_rail + RS < CD - RS, "rear rails outside the cabinet"
+
+body_d = CD - RS  # side panels, roof and floor stop at the rear frame
+solids["cabinet_side_left"] = box(T, body_d, CH, 0, 0, Z0)
+solids["cabinet_side_right"] = box(T, body_d, CH, CW - T, 0, Z0)
+solids["cabinet_roof"] = box(CW - 2 * T, body_d, T, T, 0, Z0 + CH - T)
+solids["cabinet_floor"] = box(CW - 2 * T, body_d, T, T, 0, Z0)
+solids["cabinet_front_door"] = box(CW - 2 * T, FDOOR, CH - 2 * T, T, 0, Z0 + T)
+solids["cabinet_rear_frame"] = box(CW, RS, CH, 0, body_d, Z0).cut(box(CW - 2 * RFW, RS, CH - 2 * RFW, RFW, body_d, Z0 + RFW))
+for n in ("side_left", "side_right", "roof", "floor", "front_door", "rear_frame"):
     colors[f"cabinet_{n}"] = STEEL
-
-# Rails: front and rear pairs of mounting flanges beside the 19 in opening, POST_DEPTH apart.
-y_rear_rail = YF + POST_DEPTH + RAIL_SHEET  # the shelf's rear bracket sits on the rear rail's front face
 for side, x in (("left", CW / 2 - RAIL_OPEN / 2 - RAIL_FLANGE), ("right", CW / 2 + RAIL_OPEN / 2)):
-    for end, y in (("front", YF - RAIL_SHEET), ("rear", y_rear_rail)):
-        solids[f"cabinet_rail_{end}_{side}"] = box(RAIL_FLANGE, RAIL_SHEET, RAIL_H, x, y, RAIL_Z0)
+    for end, y in (("front", YF - RS), ("rear", y_rear_rail)):
+        solids[f"cabinet_rail_{end}_{side}"] = box(RAIL_FLANGE, RS, RAIL_H, x, y, RAIL_Z0)
         colors[f"cabinet_rail_{end}_{side}"] = cq.Color(0.55, 0.55, 0.58)
-inner_rear = CD - TD
-assert y_rear_rail + RAIL_SHEET < inner_rear, "rear rails behind the rear door"
 
-# --- Collars on the rear door, wall openings level with them -----------------------------------------
-flange = COLLAR.dim("flange_diameter")
-z_intake = CAB.dim("rear_door_clear_bottom") + flange / 2 + DOOR_MARGIN
-z_exhaust = CAB.dim("rear_door_clear_top") - flange / 2 - DOOR_MARGIN
-assert z_exhaust - z_intake >= flange + DOOR_MARGIN, "the two collars overlap on the rear door"
-assert flange + 2 * DOOR_MARGIN <= CAB.dim("rear_door_clear_width"), ("collar flange wider than the rear door's flat steel", flange)
+# --- Heights: intake zone, baffle, shelf, exhaust zone ----------------------------------------------
+FW = SEAL.dim("foam_width")
+assert FW >= RFW - 1, "foam narrower than the rear frame it seals"
+ring_lo, ring_hi = Z0 + FW, Z0 + CH - FW  # inside of the foam ring
+pt, pm = PLATE.dim("thickness"), PLATE.dim("margin")
+plate_side = WALL_OPENING + 2 * pm
 x_mid = CW / 2
-door = box(CW - 2 * T, TD, CH - 2 * T, T, CD - TD, T)
-for z in (z_intake, z_exhaust):
-    door = door.cut(y_cylinder(COLLAR.dim("hole_diameter"), TD, x_mid, CD - TD, z))
-solids["cabinet_rear_door"] = door
-colors["cabinet_rear_door"] = STEEL
+assert x_mid - plate_side / 2 >= FW + EDGE_MARGIN, "fan plate wider than the foam ring"
 
-spigot_d = COLLAR.dim("spigot_diameter")
-sheet = COLLAR.dim("sheet_thickness")
-for side, z in (("intake", z_intake), ("exhaust", z_exhaust)):
-    ring = y_tube(flange, spigot_d, sheet, x_mid, CD, z)
-    spigot = y_tube(spigot_d, spigot_d - 2 * sheet, COLLAR.dim("spigot_length"), x_mid, CD, z)
-    solids[f"collar_{side}"] = ring.union(spigot)
-    colors[f"collar_{side}"] = cq.Color(0.75, 0.76, 0.78)
+intake_plate_z0 = ring_lo + EDGE_MARGIN
+z_intake = intake_plate_z0 + plate_side / 2  # opening centre
+baffle_t, baffle_gap = BAFFLE.dim("thickness"), BAFFLE.dim("deck_clearance")
+fold = hammond_shelf.SIDE_HEIGHT
+min_deck = intake_plate_z0 + plate_side + EDGE_MARGIN + baffle_t + baffle_gap + fold
+deck_t = SHELF.dim("sheet_thickness")
+deck_w, deck_d = SHELF.dim("deck_width"), SHELF.dim("deck_depth")
+shelf_local = hammond_shelf.envelope_parts(deck_w, deck_d, deck_t, rail_spacing=POST)
+bracket_below = -min(s.val().BoundingBox().zmin for s in shelf_local.values())  # bracket bottom below the deck top
+shelf_u = math.ceil((min_deck - bracket_below - RAIL_Z0) / U) + 1
+z_deck = RAIL_Z0 + (shelf_u - 1) * U + bracket_below
+baffle_z0 = z_deck - fold - baffle_gap - baffle_t
+assert baffle_z0 >= intake_plate_z0 + plate_side + EDGE_MARGIN - 1e-6, "baffle below the intake fan plate"
 
-# --- Garage wall, fans and hoods -----------------------------------------------------------------------
-y_wall = CD + REAR_GAP  # room-side face of the wall
-opening_x = [x_mid - STUD_PITCH / 2, x_mid + STUD_PITCH / 2]
-assert STUD_PITCH - WALL_OPENING >= 1.5 * INCH, "openings leave no stud between them"
+exhaust_plate_z1 = ring_hi - EDGE_MARGIN
+z_exhaust = exhaust_plate_z1 - plate_side / 2
+assert exhaust_plate_z1 - plate_side >= z_deck + EDGE_MARGIN, ("exhaust fan plate reaches down to the shelf deck", z_exhaust)
+
+# --- Seal and wall --------------------------------------------------------------------------------
+deck_rear = YF + deck_d
+overhang = deck_rear - CD
+gap = 5 * math.ceil((overhang + DECK_WALL_CLEAR_MIN) / 5)  # cabinet back to wall, on 5 mm steps
+compression = 1 - gap / SEAL.dim("foam_free_thickness")
+assert SEAL.dim("compression_min") <= compression <= SEAL.dim("compression_max"), ("foam compression out of range", compression)
+y_wall = CD + gap
+stop = SEAL.dim("stop_size")
+assert abs(stop - FW) < 1e-6, "stop blocks must fill the foam ring's corners"
+solids["seal_foam_top"] = box(CW - 2 * stop, gap, FW, stop, CD, Z0 + CH - FW)
+solids["seal_foam_bottom"] = box(CW - 2 * stop, gap, FW, stop, CD, Z0)
+solids["seal_foam_left"] = box(FW, gap, CH - 2 * stop, 0, CD, Z0 + stop)
+solids["seal_foam_right"] = box(FW, gap, CH - 2 * stop, CW - FW, CD, Z0 + stop)
+for n in ("top", "bottom", "left", "right"):
+    colors[f"seal_foam_{n}"] = cq.Color(0.12, 0.12, 0.12)
+for n, (x, z) in enumerate(((0, Z0), (CW - stop, Z0), (0, Z0 + CH - stop), (CW - stop, Z0 + CH - stop)), start=1):
+    solids[f"seal_stop_{n}"] = box(stop, gap, stop, x, CD, z)
+    colors[f"seal_stop_{n}"] = cq.Color(0.70, 0.55, 0.35)
+
+# Baffle: rear rails to the wall at shelf height, inside the side panels, then inside the rear frame and foam.
+baffle_front = y_rear_rail + RS
+solids["baffle"] = box(CW - 2 * T, body_d - baffle_front, baffle_t, T, baffle_front, baffle_z0).union(
+    box(CW - 2 * max(RFW, FW), y_wall - body_d, baffle_t, max(RFW, FW), body_d, baffle_z0)
+)
+colors["baffle"] = cq.Color(0.85, 0.80, 0.55)
+
+wall_x0, wall_x1 = -300.0, CW + 300.0
+wall = box(wall_x1 - wall_x0, WALL_THICKNESS, Z0 + CH + 200, wall_x0, y_wall, 0)
 fan_w, fan_h, fan_d = FAN.dim("width"), FAN.dim("height"), FAN.dim("depth")
 assert fan_w <= WALL_OPENING and fan_h <= WALL_OPENING, ("fan larger than the wall opening", fan_w, WALL_OPENING)
 assert fan_d <= WALL_THICKNESS, ("fan deeper than the wall", fan_d, WALL_THICKNESS)
-# The mounting circle lies inside the opening, so the fan bolts to the hood's back plate, not the framing,
-# and the plate's fan hole must leave steel or plywood round the M6 holes.
-assert FAN.dim("mount_hole_circle") / 2 < WALL_OPENING / 2, "mounting circle outside the opening"
-
-wall_x0, wall_x1 = opening_x[0] - WALL_OPENING, opening_x[1] + WALL_OPENING
-wall_z1 = z_exhaust + WALL_OPENING
-wall = box(wall_x1 - wall_x0, WALL_THICKNESS, wall_z1, wall_x0, y_wall, 0)
-
-plate = HOOD.dim("plate_thickness")
-margin = HOOD.dim("margin")
-hood_depth = HOOD.dim("depth")
-hood_w = STUD_PITCH + WALL_OPENING + 2 * margin
-hood_h = WALL_OPENING + 2 * margin
-assert hood_h >= spigot_d + 2 * plate, ("hood face too short for the 14 in spigot", hood_h)
-hood_front = y_wall - hood_depth
+assert FAN.dim("mount_hole_circle") / 2 < WALL_OPENING / 2, "mounting circle outside the opening: bolt to framing instead"
+assert PLATE.dim("fan_hole_diameter") / 2 + FAN.dim("mount_hole_thread") < FAN.dim("mount_hole_circle") / 2, (
+    "plate fan hole cuts the M6 holes"
+)
 for side, z in (("intake", z_intake), ("exhaust", z_exhaust)):
-    for n, x in enumerate(opening_x, start=1):
-        wall = wall.cut(box(WALL_OPENING, WALL_THICKNESS, WALL_OPENING, x - WALL_OPENING / 2, y_wall, z - WALL_OPENING / 2))
-        solids[f"orion_{side}_{n}"] = box(fan_w, fan_d, fan_h, x - fan_w / 2, y_wall, z - fan_h / 2)
-        colors[f"orion_{side}_{n}"] = cq.Color(0.35, 0.55, 0.85) if side == "intake" else cq.Color(0.85, 0.45, 0.25)
-    outer = box(hood_w, hood_depth, hood_h, x_mid - hood_w / 2, hood_front, z - hood_h / 2)
-    inner = box(
-        hood_w - 2 * plate,
-        hood_depth - 2 * plate,
-        hood_h - 2 * plate,
-        x_mid - hood_w / 2 + plate,
-        hood_front + plate,
-        z - hood_h / 2 + plate,
-    )
-    hood = outer.cut(inner)
-    for x in opening_x:
-        hood = hood.cut(y_cylinder(HOOD.dim("fan_hole_diameter"), plate, x, y_wall - plate, z))
-    hood = hood.cut(y_cylinder(spigot_d - 2 * sheet, plate, x_mid, hood_front, z))
-    hood = hood.union(y_tube(spigot_d, spigot_d - 2 * sheet, HOOD.dim("spigot_length"), x_mid, hood_front - HOOD.dim("spigot_length"), z))
-    solids[f"hood_{side}"] = hood
-    colors[f"hood_{side}"] = cq.Color(0.62, 0.52, 0.38)
+    wall = wall.cut(box(WALL_OPENING, WALL_THICKNESS, WALL_OPENING, x_mid - WALL_OPENING / 2, y_wall, z - WALL_OPENING / 2))
+    solids[f"orion_{side}"] = box(fan_w, fan_d, fan_h, x_mid - fan_w / 2, y_wall, z - fan_h / 2)
+    colors[f"orion_{side}"] = cq.Color(0.35, 0.55, 0.85) if side == "intake" else cq.Color(0.85, 0.45, 0.25)
+    plate = box(plate_side, pt, plate_side, x_mid - plate_side / 2, y_wall - pt, z - plate_side / 2)
+    solids[f"fan_plate_{side}"] = plate.cut(y_cylinder(PLATE.dim("fan_hole_diameter"), pt, x_mid, y_wall - pt, z))
+    colors[f"fan_plate_{side}"] = cq.Color(0.62, 0.52, 0.38)
 solids["garage_wall"] = wall
 colors["garage_wall"] = cq.Color(0.85, 0.83, 0.78, 0.35)
-
-# Ducts: over both spigots, flange to hood face.
-duct_y0 = CD + sheet
-duct_y1 = hood_front
-spigot_gap = (hood_front - HOOD.dim("spigot_length")) - (CD + COLLAR.dim("spigot_length"))
-assert spigot_gap >= DUCT_SLACK_MIN, ("spigots too close to fit the duct", round(spigot_gap, 1))
-assert abs(DUCT.dim("inner_diameter") - spigot_d) < 1e-6, "duct and spigot sizes differ"
-for side, z in (("intake", z_intake), ("exhaust", z_exhaust)):
-    d_in = DUCT.dim("inner_diameter")
-    solids[f"duct_{side}"] = y_tube(d_in + 2 * DUCT.dim("wall_allowance"), d_in, duct_y1 - duct_y0, x_mid, duct_y0, z)
-    colors[f"duct_{side}"] = cq.Color(0.80, 0.80, 0.82, 0.6)
+solids["garage_floor"] = box(wall_x1 - wall_x0, y_wall + WALL_THICKNESS + 300, 100, wall_x0, -300, -100)
+colors["garage_floor"] = cq.Color(0.70, 0.70, 0.68, 0.5)
 
 # --- Shelf and the GPU lab node ---------------------------------------------------------------------
-fit = json.loads((paths.PROJECTS / "gpulab" / "models" / "gpulab-fit-report.json").read_text())
-deck_w, deck_d = SHELF.dim("deck_width"), SHELF.dim("deck_depth")
-assert [round(v, 3) for v in fit["deck_mm"]] == [round(deck_w, 3), round(deck_d, 3)], "gpulab deck differs from the shelf spec"
-node_h = fit["max_component_z_mm"]
-deck_t = SHELF.dim("sheet_thickness")
-shelf_local = {"Hammond_deck": box(deck_w, deck_d, deck_t, 0, 0, -deck_t)}
-shelf_local.update(hammond_shelf.envelope_parts(deck_w, deck_d, deck_t))
-shelf_bottom = min(s.val().BoundingBox().zmin for s in shelf_local.values())  # below the deck top
-shelf_top = max(s.val().BoundingBox().zmax for s in shelf_local.values())
-
-# Lowest rack unit whose bottom clears the top of the intake collar, so the intake air
-# spreads under the deck instead of hitting its rear fold.
-intake_top = z_intake + spigot_d / 2
-shelf_u = math.ceil((intake_top - RAIL_Z0) / U) + 1
-z_deck = RAIL_Z0 + (shelf_u - 1) * U - shelf_bottom
-x_deck = CW / 2 - deck_w / 2
+x_deck = x_mid - deck_w / 2
+place = cq.Location(cq.Vector(x_deck, YF, z_deck))
 for name, s in shelf_local.items():
     solids[name] = s.translate((x_deck, YF, z_deck))
     colors[name] = cq.Color(0.24, 0.27, 0.30)
-solids["gpulab_node_envelope"] = box(deck_w, deck_d, node_h, x_deck, YF, z_deck)
-colors["gpulab_node_envelope"] = cq.Color(0.20, 0.65, 0.35, 0.35)
-node_top = z_deck + node_h
+
+step = GPULAB / "models" / "gpulab-assembly.step"
+assert step.is_file(), f"{step} missing: run make all BUILD=gpulab first"
+fit = json.loads((GPULAB / "models" / "gpulab-fit-report.json").read_text())
+assert [round(v, 3) for v in fit["deck_mm"]] == [round(deck_w, 3), round(deck_d, 3)], "gpulab deck differs from the shelf spec"
+node: dict[str, tuple[cq.Shape, cq.Color | None]] = {}
+for shape, name, loc, color in cq.Assembly.importStep(str(step)):
+    leaf = name.split("/")[-1]
+    moved = shape.moved(loc).moved(place)
+    if leaf.startswith("Hammond_"):
+        continue  # rebuilt above at this cabinet's rail spacing
+    if leaf.startswith("RSUS1931BK1_drill_plan_deck"):
+        solids["Hammond_deck_drill_plan"] = cq.Workplane().add(moved)
+        colors["Hammond_deck_drill_plan"] = cq.Color(0.24, 0.27, 0.30)
+        continue
+    node[f"gpulab_{leaf}"] = (moved, color)
+assert "Hammond_deck_drill_plan" in solids, "gpulab STEP has no drilled deck"
+node_bb = cq.Compound.makeCompound([s for s, _ in node.values()]).BoundingBox()
+node_top = node_bb.zmax
+assert abs(node_top - z_deck - fit["max_component_z_mm"]) < 0.5, "gpulab STEP height differs from its fit report"
 top_u = math.ceil((node_top - RAIL_Z0) / U)
 assert top_u <= U_COUNT, ("GPU lab node above the top rack unit", top_u)
-assert node_top < CH - T, "GPU lab node above the roof"
-deck_rear = YF + deck_d
-assert deck_rear < inner_rear, ("shelf deck hits the rear door", deck_rear, inner_rear)
-assert YF + hammond_shelf.MOUNT_DEPTH_RANGE[1] <= y_rear_rail, "shelf's rear bracket behind the rear rail"
+assert node_bb.ymin >= YF - 1e-6 and node_bb.ymax <= deck_rear + 1e-6, "GPU lab node beyond the deck"
+assert y_wall - pt > deck_rear, "fan plates reach the shelf deck"
 
 # --- Checks ---------------------------------------------------------------------------------------
 for name, shape in solids.items():
     assert shape.val().isValid(), name
+
+
+def collide(a: cq.Shape, b: cq.Shape) -> float:
+    ba, bb = a.BoundingBox(), b.BoundingBox()
+    if any(
+        getattr(ba, k + "min") >= getattr(bb, k + "max") - 1e-6 or getattr(ba, k + "max") <= getattr(bb, k + "min") + 1e-6 for k in "xyz"
+    ):
+        return 0.0
+    return sum(s.Volume() for s in a.intersect(b).Solids())
+
+
 pairs = 0
 for (a, sa), (b, sb) in itertools.combinations(solids.items(), 2):
-    common = sa.intersect(sb)
-    vol = sum(s.Volume() for s in common.solids().vals())
+    vol = collide(sa.val(), sb.val())
     assert vol < 1e-3, ("collision", a, b, round(vol, 3))
     pairs += 1
+node_pairs = 0
+for name, sa in solids.items():
+    if name == "Hammond_deck_drill_plan":
+        continue  # the node stands on and screws through the deck; gpulab checks those stacks
+    for leaf, (sb, _) in node.items():
+        vol = collide(sa.val(), sb)
+        assert vol < 1e-3, ("collision with the GPU lab", name, leaf, round(vol, 3))
+        node_pairs += 1
 
 assembly = cq.Assembly(name="labrack")
 for name, shape in solids.items():
     assembly.add(shape, name=name, color=colors[name])
+for name, (shape, color) in node.items():
+    assembly.add(shape, name=name, color=color or cq.Color(0.2, 0.65, 0.35))
 assembly.save(str(paths.ASSEMBLY_STEP))
 bom = classify_assembly(assembly)
 assert not bom["errors"], bom["errors"]
@@ -250,17 +261,15 @@ system = spec.system_spec()
 for typ in ("ac-power", "cabinet-heat-removal"):
     declared = next(r["load"] for r in system["requires"] if r["type"] == typ)
     assert declared == psu_w, f"system.toml {typ} load {declared} != gpulab WS3000 {psu_w}; update system.toml"
-gpulab_psu_use = tomllib.loads((paths.PROJECTS / "gpulab" / "parts" / "corsair-ws3000.toml").read_text())
+gpulab_psu_use = tomllib.loads((GPULAB / "parts" / "corsair-ws3000.toml").read_text())
 assert gpulab_psu_use["part"] == "purchased/corsair-ws3000", "gpulab changed its PSU; update system.toml"
 
 # --- Report ---------------------------------------------------------------------------------------
-heat = next(p for p in FAN.provides if p["type"] == "cabinet-heat-removal")
-derate = heat["derate"]
-free_air_side = FANS_PER_SIDE * FAN.dim("airflow")  # intake and exhaust pairs in series: one side's worth
-est_cfm = free_air_side * derate
-load_w = psu_w
-duct_area_ft2 = math.pi / 4 * (spigot_d / INCH / 12) ** 2
+derate = next(p for p in FAN.provides if p["type"] == "cabinet-heat-removal")["derate"]
+est_cfm = FANS_PER_SIDE * FAN.dim("airflow") * derate  # intake and exhaust in series count once
 louver_free_ft2 = FANS_PER_SIDE * (WALL_OPENING / INCH / 12) ** 2 * LOUVER_FREE_AREA
+fan_hole_ft2 = FANS_PER_SIDE * math.pi / 4 * (PLATE.dim("fan_hole_diameter") / INCH / 12) ** 2
+FT2 = (INCH * 12) ** 2
 
 
 def cfm_for(watts, rise):
@@ -268,111 +277,107 @@ def cfm_for(watts, rise):
 
 
 inner_w = CW - 2 * T
-shelf_overall_w = hammond_shelf.OVERALL_WIDTH
-path_mm2 = {
-    "front_gap": inner_w * (YF - RAIL_SHEET - T),
-    "rear_gap": inner_w * (inner_rear - deck_rear),
-    "side_gaps": (inner_w - shelf_overall_w) * deck_d,
-}
-path_ft2 = sum(path_mm2.values()) / (INCH * 12) ** 2
-assert path_ft2 >= duct_area_ft2, ("air path round the shelf smaller than the duct", round(path_ft2, 3), round(duct_area_ft2, 3))
+path_mm2 = {"front_gap": inner_w * PLUG_ROOM, "side_gaps": (inner_w - hammond_shelf.OVERALL_WIDTH) * deck_d}
+path_ft2 = sum(path_mm2.values()) / FT2
+assert path_ft2 >= fan_hole_ft2, ("air path round the shelf smaller than the fan", round(path_ft2, 3), round(fan_hole_ft2, 3))
+load_cfm_15 = cfm_for(psu_w, 15)
+fans_w = FAN.quantity * FAN.dim("power")
+mains = next(p for p in MAINS.provides if p["type"] == "ac-power")
 
-mass = {
-    "cabinet": CAB.dim("mass"),
-    "gpulab_shelf_and_node": fit["shelf_mass_kg"],
-}
 report = {
-    "status": "preliminary design; nothing bought, cut or measured. Door, rail and wall positions are allowances",
+    "status": "preliminary design; nothing bought, cut or measured. Door, frame, rail, caster and wall values are allowances",
+    "depth": {
+        "wall_to_front_face_mm": round(y_wall, 1),
+        "cabinet_mm": CD,
+        "cabinet_to_wall_gap_mm": gap,
+        "deck_past_cabinet_back_mm": round(overhang, 1),
+        "deck_to_wall_mm": round(y_wall - deck_rear, 1),
+        "plug_room_in_front_of_deck_mm": PLUG_ROOM,
+    },
     "cabinet": {
         "model": CAB.name,
         "outer_mm": [CW, CD, CH],
-        "rail_spacing_mm": POST_DEPTH,
+        "underside_above_floor_mm": Z0,
+        "rail_spacing_mm": POST,
         "front_rail_from_front_mm": YF,
-        "rail_bottom_mm": RAIL_Z0,
+        "rear_door": "removed; the wall is the back",
     },
     "rack_units": {
-        "intake_zone": f"U1-U{shelf_u - 1}: keep empty; the intake air spreads under the shelf",
-        "gpulab_shelf": f"U{shelf_u}-U{top_u} (shelf brackets U{shelf_u}-U{shelf_u + 1}, node to {node_h} mm above the deck)",
-        "free": f"U{top_u + 1}-U{U_COUNT}" if top_u < U_COUNT else "none",
-        "deck_top_mm": round(z_deck, 1),
-        "node_top_mm": round(node_top, 1),
+        "intake_zone": f"U1-U{shelf_u - 1}: keep empty; intake air runs forward under the shelf",
+        "gpulab": f"U{shelf_u}-U{top_u} (shelf brackets U{shelf_u}-U{shelf_u + 1})",
+        "free": f"U{top_u + 1}-U{U_COUNT}, in the exhaust zone" if top_u < U_COUNT else "none",
+        "deck_top_above_floor_mm": round(z_deck, 1),
+        "node_top_above_floor_mm": round(node_top, 1),
     },
-    "rear_door_collars": {
-        "hole_diameter_mm": COLLAR.dim("hole_diameter"),
-        "centre_from_left_mm": round(x_mid, 1),
-        "intake_centre_height_mm": round(z_intake, 1),
-        "exhaust_centre_height_mm": round(z_exhaust, 1),
-        "basis": "heights above the cabinet's underside, from the rear door's flat-steel allowances; measure the door first",
+    "seal": {
+        "foam_mm": [FW, SEAL.dim("foam_free_thickness")],
+        "compressed_to_mm": gap,
+        "compression": round(compression, 3),
+        "foam_length_m": round(2 * 2 * ((CW - 2 * stop) + (CH - 2 * stop)) / 1000, 2),
+        "foam_length_basis": "ring length x 2 layers",
+        "stop_blocks_mm": [stop, gap, stop],
     },
-    "wall": {
-        "opening_mm": WALL_OPENING,
-        "opening_centres_from_cabinet_centre_mm": [round(x - x_mid, 1) for x in opening_x],
-        "intake_centre_height_mm": round(z_intake, 1),
-        "exhaust_centre_height_mm": round(z_exhaust, 1),
-        "cabinet_rear_to_wall_mm": REAR_GAP,
-        "hood_mm": [round(hood_w, 1), hood_depth, round(hood_h, 1)],
-        "free_duct_between_spigots_mm": round(spigot_gap, 1),
-        "basis": (
-            "openings in adjacent stud bays at 16 in centres, level with the collars; "
-            "heights above the cabinet's underside (casters on the floor)"
-        ),
+    "baffle": {
+        "size_mm": [round(inner_w, 1), round(y_wall - baffle_front, 1), baffle_t],
+        "top_above_floor_mm": round(baffle_z0 + baffle_t, 1),
+        "below_deck_folds_mm": baffle_gap,
+    },
+    "wall_openings": {
+        "size_mm": round(WALL_OPENING, 1),
+        "centre_from_cabinet_left_mm": round(x_mid, 1),
+        "intake_centre_above_floor_mm": round(z_intake, 1),
+        "exhaust_centre_above_floor_mm": round(z_exhaust, 1),
+        "vertical_separation_mm": round(z_exhaust - z_intake, 1),
+        "basis": "centred behind the cabinet, inside the foam ring; one stud bay each (studs not located yet)",
     },
     "air_path_round_shelf": {
-        "front_gap_ft2": round(path_mm2["front_gap"] / (INCH * 12) ** 2, 3),
-        "rear_gap_ft2": round(path_mm2["rear_gap"] / (INCH * 12) ** 2, 3),
-        "side_gaps_ft2": round(path_mm2["side_gaps"] / (INCH * 12) ** 2, 3),
+        "front_gap_ft2": round(path_mm2["front_gap"] / FT2, 3),
+        "side_gaps_ft2": round(path_mm2["side_gaps"] / FT2, 3),
         "total_ft2": round(path_ft2, 3),
-        "duct_ft2": round(duct_area_ft2, 3),
-        "basis": "gross gaps; rails, cables and the shelf slides block part of them",
+        "fan_hole_ft2": round(fan_hole_ft2, 3),
+        "basis": "gross gaps; rails, slides and cables block part of them",
     },
     "airflow": {
         "fans_per_side": FANS_PER_SIDE,
-        "free_air_per_side_cfm": free_air_side,
+        "free_air_cfm": FANS_PER_SIDE * FAN.dim("airflow"),
         "derate": derate,
         "estimated_cfm": est_cfm,
-        "evidence": (
-            "allowance: free-air rating, intake and exhaust pairs in series count once, derated for louvers, filter, ducts and the shelf"
-        ),
+        "evidence": "allowance: free-air rating, intake and exhaust in series count once, derated for louvers, filter and the shelf",
         "heat_removal_w": {f"{dt}C_rise": round(est_cfm * dt * CFM_PER_W_C) for dt in (10, 15, 20)},
-        "current_load_w": load_w,
-        "cfm_needed_current_load": {f"{dt}C_rise": round(cfm_for(load_w, dt)) for dt in (10, 15, 20)},
+        "current_load_w": psu_w,
+        "cfm_needed_current_load": {f"{dt}C_rise": round(cfm_for(psu_w, dt)) for dt in (10, 15, 20)},
         "cfm_needed_design_target": {f"{dt}C_rise": round(cfm_for(DESIGN_TARGET_W, dt)) for dt in (10, 15, 20)},
         "design_target_w": DESIGN_TARGET_W,
     },
-    "velocities_fpm": {
-        "duct_at_estimated_cfm": round(est_cfm / duct_area_ft2),
-        "duct_limit": DUCT_VELOCITY_MAX,
-        "louver_free_area_ft2_per_side": round(louver_free_ft2, 2),
-        "louver_at_estimated_cfm": round(est_cfm / louver_free_ft2),
-        "louver_at_current_load_15C": round(cfm_for(load_w, 15) / louver_free_ft2),
-        "louver_limit": LOUVER_VELOCITY_MAX,
-        "basis": f"12 x 12 in louver faces with {LOUVER_FREE_AREA:.0%} free area (allowance)",
+    "louver_velocity_fpm": {
+        "free_area_ft2_per_side": round(louver_free_ft2, 2),
+        "at_estimated_cfm": round(est_cfm / louver_free_ft2),
+        "at_current_load_15C": round(load_cfm_15 / louver_free_ft2),
+        "limit": LOUVER_VELOCITY_MAX,
+        "free_area_needed_ft2_current_load_15C": round(load_cfm_15 / LOUVER_VELOCITY_MAX, 2),
+        "free_area_needed_ft2_full_speed": round(est_cfm / LOUVER_VELOCITY_MAX, 2),
+        "basis": f"a 12 x 12 in louver face with {LOUVER_FREE_AREA:.0%} free area (allowance)",
     },
     "electrical": {
-        "fans_w": FAN.quantity * FAN.dim("power"),
-        "fans_a_at_240v": round(FAN.quantity * FAN.dim("power") / 240, 2),
+        "fans_w": fans_w,
+        "fans_a_at_240v": round(fans_w / 240, 2),
         "gpulab_w": psu_w,
-        "circuit_capacity_w": next(p["capacity"] for p in MAINS.provides if p["type"] == "ac-power"),
-        "circuit_continuous_w": next(p["capacity"] * p["derate"] for p in MAINS.provides if p["type"] == "ac-power"),
-        "circuit_a_w": psu_w + FAN.quantity * FAN.dim("power"),
+        "circuit_capacity_w": mains["capacity"],
+        "circuit_continuous_w": mains["capacity"] * mains["derate"],
+        "circuit_a_w": psu_w + fans_w,
     },
-    "mass_kg": {**mass, "total": round(sum(mass.values()), 1), "cabinet_rating": CAB.dim("load_rating")},
-    "collision_pairs_checked": pairs,
+    "mass_kg": {
+        "cabinet": CAB.dim("mass"),
+        "gpulab_shelf_and_node": fit["shelf_mass_kg"],
+        "total": round(CAB.dim("mass") + fit["shelf_mass_kg"], 1),
+        "cabinet_rating": CAB.dim("load_rating"),
+    },
+    "gpulab_instances": len(node),
+    "collision_pairs_checked": {"labrack": pairs, "against_gpulab": node_pairs},
 }
 assert report["electrical"]["circuit_a_w"] <= report["electrical"]["circuit_continuous_w"], "circuit A over its continuous rating"
 (OUT / "labrack-report.json").write_text(json.dumps(report, indent=2) + "\n")
 print(
-    "cad: lab rack,",
-    len(solids),
-    "instances,",
-    pairs,
-    "pairs checked; shelf at U",
-    shelf_u,
-    "; est.",
-    round(est_cfm),
-    "CFM,",
-    report["airflow"]["heat_removal_w"],
-    "| louver",
-    report["velocities_fpm"]["louver_at_estimated_cfm"],
-    "fpm",
+    f"cad: lab rack, {len(solids)} + {len(node)} gpulab instances; wall to front {y_wall:.0f} mm; shelf at U{shelf_u};",
+    f"seal {gap} mm ({compression:.0%}); est. {est_cfm:.0f} CFM, {report['airflow']['heat_removal_w']}",
 )

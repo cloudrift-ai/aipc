@@ -1,0 +1,24 @@
+id = "labrack-rear-seal"
+name = "Lab rack rear seal: closed-cell foam gasket round the cabinet's open back, with hardwood stop blocks"
+category = "fabricated"
+evidence = "allowance"
+notes = """
+Seals the SRF 22.6.8's open back (rear door removed) to the garage wall, so the wall
+becomes the cabinet's back. A ring of closed-cell foam strip (EPDM sponge or
+cross-linked polyethylene plank cut to 2 x 2 in, stacked two high) glued to the rear
+frame all round, compressed against the drywall. Four hardwood stop blocks inside the
+ring, screwed to the frame's corners, set the gap so pushing the cabinet in can't
+crush the foam or drive the shelf deck into the wall. Open-cell foam leaks air and soaks
+up damp: don't use it. Sizes come from the labrack layout; nothing is cut.
+"""
+
+[model]
+source = "generated"
+notes = "Foam ring and stop blocks from projects/labrack/cad/layout.py."
+
+[dims]
+foam_width = { value = 50.8, unit = "mm", evidence = "allowance", note = "2 in strip" }
+foam_free_thickness = { value = 101.6, unit = "mm", evidence = "allowance", note = "two 2 in layers before compression" }
+compression_max = { value = 0.35, unit = "fraction", evidence = "allowance", note = "closed-cell sponge seals at about 25-35 % compression; check the chosen foam's data" }
+compression_min = { value = 0.15, unit = "fraction", evidence = "allowance" }
+stop_size = { value = 50.8, unit = "mm", evidence = "allowance", note = "2 in square hardwood block in each corner of the foam ring; its length sets the gap" }

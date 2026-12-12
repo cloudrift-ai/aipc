@@ -1,0 +1,8 @@
+part = "fabricated/labrack-rear-baffle"
+role = "splits the space behind the rear rails into the intake zone under the shelf and the exhaust zone above"
+status = "design"
+quantity = 1
+systems = ["rack"]
+
+[assembly]
+match = ["^baffle$"]

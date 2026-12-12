@@ -1,16 +1,17 @@
 part = "purchased/orion-oa280ec-22-1tb24a"
-role = "wall fans: two intake in the low hood, two exhaust in the high hood, each in its own 12 x 12 in wall opening"
+role = "wall fans embedded in the garage wall behind the cabinet: one intake below the shelf, one exhaust above it, each in a 12 x 12 in opening"
 status = "selected"
-quantity = 4
+quantity = 2
 systems = ["rack"]
 notes = """
-Mounted outside the cabinet, in the garage wall: each fan bolts to its hood's back
-plate with its body in the wall opening. The two intake fans blow into the room-side
-hood, the two exhaust fans out of it; mount them facing opposite ways. 230 V from the
+Embedded in the garage wall, inside the cabinet's foam seal ring: each fan bolts to
+its plate on the room side of the opening with its body in the wall. The intake fan
+blows into the space behind the cabinet, the exhaust fan out of it; mount them facing
+opposite ways. One per side is all a 600 mm wide cabinet's back covers. 230 V from the
 rack's 240 V circuit (150-270 VAC). Speed and tach to fanctl, which is assumed to
 handle them (system.toml). The outside of each opening needs a louver hood with a
 backdraft damper and a screen, and the intake a filter; none is chosen yet.
 """
 
 [assembly]
-match = ["^orion_(intake|exhaust)_[12]$"]
+match = ["^orion_(intake|exhaust)$"]

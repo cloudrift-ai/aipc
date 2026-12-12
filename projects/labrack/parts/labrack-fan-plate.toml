@@ -1,0 +1,8 @@
+part = "fabricated/labrack-fan-plate"
+role = "mounting plate and sleeve for each wall fan, on the room side of its opening"
+status = "design"
+quantity = 2
+systems = ["rack"]
+
+[assembly]
+match = ["^fan_plate_(intake|exhaust)$"]
