@@ -51,14 +51,11 @@ behind the jack.
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/meanwell-gst60a12-p1j.md) | 1 | selected | 12 V 5 A supply for the controller and the fans |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Dimensioned envelope: the 125 x 50 x 31.5 mm case box only; the DC cord and plug are not modeled.
-- Written by the `fanctl` build's generator
 
 ## Datasheets
 
@@ -92,6 +89,7 @@ behind the jack.
 | input_voltage_min | 90 V | datasheet | GST60A spec p.2: voltage range 90-264 VAC, 47-63 Hz |
 | input_voltage_max | 264 V | datasheet | GST60A spec p.2: voltage range 90-264 VAC, 47-63 Hz |
 | overload_trip_min | 105 % | datasheet | GST60A spec p.2: overload 105-150 % rated output power, hiccup mode |
+| overload_trip_max | 150 % | datasheet | GST60A spec p.2: overload 105-150 % rated output power, hiccup mode |
 | overvoltage_trip_max | 16.2 V | datasheet | GST60A spec, protection: overvoltage 12.6-16.2 V for the 12 V model, shuts down and latches (as recorded in the notes above) |
 | mass | 0.305 kg | datasheet | GST60A spec p.2: packing 0.305 kg per unit; 40 pcs/13.02 kg/1.04 CUFT |
 

@@ -1,0 +1,46 @@
+id = "vishay-sb540"
+name = "Vishay SB540-E3/54 Schottky barrier rectifier, 40 V, 5 A, DO-201AD axial"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Vishay General Semiconductor SB540: the 40 V member of the SB520-SB560 series of 5 A
+axial Schottky rectifiers (document 88721, revision 19-Oct-09, the current PDF on
+vishay.com). Ordering (p.1): SB540-E3/54, 13 in paper tape and reel, and SB540-E3/73,
+ammo pack; both RoHS. Case DO-201AD, matte tin leads, the band is the cathode.
+
+Forward voltage (p.1, pulse test, 25 C): 0.48 V max at 5.0 A for the SB520-SB540.
+Reverse current at the rated 40 V: 0.5 mA max at 25 C, 50 mA at 100 C, so a reversed
+12 V supply sees well under that.
+
+Thermal (p.2): RthJA 25 C/W and RthJL 8 C/W typical, for vertical board mounting with
+0.375 in (9.5 mm) leads; the 5 A rating is at that lead length (fig. 1). Lying flat on
+a board with short leads and little copper it runs hotter: taken as 50 C/W, onsemi's
+figure for the same DO-201AD case mounted that way (1N5820/D Note 5, Method 1).
+Junction -65 to +150 C.
+"""
+
+[links]
+product = "https://www.vishay.com/en/product/88721/"
+
+[[datasheets]]
+title = "SB520 thru SB560 Schottky barrier rectifiers (Vishay document 88721, revision 19-Oct-09)"
+url = "https://www.vishay.com/docs/88721/sb520.pdf"
+
+[model]
+source = "constructed"
+notes = "Dimensioned envelope: the cylindrical body and its two axial leads, from the DO-201AD outline."
+
+[dims]
+body_length = { value = 9.5, evidence = "datasheet", source = "Vishay 88721 p.3, DO-201AD outline: body 0.285-0.375 in (7.2-9.5 mm), max used" }
+body_diameter = { value = 5.3, evidence = "datasheet", source = "Vishay 88721 p.3, DO-201AD outline: diameter 0.190-0.210 in (4.8-5.3 mm), max used" }
+lead_diameter = { value = 1.32, evidence = "datasheet", source = "Vishay 88721 p.3, DO-201AD outline: lead 0.048-0.052 in (1.22-1.32 mm), max used" }
+lead_pitch = { value = 15.24, evidence = "allowance", source = "our choice: 0.6 in (6 x 2.54 mm grid) bend, KiCad's D_DO-201AD_P15.24mm_Horizontal; Vishay gives no bend pitch. At the 9.5 mm max body each lead centre is 2.87 mm from the body, room for IPC-A-610's bend radius of twice the 1.32 mm lead" }
+vrrm = { value = 40.0, unit = "V", evidence = "datasheet", source = "Vishay 88721 p.1 maximum ratings: VRRM 40 V (SB540)" }
+if_avg = { value = 5.0, unit = "A", evidence = "datasheet", source = "Vishay 88721 p.1 maximum ratings: IF(AV) 5.0 A at 0.375 in (9.5 mm) lead length (fig. 1)" }
+ifsm = { value = 220.0, unit = "A", evidence = "datasheet", source = "Vishay 88721 p.1 maximum ratings: IFSM 220 A, 8.3 ms half sine on rated load" }
+vf_max_5a = { value = 0.48, unit = "V", evidence = "datasheet", source = "Vishay 88721 p.1 electrical characteristics: VF max 0.48 V at 5.0 A (SB520-SB540), 25 C, pulse test" }
+ir_max_25c = { value = 0.0005, unit = "A", evidence = "datasheet", source = "Vishay 88721 p.1: IR max 0.5 mA at rated DC blocking voltage, 25 C" }
+ir_max_100c = { value = 0.050, unit = "A", evidence = "datasheet", source = "Vishay 88721 p.1: IR max 50 mA at rated DC blocking voltage, 100 C (SB520-SB540)" }
+tj_max = { value = 150.0, unit = "C", evidence = "datasheet", source = "Vishay 88721 p.1 maximum ratings: TJ -65 to +150 C" }
+r_theta_ja = { value = 50.0, unit = "C/W", evidence = "allowance", source = "Vishay 88721 p.2 gives 25 C/W typical only for vertical mounting with 9.5 mm leads; flat on a board with short leads is taken as onsemi's 50 C/W for the same DO-201AD case mounted that way (1N5820/D Rev 11 Note 5, Method 1, 1/8 in leads)" }
+mass = { value = 0.00109, unit = "kg", evidence = "datasheet", source = "Vishay 88721 p.2 ordering information: unit weight 1.09 g" }

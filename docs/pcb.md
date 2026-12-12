@@ -16,7 +16,7 @@ Standard two-layer FR-4 limits, from [JLCPCB's capabilities](https://jlcpcb.com/
 | Copper to routed edge | 0.2 mm (0.4 mm to a V-cut) | 0.25 mm |
 | Hole to hole | 0.45 mm between pad holes, 0.2 mm between vias | 0.41 mm (16 mil) between component holes |
 | Silkscreen | lines ≥ 0.15 mm, text ≥ 1.0 mm high at 1:6, 0.15 mm from pads | characters ≥ 0.15 mm wide and ≥ 0.8 mm high, 1:5 |
-| Slots | plated ≥ 0.5 mm, non-plated ≥ 1.0 mm | plated ≥ 0.5 mm, non-plated ≥ 0.8 mm |
+| Slots | plated ≥ 0.5 mm, non-plated ≥ 1.0 mm; length at least twice the width | plated ≥ 0.5 mm, non-plated ≥ 0.8 mm |
 | Hole wall plating | 18 µm average | 18–25 µm |
 | Board size | 3 × 3 mm up to 670 × 600 mm | 3 × 3 mm up to 600 × 1200 mm |
 

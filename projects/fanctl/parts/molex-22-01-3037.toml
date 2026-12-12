@@ -4,7 +4,7 @@ status = "selected"
 quantity = 2
 systems = ["controller"]
 notes = """
-One per probe. Crimp KK 2759 terminals (Molex 08-50-0114, 22-30 AWG) on the probe's three
+One per probe. Crimp KK 2759 terminals (Molex 08-50-0160, 22-30 AWG) on the probe's three
 leads and push them in with the ramp up, looking at the wire end: GND is the right-hand
 cavity, then DQ and VDD. That matches the header's pin 1 GND, 2 DQ, 3 VDD. On a four-wire
 probe, fold the shield drain back under heat shrink: the header has no fourth pin.

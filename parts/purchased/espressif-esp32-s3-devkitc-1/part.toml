@@ -18,7 +18,9 @@ against the drawing (62.74 x 25.40 mm, two Micro-B ports, Espressif module).
 Variants: the current v1.1 ordering table lists -N32R16V (WROOM-2), -N16R8,
 -1U-N16R8 and, end of life, -N8, -N8R2, -1U-N8, -1U-N8R2. -N8R8 and -1U-N8R8 are
 in the ESP-IDF v5.1 copy of the same guide and in the v1.0 guide but not in the
-current table. Read the module label (ESP32-S3-WROOM-1-N8R8) on the board in hand.
+current table. DigiKey marks -N8R8 obsolete (December 2026) but still sells its
+stock; -N16R8 is the current equivalent with the same headers and octal PSRAM.
+Read the module label (ESP32-S3-WROOM-1-N8R8) on the board in hand.
 
 Geometry, top view with the antenna end away and the USB end toward you: J1 is the
 left row, J3 the right row; pin 1 of each row is at the antenna end, pin 22 at the

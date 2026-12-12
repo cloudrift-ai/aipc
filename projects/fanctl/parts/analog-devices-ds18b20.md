@@ -6,7 +6,7 @@ Library spec: [parts/purchased/analog-devices-ds18b20](../../../parts/purchased/
 
 | | |
 | --- | --- |
-| Role | onboard temperature sensor U3: the air inside the box, on its own 1-Wire bus (GPIO8) |
+| Role | onboard temperature sensor U3: the air inside the box, on its own 1-Wire bus (GPIO20); the fan curve can follow it when no probe is fitted |
 | Status | selected |
 | Quantity | 1 |
 | Systems | controller |

@@ -32,7 +32,8 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [cpayne-cp0231-mcio-device-adapter](purchased/cpayne-cp0231-mcio-device-adapter/README.md) | C-Payne CP-0231 MCIO PCIe gen5 Device Adapter x8/x16 (BOTTOM) | [gpulab](../projects/gpulab/parts/cpayne-cp0231-mcio-device-adapter.md) |
 | [cpayne-mcio-8i-cable-0p75m](purchased/cpayne-mcio-8i-cable-0p75m/README.md) | C-Payne MCIO 8i to MCIO 8i cable, 0.75 m, 85 ohm (305-CAB-MCIO/MCIO-8i-P0.75M-11-85) | [gpulab](../projects/gpulab/parts/cpayne-mcio-8i-cable-0p75m.md) |
 | [eaton-5px3000irt2ug2](purchased/eaton-5px3000irt2ug2/README.md) | Eaton 5PX 3000i RT2U G2 UPS (5PX3000IRT2UG2), 3000 VA / 3000 W, 230 V | [aipc](../projects/aipc/parts/eaton-5px3000irt2ug2.md), [airack](../projects/airack/parts/eaton-5px3000irt2ug2.md) |
-| [espressif-esp32-s3-devkitc-1](purchased/espressif-esp32-s3-devkitc-1/README.md) | Espressif ESP32-S3-DevKitC-1 v1.1 development board | [fanctl](../projects/fanctl/parts/espressif-esp32-s3-devkitc-1.md) |
+| [espressif-esp32-c6-devkitc-1](purchased/espressif-esp32-c6-devkitc-1/README.md) | Espressif ESP32-C6-DevKitC-1 v1.2 development board | [fanctl](../projects/fanctl/parts/espressif-esp32-c6-devkitc-1.md) |
+| [espressif-esp32-s3-devkitc-1](purchased/espressif-esp32-s3-devkitc-1/README.md) | Espressif ESP32-S3-DevKitC-1 v1.1 development board | none |
 | [fasteners](purchased/fasteners/README.md) | Shelf and component fasteners (metric and UNC screws, washers, nuts) | [aipc](../projects/aipc/parts/fasteners.md), [airack](../projects/airack/parts/fasteners.md), [fanctl](../projects/fanctl/parts/fasteners.md), [gpulab](../projects/gpulab/parts/fasteners.md) |
 | [flex-duct-6in](purchased/flex-duct-6in/README.md) | 6 in wire-supported flexible duct, uninsulated | [aipc](../projects/aipc/parts/flex-duct-6in.md) |
 | [generic-mcio-8i-cable-1m](purchased/generic-mcio-8i-cable-1m/README.md) | MCIO 8i to MCIO 8i cable, 1 m, 85 ohm, straight (unbranded, Newegg item 9SIC8J6M934941) | [gpulab](../projects/gpulab/parts/generic-mcio-8i-cable-1m.md) |
@@ -40,17 +41,18 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [hammond-rsus1931bk1](purchased/hammond-rsus1931bk1/README.md) | Hammond RSUS1931BK1 solid sliding shelf with factory slides | [aipc](../projects/aipc/parts/hammond-rsus1931bk1.md), [gpulab](../projects/gpulab/parts/hammond-rsus1931bk1.md), [labrack](../projects/labrack/parts/hammond-rsus1931bk1.md) |
 | [heat-set-insert-m4x8-1](purchased/heat-set-insert-m4x8-1/README.md) | M4 x 8.1 mm brass heat-set insert (CNC Kitchen or ruthex standard) | [aipc](../projects/aipc/parts/heat-set-insert-m4x8-1.md) |
 | [huananzhi-h12d-8d](purchased/huananzhi-h12d-8d/README.md) | HUANANZHI H12D-8D motherboard with BMC | [aipc](../projects/aipc/parts/huananzhi-h12d-8d.md), [gpulab](../projects/gpulab/parts/huananzhi-h12d-8d.md) |
-| [infineon-irf4905pbf](purchased/infineon-irf4905pbf/README.md) | Infineon IRF4905PbF P-channel HEXFET power MOSFET, -55 V, 20 mOhm, TO-220AB | [fanctl](../projects/fanctl/parts/infineon-irf4905pbf.md) |
+| [infineon-irf4905pbf](purchased/infineon-irf4905pbf/README.md) | Infineon IRF4905PbF P-channel HEXFET power MOSFET, -55 V, 20 mOhm, TO-220AB | none |
 | [intel-arc-pro-b70](purchased/intel-arc-pro-b70/README.md) | Intel Arc Pro B70 32 GB (Intel reference) | [gpulab](../projects/gpulab/parts/intel-arc-pro-b70.md) |
 | [keystone-1451b](purchased/keystone-1451b/README.md) | Keystone 1451B #6-32 F/F brass standoff, 3/8 in | [aipc](../projects/aipc/parts/keystone-1451b.md) |
 | [keystone-1451d](purchased/keystone-1451d/README.md) | Keystone 1451D #6-32 F/F brass standoff, 5/8 in | [gpulab](../projects/gpulab/parts/keystone-1451d.md) |
 | [lian-li-ga2-lite-360](purchased/lian-li-ga2-lite-360/README.md) | Lian Li GA II LITE Performance 360 (GA2L36PB) | [aipc](../projects/aipc/parts/lian-li-ga2-lite-360.md) |
 | [linkreal-lrfc6911n](purchased/linkreal-lrfc6911n/README.md) | Linkreal (LR-Link) LRFC6911N, 1 x SFF-8643 to PCIe x16 slot (x4) adapter | [aipc](../projects/aipc/parts/linkreal-lrfc6911n.md) |
-| [littelfuse-37215000411](purchased/littelfuse-37215000411/README.md) | Littelfuse 37215000411 TR5 time-lag fuse, 5 A 250 V, 372 series, short leads | [fanctl](../projects/fanctl/parts/littelfuse-37215000411.md) |
-| [littelfuse-56000001009](purchased/littelfuse-56000001009/README.md) | Littelfuse 56000001009 PCB socket for TR5/TE5 fuses, 560 series, 5.08 mm, 4.3 mm high | [fanctl](../projects/fanctl/parts/littelfuse-56000001009.md) |
+| [littelfuse-37215000411](purchased/littelfuse-37215000411/README.md) | Littelfuse 37215000411 TR5 time-lag fuse, 5 A 250 V, 372 series, short leads | none |
+| [littelfuse-56000001009](purchased/littelfuse-56000001009/README.md) | Littelfuse 56000001009 PCB socket for TR5/TE5 fuses, 560 series, 5.08 mm, 4.3 mm high | none |
 | [mains-power](purchased/mains-power/README.md) | Mains circuit, UPS and PDU (not specified) | [aipc](../projects/aipc/parts/mains-power.md), [airack](../projects/airack/parts/mains-power.md), [gpulab](../projects/gpulab/parts/mains-power.md), [labrack](../projects/labrack/parts/mains-power.md) |
 | [mcmaster-53185k52](purchased/mcmaster-53185k52/README.md) | McMaster-Carr 53185K52 lever-release hose clamp | [aipc](../projects/aipc/parts/mcmaster-53185k52.md) |
-| [meanwell-gst60a12-p1j](purchased/meanwell-gst60a12-p1j/README.md) | Mean Well GST60A12-P1J 12 V 5 A 60 W desktop adapter | [fanctl](../projects/fanctl/parts/meanwell-gst60a12-p1j.md) |
+| [meanwell-gst40a12-p1j](purchased/meanwell-gst40a12-p1j/README.md) | Mean Well GST40A12-P1J 12 V 3.34 A 40 W desktop adapter | [fanctl](../projects/fanctl/parts/meanwell-gst40a12-p1j.md) |
+| [meanwell-gst60a12-p1j](purchased/meanwell-gst60a12-p1j/README.md) | Mean Well GST60A12-P1J 12 V 5 A 60 W desktop adapter | none |
 | [micron-3400-2tb](purchased/micron-3400-2tb/README.md) | Micron 3400 2 TB NVMe (MTFDKBA2T0TFH) | [aipc](../projects/aipc/parts/micron-3400-2tb.md) |
 | [micron-3500-2tb](purchased/micron-3500-2tb/README.md) | Micron 3500 2 TB NVMe (MTFDKBA2T0TGD) | [aipc](../projects/aipc/parts/micron-3500-2tb.md) |
 | [micron-mta36asf4g72pz-2g9](purchased/micron-mta36asf4g72pz-2g9/README.md) | Micron 32 GB DDR4-2933 ECC RDIMM (MTA36ASF4G72PZ-2G9E2UI) | [aipc](../projects/aipc/parts/micron-mta36asf4g72pz-2g9.md) |
@@ -84,12 +86,14 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [rittal-vx-it-5326121](purchased/rittal-vx-it-5326121/README.md) | Rittal VX IT 5326.121 24U network/server rack, glazed door (600 x 1200 x 600) | none |
 | [rittal-vx-it-5326131](purchased/rittal-vx-it-5326131/README.md) | Rittal VX IT 5326.131 24U network/server rack, glazed door, IP 55 (600 x 1200 x 600) | none |
 | [rosewill-hercules-1600](purchased/rosewill-hercules-1600/README.md) | Rosewill Hercules 1600 W PSU (reused) | [aipc](../projects/aipc/parts/rosewill-hercules-1600.md) |
-| [same-sky-pj-005a](purchased/same-sky-pj-005a/README.md) | Same Sky (CUI Devices) PJ-005A panel-mount DC power jack, 2.0 mm pin, 5 A | [fanctl](../projects/fanctl/parts/same-sky-pj-005a.md) |
+| [same-sky-pj-005a](purchased/same-sky-pj-005a/README.md) | Same Sky (CUI Devices) PJ-005A panel-mount DC power jack, 2.0 mm pin, 5 A | none |
+| [same-sky-pj-102ah](purchased/same-sky-pj-102ah/README.md) | Same Sky (CUI Devices) PJ-102AH right-angle PCB DC power jack, 2.0 mm pin, 5 A | [fanctl](../projects/fanctl/parts/same-sky-pj-102ah.md) |
 | [samsung-990-pro-4tb](purchased/samsung-990-pro-4tb/README.md) | Samsung 990 PRO 4 TB NVMe | [aipc](../projects/aipc/parts/samsung-990-pro-4tb.md) |
 | [sanyo-denki-9gv1412p1g001](purchased/sanyo-denki-9gv1412p1g001/README.md) | Sanyo Denki San Ace 9GV1412P1G001 140 x 38 mm fan | [aipc](../projects/aipc/parts/sanyo-denki-9gv1412p1g001.md) |
 | [sff-8643-pcie-cable](purchased/sff-8643-pcie-cable/README.md) | 10Gtek CAB-8643/8643-P0.5M, SFF-8643 to SFF-8643 cable, 0.5 m, with sideband (2-pack) | [aipc](../projects/aipc/parts/sff-8643-pcie-cable.md) |
 | [silicone-gasket-2mm](purchased/silicone-gasket-2mm/README.md) | 2 mm silicone foam gasket sheet, 200 x 200 mm | [aipc](../projects/aipc/parts/silicone-gasket-2mm.md), [airack](../projects/airack/parts/silicone-gasket-2mm.md) |
-| [sullins-pptc221lfbn-rc](purchased/sullins-pptc221lfbn-rc/README.md) | Sullins PPTC221LFBN-RC 1 x 22 female socket header, 2.54 mm, through-hole | [fanctl](../projects/fanctl/parts/sullins-pptc221lfbn-rc.md) |
+| [sullins-pptc161lfbn-rc](purchased/sullins-pptc161lfbn-rc/README.md) | Sullins PPTC161LFBN-RC 1 x 16 female socket header, 2.54 mm, through-hole | [fanctl](../projects/fanctl/parts/sullins-pptc161lfbn-rc.md) |
+| [sullins-pptc221lfbn-rc](purchased/sullins-pptc221lfbn-rc/README.md) | Sullins PPTC221LFBN-RC 1 x 22 female socket header, 2.54 mm, through-hole | none |
 | [super-flower-leadex-2800w](purchased/super-flower-leadex-2800w/README.md) | Super Flower Leadex 2800W ATX 3.1 (SF-2800F14HP) | none |
 | [sysracks-srf-22-6-10](purchased/sysracks-srf-22-6-10/README.md) | Sysracks SRF 22.6.10 22U floor-standing cabinet (600 x 1000) | none |
 | [sysracks-srf-22-6-8](purchased/sysracks-srf-22-6-8/README.md) | Sysracks SRF 22.6.8 22U floor-standing cabinet (600 x 800) | [labrack](../projects/labrack/parts/sysracks-srf-22-6-8.md) |
@@ -99,6 +103,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [ubiquiti-usw-pro-max-16](purchased/ubiquiti-usw-pro-max-16/README.md) | Ubiquiti UniFi Pro Max 16 (USW-Pro-Max-16), 16-port managed switch | [airack](../projects/airack/parts/ubiquiti-usw-pro-max-16.md) |
 | [v100-eps-power-adapter](purchased/v100-eps-power-adapter/README.md) | Dual PCIe 8-pin to CPU/EPS 8-pin GPU adapter (030-0571-000 compatible) | none |
 | [v100-tail-support](purchased/v100-tail-support/README.md) | M4 F/F 20 mm metal spacer with 4 mm silicone pad | [aipc](../projects/aipc/parts/v100-tail-support.md) |
+| [vishay-sb540](purchased/vishay-sb540/README.md) | Vishay SB540-E3/54 Schottky barrier rectifier, 40 V, 5 A, DO-201AD axial | [fanctl](../projects/fanctl/parts/vishay-sb540.md) |
 | [woanger-pvc-dust-mesh-sheet](purchased/woanger-pvc-dust-mesh-sheet/README.md) | Woanger DIY PC dust filter mesh sheet, PVC, 1000 x 300 mm, cut to size | [airack](../projects/airack/parts/woanger-pvc-dust-mesh-sheet.md) |
 | [wurth-970140324](purchased/wurth-970140324/README.md) | Wurth 970140324 M3 F/F standoff, 14 mm, SW5.5 | [aipc](../projects/aipc/parts/wurth-970140324.md), [gpulab](../projects/gpulab/parts/wurth-970140324.md) |
 | [wurth-970160321](purchased/wurth-970160321/README.md) | Wurth 970160321 M3 F/F steel standoff, 16 mm, SW5.5 | [gpulab](../projects/gpulab/parts/wurth-970160321.md) |
@@ -123,6 +128,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [fanctl_enclosure_lid](printed/fanctl_enclosure_lid/README.md) | fanctl_enclosure_lid | [fanctl](../projects/fanctl/parts/fanctl_enclosure_lid.md) |
 | [fanctl_test_back](printed/fanctl_test_back/README.md) | fanctl_test_back | [fanctl](../projects/fanctl/parts/fanctl_test_back.md) |
 | [fanctl_test_front](printed/fanctl_test_front/README.md) | fanctl_test_front | [fanctl](../projects/fanctl/parts/fanctl_test_front.md) |
+| [fanctl_test_left](printed/fanctl_test_left/README.md) | fanctl_test_left | [fanctl](../projects/fanctl/parts/fanctl_test_left.md) |
 | [fanctl_test_lid](printed/fanctl_test_lid/README.md) | fanctl_test_lid | [fanctl](../projects/fanctl/parts/fanctl_test_lid.md) |
 | [gpu_exhaust_fan_flange](printed/gpu_exhaust_fan_flange/README.md) | gpu_exhaust_fan_flange | [aipc](../projects/aipc/parts/gpu_exhaust_fan_flange.md) |
 | [gpu_exhaust_roof_flange](printed/gpu_exhaust_roof_flange/README.md) | gpu_exhaust_roof_flange | [aipc](../projects/aipc/parts/gpu_exhaust_roof_flange.md) |

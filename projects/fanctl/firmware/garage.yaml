@@ -1,9 +1,14 @@
-# Garage rack: a closed cabinet against an exterior wall, with one Orion
-# OD254AP-12LB10A fan built into each wall opening (exhaust high, intake low).
+# Garage rack: a closed cabinet against an exterior wall, ducted to two Orion
+# OA280EC-22-1TB24A EC fans in the wall (exhaust high, intake low). The fans run
+# from the rack's 240 V circuit; the board only drives their speed inputs and reads
+# their tach. Each fan's cable: FAN header pin 1 to the fan's DC- (terminal 2), pin 3
+# to its tach (terminal 1), pin 4 to its speed input (terminal 3), pin 2 empty, with
+# 10 kOhm across the fan's terminals 4 (10 V out) and 3 at the fan.
 # Channel 1: exhaust fan. Channel 2: intake fan. Channels 3 and 4: not connected.
 # 20 % at 30 C rising to 100 % at 40 C on the cabinet exhaust, intake 5 points
-# higher. The Orion stops at 0 % PWM, so the floor keeps both turning; check
-# at setup that they start and run at 20 %, and raise duty_min if not.
+# higher. The OA280EC stops at 0 %; at 20 % it turns about 700 rpm (Orion's table:
+# 600 rpm +-35 % at 15 %, 1350 rpm at 50 %). Check at setup that both start and run
+# at the floor, and raise duty_min if not.
 
 substitutions:
   name: fanctl-garage
@@ -20,7 +25,11 @@ substitutions:
   ch1_name: Exhaust fan
   ch2_name: Intake fan
   temp_source: Probe 1  # exhaust probe on port 1; plug an intake probe into port 2 to watch the rise
-  pulses_per_rev: "2"
+  # OA280EC: three tach cycles per revolution.
+  pulses_per_rev: "3"
+  # 1 kHz, inside the OA280EC's 300 Hz-30 kHz: the speed input's 10 kOhm pull-up at the fan
+  # and the control cable's capacitance round off the rising edges, which 25 kHz can't afford.
+  pwm_hz: "1000"
   stall_rpm: "200"
 
 packages:

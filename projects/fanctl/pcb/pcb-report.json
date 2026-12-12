@@ -4,7 +4,7 @@
   82.72
  ],
  "layers": 2,
- "copper_oz": 2.0,
+ "copper_oz": 1.0,
  "rules": {
   "track": 0.3,
   "clearance": 0.25,
@@ -12,61 +12,60 @@
    1.0,
    0.4
   ],
-  "power_track": 2.0,
+  "power_track": 1.75,
   "power_clearance": 0.3,
   "edge_clearance": 0.5,
   "screw_keepout_radius": 3.6
  },
  "power": {
-  "current_a": 3.5,
-  "ipc2221_min_width_mm": 0.85,
+  "current_a": 1.78,
+  "ipc2152_min_width_mm": 0.89,
+  "ipc2221_min_width_mm": 0.67,
   "narrowest_mm": {
-   "+12V": 1.89,
-   "+12V-F": 1.5,
-   "+12V-IN": 2.0,
-   "GND": 1.5
+   "+12V": 1.75,
+   "+12V-IN": 1.75
   },
-  "plus12v_all_tracks_ohm": 0.024,
-  "plus12v_worst_path_ohm": 0.0184,
+  "plus12v_all_tracks_ohm": 0.0534,
+  "plus12v_worst_path_ohm": 0.0339,
   "plus12v_path_by_net_ohm": {
-   "+12V-IN": 0.0013,
-   "+12V-F": 0.0008,
-   "+12V": 0.0163
+   "+12V-IN": 0.0037,
+   "+12V": 0.0302
   },
-  "loop_ohm_estimate": 0.0368,
-  "loop_ohm_allowed": 0.04
+  "loop_ohm_estimate": 0.0678,
+  "loop_ohm_allowed": 0.08
  },
  "tracks_mm": {
-  "+12V": 149.0,
-  "+12V-F": 5.3,
-  "+12V-IN": 8.7,
-  "+3V3": 187.3,
-  "+5V": 18.4,
+  "+12V": 148.0,
+  "+12V-IN": 10.9,
+  "+3V3": 199.8,
+  "+5V": 75.0,
   "+5V-REG": 8.7,
-  "BASE1": 16.4,
+  "BASE1": 16.3,
   "BASE2": 16.3,
   "BASE3": 16.3,
-  "BASE4": 16.4,
-  "GATE": 22.9,
-  "GND": 328.7,
-  "GPIO-PWM1": 30.8,
-  "GPIO-PWM2": 35.9,
-  "GPIO-PWM3": 53.7,
-  "GPIO-PWM4": 72.6,
-  "OW-BOARD": 32.7,
-  "OW-PROBE1": 43.8,
-  "OW-PROBE2": 57.3,
+  "BASE4": 16.3,
+  "GPIO-PWM1": 65.8,
+  "GPIO-PWM2": 89.6,
+  "GPIO-PWM3": 106.1,
+  "GPIO-PWM4": 107.7,
+  "OW-BOARD": 27.7,
+  "OW-PROBE1": 73.4,
+  "OW-PROBE2": 83.4,
   "PWM1": 10.2,
   "PWM2": 10.2,
   "PWM3": 10.2,
   "PWM4": 10.2,
-  "TACH1": 43.8,
-  "TACH2": 69.7,
-  "TACH3": 66.0,
-  "TACH4": 91.9
+  "TACH1": 94.1,
+  "TACH2": 101.5,
+  "TACH3": 102.4,
+  "TACH4": 118.5
  },
- "vias": 66,
- "ground_stitching_vias": 65,
+ "vias": 73,
+ "ground_stitching_vias": 69,
+ "ground": "pours on both layers only, thermal spokes on every ground pad",
+ "ground_pour_pieces": 6,
+ "ground_pour_min_ties": 2,
+ "ground_scraps_masked": [],
  "dangling_router_vias_removed": 0,
- "necked_signal_tracks_widened": 0
+ "necked_tracks_widened": 0
 }

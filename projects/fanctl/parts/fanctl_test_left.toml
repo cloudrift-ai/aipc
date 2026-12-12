@@ -1,0 +1,8 @@
+part = "printed/fanctl_test_left"
+role = "test piece: tray left wall around the USB notch"
+status = "design"
+quantity = 1
+systems = ["controller"]
+
+[assembly]
+not_modeled = "a test piece printed before the tray and lid; not part of the assembly"

@@ -92,8 +92,8 @@ Fit on the Molex 22-05-7038 (7395) right-angle header:
 
 Terminals: drawing note 5 lists crimp terminal series 2759, 6459 and 41572 (and 4809 and
 8088 on parts made after 4/19/2012), for 22-30 AWG wire with at most 1.57 mm insulation.
-08-50-0113 (reel, active) and 08-50-0114 (bag, marked obsolete in 2023) are 2759-series
-tin terminals. Extraction tool: Molex 11-03-0022 (see the molex-22-01-3047 notes).
+08-50-0160 (bag, active), 08-50-0113 (reel, active) and 08-50-0114 (bag, marked obsolete
+in 2023) are 2759-series tin terminals. Extraction tool: Molex 11-03-0022 (see the molex-22-01-3047 notes).
 
 Pin 1: circuit "1" is molded on the back face at the circuit-1 end (note 7 applies to
 3-circuit parts).

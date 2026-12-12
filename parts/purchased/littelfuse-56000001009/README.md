@@ -63,15 +63,12 @@ results) but was not read.
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/littelfuse-56000001009.md) | 1 | selected | F1's TR5 socket, so the fuse plugs out for replacement |
+- No build references this part.
 
 ## Model
 
 - [littelfuse-56000001009.step](littelfuse-56000001009.step)
 - Source: constructed. Dimensioned envelope built from the dims below: round body on its feet and two pins at 5.08 mm. Not vendor CAD.
-- Written by the `fanctl` build's generator
 
 ## Datasheets
 

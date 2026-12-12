@@ -37,12 +37,12 @@ OX, OY = 50.0, 50.0  # the board's back-left corner on the KiCad sheet
 
 # Design rules, inside the usual 2-layer fab limits (0.127 mm track and gap) with margin.
 TRACK, CLEAR, VIA = 0.30, 0.25, (1.0, 0.4)  # vias keep the house 0.3 mm annular ring
-# Freerouting necks a signal track down (to 0.15 mm) to squeeze it onto a pin, under the fab's 2 oz minimum. So it
+# Freerouting necks a signal track down (to 0.15 mm) to squeeze it onto a pin, under the house minimum. So it
 # routes signals with ROUTE_EXTRA more clearance than the house rule, and finish() widens every necked signal
 # track back to TRACK: that fits in the extra clearance for any neck of TRACK - 2 x ROUTE_EXTRA or wider. DRC
 # checks the result at the house clearance.
 ROUTE_EXTRA = 0.1
-POWER_TRACK, POWER_CLEAR, POWER_VIA = 2.0, 0.30, (1.2, 0.6)
+POWER_TRACK, POWER_CLEAR, POWER_VIA = 1.75, 0.30, (1.2, 0.6)
 EDGE_CLEAR = 0.5
 OUTLINE_PAD = 0.5  # module outlines drawn this far outside the module
 FIT_TOL = 0.1  # a footprint's own lead spacing may differ from the 2.54 mm grid by this much (C1: 5.00 vs 5.08)
@@ -57,27 +57,30 @@ DRU = os.path.join(HERE, "fanctl.kicad_dru")
 # Board minimums the DRC enforces, the house rules in docs/pcb.md (KiCad's defaults are far looser).
 MIN_RULES = {"m_TrackMinWidth": 0.25, "m_MinClearance": 0.25, "m_ViasMinAnnularWidth": 0.3, "m_ViasMinSize": 1.0,
              "m_MinThroughDrill": 0.4, "m_HoleToHoleMin": 0.5, "m_HoleClearance": 0.25}
-# 2 oz outer copper on a 1.6 mm board, written into the board file. KiCad's Gerber job file doesn't carry the copper
-# thickness, so the silkscreen title says 2 oz as well, and the order form must ask for it.
-STACKUP = """\t\t(stackup
-\t\t\t(layer "F.SilkS" (type "Top Silk Screen"))
-\t\t\t(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))
-\t\t\t(layer "F.Cu" (type "copper") (thickness 0.07))
-\t\t\t(layer "dielectric 1" (type "core") (thickness 1.44) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))
-\t\t\t(layer "B.Cu" (type "copper") (thickness 0.07))
-\t\t\t(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))
-\t\t\t(layer "B.SilkS" (type "Bottom Silk Screen"))
-\t\t\t(copper_finish "HAL lead-free")
-\t\t\t(dielectric_constraints no)
-\t\t)
-"""
+# The outer copper weight on a 1.6 mm board, written into the board file. KiCad's Gerber job file doesn't carry the
+# copper thickness, so the silkscreen title says it as well, and the order form must match.
+def stackup(oz: float) -> str:
+    cu = round(OZ_THICKNESS * oz * 1000, 3)
+    core = round(1.6 - 2 * cu - 2 * 0.01, 3)
+    return (f'\t\t(stackup\n'
+            f'\t\t\t(layer "F.SilkS" (type "Top Silk Screen"))\n'
+            f'\t\t\t(layer "F.Mask" (type "Top Solder Mask") (thickness 0.01))\n'
+            f'\t\t\t(layer "F.Cu" (type "copper") (thickness {cu}))\n'
+            f'\t\t\t(layer "dielectric 1" (type "core") (thickness {core}) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))\n'
+            f'\t\t\t(layer "B.Cu" (type "copper") (thickness {cu}))\n'
+            f'\t\t\t(layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))\n'
+            f'\t\t\t(layer "B.SilkS" (type "Bottom Silk Screen"))\n'
+            f'\t\t\t(copper_finish "HAL lead-free")\n'
+            f'\t\t\t(dielectric_constraints no)\n'
+            f'\t\t)\n')
 # Silkscreen house rules (docs/pcb.md): text 1.0 mm high with 1:6 strokes, lines 0.15 mm, 0.15 mm off pads.
 SILK_H, SILK_TEXT_W, SILK_W, SILK_CLEAR = 1.0, 0.17, 0.15, 0.15
 COURTYARD = 0.25  # courtyard margin round a custom footprint's pads and body
+RELIEF_GAP, SPOKE_W = 0.5, 0.6  # the ground pours' thermal-relief gap round a pad, and its spokes' width
 COPPER_T = 70.0  # C: the box's hottest inside air (cad/board.py's heat table, about 56 C) plus the tracks' own rise
 COPPER_RHO = 1.72e-8 * (1 + 0.00393 * (COPPER_T - 20.0))  # ohm m
 OZ_THICKNESS = 35e-6  # m per oz
-TEMP_RISE = 10.0  # C allowed on the power tracks (IPC-2221 external layer)
+TEMP_RISE = 10.0  # C allowed on the power tracks
 
 mm = pcbnew.FromMM
 
@@ -88,6 +91,14 @@ def pt(x: float, y: float) -> pcbnew.VECTOR2I:
 
 def back(v: pcbnew.VECTOR2I) -> tuple[float, float]:
     return pcbnew.ToMM(v.x) - OX, BW - (pcbnew.ToMM(v.y) - OY)
+
+
+def ipc2152_width(amps: float, oz: float) -> float:
+    """Minimum track width (mm) for a current and copper weight at TEMP_RISE, from the widely used curve fit to
+    IPC-2152's baseline chart (a track in still air with no copper plane nearby). That baseline is conservative
+    for an outer track with a pour on the other layer, which only lowers the rise (docs/pcb.md)."""
+    area_mil2 = (117.555 * TEMP_RISE ** -0.913 + 1.15) * amps ** (0.84 * TEMP_RISE ** -0.018 + 1.159)
+    return area_mil2 / (1.378 * oz) * 0.0254
 
 
 def ipc2221_width(amps: float, oz: float) -> float:
@@ -162,11 +173,16 @@ def save(board: pcbnew.BOARD) -> None:
         text_pcb = f.read()
     if "(stackup" not in text_pcb:
         with open(PCB, "w") as f:
-            f.write(text_pcb.replace("\t(setup\n", "\t(setup\n" + STACKUP, 1))
+            f.write(text_pcb.replace("\t(setup\n", "\t(setup\n" + stackup(SPEC["board"]["copper_oz"]), 1))
     pro = PCB.replace(".kicad_pcb", ".kicad_pro")
     with open(pro) as f:
         project = json.load(f)
     project["board"]["design_settings"]["rule_severities"]["missing_courtyard"] = "error"
+    # KiCad 10 leaves these off by default; run them, so any hit fails the build like every other warning.
+    for check in ("footprint_filters_mismatch", "footprint_type_mismatch", "track_not_centered_on_via", "tuning_profile_track_geometries"):
+        project["board"]["design_settings"]["rule_severities"][check] = "warning"
+    # KiCad keeps old pattern assignments in the project file; leave exactly this board's power nets.
+    project["net_settings"]["netclass_patterns"] = [{"netclass": "Power", "pattern": n} for n in sorted(SPEC["power_nets"])]
     with open(pro, "w") as f:
         json.dump(project, f, indent=2)
         f.write("\n")
@@ -218,6 +234,93 @@ def size_hole(pad: pcbnew.PAD, drill: float, exact: bool = False) -> None:
         pad.SetSize(pcbnew.VECTOR2I(mm(sx * k), mm(sy * k)))
 
 
+def cover_pads_with_courtyard(fp: pcbnew.FOOTPRINT) -> None:
+    """Replace a footprint's front courtyard with one rectangle round its old courtyard and every pad, plus the
+    0.25 mm courtyard margin round the pads."""
+    court = [i for i in fp.GraphicalItems() if i.GetLayer() == pcbnew.F_CrtYd]
+    xs, ys = [], []
+    for item in court:
+        bb = item.GetBoundingBox()
+        xs += [bb.GetLeft(), bb.GetRight()]
+        ys += [bb.GetTop(), bb.GetBottom()]
+        fp.Remove(item)
+    for pad in fp.Pads():
+        bb = pad.GetBoundingBox()
+        xs += [bb.GetLeft() - mm(COURTYARD), bb.GetRight() + mm(COURTYARD)]
+        ys += [bb.GetTop() - mm(COURTYARD), bb.GetBottom() + mm(COURTYARD)]
+    rect_shape = pcbnew.PCB_SHAPE(fp)
+    rect_shape.SetShape(pcbnew.SHAPE_T_RECT)
+    rect_shape.SetStart(pcbnew.VECTOR2I(min(xs), min(ys)))
+    rect_shape.SetEnd(pcbnew.VECTOR2I(max(xs), max(ys)))
+    rect_shape.SetLayer(pcbnew.F_CrtYd)
+    rect_shape.SetWidth(mm(0.05))
+    fp.Add(rect_shape)
+
+
+def clip_silk(fp: pcbnew.FOOTPRINT, x_max: float) -> None:
+    """Cut a footprint's silkscreen at x_max: a line crossing it is shortened, anything wholly past it removed."""
+    for item in list(fp.GraphicalItems()):
+        if item.GetLayer() != pcbnew.F_SilkS or not isinstance(item, pcbnew.PCB_SHAPE):
+            continue
+        if pcbnew.ToMM(item.GetBoundingBox().GetRight()) <= x_max:
+            continue
+        if item.GetShape() != pcbnew.SHAPE_T_SEGMENT:
+            fp.Remove(item)
+            continue
+        (ax, ay), (bx, by) = back(item.GetStart()), back(item.GetEnd())
+        lim = x_max - pcbnew.ToMM(item.GetWidth()) / 2  # the line's centre, so its edge stops at x_max
+        if max(ax, bx) <= lim:  # only its bounding box (which KiCad pads) reaches past x_max
+            continue
+        if min(ax, bx) >= lim:
+            fp.Remove(item)
+            continue
+        if ax > bx:
+            (ax, ay), (bx, by) = (bx, by), (ax, ay)
+        y_cut = ay + (by - ay) * (lim - ax) / (bx - ax)  # bx > lim > ax here, so the line isn't vertical
+        item.SetStart(pt(ax, ay))
+        item.SetEnd(pt(lim, y_cut))
+
+
+def spoke_corridors(board) -> int:
+    """For the router only: two short no-track lanes off each ground pad, in directions clear of other pads, so the
+    pours can reach it with two thermal spokes on each layer. finish() removes them before the pours fill."""
+    pads = [(back(p.GetPosition()), max(pcbnew.ToMM(p.GetSize(pcbnew.F_Cu).x), pcbnew.ToMM(p.GetSize(pcbnew.F_Cu).y)) / 2, p)
+            for p in board.GetPads()]
+    length, half = RELIEF_GAP + SPOKE_W + POWER_CLEAR, SPOKE_W / 2 + POWER_CLEAR
+    added = 0
+    for (x, y), r, pad in pads:
+        if pad.GetNetname() != SPEC["pour_net"]:
+            continue
+        lanes = []
+        for ang in (90, 270, 0, 180):
+            dx, dy = round(math.cos(math.radians(ang))), round(math.sin(math.radians(ang)))
+            a, b = (x + dx * r, y + dy * r), (x + dx * (r + length), y + dy * (r + length))
+            if not (0.5 < b[0] < BL - 0.5 and 0.5 < b[1] < BW - 0.5):
+                continue
+            if any(q is not pad and seg_dist(qx, qy, *a, *b) < qr + half + 0.05 for (qx, qy), qr, q in pads):
+                continue
+            lanes.append((a, b, dx, dy))
+        assert len(lanes) >= 2, (pad.GetParentFootprint().GetReference(), pad.GetNumber(), "no room for two thermal spokes")
+        for a, b, dx, dy in lanes[:2]:
+            keep = pcbnew.ZONE(board)
+            keep.SetIsRuleArea(True)
+            keep.SetZoneName("spoke lane")
+            keep.SetDoNotAllowTracks(True)
+            keep.SetDoNotAllowVias(True)
+            keep.SetDoNotAllowZoneFills(False)
+            keep.SetDoNotAllowPads(False)
+            keep.SetDoNotAllowFootprints(False)
+            keep.SetLayerSet(pcbnew.LSET.AllCuMask(2))
+            poly = keep.Outline()
+            poly.NewOutline()
+            px, py = -dy * half, dx * half
+            for cx, cy in ((a[0] + px, a[1] + py), (b[0] + px, b[1] + py), (b[0] - px, b[1] - py), (a[0] - px, a[1] - py)):
+                poly.Append(pt(cx, cy))
+            board.Add(keep)
+            added += 1
+    return added
+
+
 def keepout_circle(board, x: float, y: float, r: float) -> None:
     """No tracks, vias or pour within r of (x, y) on both layers; the polygon is drawn round the circle."""
     keep = pcbnew.ZONE(board)
@@ -234,6 +337,24 @@ def keepout_circle(board, x: float, y: float, r: float) -> None:
     for k in range(24):
         a = 2 * math.pi * k / 24
         poly.Append(pt(x + rc * math.cos(a), y + rc * math.sin(a)))
+    board.Add(keep)
+
+
+def keepout_rect(board, x0: float, y0: float, x1: float, y1: float, name: str) -> None:
+    """No tracks, vias or pour inside the rectangle on both layers."""
+    keep = pcbnew.ZONE(board)
+    keep.SetIsRuleArea(True)
+    keep.SetZoneName(name)
+    keep.SetDoNotAllowTracks(True)
+    keep.SetDoNotAllowVias(True)
+    keep.SetDoNotAllowZoneFills(True)
+    keep.SetDoNotAllowPads(False)
+    keep.SetDoNotAllowFootprints(False)
+    keep.SetLayerSet(pcbnew.LSET.AllCuMask(2))
+    poly = keep.Outline()
+    poly.NewOutline()
+    for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+        poly.Append(pt(x, y))
     board.Add(keep)
 
 
@@ -323,6 +444,8 @@ def place() -> None:
         fp.Reference().SetVisible(False)
         board.Add(fp)
         keepout_circle(board, x, y, SCREW_KEEPOUT)
+    # No copper under the DevKit's antenna, which points into the board (cad/board.py, ANTENNA_KEEPOUT).
+    keepout_rect(board, *SPEC["devkit"]["antenna_keepout"], "antenna")
 
     placed = []
     for comp in SPEC["components"]:
@@ -348,6 +471,8 @@ def place() -> None:
                 assert fit(fp, targets), (comp["ref"], "no rotation fits")
             elif not fit(fp, targets):
                 raise AssertionError((comp["ref"], comp["footprint"], "no rotation puts the pads on their holes"))
+        if "silk_max_x" in comp:  # a part hanging past the board's right edge: clip its silkscreen at the edge
+            clip_silk(fp, comp["silk_max_x"])
         if "ref_at" in comp:  # where the generator wants the reference, clear of a neighbour's outline
             fp.Reference().SetPosition(pt(*comp["ref_at"]))
         if "body_shift" in comp:  # move the drawn body, its courtyard and its tab hole, not the pads
@@ -376,9 +501,11 @@ def place() -> None:
                 pad.SetSize(pcbnew.VECTOR2I(mm(w), mm(h)) if rot == 0 else pcbnew.VECTOR2I(mm(h), mm(w)))
             if near[0]["net"]:
                 pad.SetNet(nets[near[0]["net"]])
+        if "pad_size" in comp:  # pads enlarged past KiCad's courtyard: grow the courtyard over them
+            cover_pads_with_courtyard(fp)
         placed.append((comp, fp))
 
-    # Leads from outside the board: the jack's two wires.
+    # Leads from outside the board, if any (none since the jack moved onto the board).
     for owner, lp in SPEC["lead_pads"].items():
         pads = {str(i): {"xy": p["xy"]} for i, p in enumerate(lp["pads"].values(), start=1)}
         fp = custom_footprint(board, f"leads_{owner}", owner.upper(), pads, lp["drill"], lp["pad"], square="1")
@@ -392,9 +519,16 @@ def place() -> None:
     check_edge(placed)
     write_rules()
     save(board)
+    # Ground is the two pours, joined to every ground pad by thermal spokes (docs/pcb.md, Thermal relief), not
+    # routed: a wide ground track into a pad would bridge its relief. The router sees the ground pads as obstacles
+    # with no net; the saved board keeps their net, and finish() restores it after the import.
+    lanes = spoke_corridors(board)
+    for pad in board.GetPads():
+        if pad.GetNetname() == SPEC["pour_net"]:
+            pad.SetNetCode(0)
     board.GetDesignSettings().m_NetSettings.GetDefaultNetclass().SetClearance(mm(CLEAR + ROUTE_EXTRA))  # routing only
     assert pcbnew.ExportSpecctraDSN(board, DSN), "Specctra export failed"
-    print("place:", len(placed), "footprints,", len(SPEC["nets"]), "nets ->", os.path.relpath(DSN, FANCTL))
+    print("place:", len(placed), "footprints,", len(SPEC["nets"]), "nets,", lanes, "spoke lanes ->", os.path.relpath(DSN, FANCTL))
 
 
 def silkscreen(board, placed) -> None:
@@ -423,19 +557,23 @@ def silkscreen(board, placed) -> None:
             for pin_name, letter in comp["silk_letters"].items():
                 text(board, letter, xs[pin_name], y_body - 1.6)
             text(board, "TAB UP", sum(xs.values()) / 3, y_body - 4.6)
-        if comp["part"] == "sullins-pptc221lfbn-rc":  # its library reference falls off the board's left edge
+        if comp["part"].startswith("sullins-pptc"):  # the DevKit sockets: their library reference falls off the board's left edge
             fp.Reference().SetVisible(False)
             xs = [p["xy"][0] for p in comp["pads"].values()]
             text(board, comp["ref"], max(xs) + 3.2, next(iter(comp["pads"].values()))["xy"][1])
-    # The DevKit: its two long edges and the USB end, OUTLINE_PAD outside it so they clear the sockets'
-    # outlines. Its other end overhangs the board's left edge, so that side stays open.
+    # The DevKit: its two long edges and the antenna end, OUTLINE_PAD outside it so they clear the sockets'
+    # outlines. Its USB end overhangs the board's left edge, so that side stays open. J1 is the back row.
     x0, y0, x1, y1 = SPEC["devkit"]["outline"]
     y0, x1, y1 = y0 - OUTLINE_PAD, x1 + OUTLINE_PAD, y1 + OUTLINE_PAD
     for a, b in (((0.6, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (0.6, y1))):
         line(board, *a, *b)
-    text(board, "ESP32-S3-DevKitC-1  J1 this side, USB ->", (0.6 + x1) / 2, y0 + 6.5)
-    text(board, "R1-R4 1k  R5-R8 R12 10k  R9-R11 4k7", (0.6 + x1) / 2, y0 + 9.5)
-    text(board, f"fanctl {REVISION}  2 oz Cu  12V fan controller  2026-12", (0.6 + x1) / 2, y0 + 12.5)
+    assert SPEC["devkit"]["usb_end"] == "left" and SPEC["devkit"]["j1_side"] == "back", "DevKit legend drawn for another orientation"
+    text(board, f"{SPEC['devkit']['label']}  J1 this side, USB <-", (0.6 + x1) / 2, y1 - 6.5)
+    text(board, "R1-R4 1k  R5-R8 10k  R9-R11 4k7", (0.6 + x1) / 2, y1 - 9.5)
+    text(board, f"fanctl {REVISION}  {SPEC['board']['copper_oz']:g} oz Cu  12V fan controller  2026-12", (0.6 + x1) / 2, y1 - 12.5)
+    ax0, ay0, ax1, ay1 = SPEC["devkit"]["antenna_keepout"]
+    text(board, "ANTENNA", (ax0 + ax1) / 2, (ay0 + ay1) / 2 + 1.5)
+    text(board, "NO COPPER", (ax0 + ax1) / 2, (ay0 + ay1) / 2 - 1.5)
     # Pinout legends, clear of the right-angle headers' bodies that sit over the board's edge rows.
     # The fan legend in two lines at the front-left corner, beside FAN1, clear of the transistors' labels.
     fan1 = min((c for c in SPEC["components"] if c.get("facing") == "front"), key=lambda c: min(p["xy"][0] for p in c["pads"].values()))
@@ -489,12 +627,18 @@ def seg_dist(px, py, ax, ay, bx, by) -> float:
 
 
 def widen_necks(board) -> int:
-    """Widen every signal track the router necked below TRACK back to TRACK (see ROUTE_EXTRA)."""
+    """Widen every track the router necked back to its class's width: signals to TRACK (see ROUTE_EXTRA), power
+    tracks to POWER_TRACK. DRC then checks every widened track's clearance."""
     n = 0
     for t in board.GetTracks():
-        if t.GetClass() == "PCB_TRACK" and t.GetNetname() not in SPEC["power_nets"] and t.GetWidth() < mm(TRACK) - 1:
-            assert pcbnew.ToMM(t.GetWidth()) >= TRACK - 2 * ROUTE_EXTRA - 1e-6, (t.GetNetname(), "necked too far to widen")
-            t.SetWidth(mm(TRACK))
+        if t.GetClass() != "PCB_TRACK":
+            continue
+        power = t.GetNetname() in SPEC["power_nets"]
+        width = POWER_TRACK if power else TRACK
+        if t.GetWidth() < mm(width) - 1:
+            if not power:
+                assert pcbnew.ToMM(t.GetWidth()) >= TRACK - 2 * ROUTE_EXTRA - 1e-6, (t.GetNetname(), "necked too far to widen")
+            t.SetWidth(mm(width))
             n += 1
     return n
 
@@ -515,9 +659,10 @@ def drop_dangling_vias(board) -> int:
     return len(dead)
 
 
-def stitch_ground(board) -> list:
-    """Ground vias on a STITCH_PITCH grid, midway between placement holes, wherever one clears every pad, track,
-    hole keep-out and edge. They tie the two pours together; any that lands outside a pour is removed after the fill."""
+def stitch_ground(board, pitch: float = STITCH_PITCH, inside=None) -> list:
+    """Ground vias on a grid of the given pitch, midway between placement holes, wherever one clears every pad,
+    track, hole keep-out and edge (and lies where `inside` says, if given). They tie the two pours together; any
+    that lands outside a pour is removed after the fill."""
     gnd, via_r = board.FindNet("GND"), VIA[0] / 2
     pads = [(back(p.GetPosition()), math.hypot(pcbnew.ToMM(p.GetSize(pcbnew.F_Cu).x), pcbnew.ToMM(p.GetSize(pcbnew.F_Cu).y)) / 2)
             for p in board.GetPads()]  # each pad as the circle round its corners
@@ -529,13 +674,18 @@ def stitch_ground(board) -> list:
     x0 = SPEC["components"][0]["pads"]["1"]["xy"][0] % 2.54 + 1.27
     y0 = SPEC["components"][0]["pads"]["1"]["xy"][1] % 2.54 + 1.27
     added, placed = [], []
-    for i in range(int(BL / STITCH_PITCH) + 1):
-        for j in range(int(BW / STITCH_PITCH) + 1):
-            x, y = x0 + i * STITCH_PITCH, y0 + j * STITCH_PITCH
+    for i in range(int(BL / pitch) + 1):
+        for j in range(int(BW / pitch) + 1):
+            x, y = x0 + i * pitch, y0 + j * pitch
+            if inside is not None and not inside(x, y):
+                continue
             if not (EDGE_CLEAR + via_r + 0.5 <= x <= BL - EDGE_CLEAR - via_r - 0.5
                     and EDGE_CLEAR + via_r + 0.5 <= y <= BW - EDGE_CLEAR - via_r - 0.5):
                 continue
             if any(math.hypot(x - hx, y - hy) < SCREW_KEEPOUT + via_r + 0.2 for hx, hy in holes):
+                continue
+            ax0, ay0, ax1, ay1 = SPEC["devkit"]["antenna_keepout"]
+            if ax0 - via_r - 0.2 < x < ax1 + via_r + 0.2 and ay0 - via_r - 0.2 < y < ay1 + via_r + 0.2:
                 continue
             if any(math.hypot(x - px, y - py) < r + via_r + POWER_CLEAR for (px, py), r in pads):
                 continue
@@ -554,10 +704,52 @@ def stitch_ground(board) -> list:
     return placed
 
 
+def pour_pieces(board) -> list:
+    """Each filled piece of the ground pours, with the ground vias and plated ground pads inside its outline: the
+    ties that join it to the other layer's pour."""
+    # A via ties a piece it sits in; a pad, one that comes within its relief gap (its spokes reach it), since a
+    # pad at a piece's edge sits in a notch of the outline rather than inside it.
+    ties = [(back(t.GetPosition()), 0.0) for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and t.GetNetname() == SPEC["pour_net"]]
+    ties += [(back(p.GetPosition()), max(pcbnew.ToMM(p.GetSize(pcbnew.F_Cu).x), pcbnew.ToMM(p.GetSize(pcbnew.F_Cu).y)) / 2 + RELIEF_GAP + 0.05)
+             for p in board.GetPads() if p.GetNetname() == SPEC["pour_net"] and p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+    pieces = []
+    for z in board.Zones():
+        if z.GetIsRuleArea():
+            continue
+        polys = pcbnew.SHAPE_POLY_SET(z.GetFilledPolysList(z.GetLayer()))
+        polys.Unfracture()  # the fill is stored with cuts from each hole to the edge; take the plain outer outline
+        for i in range(polys.OutlineCount()):
+            outline = polys.Outline(i)
+            pts = [back(outline.CPoint(k)) for k in range(outline.PointCount())]
+            edges = list(zip(pts, pts[1:] + pts[:1]))
+
+            def touches(xy, reach):
+                if outline.PointInside(pt(*xy)):
+                    return True
+                return reach > 0 and min(seg_dist(*xy, *a, *b) for a, b in edges) <= reach
+
+            inside = [xy for xy, reach in ties if touches(xy, reach)]
+            pieces.append({"layer": z.GetLayerName(), "layer_id": z.GetLayer(), "outline": outline, "owner": polys, "ties": len(inside),
+                           "area_mm2": abs(outline.Area()) / 1e12,
+                           "at": back(outline.CPoint(0))})
+    return pieces
+
+
 def finish() -> None:
     board = pcbnew.LoadBoard(PCB)
     set_rules(board)
     assert pcbnew.ImportSpecctraSES(board, SES), "Specctra session import failed"
+    # The ground pads went to the router with no net: give them theirs back, from the generator's input.
+    pour_net = board.FindNet(SPEC["pour_net"])
+    gnd_pads = {(c["ref"], num) for c in SPEC["components"] for num, p in c["pads"].items() if p["net"] == SPEC["pour_net"]}
+    for fp in board.GetFootprints():
+        for pad in fp.Pads():
+            if (fp.GetReference(), pad.GetNumber()) in gnd_pads:
+                pad.SetNet(pour_net)
+    assert not [t for t in board.GetTracks() if t.GetNetname() == SPEC["pour_net"] and t.GetClass() == "PCB_TRACK"], \
+        "the router routed ground"
+    for z in [z for z in board.Zones() if z.GetIsRuleArea() and z.GetZoneName() == "spoke lane"]:
+        board.Remove(z)  # the router's lanes; the pours' spokes now use them
     dangling = drop_dangling_vias(board)
     necks = widen_necks(board)
     gnd = board.FindNet("GND")
@@ -567,8 +759,9 @@ def finish() -> None:
         z.SetNet(gnd)
         z.SetLocalClearance(mm(POWER_CLEAR))
         z.SetMinThickness(mm(0.3))
-        z.SetThermalReliefGap(mm(0.5))
-        z.SetThermalReliefSpokeWidth(mm(0.6))
+        z.SetThermalReliefGap(mm(RELIEF_GAP))
+        z.SetThermalReliefSpokeWidth(mm(SPOKE_W))
+        z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)  # no floating copper: a piece touching no ground goes
         poly = z.Outline()
         poly.NewOutline()
         for x, y in ((EDGE_CLEAR, EDGE_CLEAR), (BL - EDGE_CLEAR, EDGE_CLEAR), (BL - EDGE_CLEAR, BW - EDGE_CLEAR), (EDGE_CLEAR, BW - EDGE_CLEAR)):
@@ -587,11 +780,47 @@ def finish() -> None:
         board.Remove(t)
     if dead:
         pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    # No piece of pour may hang on a single tie (docs/pcb.md, Ground): stitch a weak piece more finely, and drop
+    # what still has only one tie by letting the filler remove it as an island.
+    for _ in range(2):
+        weak = [p for p in pour_pieces(board) if p["ties"] < 2]
+        if not weak:
+            break
+        extra = stitch_ground(board, STITCH_PITCH / 3, inside=lambda x, y: any(p["outline"].PointInside(pt(x, y)) for p in weak))
+        pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        lost = [t for t in extra if not all(any(z.GetLayer() == layer and z.HitTestFilledArea(layer, t.GetPosition()) for z in pours)
+                                            for layer in (pcbnew.F_Cu, pcbnew.B_Cu))]
+        for t in lost:
+            board.Remove(t)
+        if lost:
+            pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    # A piece that still hangs on one pad's spokes carries nothing but that pad's joint: mask it out of the fill.
+    scraps = [p for p in pour_pieces(board) if p["ties"] < 2]
+    for piece in scraps:
+        keep = pcbnew.ZONE(board)
+        keep.SetIsRuleArea(True)
+        keep.SetDoNotAllowZoneFills(True)
+        for allow in (keep.SetDoNotAllowTracks, keep.SetDoNotAllowVias, keep.SetDoNotAllowPads, keep.SetDoNotAllowFootprints):
+            allow(False)
+        layers = pcbnew.LSET()
+        layers.AddLayer(piece["layer_id"])
+        keep.SetLayerSet(layers)
+        poly = keep.Outline()
+        poly.NewOutline()
+        for k in range(piece["outline"].PointCount()):
+            poly.Append(piece["outline"].CPoint(k))
+        board.Add(keep)
+    if scraps:
+        pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+    pieces = pour_pieces(board)
+    weak = [(p["layer"], [round(v, 1) for v in p["at"]], round(p["area_mm2"], 1), p["ties"]) for p in pieces if p["ties"] < 2]
+    assert not weak, ("ground pour pieces held by fewer than two ties", weak)
 
     # Power copper: wide enough for the current, and low enough in resistance for the heat budget.
     oz = SPEC["board"]["copper_oz"]
-    need = ipc2221_width(SPEC["power_current_a"], oz)
-    assert POWER_TRACK >= need, ("power tracks too narrow for the current", POWER_TRACK, round(need, 2))
+    need = ipc2152_width(SPEC["power_current_a"], oz)  # IPC-2152 sizes the copper; IPC-2221 is the cross-check
+    need_2221 = ipc2221_width(SPEC["power_current_a"], oz)
+    assert POWER_TRACK >= max(need, need_2221), ("power tracks too narrow for the current", POWER_TRACK, round(need, 2), round(need_2221, 2))
     widths, r12, lengths = {}, 0.0, {}
     for t in board.GetTracks():
         if t.GetClass() != "PCB_TRACK":
@@ -605,10 +834,10 @@ def finish() -> None:
             r12 += COPPER_RHO * (length / 1000) / ((w / 1000) * OZ_THICKNESS * oz)
     for net in SPEC["power_nets"]:  # the router may neck a track down at a pad, never below what the current needs
         assert min(widths.get(net, [POWER_TRACK])) >= need, (net, "power track narrower than IPC-2221 needs", min(widths[net]), round(need, 2))
-    # The supply's path in order: jack to fuse, fuse to MOSFET, MOSFET to the farthest fan header.
+    # The supply's path in order: jack to D2, D2 to the farthest fan header.
     segments = {seg["net"]: worst_path_ohm(board, oz, seg["net"], seg["from"], seg["to"]) for seg in SPEC["power_chain"]}
     worst = sum(segments.values())
-    loop = 2 * worst  # ground returns through its tracks and two pours, taken as no better than the +12 V path
+    loop = 2 * worst  # ground returns through the two pours, taken as no better than the +12 V path
     assert loop <= SPEC["pcb_loop_ohm_max"], ("power copper resistance over the heat budget's allowance", round(loop, 4))
     save(board)
     vias = sum(1 for t in board.GetTracks() if t.GetClass() == "PCB_VIA")
@@ -616,16 +845,19 @@ def finish() -> None:
         "board_mm": [BL, BW], "layers": 2, "copper_oz": oz,
         "rules": {"track": TRACK, "clearance": CLEAR, "via": VIA, "power_track": POWER_TRACK, "power_clearance": POWER_CLEAR,
                   "edge_clearance": EDGE_CLEAR, "screw_keepout_radius": SCREW_KEEPOUT},
-        "power": {"current_a": SPEC["power_current_a"], "ipc2221_min_width_mm": round(need, 2),
+        "power": {"current_a": SPEC["power_current_a"], "ipc2152_min_width_mm": round(need, 2), "ipc2221_min_width_mm": round(need_2221, 2),
                   "narrowest_mm": {net: round(min(widths.get(net, [0])), 2) for net in SPEC["power_nets"]},
                   "plus12v_all_tracks_ohm": round(r12, 4), "plus12v_worst_path_ohm": round(worst, 4),
                   "plus12v_path_by_net_ohm": {k: round(v, 4) for k, v in segments.items()},
                   "loop_ohm_estimate": round(loop, 4), "loop_ohm_allowed": SPEC["pcb_loop_ohm_max"]},
         "tracks_mm": {k: round(v, 1) for k, v in sorted(lengths.items())},
         "vias": vias,
-        "ground_stitching_vias": len(stitches) - len(dead),
+        "ground_stitching_vias": sum(1 for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and t.GetNetname() == SPEC["pour_net"]),
+        "ground": "pours on both layers only, thermal spokes on every ground pad",
+        "ground_pour_pieces": len(pieces), "ground_pour_min_ties": min(p["ties"] for p in pieces),
+        "ground_scraps_masked": [[p["layer"], [round(v, 1) for v in p["at"]], round(p["area_mm2"], 1)] for p in scraps],
         "dangling_router_vias_removed": dangling,
-        "necked_signal_tracks_widened": necks,
+        "necked_tracks_widened": necks,
     }
     with open(REPORT, "w") as f:
         json.dump(report, f, indent=1)

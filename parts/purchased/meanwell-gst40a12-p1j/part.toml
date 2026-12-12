@@ -1,0 +1,105 @@
+id = "meanwell-gst40a12-p1j"
+name = "Mean Well GST40A12-P1J 12 V 3.34 A 40 W desktop adapter"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Class I desktop adapter from the GST40A series, the 40 W sister of the GST60A
+(meanwell-gst60a12-p1j): the same 125 x 50 x 31.5 mm case, IEC C14 inlet and P1J
+plug. Mean Well's specification (GST40A-SPEC, 2026-04-03) lists GST40A12-P1J as the
+order number for the 12 V model with the standard straight P1J plug; P1JR is the
+right-angle plug variant (spec p.4).
+
+Polarity: centre positive (spec p.4 pin assignment). -V is
+not connected to AC FG, so the output floats from earth.
+
+Plug P1J: 5.5 mm OD x 2.1 mm ID x 11 mm barrel with a tuning-fork centre
+contact (spec p.4).
+
+Protection (spec p.2):
+- overload: trips at 105-150 % of rated power, hiccup mode, recovers by itself
+  once the fault is removed;
+- overvoltage (12.6-16.2 V for the 12 V model): shuts the output down; re-power
+  (unplug the AC) to recover.
+
+Derating (spec p.3): full load from -30 to +50 C ambient, then linear to 60 %
+load at +70 C (horizontal mounting). Below 100 VAC input the load derates to
+90 % at 90 VAC. Mean Well also derates 3.5 C per 1000 m above 2000 m. In a warm
+cabinet at full load, keep the brick in moving air or below 50 C.
+
+Safety approvals (spec p.2): UL62368-1, CSA C22.2 No.62368-1, TUV BS
+EN/EN62368-1, BSMI CNS 15598-1, CCC GB4943.1, PSE J62368-1, AS/NZS 62368.1, BIS
+IS13252, KC K60950-1 and EAC TP TC 004.
+
+AC inlet: IEC 320-C14, 3-pole, Class I (earthed). No AC cord comes with it
+(distributors list the cord as sold separately). Use a C13 cord to a mains plug,
+or a C14-to-C13 jumper from a PDU or UPS C13 outlet.
+
+Input: 90-264 VAC, 47-63 Hz; 1 A typical at 115 VAC, 0.5 A at 230 VAC.
+Cold-start inrush is 35 A at 115 VAC and 65 A at 230 VAC (spec p.2).
+
+DC cord (spec p.4): UL1185 16 AWG, 1000 +-50 mm for the 5-15 V models.
+"""
+
+[links]
+product = "https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST40A12-P1J/7703704"
+
+[[datasheets]]
+title = "GST40A series specification (GST40A-SPEC 2026-04-03)"
+url = "https://www.meanwell.com/Upload/PDF/GST40A/GST40A-SPEC.PDF"
+
+[[datasheets]]
+title = "Mean Well DC plug selection guide"
+url = "https://www.meanwell.com/upload/pdf/DC_plug.pdf"
+
+[model]
+source = "constructed"
+notes = "Dimensioned envelope: the 125 x 50 x 31.5 mm case box only; the DC cord and plug are not modeled."
+
+[dims]
+length = { value = 125.0, evidence = "datasheet", source = "GST40A spec p.2: dimension 125*50*31.5 mm (L*W*H)" }
+width = { value = 50.0, evidence = "datasheet", source = "GST40A spec p.2: dimension 125*50*31.5 mm (L*W*H)" }
+height = { value = 31.5, evidence = "datasheet", source = "GST40A spec p.2: dimension 125*50*31.5 mm (L*W*H)" }
+cable_length = { value = 1000.0, evidence = "datasheet", source = "GST40A spec p.4: UL1185 16AWG 1000+-50 mm for the 5-15 V models" }
+output_voltage = { value = 12.0, unit = "V", evidence = "datasheet", source = "GST40A spec p.2: GST40A12-P1J DC voltage 12 V, tolerance +-3.0 %" }
+output_current = { value = 3.34, unit = "A", evidence = "datasheet", source = "GST40A spec p.2: rated current 3.34 A, range 0-3.34 A" }
+output_power = { value = 40.0, unit = "W", evidence = "datasheet", source = "GST40A spec p.2: rated power (max.) 40 W" }
+plug_od = { value = 5.5, evidence = "datasheet", source = "GST40A spec p.4: P1J plug 2.1 x 5.5 x 11 mm, centre positive" }
+plug_id = { value = 2.1, evidence = "datasheet", source = "GST40A spec p.4: P1J plug 2.1 x 5.5 x 11 mm, centre positive" }
+plug_length = { value = 11.0, evidence = "datasheet", source = "GST40A spec p.4: P1J barrel 11 +-0.5 mm" }
+plug_overmold_diameter = { value = 10.3, evidence = "photo-estimate", source = "the same Mean Well P1J plug as meanwell-gst60a12-p1j: scaled there from the GST60A spec's P1J sketch", note = "measure the plug before sizing a wall cutout to it" }
+plug_overmold_diameter_max = { value = 10.9, evidence = "photo-estimate", source = "the same Mean Well P1J plug as meanwell-gst60a12-p1j: ribbed grip 10.8-10.9 mm over its ribs, scaled from the GST60A spec's sketch", note = "measure" }
+plug_overmold_length = { value = 18.7, evidence = "photo-estimate", source = "the same Mean Well P1J plug as meanwell-gst60a12-p1j: rigid overmold 18.7 mm, scaled from the GST60A spec's sketch", note = "measure" }
+plug_strain_relief_length = { value = 12.1, evidence = "photo-estimate", source = "the same Mean Well P1J plug as meanwell-gst60a12-p1j: strain relief 12.1 mm, scaled from the GST60A spec's sketch", note = "flexible; measure" }
+plug_overall_length = { value = 41.9, evidence = "photo-estimate", source = "the same Mean Well P1J plug as meanwell-gst60a12-p1j: 41.9 mm barrel tip to strain-relief end, scaled from the GST60A spec's sketch", note = "measure" }
+efficiency = { value = 89.5, unit = "%", evidence = "datasheet", source = "GST40A spec p.2: efficiency (typ.) 89.5 % for the 12 V model" }
+ripple = { value = 120.0, unit = "mVp-p", evidence = "datasheet", source = "GST40A spec p.2: ripple & noise (max.) 120 mVp-p (note 3)" }
+operating_temp_max = { value = 50.0, unit = "C", evidence = "datasheet", source = "GST40A spec p.3 derating curve: 100 % load up to 50 C, linear to 60 % at 70 C (horizontal)" }
+operating_temp_max_derated = { value = 70.0, unit = "C", evidence = "datasheet", source = "GST40A spec p.2: working temp. -30 to +70 C; p.3: 60 % load at 70 C" }
+input_voltage_min = { value = 90.0, unit = "V", evidence = "datasheet", source = "GST40A spec p.2: voltage range 90-264 VAC" }
+input_voltage_max = { value = 264.0, unit = "V", evidence = "datasheet", source = "GST40A spec p.2: voltage range 90-264 VAC" }
+overload_trip_min = { value = 105.0, unit = "%", evidence = "datasheet", source = "GST40A spec p.2: overload 105-150 % rated output power, hiccup mode" }
+overload_trip_max = { value = 150.0, unit = "%", evidence = "datasheet", source = "GST40A spec p.2: overload 105-150 % rated output power, hiccup mode" }
+overvoltage_trip_max = { value = 16.2, unit = "V", evidence = "datasheet", source = "GST40A spec p.2: over voltage 12.6-16.2 V for the 12 V model, shut down o/p voltage, re-power on to recover" }
+mass = { value = 0.28, unit = "kg", evidence = "datasheet", source = "GST40A spec p.2: packing 0.28 kg per unit; 40 pcs/12.02 kg/1.04 CUFT" }
+
+[[provides]]
+type = "dc-12v"
+capacity = 40.0
+unit = "W"
+derate = 0.8
+evidence = "datasheet"
+note = "12 V x 3.34 A; full load to 50 C ambient, 60 % at 70 C (spec p.3)"
+
+[[requires]]
+type = "dc-jack"
+value = "5.5 x 2.1 mm"
+count = 1
+evidence = "datasheet"
+note = "P1J plug: 5.5 mm OD, 2.1 mm ID, 11 mm long, centre positive"
+
+[[requires]]
+type = "ac-power"
+load = 44.7
+unit = "W"
+evidence = "allowance"
+note = "worst case: 40 W rated output at the 89.5 % typical efficiency; a lighter fan load draws less"

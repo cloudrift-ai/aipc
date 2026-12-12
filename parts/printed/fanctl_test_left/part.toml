@@ -1,0 +1,15 @@
+id = "fanctl_test_left"
+name = "fanctl_test_left"
+category = "printed"
+evidence = "allowance"
+notes = "Test piece cut from the fan controller tray: its left wall around the USB notch, 4.5 mm of wall either side of it, with an 8 mm strip of floor. Printed floor down, before the full tray, to fit a real USB-C cable's overmould in the notch: the notch is sized from a 12.5 x 8.5 mm allowance with 0.5 mm a side."
+
+[print]
+material = "PETG"
+
+[model]
+source = "generated"
+notes = "Exported by projects/fanctl/cad/board.py at its own origin, in print orientation."
+
+[dims]
+mass = { value = 0.0019, unit = "kg", evidence = "allowance", note = "share by volume of the OrcaSlicer 2.5 estimate for plate 00_test_pieces, 41.48 g PETG, 2026-12-12" }

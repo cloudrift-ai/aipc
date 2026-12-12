@@ -62,16 +62,13 @@ meter before soldering.
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/same-sky-pj-005a.md) | 1 | selected | 12 V input jack in the enclosure's right wall, wired to the board by two short leads |
+- No build references this part.
 
 ## Model
 
 - [same-sky-pj-005a.step](same-sky-pj-005a.step)
 - Source: constructed. Dimensioned envelope: the threaded bushing and a 10.8 mm diameter body to the terminal ends, from the datasheet drawing.
 - Vendor CAD: 3D model linked from the Same Sky PJ-005A product page and datasheet
-- Written by the `fanctl` build's generator
 
 ## Datasheets
 

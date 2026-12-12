@@ -1,26 +1,24 @@
-Quantity,Manufacturer Part Number,Manufacturer,DigiKey Part Number,Customer Reference,Needed for 2,Note
-3,ESP32-S3-DEVKITC-1-N8R8,Espressif Systems,1965-ESP32-S3-DEVKITC-1-N8R8-ND,U1 DevKit,2,One spare for the bench; Espressif's own v1.0 or v1.1; -N16R8 is a drop-in if N8R8 is out of stock
-6,PPTC221LFBN-RC,Sullins Connector Solutions,S7020-ND,J1 J3 DevKit sockets,4,One spare pair
+Quantity,Manufacturer Part Number,Manufacturer,DigiKey Part Number,Customer Reference,Minimum order for 2,Note
+3,ESP32-C6-DEVKITC-1-N8,Espressif Systems,,U1 DevKit,2,One spare for the bench; Espressif's own board with two USB-C ports
+6,PPTC161LFBN-RC,Sullins Connector Solutions,,J1 J3 DevKit sockets 1x16,4,One spare pair
 3,R-78E5.0-1.0,RECOM Power,945-2201-ND,U2 5 V 1 A switching regulator,2,One spare
 10,1N5817G,onsemi,1N5817GOS-ND,D1 Schottky in the 5 V path,2,General-purpose 1 A Schottky
-20,0022057048,Molex,,FAN1-FAN4 right-angle 4-pin KK headers,8,22-05-7048
-10,0022057038,Molex,,PROBE1-PROBE2 right-angle 3-pin KK headers,4,22-05-7038
-50,2N3904TA,onsemi,2N3904TAFSCT-ND,Q1-Q4 PWM transistors,8,General-purpose NPN; formed leads
-5,DS18B20+,Analog Devices,,U3 onboard sensor,2,Spares for other sensor builds
-5,IRF4905PBF,Infineon Technologies,,Q5 reverse-polarity MOSFET,2,
-10,37215000411,Littelfuse,WK4263BK-ND,F1 5 A time-lag TR5 fuse,2,Spares for blown fuses
-5,56000001009,Littelfuse,WK6235-ND,F1 TR5 fuse socket,2,
-10,EEU-FR1E471,Panasonic,,C1 470 uF 25 V,2,General-purpose bulk capacitor
-100,CFR-25JB-52-1K,Yageo,,R1-R4 1 kOhm,8,Common value; 100 is the price break
-100,CFR-25JB-52-10K,Yageo,,R5-R8 R12 10 kOhm,10,Common value; 100 is the price break
-100,CFR-25JB-52-4K7,Yageo,,R9-R11 4.7 kOhm,6,Common value (1-Wire pull-ups); 100 is the price break
-5,PJ-005A,Same Sky,,12 V panel jack,2,
-20,0022013047,Molex,,Fan plug housings KK 2695 4-pin,4,22-01-3047; 4 in use (8 with the build's spares); more for other fans and re-pins
-10,0022013037,Molex,,Probe plug housings KK 2695 3-pin,4,22-01-3037; 4 if each controller gets a second probe
-5,0022012047,Molex,,Fan plug housings without ribs (fallback),0,22-01-2047; use if the ribs catch the header's lock wall at the first fit
-5,0022012037,Molex,,Probe plug housings without ribs (fallback),0,22-01-2037; same fallback for the probe headers
-100,0008500114,Molex,,KK 2759 crimp terminals 22-30 AWG,14,08-50-0114; crimping wastes some; 100 is the price break
-4,381,Adafruit Industries,,DS18B20 waterproof probe,2,Two more let each controller use PROBE2 too
-2,GST60A12-P1J,Mean Well,,12 V 5 A supply,2,
-2,312007-01,Qualtek,,IEC C13 mains cord NEMA 5-15P 2 m,2,US plug
-1,0011030022,Molex,,KK terminal extraction tool,1,11-03-0022; needed to re-pin airack's fan plugs and to fix a mis-pinned housing
+5,PJ-102AH,Same Sky,,J2 right-angle 12 V jack,2,5 A; the plug goes in through the box's right wall
+20,0022057048,Molex,WM2786-ND,FAN1-FAN4 right-angle 4-pin KK headers,10,22-05-7048; 8 needed
+10,0022057038,Molex,WM2785-ND,PROBE1-PROBE2 right-angle 3-pin KK headers,4,22-05-7038
+50,2N3904TA,onsemi,2N3904TAFSCT-ND,Q1-Q4 PWM transistors,10,General-purpose NPN; formed leads; 8 needed
+5,SB540-E3/54,Vishay General Semiconductor,,D2 reverse-polarity Schottky 40 V 5 A,2,DO-201AD axial
+10,EEU-FR1E471,Panasonic,P14419-ND,C1 470 uF 25 V,2,General-purpose bulk capacitor
+100,CFR-25JB-52-1K,Yageo,1.0KQBK-ND,R1-R4 1 kOhm,10,Common value; 100 is the price break; 8 needed
+100,CFR-25JB-52-10K,Yageo,13-CFR-25JB-52-10K-ND,R5-R8 10 kOhm,10,Common value; also one at each garage fan (speed pull-up); 100 is the price break
+100,CFR-25JB-52-4K7,Yageo,13-CFR-25JB-52-4K7-ND,R9-R11 4.7 kOhm,10,Common value (1-Wire pull-ups); 100 is the price break; 6 needed
+20,0022013047,Molex,WM2002-ND,Fan plug housings KK 2695 4-pin,4,22-01-3047; airack's two re-pinned bank plugs and the garage fans' two control cables; more for spares and re-pins
+10,0022013037,Molex,900-0022013037-ND,Probe plug housings KK 2695 3-pin,4,22-01-3037; 4 if each controller gets a second probe
+5,0022012047,Molex,900-0022012047-ND,Fan plug housings without ribs (fallback),0,22-01-2047; use if the ribs catch the header's lock wall at the first fit
+5,0022012037,Molex,WM2012-ND,Probe plug housings without ribs (fallback),0,22-01-2037; same fallback for the probe headers
+100,0008500160,Molex,,KK 2759 crimp terminals 22-30 AWG,12,"08-50-0160, loose in a bag; the active replacement for the obsolete 08-50-0114; 6 for two probes, 6 for the garage fans' control cables; crimping wastes some; 100 is the price break"
+4,381,Adafruit Industries,1528-1592-ND,DS18B20 waterproof probe,2,Two more let each controller use PROBE2 too
+3,DS18B20+,Analog Devices,,U3 onboard temperature sensor (TO-92),2,"Straight leads: spread the outer two to 2.54 mm; one spare. Buy from DigiKey, not a marketplace: clones are common"
+2,GST40A12-P1J,Mean Well,,12 V 3.34 A supply,2,40 W covers airack's 1.78 A with Mean Well's 80 % derating; the garage fans run from mains
+2,312007-01,Qualtek,Q102-ND,IEC C13 mains cord NEMA 5-15P 2 m,2,US plug; or a C14-to-C13 jumper from the garage rack's 240 V power strip
+1,0011030022,Molex,WM9927-ND,KK terminal extraction tool,1,11-03-0022; needed to re-pin airack's fan plugs and to fix a mis-pinned housing

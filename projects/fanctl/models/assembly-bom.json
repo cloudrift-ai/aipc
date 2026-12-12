@@ -25,8 +25,8 @@
         "onboard_sensor"
       ]
     },
-    "espressif-esp32-s3-devkitc-1": {
-      "name": "Espressif ESP32-S3-DevKitC-1 v1.1 development board",
+    "espressif-esp32-c6-devkitc-1": {
+      "name": "Espressif ESP32-C6-DevKitC-1 v1.2 development board",
       "category": "purchased",
       "quantity": 1,
       "state": "modeled",
@@ -99,6 +99,17 @@
       "not_modeled": "a test piece printed before the tray and lid; not part of the assembly",
       "instance_names": []
     },
+    "fanctl_test_left": {
+      "name": "fanctl_test_left",
+      "category": "printed",
+      "quantity": 1,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": "a test piece printed before the tray and lid; not part of the assembly",
+      "instance_names": []
+    },
     "fanctl_test_lid": {
       "name": "fanctl_test_lid",
       "category": "printed",
@@ -121,45 +132,8 @@
       "not_modeled": "small screws; sizes and lengths are listed in docs/assembly.md",
       "instance_names": []
     },
-    "infineon-irf4905pbf": {
-      "name": "Infineon IRF4905PbF P-channel HEXFET power MOSFET, -55 V, 20 mOhm, TO-220AB",
-      "category": "purchased",
-      "quantity": 1,
-      "state": "modeled",
-      "instances": 1,
-      "expected_instances": 1,
-      "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
-        "reverse_fet"
-      ]
-    },
-    "littelfuse-37215000411": {
-      "name": "Littelfuse 37215000411 TR5 time-lag fuse, 5 A 250 V, 372 series, short leads",
-      "category": "purchased",
-      "quantity": 1,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 1,
-      "covered_by": "littelfuse-56000001009",
-      "not_modeled": null,
-      "instance_names": []
-    },
-    "littelfuse-56000001009": {
-      "name": "Littelfuse 56000001009 PCB socket for TR5/TE5 fuses, 560 series, 5.08 mm, 4.3 mm high",
-      "category": "purchased",
-      "quantity": 1,
-      "state": "modeled",
-      "instances": 1,
-      "expected_instances": 1,
-      "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
-        "fuse_socket"
-      ]
-    },
-    "meanwell-gst60a12-p1j": {
-      "name": "Mean Well GST60A12-P1J 12 V 5 A 60 W desktop adapter",
+    "meanwell-gst40a12-p1j": {
+      "name": "Mean Well GST40A12-P1J 12 V 3.34 A 40 W desktop adapter",
       "category": "purchased",
       "quantity": 1,
       "state": "not_modeled",
@@ -276,8 +250,8 @@
         "regulator"
       ]
     },
-    "same-sky-pj-005a": {
-      "name": "Same Sky (CUI Devices) PJ-005A panel-mount DC power jack, 2.0 mm pin, 5 A",
+    "same-sky-pj-102ah": {
+      "name": "Same Sky (CUI Devices) PJ-102AH right-angle PCB DC power jack, 2.0 mm pin, 5 A",
       "category": "purchased",
       "quantity": 1,
       "state": "modeled",
@@ -286,11 +260,11 @@
       "covered_by": null,
       "not_modeled": null,
       "instance_names": [
-        "jack"
+        "power_jack"
       ]
     },
-    "sullins-pptc221lfbn-rc": {
-      "name": "Sullins PPTC221LFBN-RC 1 x 22 female socket header, 2.54 mm, through-hole",
+    "sullins-pptc161lfbn-rc": {
+      "name": "Sullins PPTC161LFBN-RC 1 x 16 female socket header, 2.54 mm, through-hole",
       "category": "purchased",
       "quantity": 2,
       "state": "modeled",
@@ -303,21 +277,33 @@
         "socket_j3"
       ]
     },
+    "vishay-sb540": {
+      "name": "Vishay SB540-E3/54 Schottky barrier rectifier, 40 V, 5 A, DO-201AD axial",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 1,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "reverse_diode"
+      ]
+    },
     "yageo-cfr-25jb-52-10k": {
       "name": "Yageo CFR-25JB-52-10K carbon film resistor, 10 kohm, 1/4 W, 5 %",
       "category": "purchased",
-      "quantity": 5,
+      "quantity": 4,
       "state": "modeled",
-      "instances": 5,
-      "expected_instances": 5,
+      "instances": 4,
+      "expected_instances": 4,
       "covered_by": null,
       "not_modeled": null,
       "instance_names": [
         "r_tach_1",
         "r_tach_2",
         "r_tach_3",
-        "r_tach_4",
-        "r_gate"
+        "r_tach_4"
       ]
     },
     "yageo-cfr-25jb-52-1k": {

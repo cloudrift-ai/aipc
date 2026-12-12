@@ -6,7 +6,7 @@ Library spec: [parts/purchased/yageo-cfr-25jb-52-4k7](../../../parts/purchased/y
 
 | | |
 | --- | --- |
-| Role | 1-Wire pull-ups to 3.3 V: R9 for the onboard sensor, R10 and R11 for the two probe headers |
+| Role | 1-Wire pull-ups to 3.3 V: R9 and R10, one for each probe header, and R11 for the on-board sensor |
 | Status | selected |
 | Quantity | 3 |
 | Systems | controller |

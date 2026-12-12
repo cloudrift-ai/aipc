@@ -1,5 +1,5 @@
 part = "printed/fanctl_test_back"
-role = "test piece: tray back-right corner (probe notches, jack slot, post, boss, ear)"
+role = "test piece: tray back-right corner (probe notches, plug notch, post, boss)"
 status = "design"
 quantity = 1
 systems = ["controller"]

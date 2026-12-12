@@ -1,5 +1,5 @@
 part = "purchased/analog-devices-ds18b20"
-role = "onboard temperature sensor U3: the air inside the box, on its own 1-Wire bus (GPIO8)"
+role = "onboard temperature sensor U3: the air inside the box, on its own 1-Wire bus (GPIO20); the fan curve can follow it when no probe is fitted"
 status = "selected"
 quantity = 1
 systems = ["controller"]

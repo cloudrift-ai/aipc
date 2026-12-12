@@ -45,5 +45,5 @@ Dimensions not backed by a datasheet, standard or measurement, by part:
 - labrack-fan-plate: 3 allowance
 - labrack-rear-baffle: 2 allowance
 - labrack-rear-seal: 5 allowance
-- orion-oa280ec-22-1tb24a: 36 datasheet, 2 unknown
+- orion-oa280ec-22-1tb24a: 1 assumed, 36 datasheet, 1 unknown
 - sysracks-srf-22-6-8: 7 allowance, 4 datasheet, 8 listing, 3 standard, 5 unknown

@@ -6,7 +6,7 @@
   ],
   "edge_margin_mm": 12.0,
   "minimum_part_gap_mm": 8.0,
-  "parts_total": 5,
+  "parts_total": 6,
   "installation_released": false,
   "gcode_status": "run `make gcode BUILD=fanctl` for provisional fit-prototype G-code",
   "jobs": {
@@ -19,14 +19,15 @@
       "items": {
         "fanctl_test_front": 1,
         "fanctl_test_back": 1,
+        "fanctl_test_left": 1,
         "fanctl_test_lid": 1
       },
-      "count": 3,
-      "highest_part_mm": 27.8,
+      "count": 4,
+      "highest_part_mm": 29.05,
       "occupied_bounds_mm": [
-        30.785,
+        21.535,
         50.02,
-        239.21499999999997,
+        248.46499999999997,
         149.98
       ]
     },
@@ -40,7 +41,7 @@
         "fanctl_enclosure_base": 1
       },
       "count": 1,
-      "highest_part_mm": 27.8,
+      "highest_part_mm": 29.05,
       "occupied_bounds_mm": [
         57.0,
         50.02,
@@ -58,7 +59,7 @@
         "fanctl_enclosure_lid": 1
       },
       "count": 1,
-      "highest_part_mm": 13.39,
+      "highest_part_mm": 14.64,
       "occupied_bounds_mm": [
         71.0,
         50.02,

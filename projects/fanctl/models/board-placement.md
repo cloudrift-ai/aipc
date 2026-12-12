@@ -24,21 +24,19 @@ Where each part goes on the PCB. Positions are column-row on the 39 x 31 placeme
 | Q4 | onsemi-2n3904 | E C32-R6, B C31-R6, C C30-R6 |
 | R4 | yageo-cfr-25jb-52-1k | 1 C31-R8, 2 C31-R12 |
 | R8 | yageo-cfr-25jb-52-10k | 1 C33-R8, 2 C33-R12 |
-| J1 socket | sullins-pptc221lfbn-rc | 1 C1-R18 to 22 C22-R18 |
-| J3 socket | sullins-pptc221lfbn-rc | 1 C1-R27 to 22 C22-R27 |
+| J1 socket | sullins-pptc161lfbn-rc | 1 C17-R27 to 16 C2-R27 |
+| J3 socket | sullins-pptc161lfbn-rc | 1 C17-R18 to 16 C2-R18 |
 | U2 5 V | recom-r-78e5-0-1-0 | VIN C32-R16, GND C31-R16, VOUT C30-R16 |
 | D1 | onsemi-1n5817 | A C27-R17, K C27-R21 |
 | C1 | panasonic-eeu-fr1e471 | + C33-R24, - C35-R24 |
 | U3 onboard | analog-devices-ds18b20 | GND C2-R10, DQ C3-R10, VDD C4-R10 |
-| R9 | yageo-cfr-25jb-52-4k7 | 1 C5-R12, 2 C5-R16 |
+| R11 | yageo-cfr-25jb-52-4k7 | 1 C5-R12, 2 C5-R16 |
 | PROBE1 | molex-22-05-7038 | 1 C24-R30, 2 C25-R30, 3 C26-R30 |
-| R10 | yageo-cfr-25jb-52-4k7 | 1 C26-R28, 2 C30-R28 |
+| R9 | yageo-cfr-25jb-52-4k7 | 1 C26-R28, 2 C30-R28 |
 | PROBE2 | molex-22-05-7038 | 1 C30-R30, 2 C31-R30, 3 C32-R30 |
-| R11 | yageo-cfr-25jb-52-4k7 | 1 C32-R28, 2 C36-R28 |
-| Q5 | infineon-irf4905pbf | G C36-R14, D C37-R14, S C38-R14 |
-| R12 | yageo-cfr-25jb-52-10k | 2 C23-R14, 1 C27-R14 |
-| F1 | littelfuse-56000001009 | 1 C37-R16, 2 C37-R18 |
-| jack leads | same-sky-pj-005a | + C38-R21, - C38-R23 |
+| R10 | yageo-cfr-25jb-52-4k7 | 1 C32-R28, 2 C36-R28 |
+| D2 | vishay-sb540 | K C37-R8, A C37-R14 |
+| J2 12V | same-sky-pj-102ah | 1 at 91.30, 46.44 mm (off grid), 2 at 97.30, 46.44 mm (off grid), 3 at 94.30, 51.14 mm (off grid) |
 
 ## Pins
 
@@ -80,6 +78,7 @@ Where each part goes on the PCB. Positions are column-row on the 39 x 31 placeme
 | C25-R8 | r_tach_3 | 1 | TACH3 |
 | C31-R8 | r_base_4 | 1 | GPIO-PWM4 |
 | C33-R8 | r_tach_4 | 1 | TACH4 |
+| C37-R8 | reverse_diode | K | +12V |
 | C2-R10 | onboard_sensor | GND | GND |
 | C3-R10 | onboard_sensor | DQ | OW-BOARD |
 | C4-R10 | onboard_sensor | VDD | +3V3 |
@@ -92,40 +91,31 @@ Where each part goes on the PCB. Positions are column-row on the 39 x 31 placeme
 | C25-R12 | r_tach_3 | 2 | +3V3 |
 | C31-R12 | r_base_4 | 2 | BASE4 |
 | C33-R12 | r_tach_4 | 2 | +3V3 |
-| C23-R14 | r_gate | 2 | GND |
-| C27-R14 | r_gate | 1 | GATE |
-| C36-R14 | reverse_fet | G | GATE |
-| C37-R14 | reverse_fet | D | +12V-F |
-| C38-R14 | reverse_fet | S | +12V |
+| C37-R14 | reverse_diode | A | +12V-IN |
 | C5-R16 | r_onewire | 2 | +3V3 |
 | C30-R16 | regulator | VOUT | +5V-REG |
 | C31-R16 | regulator | GND | GND |
 | C32-R16 | regulator | VIN | +12V |
-| C37-R16 | fuse_socket | 1 | +12V-F |
 | C27-R17 | diode_5v | A | +5V-REG |
-| C1-R18 | socket_j1 | 1 | +3V3 |
-| C4-R18 | socket_j1 | 4 | GPIO-PWM1 |
-| C5-R18 | socket_j1 | 5 | GPIO-PWM2 |
-| C6-R18 | socket_j1 | 6 | GPIO-PWM3 |
-| C7-R18 | socket_j1 | 7 | GPIO-PWM4 |
-| C8-R18 | socket_j1 | 8 | TACH1 |
-| C9-R18 | socket_j1 | 9 | TACH2 |
-| C10-R18 | socket_j1 | 10 | TACH3 |
-| C11-R18 | socket_j1 | 11 | TACH4 |
-| C12-R18 | socket_j1 | 12 | OW-BOARD |
-| C15-R18 | socket_j1 | 15 | OW-PROBE1 |
-| C16-R18 | socket_j1 | 16 | OW-PROBE2 |
-| C21-R18 | socket_j1 | 21 | +5V |
-| C22-R18 | socket_j1 | 22 | GND |
-| C37-R18 | fuse_socket | 2 | +12V-IN |
+| C3-R18 | socket_j3 | 15 | GND |
+| C6-R18 | socket_j3 | 12 | GND |
+| C8-R18 | socket_j3 | 10 | OW-PROBE2 |
+| C9-R18 | socket_j3 | 9 | OW-PROBE1 |
+| C10-R18 | socket_j3 | 8 | OW-BOARD |
 | C27-R21 | diode_5v | K | +5V |
-| C38-R21 | jack | + | +12V-IN |
-| C38-R23 | jack | - | GND |
 | C33-R24 | cap_bulk | + | +12V |
 | C35-R24 | cap_bulk | - | GND |
-| C1-R27 | socket_j3 | 1 | GND |
-| C21-R27 | socket_j3 | 21 | GND |
-| C22-R27 | socket_j3 | 22 | GND |
+| C3-R27 | socket_j1 | 15 | GND |
+| C4-R27 | socket_j1 | 14 | +5V |
+| C5-R27 | socket_j1 | 13 | GPIO-PWM4 |
+| C6-R27 | socket_j1 | 12 | GPIO-PWM3 |
+| C7-R27 | socket_j1 | 11 | GPIO-PWM2 |
+| C8-R27 | socket_j1 | 10 | GPIO-PWM1 |
+| C10-R27 | socket_j1 | 8 | TACH4 |
+| C11-R27 | socket_j1 | 7 | TACH3 |
+| C12-R27 | socket_j1 | 6 | TACH2 |
+| C13-R27 | socket_j1 | 5 | TACH1 |
+| C17-R27 | socket_j1 | 1 | +3V3 |
 | C26-R28 | r_probe_1 | 1 | OW-PROBE1 |
 | C30-R28 | r_probe_1 | 2 | +3V3 |
 | C32-R28 | r_probe_2 | 1 | OW-PROBE2 |
@@ -136,3 +126,6 @@ Where each part goes on the PCB. Positions are column-row on the 39 x 31 placeme
 | C30-R30 | probe_header_2 | 1 | GND |
 | C31-R30 | probe_header_2 | 2 | OW-PROBE2 |
 | C32-R30 | probe_header_2 | 3 | +3V3 |
+| 91.30, 46.44 mm | power_jack | 1 | +12V-IN |
+| 97.30, 46.44 mm | power_jack | 2 | GND |
+| 94.30, 51.14 mm | power_jack | 3 | not connected |

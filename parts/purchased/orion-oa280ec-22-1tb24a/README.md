@@ -29,8 +29,18 @@ output, 5 GND, 6 AC N, 7 AC L. The lead-wire version: brown AC line, blue AC neu
 green/yellow ground, red 10 V DC+ output, blue DC-/GND, white tach, yellow 0-10 V input.
 
 Not stated in the datasheet: whether the signal side (terminals 1-4) is isolated from
-mains, and the 10 V output's current. Ask Orion (Knight Electronics, Dallas,
-214-340-0265) before wiring it to a controller whose ground is shared with USB.
+mains, and the 10 V output's current. Nor in Orion's other public documents, checked
+2026-12-12: the sister EC series' datasheets, the special-function circuits sheet, the
+UL listing (E170149 lists the OA280EC-22-1 as a recognized component, which leaves
+isolation to the end product), the EU declaration (EN 62368-1 for all its fans) and
+the ATEX certificates for the OA172EC and OA254EC. Taken as isolated, an assumption:
+the datasheet's diagrams wire the customer's 0-10 V source and tach circuit straight
+to the signal ground with no warning, signal ground (2) is a separate terminal from
+earth (5), and earth sits between the signal and mains terminals. Confirm before the
+first connection, with Orion (Knight Electronics, Dallas, 214-340-0265) or on the
+fan, unpowered: diode test from terminal 2 (DC-) to 6 (N) and to 7 (L), both ways.
+A 0.3-0.7 V reading means DC- is the rectifier's negative, not isolated: don't wire
+it to a controller. Open both ways is consistent with isolation.
 
 Datasheet input power is "98 / 120" W with no condition given; 120 W is used as the
 load. Air performance curve, read off the datasheet graph (not tabulated): about
@@ -96,7 +106,7 @@ Digi-Key (in stock per the owner). Out of stock elsewhere with a 22-week lead ti
 | tach_pulses_per_rev | 3 count | datasheet | OA280EC datasheet: tach cycles per revolution 3 |
 | tach_pullup_max | 10 V | datasheet | OA280EC datasheet: tach max pull-up voltage 10 V |
 | tach_pullup_recommended | 10000 ohm | datasheet | OA280EC datasheet: tach recommended resistor 10 kOhm |
-| signal_isolation | **unknown**  | unknown | whether terminals 1-4 are isolated from mains is not stated; ask Orion |
+| signal_isolation | isolated mm | assumed | not stated by Orion; inferred from the datasheet's wiring diagrams and terminal layout (see notes); confirm with Orion or the unpowered diode test in the notes before the first connection |
 | operating_temp_min | -10 C | datasheet | OA280EC datasheet: operating temperature -10 ~ +70 C |
 | operating_temp_max | 70 C | datasheet | OA280EC datasheet: operating temperature -10 ~ +70 C |
 | life_l10 | 70000 h | datasheet | OA280EC datasheet: 70,000 hours (L10 at 40 C) |

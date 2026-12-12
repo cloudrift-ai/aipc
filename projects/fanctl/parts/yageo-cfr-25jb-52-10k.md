@@ -6,14 +6,14 @@ Library spec: [parts/purchased/yageo-cfr-25jb-52-10k](../../../parts/purchased/y
 
 | | |
 | --- | --- |
-| Role | tach pull-ups R5-R8 to 3.3 V, and R12, the reverse-polarity MOSFET's gate to ground |
+| Role | tach pull-ups R5-R8 to 3.3 V |
 | Status | selected |
-| Quantity | 5 |
+| Quantity | 4 |
 | Systems | controller |
 
 ![Part in the assembly](../models/renders/parts/yageo-cfr-25jb-52-10k.png)
 
 ## Assembly
 
-- 5 instances in the assembly
+- 4 instances in the assembly
 

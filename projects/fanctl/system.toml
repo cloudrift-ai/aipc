@@ -7,11 +7,12 @@
 
 [[requires]]
 type = "dc-12v"
-load = 36.0
+load = 15.4
 unit = "W"
 evidence = "datasheet"
-note = """garage rack: two Orion OD254AP-12LB10A at 18 W each (parts/purchased/orion-od254ap-12lb10a). \
-airack's eight Thermaltake CT200 draw 15.4 W. cad/board.py asserts both from the specs."""
+note = """airack: eight Thermaltake CT200 at 1.92 W each (parts/purchased/thermaltake-ct200-pwm). \
+The garage rack's two Orion OA280EC-22-1TB24A EC fans run from the rack's 240 V and draw nothing \
+from the board's 12 V. cad/board.py asserts both from the specs."""
 
 [[provides]]
 type = "ac-power"

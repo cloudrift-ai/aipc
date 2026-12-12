@@ -106,7 +106,7 @@ and 21-0250 were read from ADI's mds.analog.com links on the product page.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/analog-devices-ds18b20.md) | 1 | selected | onboard temperature sensor U3: the air inside the box, on its own 1-Wire bus (GPIO8) |
+| [fanctl](../../../projects/fanctl/parts/analog-devices-ds18b20.md) | 1 | selected | onboard temperature sensor U3: the air inside the box, on its own 1-Wire bus (GPIO20); the fan curve can follow it when no probe is fitted |
 
 ## Model
 

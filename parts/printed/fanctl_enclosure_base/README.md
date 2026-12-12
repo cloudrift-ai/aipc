@@ -15,10 +15,15 @@ outside with the lid on, and the soldered board drops straight in:
   mated housings, and the lid's front skirt closes the wall above;
 - the back wall is lowered the same way across the two temperature-probe headers' notches
   only, and the lid's back skirt closes it;
-- a slot down from the right wall's top takes the panel DC jack's bushing, clamped by its nut.
+- a round-floored notch down from the right wall's top, carried on through a collar inside
+  the wall, takes the DC plug's moulding into the board's right-angle jack, and the lid's
+  tab closes it above the plug;
+- a notch down from the left wall's top faces the DevKit's UART port, so a USB-C cable
+  plugs in with the lid on; the lid closes it above the plug.
 Inside: four board bosses with M3 pilots, each filling its corner into the lid post, four
-corner posts for the lid screws, and a 45-degree fillet inside the jack wall. Four mounting
-ears at the floor corners. No vents: the heat estimate in models/controller-report.json
+corner posts for the lid screws, two 3 mm rails under the board's front and back edges, and
+a pedestal under the jack where it overhangs the board, run into the plug collar. Four
+mounting ears at the floor corners, their holes chamfered on the bed side. No vents: the heat estimate in models/controller-report.json
 shows none are needed. Printed floor down with no supports.
 
 ![Part views](render.png)
@@ -43,5 +48,5 @@ shows none are needed. Printed floor down with no supports.
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| mass | 0.0802 kg | allowance | OrcaSlicer 2.5 filament estimate for plate 01_enclosure_tray, 80.16 g PETG, 2026-12-11 |
+| mass | 0.083 kg | allowance | OrcaSlicer 2.5 filament estimate for plate 01_enclosure_tray, 82.96 g PETG, 2026-12-12 |
 

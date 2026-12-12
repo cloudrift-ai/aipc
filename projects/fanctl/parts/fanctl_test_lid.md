@@ -6,7 +6,7 @@ Library spec: [parts/printed/fanctl_test_lid](../../../parts/printed/fanctl_test
 
 | | |
 | --- | --- |
-| Role | test piece: lid right-hand strip (skirt ends, jack tab, lip, holes) |
+| Role | test piece: lid right-hand strip (skirt ends, plug notch tab, lip, holes) |
 | Status | design |
 | Quantity | 1 |
 | Systems | controller |

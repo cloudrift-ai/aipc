@@ -1,0 +1,14 @@
+part = "purchased/same-sky-pj-102ah"
+role = "12 V input jack, right-angle on the board's right edge; the plug goes in through a notch in the right wall"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+notes = """
+Rated 5 A, above the 3.34 A adapter's rating. airack draws about 1.8 A at most and the
+garage rack 0.5 A (controller-report.json), so the jack runs well below its rating.
+Its front face stands 5 mm past the board edge; the plug's moulding reaches into the
+box through the wall notch, which takes the plug's side loads off the solder joints.
+"""
+
+[assembly]
+match = ["^power_jack$"]

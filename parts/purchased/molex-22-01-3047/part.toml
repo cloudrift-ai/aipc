@@ -95,6 +95,10 @@ Terminals:
   22-30 AWG, Hot Tin (Sn) Dip Plating", brass. Their product pages list the 2695 housing
   under "Use With".
 - The 2023 page marks 08-50-0114 obsolete; 08-50-0113 is active (2022 page).
+- 08-50-0160 (bag), engineering number 2759-(154)L, "KK 254 Crimp Terminal, Female,
+  30-22 AWG, 2.54um Tin (Sn) Plated Brass, Bag", is active on Molex's page (read
+  2026-12-12). It lists the 2695 housing under Use With and the 11-03-0022 extraction
+  tool: the loose-piece terminal to buy in place of 08-50-0114.
 - The 47054-1000 fan housing uses the same 2759 terminals (SD-47054-001 note 1), so
   they move straight across.
 

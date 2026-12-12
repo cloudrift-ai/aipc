@@ -6,7 +6,7 @@ Library spec: [parts/printed/fanctl_test_back](../../../parts/printed/fanctl_tes
 
 | | |
 | --- | --- |
-| Role | test piece: tray back-right corner (probe notches, jack slot, post, boss, ear) |
+| Role | test piece: tray back-right corner (probe notches, plug notch, post, boss) |
 | Status | design |
 | Quantity | 1 |
 | Systems | controller |

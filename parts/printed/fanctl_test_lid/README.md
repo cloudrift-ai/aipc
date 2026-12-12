@@ -16,7 +16,7 @@ Test piece cut from the fan controller lid: its right-hand edge with both skirts
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/fanctl_test_lid.md) | 1 | design | test piece: lid right-hand strip (skirt ends, jack tab, lip, holes) |
+| [fanctl](../../../projects/fanctl/parts/fanctl_test_lid.md) | 1 | design | test piece: lid right-hand strip (skirt ends, plug notch tab, lip, holes) |
 
 ## Model
 
@@ -32,5 +32,5 @@ Test piece cut from the fan controller lid: its right-hand edge with both skirts
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| mass | 0.0097 kg | allowance | share by volume of the OrcaSlicer 2.5 estimate for plate 00_test_pieces, 35.99 g PETG, 2026-12-11 |
+| mass | 0.0102 kg | allowance | share by volume of the OrcaSlicer 2.5 estimate for plate 00_test_pieces, 41.48 g PETG, 2026-12-12 |
 

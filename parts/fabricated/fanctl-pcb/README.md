@@ -13,7 +13,7 @@ from the placement and netlist that projects/fanctl/cad/board.py writes. It keep
 back edges sit 1.36 mm further out than the PAD2's, so the right-angle KK headers' tail rows
 are Molex's recommended 5.80 mm from the edge (SD-7395-001) with their seating face 0.1 mm
 past it. Ground is poured on both layers; +12 V runs in wide tracks.
-Order: 2 layers, 1.6 mm FR4, 2 oz outer copper, HASL lead-free, any colour, from the Gerber zip
+Order: 2 layers, 1.6 mm FR4, 1 oz outer copper, HASL lead-free, any colour, from the Gerber zip
 in projects/fanctl/pcb/. The dims are design values set by the generators.
 
 ![Part views](render.png)
@@ -50,7 +50,7 @@ in projects/fanctl/pcb/. The dims are design values set by the generators.
 | mount_hole_x | 4.28 mm | allowance | from the left and right edges |
 | mount_hole_y | 5.8 mm | allowance | from the front and back edges (on the grid's second row, as on the PAD2 layout) |
 | layers | 2 count | allowance |  |
-| copper_oz | 2 oz | allowance | 70 um outer copper: halves the power tracks' resistance and the width the 3.5 A needs |
+| copper_oz | 1 oz | allowance | 35 um outer copper, the fabs' standard: the largest load is airack's 1.78 A now that the garage rack's fans run from mains |
 | mass | 0.026 kg | assumed | 100 x 82.7 x 1.6 mm FR4 at about 1.85 g/cm3, plus copper |
 
 ## Interfaces

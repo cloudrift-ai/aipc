@@ -203,7 +203,8 @@
     },
     "orion-oa280ec-22-1tb24a": {
       "datasheet": 36,
-      "unknown": 2
+      "unknown": 1,
+      "assumed": 1
     },
     "sysracks-srf-22-6-8": {
       "listing": 8,

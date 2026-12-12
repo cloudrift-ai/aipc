@@ -1,0 +1,72 @@
+id = "same-sky-pj-102ah"
+name = "Same Sky (CUI Devices) PJ-102AH right-angle PCB DC power jack, 2.0 mm pin, 5 A"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Same Sky (formerly CUI Devices) PJ-102AH: a through-hole, right-angle DC power jack
+for a 5.5 mm plug, 2.0 mm centre pin, rated 5.0 A at 24 Vdc (datasheet dated
+09/12/2024). Three flat terminals: 1 the centre pin, 2 the sleeve, 3 a switch that
+touches the sleeve with no plug in. The usual pairing is a 5.5 x 2.1 mm plug, whose
+2.1 mm bore fits over the 2.0 mm pin; the Mean Well P1J plug's tuning-fork centre
+contact grips it. Fit-test with the real plug.
+
+Footprint (datasheet p.2, recommended PCB layout, top view): three plated slots,
+1.0 mm wide and 1.6 mm long. Terminals 1 and 2 sit on the jack's axis, 13.7 mm and
+7.7 mm behind the front face (10.70 +- 3.00 mm), with their slots across the axis;
+terminal 3 is 10.7 mm behind the front face and 4.7 mm to one side, its slot along
+the axis. Looking into the opening, terminal 3 is on the right.
+KiCad's footprint (Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal) puts the
+pads in the same places but drills 1.6 mm round holes. Use those for a JLCPCB board: its
+capabilities page asks for plated slots at least twice as long as wide, and 1.6 x 1.0 mm
+is 1.6:1. A 1.0 x 0.5 mm blade (1.12 mm across) fits the 1.52 mm smallest finished hole.
+
+Mechanical (p.1): plug insertion and withdrawal force 0.3-3 kg, terminal strength
+500 g in any direction for 10 s, 5,000 cycles. The plug's force goes into the
+terminals' solder joints, so keep the plug's moulding guided by the enclosure wall.
+Contact resistance 30 mOhm max (CUI's older 2005 drawing gave 50 mOhm). Operating -25 to +85 C. Housing PBT, UL94V-0.
+Wave soldering 260 C for 5 s.
+"""
+
+[links]
+product = "https://www.sameskydevices.com/product/interconnect/dc-power-connectors/dc-power-jacks/pj-102ah"
+kicad_footprint = "Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal (KiCad standard library)"
+
+[[datasheets]]
+title = "PJ-102AH datasheet (date 09/12/2024)"
+url = "https://www.sameskydevices.com/product/resource/pj-102ah.pdf"
+
+[model]
+source = "constructed"
+vendor_cad = "3D model linked from the Same Sky PJ-102AH product page and datasheet"
+notes = "Dimensioned envelope: the 14.4 x 9.0 x 11.0 mm body, from the datasheet drawing."
+
+[dims]
+current = { value = 5.0, unit = "A", evidence = "datasheet", source = "PJ-102AH datasheet p.1, specifications: rated input current 5.0 A" }
+voltage = { value = 24.0, unit = "V", evidence = "datasheet", source = "PJ-102AH datasheet p.1, specifications: rated input voltage 24 Vdc" }
+contact_resistance = { value = 0.030, unit = "ohm", evidence = "datasheet", source = "PJ-102AH datasheet p.1: contact resistance 30 mOhm max" }
+pin_diameter = { value = 2.0, evidence = "datasheet", source = "PJ-102AH datasheet p.1 features and p.2 drawing: centre pin 2.00 mm" }
+bore_diameter = { value = 6.5, evidence = "datasheet", source = "PJ-102AH datasheet p.2 front view: 6.50 mm" }
+insertion_depth = { value = 9.5, evidence = "datasheet", source = "PJ-102AH datasheet p.2: jack insertion depth 9.5 mm" }
+body_length = { value = 14.4, evidence = "datasheet", source = "PJ-102AH datasheet p.2 side view: 14.40 mm" }
+body_width = { value = 9.0, evidence = "datasheet", source = "PJ-102AH datasheet p.2 front view: 9.00 mm" }
+body_height = { value = 11.0, evidence = "datasheet", source = "PJ-102AH datasheet p.2 front view: 11.00 mm" }
+axis_height = { value = 6.5, evidence = "datasheet", source = "PJ-102AH datasheet p.2 front view: 6.50 +-0.10 mm from the board to the pin's axis" }
+front_to_pin_1 = { value = 13.7, evidence = "datasheet", source = "PJ-102AH datasheet p.2 side view and PCB layout: 10.70 + 3.00 mm from the front face" }
+front_to_pin_2 = { value = 7.7, evidence = "datasheet", source = "PJ-102AH datasheet p.2 side view and PCB layout: 10.70 - 3.00 mm from the front face" }
+front_to_pin_3 = { value = 10.7, evidence = "datasheet", source = "PJ-102AH datasheet p.2 side view and PCB layout: 10.70 +-0.20 mm from the front face" }
+pin_3_offset = { value = 4.7, evidence = "datasheet", source = "PJ-102AH datasheet p.2 front view and PCB layout: 4.70 +-0.20 mm from the axis, on the right looking into the opening" }
+terminal_width = { value = 1.0, evidence = "datasheet", source = "PJ-102AH datasheet p.2: 3-1.00 +-0.10 mm" }
+terminal_thickness = { value = 0.5, evidence = "photo-estimate", source = "not in Same Sky's 2024 datasheet; scaled from CUI's PJ-102AH drawing rev A (2005, Adafruit's copy) at about 0.4-0.5 mm, by the independent PCB review", note = "measure; it sets the lead's diagonal against the hole" }
+terminal_length = { value = 3.5, evidence = "datasheet", source = "PJ-102AH datasheet p.2 front view: 3.50 +-0.20 mm below the body" }
+slot_width = { value = 1.0, evidence = "datasheet", source = "PJ-102AH datasheet p.2 recommended PCB layout: 3-1.00 mm" }
+slot_length = { value = 1.6, evidence = "datasheet", source = "PJ-102AH datasheet p.2 recommended PCB layout: 3-1.60 mm" }
+operating_temp_max = { value = 85.0, unit = "C", evidence = "datasheet", source = "PJ-102AH datasheet p.1: operating temperature -25 to 85 C" }
+insertion_force_max = { value = 3.0, unit = "kg", evidence = "datasheet", source = "PJ-102AH datasheet p.1: insertion/withdrawal force 0.3-3 kg" }
+mass = { value = "", unit = "kg", evidence = "unknown", note = "not published; weigh one" }
+
+[[provides]]
+type = "dc-jack"
+value = "5.5 x 2.1 mm"
+count = 1
+evidence = "assumed"
+note = "2.0 mm pin and 5.5 mm plug per the datasheet; the 2.1 mm plug bore is the usual pairing, not stated. Fit-test with the Mean Well P1J plug"

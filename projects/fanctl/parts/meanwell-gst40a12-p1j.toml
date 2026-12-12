@@ -1,0 +1,17 @@
+part = "purchased/meanwell-gst40a12-p1j"
+role = "12 V 3.34 A supply for the controller and, on airack, the 12 V fans"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+notes = """
+Sized for airack's 1.78 A (eight CT200 fans and the controller) with Mean Well's 80 %
+margin and room for the fans' start-up surge; the garage rack's Orion fans run from
+mains, so there the board draws about 0.5 A at most. Replaces the 60 W GST60A12-P1J
+in the same case. Replaces airack's Coolerguys 12 V 2 A Molex adapter if airack
+switches to this controller: the board takes a 5.5 x 2.1 mm barrel plug. Needs an IEC
+C13 cord, or a C14-to-C13 jumper from a rack PDU (not in the box); it takes
+90-264 VAC, so the garage rack's 240 V PDU works.
+"""
+
+[assembly]
+not_modeled = "desktop adapter outside the enclosure, on its 1 m DC cord"

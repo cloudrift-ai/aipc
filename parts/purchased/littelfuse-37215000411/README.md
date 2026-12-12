@@ -75,14 +75,11 @@ datasheet (2025) on littelfuse.com was not read: the site refuses scripted downl
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/littelfuse-37215000411.md) | 1 | selected | F1: 5 A time-lag fuse in the +12 V input, between the jack and the reverse-polarity MOSFET |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Dimensioned envelope built from the dims below: cylindrical TR5 body and two round leads at 5.08 mm. Not vendor CAD.
-- Written by the `fanctl` build's generator
 
 ## Datasheets
 

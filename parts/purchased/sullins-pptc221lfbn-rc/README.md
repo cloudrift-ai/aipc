@@ -35,16 +35,13 @@ rev L.
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/sullins-pptc221lfbn-rc.md) | 2 | selected | sockets for the DevKit's two header rows, so the board can be swapped |
+- No build references this part.
 
 ## Model
 
 - [sullins-pptc221lfbn-rc.step](sullins-pptc221lfbn-rc.step)
 - Source: constructed. Dimensioned envelope: insulator block and 22 tails, built from the dims below.
 - Vendor CAD: STEP and IGES on the Sullins product page (after accepting its terms)
-- Written by the `fanctl` build's generator
 
 ## Datasheets
 

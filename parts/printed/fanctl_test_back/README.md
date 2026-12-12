@@ -8,7 +8,7 @@
 | Category | printed |
 | Print | PETG; plates are in each build's print/ |
 
-Test piece cut from the fan controller tray: its back-right corner, an L, with both probe notches along the back wall, the right wall with the jack slot and its fillet, the corner post and the board boss with their pilots. Printed floor down, before the full tray, to fit 3-pin KK housings, the panel jack's thread, washer and nut, and the board and lid screws; with the front piece, the board screws down at both right-hand bosses.
+Test piece cut from the fan controller tray: its back-right corner, an L, with both probe notches along the back wall, the right wall with the plug notch, its collar and the jack pedestal, the corner post and the board boss with their pilots. Printed floor down, before the full tray, to fit 3-pin KK housings, the Mean Well plug's moulding, and the board and lid screws; with the front piece, the board screws down at both right-hand bosses.
 
 ![Part views](render.png)
 
@@ -16,7 +16,7 @@ Test piece cut from the fan controller tray: its back-right corner, an L, with b
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/fanctl_test_back.md) | 1 | design | test piece: tray back-right corner (probe notches, jack slot, post, boss, ear) |
+| [fanctl](../../../projects/fanctl/parts/fanctl_test_back.md) | 1 | design | test piece: tray back-right corner (probe notches, plug notch, post, boss) |
 
 ## Model
 
@@ -32,5 +32,5 @@ Test piece cut from the fan controller tray: its back-right corner, an L, with b
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| mass | 0.0147 kg | allowance | share by volume of the OrcaSlicer 2.5 estimate for plate 00_test_pieces, 35.99 g PETG, 2026-12-11 |
+| mass | 0.0174 kg | allowance | share by volume of the OrcaSlicer 2.5 estimate for plate 00_test_pieces, 41.48 g PETG, 2026-12-12 |
 

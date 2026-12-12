@@ -1,5 +1,5 @@
 part = "printed/fanctl_test_lid"
-role = "test piece: lid right-hand strip (skirt ends, jack tab, lip, holes)"
+role = "test piece: lid right-hand strip (skirt ends, plug notch tab, lip, holes)"
 status = "design"
 quantity = 1
 systems = ["controller"]

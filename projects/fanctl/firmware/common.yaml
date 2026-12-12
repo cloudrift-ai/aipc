@@ -1,6 +1,7 @@
-# Shared ESPHome configuration for the fanctl board: an ESP32-S3-DevKitC-1 on the
+# Shared ESPHome configuration for the fanctl board: an ESP32-C6-DevKitC-1 on the
 # fanctl PCB, four 4-pin PWM fan channels, a DS18B20 on the board and two DS18B20
-# probe ports, each sensor on its own 1-Wire bus so a probe is known by its port.
+# probe ports, each sensor on its own 1-Wire bus so a probe is known by its port. The
+# DevKit's RGB LED, under a window in the lid, shows the board's state.
 #
 # Each site file (airack.yaml, garage.yaml) includes this package and sets the
 # substitutions below. The pins match the board layout in ../cad/board.py; change
@@ -8,11 +9,14 @@
 #
 # Control: every channel follows one curve on the temperature from the sensor chosen
 # in "Fan curve sensor" (Onboard, Probe 1, Probe 2 or Hottest probe; kept across
-# reboots), from duty_low at temp_low to 100 % at temp_high, never below duty_min.
-# The intake channels run intake_offset points above the curve, so the cabinet stays
+# reboots), from duty_low at temp_low to 100 % at temp_high, never below duty_min. The
+# intake channels run intake_offset points above the curve, so the cabinet stays
 # slightly above room pressure. If the chosen sensor stops reading, the curve follows
 # the hottest sensor still reading and "Fan curve sensor fault" turns on; with no
 # reading at all, every channel goes to 100 %.
+#
+# Status light: green all well; amber the curve is on a fallback sensor; red no
+# temperature reading or a stalled fan; blue no Wi-Fi (the curve runs on regardless).
 #
 # Fail-safe in hardware: each PWM line is pulled low by an NPN transistor, and the
 # fan's own pull-up holds it high otherwise. If the ESP32 resets, hangs or loses
@@ -39,9 +43,12 @@ substitutions:
   # Sensor the curve follows at first boot; the selector keeps later choices.
   temp_source: Probe 1
   # Added to the onboard sensor, which reads the box's inside air: a sealed box runs
-  # a few degrees above the air around it.
+  # warmer than the air around it. Set it at setup from a probe hung beside the box.
   onboard_offset: "0.0"
-  # Tach pulses per revolution (2 for Intel 4-wire PWM fans and the Orion OD254AP).
+  # PWM frequency: 25 kHz for Intel 4-wire PWM fans (21-28 kHz). A fan on a long control cable with its pull-up
+  # at the fan end (the garage rack's EC fans) runs slower, so the cable's slow rising edges stay small.
+  pwm_hz: "25000"
+  # Tach pulses per revolution (2 for Intel 4-wire PWM fans, 3 for the Orion OA280EC).
   pulses_per_rev: "2"
   # A running channel reading below this speed for 30 s raises its stall alarm.
   stall_rpm: "200"
@@ -55,7 +62,7 @@ esphome:
       - lambda: id(control_loop).execute();
 
 esp32:
-  board: esp32-s3-devkitc-1
+  board: esp32-c6-devkitc-1
   framework:
     type: esp-idf
 
@@ -92,13 +99,13 @@ web_server:
 one_wire:
   - platform: gpio
     id: bus_onboard
-    pin: GPIO8
+    pin: GPIO20
   - platform: gpio
     id: bus_probe1
-    pin: GPIO9
+    pin: GPIO19
   - platform: gpio
     id: bus_probe2
-    pin: GPIO10
+    pin: GPIO18
 
 globals:
   - id: last_onboard_ms
@@ -130,26 +137,50 @@ output:
   # The transistor inverts: GPIO high pulls the fan's PWM line low.
   - platform: ledc
     id: pwm_1
-    pin: GPIO4
-    frequency: 25000 Hz
+    pin: GPIO10
+    frequency: ${pwm_hz} Hz
     inverted: true
   - platform: ledc
     id: pwm_2
-    pin: GPIO5
-    frequency: 25000 Hz
+    pin: GPIO11
+    frequency: ${pwm_hz} Hz
     inverted: true
   - platform: ledc
     id: pwm_3
-    pin: GPIO6
-    frequency: 25000 Hz
+    pin: GPIO2
+    frequency: ${pwm_hz} Hz
     inverted: true
   - platform: ledc
     id: pwm_4
-    pin: GPIO7
-    frequency: 25000 Hz
+    pin: GPIO3
+    frequency: ${pwm_hz} Hz
     inverted: true
 
+# The DevKit's WS2812B, seen through the lid's window; set by the control loop, not from outside.
+light:
+  - platform: esp32_rmt_led_strip
+    id: status_light
+    name: Status light
+    internal: true
+    # GPIO8 is a strapping pin; Espressif drives the LED from it through its own diode and resistor (D11, R17).
+    pin:
+      number: GPIO8
+      ignore_strapping_warning: true
+    num_leds: 1
+    chipset: WS2812
+    channel_colors: GRB
+    default_transition_length: 0s
+
 sensor:
+  # The chip's die temperature: a few degrees above the air inside the box, for watching the box, not for the curve.
+  - platform: internal_temperature
+    name: Chip temperature
+    update_interval: 60s
+  # Received signal, for the range test with the lid on: the antenna points into the box over a copper-free
+  # patch of the board, about 2 mm under the lid.
+  - platform: wifi_signal
+    name: Wi-Fi signal
+    update_interval: 60s
   - platform: dallas_temp
     id: t_onboard
     one_wire_id: bus_onboard
@@ -186,7 +217,7 @@ sensor:
   - platform: pulse_counter
     id: rpm_1
     name: ${ch1_name} speed
-    pin: { number: GPIO15, mode: INPUT }
+    pin: { number: GPIO6, mode: INPUT }
     unit_of_measurement: rpm
     internal_filter: 13us
     update_interval: 10s
@@ -195,7 +226,7 @@ sensor:
   - platform: pulse_counter
     id: rpm_2
     name: ${ch2_name} speed
-    pin: { number: GPIO16, mode: INPUT }
+    pin: { number: GPIO7, mode: INPUT }
     unit_of_measurement: rpm
     internal_filter: 13us
     update_interval: 10s
@@ -204,7 +235,7 @@ sensor:
   - platform: pulse_counter
     id: rpm_3
     name: ${ch3_name} speed
-    pin: { number: GPIO17, mode: INPUT }
+    pin: { number: GPIO0, mode: INPUT }
     unit_of_measurement: rpm
     internal_filter: 13us
     update_interval: 10s
@@ -213,7 +244,7 @@ sensor:
   - platform: pulse_counter
     id: rpm_4
     name: ${ch4_name} speed
-    pin: { number: GPIO18, mode: INPUT }
+    pin: { number: GPIO1, mode: INPUT }
     unit_of_measurement: rpm
     internal_filter: 13us
     update_interval: 10s
@@ -241,18 +272,22 @@ binary_sensor:
     name: No temperature reading
     lambda: return id(no_reading);
   - platform: template
+    id: stall_1
     name: ${ch1_name} stalled
     lambda: return std::string("${ch1_role}") != "off" && id(rpm_1).state < ${stall_rpm};
     filters: [delayed_on: 30s]
   - platform: template
+    id: stall_2
     name: ${ch2_name} stalled
     lambda: return std::string("${ch2_role}") != "off" && id(rpm_2).state < ${stall_rpm};
     filters: [delayed_on: 30s]
   - platform: template
+    id: stall_3
     name: ${ch3_name} stalled
     lambda: return std::string("${ch3_role}") != "off" && id(rpm_3).state < ${stall_rpm};
     filters: [delayed_on: 30s]
   - platform: template
+    id: stall_4
     name: ${ch4_name} stalled
     lambda: return std::string("${ch4_role}") != "off" && id(rpm_4).state < ${stall_rpm};
     filters: [delayed_on: 30s]
@@ -301,6 +336,20 @@ script:
           id(pwm_4).set_level(duty("${ch4_role}"));
           id(duty_exhaust).publish_state(exhaust);
           id(duty_intake).publish_state(intake);
+          // Status light, changed only when the state changes.
+          const bool stalled = id(stall_1).state || id(stall_2).state || id(stall_3).state || id(stall_4).state;
+          const bool online = wifi::global_wifi_component->is_connected();
+          const int state = (id(no_reading) || stalled) ? 3 : id(source_fault) ? 2 : !online ? 1 : 0;
+          static int shown = -1;
+          if (state != shown) {
+            static const float rgb[4][3] = {{0, 1, 0}, {0, 0, 1}, {1, 0.5f, 0}, {1, 0, 0}};  // green, blue, amber, red
+            auto call = id(status_light).turn_on();
+            call.set_rgb(rgb[state][0], rgb[state][1], rgb[state][2]);
+            call.set_brightness(0.4f);
+            call.set_transition_length(0);
+            call.perform();
+            shown = state;
+          }
 
 interval:
   - interval: 2s

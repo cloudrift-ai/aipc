@@ -27,6 +27,6 @@ the DevKit, so USB on the DevKit can't feed back into it.
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| provisional | budget | `dc-12v` | load 42.0 W of 60.0 W x derate 0.8 = 48.0 W (70% of rating) |
+| provisional | budget | `dc-12v` | load 21.4 W of 40.0 W x derate 0.8 = 32.0 W (54% of rating) |
 | provisional | budget | `dc-5v` | load 2.5 W of 5.0 W x derate 0.8 = 4.0 W (50% of rating) |
 

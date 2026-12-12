@@ -1,0 +1,15 @@
+part = "purchased/espressif-esp32-c6-devkitc-1"
+role = "controller running ESPHome: four PWM outputs and four tach counters on header J1, two 1-Wire buses on J3"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+notes = """
+Espressif's own ESP32-C6-DevKitC-1-N8 (two USB-C ports, module ESP32-C6-WROOM-1-N8);
+a clone has another outline and pinout. Plugs into two 16-pin sockets with J1 toward the
+fan headers and the antenna end over the board's left edge. Powered from the regulator
+through D1 into its 5V pin. USB can be plugged into its UART port (the J1 side) with the
+12 V on or off. Replaces the ESP32-S3-DevKitC-1-N8R8, which DigiKey marks obsolete.
+"""
+
+[assembly]
+match = ["^devkit$"]

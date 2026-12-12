@@ -92,15 +92,12 @@ PG-TO220-3-904 package page, both read 2026-12-11.
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/infineon-irf4905pbf.md) | 1 | selected | Q5: reverse-polarity protection, high side in the +12 V input after the fuse |
+- No build references this part.
 
 ## Model
 
 - [infineon-irf4905pbf.step](infineon-irf4905pbf.step)
 - Source: constructed. Dimensioned envelope built from the dims below: TO-220 plastic body, metal tab with its hole, three leads with their wide shoulders. Not vendor CAD.
-- Written by the `fanctl` build's generator
 
 ## Datasheets
 

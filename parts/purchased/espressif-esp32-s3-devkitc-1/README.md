@@ -26,7 +26,9 @@ against the drawing (62.74 x 25.40 mm, two Micro-B ports, Espressif module).
 Variants: the current v1.1 ordering table lists -N32R16V (WROOM-2), -N16R8,
 -1U-N16R8 and, end of life, -N8, -N8R2, -1U-N8, -1U-N8R2. -N8R8 and -1U-N8R8 are
 in the ESP-IDF v5.1 copy of the same guide and in the v1.0 guide but not in the
-current table. Read the module label (ESP32-S3-WROOM-1-N8R8) on the board in hand.
+current table. DigiKey marks -N8R8 obsolete (December 2026) but still sells its
+stock; -N16R8 is the current equivalent with the same headers and octal PSRAM.
+Read the module label (ESP32-S3-WROOM-1-N8R8) on the board in hand.
 
 Geometry, top view with the antenna end away and the USB end toward you: J1 is the
 left row, J3 the right row; pin 1 of each row is at the antenna end, pin 22 at the
@@ -134,16 +136,13 @@ revision (RGB LED pin) and the module variant.
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/espressif-esp32-s3-devkitc-1.md) | 1 | selected | controller running ESPHome: four PWM outputs, four tach counters and the 1-Wire probe, all on header J1 |
+- No build references this part.
 
 ## Model
 
 - [espressif-esp32-s3-devkitc-1.step](espressif-esp32-s3-devkitc-1.step)
 - Source: constructed. Dimensioned envelope: PCB, module with its antenna overhang, two Micro-B receptacles and the two header rows, built from the dims below.
 - Vendor CAD: Espressif publishes no board model; module STEP in https://github.com/espressif/kicad-libraries (3dmodels/espressif.3dshapes/ESP32-S3-WROOM-1.STEP)
-- Written by the `fanctl` build's generator
 
 ## Datasheets
 

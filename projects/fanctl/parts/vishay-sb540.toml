@@ -1,0 +1,15 @@
+part = "purchased/vishay-sb540"
+role = "D2: reverse-polarity protection, a series Schottky between the jack's centre pin and the +12 V rail"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+notes = """
+Lies flat, leads bent to 15.24 mm (DO-201AD), the band (cathode) toward the front, away from the
+jack. With the supply the right way round it drops about 0.4 V; reversed, it blocks.
+Replaces the IRF4905PbF MOSFET and its gate resistor now that the board's largest
+load is airack's 1.78 A: one part, no special lead bend, about 0.9 W at that load.
+Rated 5 A, more than the supply's 3.34 A.
+"""
+
+[assembly]
+match = ["^reverse_diode$"]

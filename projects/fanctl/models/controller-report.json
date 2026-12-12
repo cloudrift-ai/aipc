@@ -6,39 +6,66 @@
       39,
       31
     ],
-    "nets": 27,
-    "solder_joints": 119
+    "nets": 25,
+    "solder_joints": 103
   },
   "pins": {
     "pwm": [
-      "GPIO4",
-      "GPIO5",
-      "GPIO6",
-      "GPIO7"
+      "GPIO10",
+      "GPIO11",
+      "GPIO2",
+      "GPIO3"
     ],
     "tach": [
-      "GPIO15",
-      "GPIO16",
-      "GPIO17",
-      "GPIO18"
+      "GPIO6",
+      "GPIO7",
+      "GPIO0",
+      "GPIO1"
     ],
     "one_wire": {
-      "onboard": "GPIO8",
-      "probe1": "GPIO9",
-      "probe2": "GPIO10"
+      "onboard": "GPIO20",
+      "probe1": "GPIO19",
+      "probe2": "GPIO18"
     },
-    "pwm_hz": 25000.0,
+    "pwm_hz_default": 25000.0,
     "checked_against": "firmware/common.yaml"
   },
   "enclosure_mm": {
     "outer": [
       128.0,
       100.0,
-      30.3
+      31.5
     ],
-    "inside_height": 25.3,
+    "inside_height": 26.5,
     "with_ears_length": 156.0,
-    "jack_slot_width": 8.4,
+    "plug_notch_width": 11.9,
+    "plug_inside_wall": 5.0,
+    "plug_bearing_length": 6.5,
+    "usb_notch": {
+      "y_centre": 73.69,
+      "width": 13.5,
+      "floor_z": 19.55,
+      "port_inside_wall": 3.26
+    },
+    "led_hole": {
+      "xy": [
+        24.11,
+        72.78
+      ],
+      "diameter": 5.0
+    },
+    "jack_pedestal": {
+      "x": [
+        115.0,
+        121.5
+      ],
+      "top": 9.95,
+      "gap_under_jack": 0.15
+    },
+    "usb_plug_gaps": {
+      "enclosure_base": 0.5,
+      "enclosure_lid": 0.5
+    },
     "fan_cutouts": [
       [
         32.2,
@@ -87,41 +114,39 @@
     ]
   },
   "heat": {
-    "cooling_area_m2": 0.0266,
+    "cooling_area_m2": 0.0272,
     "area": "lid and four walls; the floor is mounted",
     "ambient_max_c": 45.0,
-    "module_limit_c": 65.0,
+    "module_limit_c": 85.0,
     "margin_c": 5.0,
     "sites": {
       "airack": {
         "inside_w": {
           "devkit_and_regulator": 0.99,
-          "jack": 0.07,
-          "fuse": 0.02,
-          "reverse_fet": 0.05,
+          "jack": 0.11,
+          "reverse_diode": 0.65,
           "kk_contacts": 0.03,
-          "pcb_copper": 0.07
+          "pcb_copper": 0.13
         },
-        "total_w": 1.23,
-        "rise_c": 10.3,
-        "inside_c_at_ambient_max": 55.3,
-        "devkit_w_allowed": 1.28,
-        "devkit_ma_at_5v_allowed": 255
+        "total_w": 1.92,
+        "rise_c": 15.5,
+        "inside_c_at_ambient_max": 60.5,
+        "devkit_w_allowed": 2.83,
+        "devkit_ma_at_5v_allowed": 567
       },
       "garage": {
         "inside_w": {
           "devkit_and_regulator": 0.99,
-          "jack": 0.21,
-          "fuse": 0.05,
-          "reverse_fet": 0.13,
-          "kk_contacts": 0.1,
-          "pcb_copper": 0.19
+          "jack": 0.0,
+          "reverse_diode": 0.04,
+          "kk_contacts": 0.0,
+          "pcb_copper": 0.0
         },
-        "total_w": 1.67,
-        "rise_c": 13.8,
-        "inside_c_at_ambient_max": 58.8,
-        "devkit_w_allowed": 0.92,
-        "devkit_ma_at_5v_allowed": 184
+        "total_w": 1.03,
+        "rise_c": 8.6,
+        "inside_c_at_ambient_max": 53.6,
+        "devkit_w_allowed": 3.55,
+        "devkit_ma_at_5v_allowed": 710
       }
     },
     "vents": "none needed: every site stays 5 C or more under the module's rating"
@@ -148,7 +173,7 @@
         }
       },
       "total_12v_current_a": 1.78,
-      "supply_current_a": 5.0,
+      "supply_current_a": 3.34,
       "jack_current_a": 5.0,
       "header_contact_current_a": 4.0,
       "pwm_hz": 25000.0,
@@ -165,34 +190,35 @@
         "duty_min": 25.0,
         "intake_offset": 5.0
       },
-      "npn_ic_max_a": 0.2
+      "npn_ic_max_a": 0.2,
+      "drive": "12v"
     },
     "garage": {
-      "fan": "orion-od254ap-12lb10a",
-      "connection": "crimp KK terminals on the Orion's bare leads into a KK 2695 housing",
+      "fan": "orion-oa280ec-22-1tb24a",
+      "connection": "the fan runs from the rack's 240 V; a 3-wire cable in a KK 2695 housing on FAN1/FAN2 (pin 1 to the fan's DC-, 3 to tach, 4 to the speed input, pin 2 empty) and 10 kOhm across the fan's terminals 4 (10 V out) and 3 (speed input)",
       "channels": {
         "1": {
           "role": "exhaust",
           "fans": 1,
-          "current_a": 1.5
+          "current_a": 0.0
         },
         "2": {
           "role": "intake",
           "fans": 1,
-          "current_a": 1.5
+          "current_a": 0.0
         }
       },
-      "total_12v_current_a": 3.5,
-      "supply_current_a": 5.0,
+      "total_12v_current_a": 0.5,
+      "supply_current_a": 3.34,
       "jack_current_a": 5.0,
       "header_contact_current_a": 4.0,
-      "pwm_hz": 25000.0,
+      "pwm_hz": 1000.0,
       "fan_pwm_range_hz": [
-        1000.0,
-        40000.0
+        300.0,
+        30000.0
       ],
       "fan_pwm_source": "datasheet",
-      "tach_pulses_per_rev": 2.0,
+      "tach_pulses_per_rev": 3.0,
       "curve": {
         "temp_low": 30.0,
         "temp_high": 40.0,
@@ -200,19 +226,29 @@
         "duty_min": 20.0,
         "intake_offset": 5.0
       },
-      "npn_ic_max_a": 0.2
+      "npn_ic_max_a": 0.2,
+      "drive": "ec",
+      "ec": {
+        "speed_input_sink_a": 0.001,
+        "tach_pullup_v": 3.3,
+        "speed_edge_us": 22.0,
+        "edge_share_of_period": 0.022,
+        "cable_allowance_pf": 1000.0,
+        "signal_isolation": "isolated (assumed): confirm before the first connection, see the fan's spec",
+        "fan_10v_output_rating_a": "not published (provisional)"
+      }
     }
   },
   "protection": {
-    "fuse": {
-      "part": "littelfuse-37215000411",
-      "socket": "littelfuse-56000001009",
-      "rating_a": 5.0,
-      "rating_at_60c_a": 4.58,
-      "continuous_at_60c_a": 3.43,
-      "largest_continuous_load_a": 3.1,
-      "largest_load_a": 3.5,
-      "dc_rating_v": "not rated for DC by the maker"
+    "overcurrent": {
+      "by": "the supply's own overload (hiccup) and short-circuit protection; no fuse on the board",
+      "supply_rated_a": 3.34,
+      "supply_overload_trip_pct": [
+        105.0,
+        150.0
+      ],
+      "jack_rated_a": 5.0,
+      "largest_load_a": 1.78
     },
     "devkit_5v": {
       "diode": "onsemi-1n5817",
@@ -221,12 +257,14 @@
       "ldo_needs_v": 3.68,
       "why": "D1 blocks USB on the DevKit from feeding back into the regulator; with USB and 12 V both on, the DevKit's own USB Schottkys and D1 share the 5V net as a diode-OR"
     },
-    "reverse_fet": {
-      "part": "infineon-irf4905pbf",
-      "rds_on_hot_ohm": 0.0252,
-      "vgs_max_v": 20.0,
+    "reverse_diode": {
+      "part": "vishay-sb540",
+      "if_avg_a": 5.0,
+      "vrrm_v": 40.0,
       "supply_overvoltage_trip_max_v": 16.2,
-      "gate": "to ground through 10 kOhm; no zener: the gate never sees more than the supply's over-voltage trip"
+      "loss_at_largest_load_w": 0.85,
+      "junction_c_at_largest_load": 103.2,
+      "rail_drop_v": 0.48
     }
   },
   "printed_parts": [
@@ -236,9 +274,9 @@
       "bounding_box_mm": [
         156.0,
         99.96,
-        27.8
+        29.05
       ],
-      "purpose": "tray: four bosses, four lid posts, four fan notches, two probe notches, jack slot, four corner ears; floor down"
+      "purpose": "tray: four bosses, four lid posts, four fan notches, two probe notches, plug notch, four corner ears; floor down"
     },
     {
       "part": "fanctl_enclosure_lid",
@@ -246,7 +284,7 @@
       "bounding_box_mm": [
         128.0,
         99.96,
-        13.39
+        14.64
       ],
       "purpose": "lid with locating lip, front and back skirts, jack tab, four M3 holes; outer face down"
     },
@@ -256,7 +294,7 @@
       "bounding_box_mm": [
         60.65,
         22.67,
-        27.8
+        29.05
       ],
       "purpose": "test piece: tray front-right corner with FAN4's notch, post, boss and ear; floor down"
     },
@@ -265,10 +303,20 @@
       "quantity": 1,
       "bounding_box_mm": [
         65.89,
-        49.74,
-        27.8
+        59.9,
+        29.05
       ],
-      "purpose": "test piece: tray back-right corner with both probe notches, the jack slot, post and boss; floor down"
+      "purpose": "test piece: tray back-right corner with both probe notches, the plug notch, post and boss; floor down"
+    },
+    {
+      "part": "fanctl_test_left",
+      "quantity": 1,
+      "bounding_box_mm": [
+        10.5,
+        22.5,
+        29.05
+      ],
+      "purpose": "test piece: tray left wall around the USB notch, with a strip of floor; floor down"
     },
     {
       "part": "fanctl_test_lid",
@@ -276,7 +324,7 @@
       "bounding_box_mm": [
         65.89,
         99.96,
-        13.39
+        14.64
       ],
       "purpose": "test piece: lid right-hand edge with both skirt ends, the jack tab, lip and two screw holes; outer face down"
     }
