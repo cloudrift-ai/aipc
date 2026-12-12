@@ -1,0 +1,121 @@
+id = "rittal-vx-it-5326121"
+name = "Rittal VX IT 5326.121 24U network/server rack, glazed door (600 x 1200 x 600)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+VX IT network/server rack, standard version, closed: glazed aluminium front door
+(3 mm single-pane safety glass, 180 deg hinges), one-piece solid 1.5 mm sheet steel
+rear door on two 130 deg hinges, multi-piece roof plate, open base. Candidate for the
+garage rack: the rear door faces the wall, and two 10 in round cutouts in it (exhaust
+high, intake low) would take duct collars to the wall fans.
+
+What the drawing (technical details, 11.2021) shows for ducting:
+- Base: open. The base opening is 452 x 452 mm inside the frame (B4 x T4). It must be
+  closed (base tray or plate, an accessory) for the wall fans to move air through the
+  equipment rather than through the floor.
+- Roof: a 450 x 125 mm brush-strip cable entry at the rear (B10 x T11), and a cut-out
+  for fan mounting plate 5502.010 under a cover plate. The supplied 50 mm spacers raise
+  that plate for passive cooling; leave them out and seal the plate for a ducted cabinet.
+- The sister model 5326.131 (IP55) has a one-piece solid roof plate and a multi-piece
+  solid base tray with gland plate instead, and a foamed-in PU seal on the rear door:
+  the better-sealed choice for ducting, same size.
+
+Only one 19 in level, at the front: mounting angles screwed to the frame top and
+bottom, depth-variable (the drawing gives 150 mm in front of the level, at least
+37.5 mm, and 449 mm behind it, at most 561.5 mm). Rack-mount gear with rear brackets
+or slides needs a second pair of 19 in mounting angles, sold separately; its article
+number is not recorded here.
+
+Rittal's page gives the free space to the 19 in level as 87 mm front and 435 mm rear;
+the drawing gives 150 and 449 mm (T6, T7). They likely measure from different faces;
+measure from the doors once assembled.
+
+Side panels are not in the supply: B1 is the width without them, and fitted side
+panels add 9 mm. Order side panels with the rack. Protection category is not stated
+for this variant. Lifecycle: active. Prices seen: 2,660.93 USD at RSP Supply (US,
+December 2026); about 1,099 EUR before VAT in Europe.
+"""
+
+[links]
+product = "https://www.rittal.com/uk-en/products/deep/5326121"
+us_seller = "https://www.rspsupply.com/p-648689-rittal-5326121-networkserver-rack-sheet-steel.aspx"
+
+[[datasheets]]
+title = "Rittal 5326.121 technical details (dimension drawing and table, 11.2021)"
+url = "https://www.rittal.com/imf/none/3_9118/5326121_Technical_details_EN"
+
+[[datasheets]]
+title = "Rittal 5326.121 product data sheet (PDF of the product page)"
+url = "https://www.rittal.com/pdf-creator/variant/uk-en/5326121"
+
+[[datasheets]]
+title = "Rittal 5326.121 assembly instructions (DE, EN, FR)"
+url = "https://www.rittal.com/imf/none/3_7894/5326121_Instructions_DE_EN_FR"
+
+[model]
+source = "constructed"
+vendor_cad = "https://rittal-preview.partcommunity.com/?catalog=rittal&part=5326.121"
+notes = "Not modeled yet: no build uses it. The build that adopts it models the shell from these dims or the vendor CAD."
+
+[dims]
+nominal_width = { value = 600.0, unit = "mm", source = "product page: width 600 mm" }
+nominal_height = { value = 1200.0, unit = "mm", source = "product page: height 1,200 mm" }
+nominal_depth = { value = 600.0, unit = "mm", source = "product page: depth 600 mm" }
+outer_width = { value = 599.0, unit = "mm", source = "technical details table, B1 (without side panels)", note = "side panels add 9 mm" }
+front_door_width = { value = 593.0, unit = "mm", source = "technical details table, B2" }
+outer_height = { value = 1217.5, unit = "mm", source = "technical details table, H1" }
+outer_depth = { value = 625.0, unit = "mm", source = "technical details table, T1 (without handles)" }
+outer_depth_with_handles = { value = 710.0, unit = "mm", source = "technical details table, T2" }
+frame_clear_width = { value = 511.0, unit = "mm", source = "technical details table, B3" }
+frame_clear_height = { value = 1111.0, unit = "mm", source = "technical details table, H3" }
+frame_clear_depth = { value = 511.0, unit = "mm", source = "technical details table, T3" }
+base_opening_width = { value = 452.0, unit = "mm", source = "technical details table, B4" }
+base_opening_depth = { value = 452.0, unit = "mm", source = "technical details table, T4" }
+rack_units = { value = 24, unit = "U", source = "product page: 24 U" }
+rail_hole_spacing = { value = 465.0, unit = "mm", source = "technical details table, B5 (mounting dimension 19 in)" }
+rail_opening = { value = 451.0, unit = "mm", source = "technical details table, B6 (clearance within the 19 in level)" }
+front_of_mounting_level = { value = 150.0, unit = "mm", source = "technical details table, T6", note = "minimum 37.5 mm; product page gives 87 mm free space at the front" }
+behind_mounting_level = { value = 449.0, unit = "mm", source = "technical details table, T7", note = "maximum 561.5 mm; product page gives 435 mm free space at the rear" }
+mounting_level_to_rear_frame = { value = 405.0, unit = "mm", source = "technical details table, T8" }
+roof_brush_strip_width = { value = 450.0, unit = "mm", source = "technical details table, B10" }
+roof_brush_strip_depth = { value = 125.0, unit = "mm", source = "technical details table, T11" }
+foot_spacing_width = { value = 475.0, unit = "mm", source = "technical details table, B7 (levelling feet on the base frame)" }
+foot_spacing_depth = { value = 475.0, unit = "mm", source = "technical details table, T9 (levelling feet on the base frame)" }
+rear_door_sheet_thickness = { value = 1.5, unit = "mm", source = "product page: rear door sheet steel, 1.5 mm" }
+front_door_frame_thickness = { value = 1.25, unit = "mm", source = "product page: front door aluminium, 1.25 mm" }
+front_glass_thickness = { value = 3.0, unit = "mm", source = "product page: single-pane safety glass, 3 mm" }
+rear_door_clear_width = { value = "", evidence = "unknown", note = "flat steel inside the door's folded edges, hinges and handle; must take a 10 in collar; measure" }
+rear_door_clear_height = { value = "", evidence = "unknown", note = "flat steel above and below the handle and any stiffener; measure" }
+load_rating = { value = 7500.0, unit = "N", source = "product page: load capacity 7,500 N" }
+load_rating_ul2416_static = { value = 6000.0, unit = "N", source = "product page: max. load capacity (static) per enclosure to UL 2416, 6,000 N" }
+mass = { value = 50.59, unit = "kg", source = "product page: net weight 50.59 kg" }
+
+[[provides]]
+type = "rack-standard"
+value = "EIA-310 19 in"
+note = "465 mm mounting dimension (B5)"
+
+[[provides]]
+type = "rack-units"
+count = 24
+note = "product page: 24 U"
+
+[[provides]]
+type = "rack-post-depth"
+evidence = "unknown"
+note = "front 19 in angles only; rear-mounted gear needs a second pair of 19 in angles (accessory), which sets the post depth up to about 561.5 mm behind the front level"
+
+[[provides]]
+type = "cabinet-front-clearance"
+evidence = "unknown"
+note = "depends on where the 19 in level is set: 150 mm by the drawing (at least 37.5), 87 mm free per the product page; measure to the glazed door"
+
+[[provides]]
+type = "cabinet-rear-clearance"
+evidence = "unknown"
+note = "depends on the 19 in level: 449 mm by the drawing (at most 561.5), 435 mm free per the product page; measure to the rear door"
+
+[[provides]]
+type = "panel-sheet-edge"
+value = "sheet steel cutout edge"
+note = "rear door is 1.5 mm sheet steel, dipcoat-primed and powder-coated (product page)"
