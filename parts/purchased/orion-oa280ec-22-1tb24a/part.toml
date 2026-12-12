@@ -46,7 +46,7 @@ url = "https://orionfans.com/productFiles/datasheet/OA280EC.pdf"
 
 [model]
 source = "constructed"
-notes = "Not modeled yet: no build uses it. Square frame at the datasheet size and depth."
+notes = "Solid envelope box at the datasheet size and depth, written by the labrack layout."
 
 [dims]
 width = { value = 280.0, unit = "mm", source = "OA280EC datasheet drawing: 280 mm +-0.5" }

@@ -1,0 +1,37 @@
+id = "labrack-fan-hood"
+name = "Lab rack wall fan hood: plywood or sheet-steel box over two wall fans, 14 in spigot"
+category = "fabricated"
+evidence = "allowance"
+notes = """
+A shallow box screwed and sealed to the room-side face of the garage wall over two
+12 x 12 in fan openings. Its back plate is the fan mounting plate: each Orion OA280EC
+bolts to it with eight M6 screws on the 296 mm circle, its body inside the wall
+opening. The front face carries one 14 in spigot for the flex duct to the cabinet.
+One hood for the intake pair (low), one for the exhaust pair (high). Sizes come from
+the labrack layout; nothing is built. Line the inside of the plywood version with
+foil tape or paint it; the exhaust air is warm and the intake air can be damp.
+"""
+
+[model]
+source = "generated"
+notes = "Box, back plate holes and spigot from projects/labrack/cad/layout.py."
+
+[dims]
+plate_thickness = { value = 12.0, unit = "mm", evidence = "allowance", note = "1/2 in plywood or a steel plate on a wood frame" }
+depth = { value = 200.0, unit = "mm", evidence = "allowance", note = "front of the back plate to the front face; room for the air from the two fans to turn into the spigot" }
+margin = { value = 40.0, unit = "mm", evidence = "allowance", note = "box edge beyond the wall openings" }
+spigot_length = { value = 75.0, unit = "mm", evidence = "allowance" }
+fan_hole_diameter = { value = 270.0, unit = "mm", evidence = "allowance", note = "the fan's open area through the plate; the OA280EC drawing does not give its venturi diameter" }
+
+[[provides]]
+type = "cabinet-fan-opening"
+value = "280 mm square fan, 8 x M6 on a 296 mm circle"
+count = 2
+evidence = "allowance"
+note = "two fan holes and 16 M6 clearance holes on the 296 mm circle in the back plate, over two 12 x 12 in wall openings"
+
+[[provides]]
+type = "duct-connection"
+value = "14 in"
+count = 1
+evidence = "allowance"

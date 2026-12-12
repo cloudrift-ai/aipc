@@ -17,6 +17,7 @@ and PDU ratings and outlet types it needs in its own parts/mains-power.toml.
 | [aipc](../../../projects/aipc/parts/mains-power.md) | 1 | unspecified | AC supply for both PSUs: 120 V outlet and rack power strip now, the rack UPS later |
 | [airack](../../../projects/airack/parts/mains-power.md) | 1 | unspecified | 120 V wall outlet and the owner's rack power strip (current stage) |
 | [gpulab](../../../projects/gpulab/parts/mains-power.md) | 1 | unspecified | AC supply for the 3000 W PSU |
+| [labrack](../../../projects/labrack/parts/mains-power.md) | 2 | unspecified | two 30 A 240 V circuits, each to one NEMA L6-30R and a 30 A 240 V rack PDU |
 
 ## Model
 

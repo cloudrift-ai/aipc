@@ -1,0 +1,26 @@
+id = "duct-start-collar-14in"
+name = "14 in round duct start collar (take-off), galvanized steel"
+category = "purchased"
+evidence = "allowance"
+no_datasheet_reason = "Not selected; any 14 in sheet-metal start collar with a flat flange or bend-over tabs. Read the flange size off the chosen part."
+notes = """
+Fits into a round hole cut in the cabinet's rear door and gives the flex duct a spigot.
+Seal the flange to the door with foil tape or a gasket. A collar with a built-in
+damper would let one side be closed off for service.
+"""
+
+[model]
+source = "constructed"
+notes = "Flange ring and spigot at the allowance sizes below, written by the labrack layout."
+
+[dims]
+spigot_diameter = { value = 355.6, unit = "mm", evidence = "standard", source = "14 in nominal round duct size" }
+hole_diameter = { value = 362.0, unit = "mm", evidence = "allowance", note = "spigot plus clearance; follow the chosen collar's instructions" }
+flange_diameter = { value = 406.0, unit = "mm", evidence = "allowance", note = "about 1 in of flange all round; read it off the chosen part" }
+spigot_length = { value = 75.0, unit = "mm", evidence = "allowance" }
+sheet_thickness = { value = 0.6, unit = "mm", evidence = "allowance", note = "26 gauge galvanized" }
+
+[[provides]]
+type = "duct-connection"
+value = "14 in"
+count = 1

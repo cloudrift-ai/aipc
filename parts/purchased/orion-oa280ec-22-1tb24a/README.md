@@ -41,13 +41,19 @@ Approvals: cRUus (UL file E170149), CE, UKCA, RoHS. US stock seen December 2026:
 Mouser 670-OA280EC221TB24A (19 in stock, 558.36 USD each, 462.88 USD at 10) and
 Digi-Key (in stock per the owner). Out of stock elsewhere with a 22-week lead time.
 
+![Part views](render.png)
+
 ## Used in
 
-- No build references this part.
+| Build | Qty | Status | Role |
+| --- | ---: | --- | --- |
+| [labrack](../../../projects/labrack/parts/orion-oa280ec-22-1tb24a.md) | 4 | selected | wall fans: two intake in the low hood, two exhaust in the high hood, each in its own 12 x 12 in wall opening |
 
 ## Model
 
-- Source: constructed. Not modeled yet: no build uses it. Square frame at the datasheet size and depth.
+- [orion-oa280ec-22-1tb24a.step](orion-oa280ec-22-1tb24a.step)
+- Source: constructed. Solid envelope box at the datasheet size and depth, written by the labrack layout.
+- Written by the `labrack` build's generator
 
 ## Datasheets
 

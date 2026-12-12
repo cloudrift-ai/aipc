@@ -1,0 +1,24 @@
+id = "flex-duct-14in"
+name = "14 in wire-supported flexible duct, uninsulated"
+category = "purchased"
+evidence = "allowance"
+no_datasheet_reason = "Not selected; any 356 mm (14 in) ID wire-supported HVAC flex duct. Pick one rated for the exhaust temperature."
+notes = """
+Short straight runs between a wall fan hood and a cabinet collar. Pull it taut: a
+sagging or kinked run loses much of the fans' pressure. Insulated duct would stop the
+intake run sweating on a cold day; decide once the run lengths are measured.
+"""
+
+[model]
+source = "constructed"
+notes = "Straight cylinder at the nominal diameter, written by the labrack layout."
+
+[dims]
+inner_diameter = { value = 355.6, unit = "mm", evidence = "standard", source = "14 in nominal round duct size" }
+wall_allowance = { value = 3.0, unit = "mm", evidence = "allowance", note = "wire helix and jacket; measure the chosen duct" }
+
+[[requires]]
+type = "duct-connection"
+value = "14 in"
+count = 2
+note = "one end on the cabinet collar, one on the wall hood spigot; clamp or strap and tape each end"

@@ -1,0 +1,128 @@
+{
+  "rule": "every assembly instance belongs to a part folder or a declared keepout; every part is modeled, covered or explicitly not modeled",
+  "parts": {
+    "duct-start-collar-14in": {
+      "name": "14 in round duct start collar (take-off), galvanized steel",
+      "category": "purchased",
+      "quantity": 2,
+      "state": "modeled",
+      "instances": 2,
+      "expected_instances": 2,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "collar_intake",
+        "collar_exhaust"
+      ]
+    },
+    "flex-duct-14in": {
+      "name": "14 in wire-supported flexible duct, uninsulated",
+      "category": "purchased",
+      "quantity": 2,
+      "state": "modeled",
+      "instances": 2,
+      "expected_instances": 2,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "duct_intake",
+        "duct_exhaust"
+      ]
+    },
+    "hammond-rsus1931bk1": {
+      "name": "Hammond RSUS1931BK1 solid sliding shelf with factory slides",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 11,
+      "expected_instances": null,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "Hammond_deck",
+        "Hammond_left_downward_fold",
+        "Hammond_right_downward_fold",
+        "Hammond_front_downward_fold",
+        "Hammond_rear_downward_fold",
+        "Hammond_left_factory_slide_envelope",
+        "Hammond_left_front_rack_bracket_envelope",
+        "Hammond_left_rear_rack_bracket_envelope",
+        "Hammond_right_factory_slide_envelope",
+        "Hammond_right_front_rack_bracket_envelope",
+        "Hammond_right_rear_rack_bracket_envelope"
+      ]
+    },
+    "labrack-fan-hood": {
+      "name": "Lab rack wall fan hood: plywood or sheet-steel box over two wall fans, 14 in spigot",
+      "category": "fabricated",
+      "quantity": 2,
+      "state": "modeled",
+      "instances": 2,
+      "expected_instances": 2,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "hood_intake",
+        "hood_exhaust"
+      ]
+    },
+    "mains-power": {
+      "name": "Mains circuit, UPS and PDU (not specified)",
+      "category": "purchased",
+      "quantity": 2,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 2,
+      "covered_by": null,
+      "not_modeled": "building wiring, receptacles and PDUs; PDU not chosen",
+      "instance_names": []
+    },
+    "orion-oa280ec-22-1tb24a": {
+      "name": "Orion Fans OA280EC-22-1TB24A 280 x 90 mm EC fan, 230 VAC, 0-10 V / PWM and tach, terminals",
+      "category": "purchased",
+      "quantity": 4,
+      "state": "modeled",
+      "instances": 4,
+      "expected_instances": 4,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "orion_intake_1",
+        "orion_intake_2",
+        "orion_exhaust_1",
+        "orion_exhaust_2"
+      ]
+    },
+    "sysracks-srf-22-6-10": {
+      "name": "Sysracks SRF 22.6.10 22U floor-standing cabinet (600 x 1000)",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 10,
+      "expected_instances": null,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "cabinet_side_left",
+        "cabinet_side_right",
+        "cabinet_roof",
+        "cabinet_floor",
+        "cabinet_front_door",
+        "cabinet_rail_front_left",
+        "cabinet_rail_rear_left",
+        "cabinet_rail_front_right",
+        "cabinet_rail_rear_right",
+        "cabinet_rear_door"
+      ]
+    }
+  },
+  "keepouts": {
+    "keepout:garage-wall": [
+      "garage_wall"
+    ],
+    "keepout:gpulab-node": [
+      "gpulab_node_envelope"
+    ]
+  },
+  "errors": []
+}

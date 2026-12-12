@@ -1,0 +1,38 @@
+# System-level interfaces and keepouts for the lab rack.
+#
+# [[requires]] are needs of the whole rack that no single part owns. The heat and
+# power loads are the equipment now in the rack: the GPU lab node, whose Corsair
+# WS3000 is budgeted at 3,260 W from the wall (parts/purchased/corsair-ws3000).
+# cad/layout.py asserts these match that spec; update both when equipment is added.
+# [[keepouts]] reserve space for things that are not parts of this build.
+
+[[requires]]
+type = "cabinet-heat-removal"
+load = 3260.0
+unit = "W"
+evidence = "allowance"
+note = "GPU lab node at full load: the WS3000's 3,260 W wall draw, all of it heat in the cabinet. The design target with both circuits in use is 10 kW; see docs/design.md"
+
+[[requires]]
+type = "ac-power"
+load = 3260.0
+unit = "W"
+evidence = "allowance"
+note = "GPU lab node: Corsair WS3000 wall draw at 3 kW out (library spec); 220-240 V only, C19 inlet"
+
+[[provides]]
+type = "ec-fan-control"
+value = "PWM 300 Hz-30 kHz open-collector pull-down (or 0-10 V), open-collector tach 3 PPR, signal ground"
+count = 4
+evidence = "assumed"
+note = "owner's assumption (2026-12-12): fanctl will drive the four OA280EC speed inputs and read their tachs. fanctl is not changed yet; its garage site still names 12 V Orion PC fans"
+
+[[keepouts]]
+id = "gpulab-node"
+match = ["^gpulab_node_envelope$"]
+reason = "the GPU lab node on its shelf deck: deck footprint and tallest component from projects/gpulab/models/gpulab-fit-report.json; modeled in full by the gpulab build"
+
+[[keepouts]]
+id = "garage-wall"
+match = ["^garage_wall$"]
+reason = "the garage's exterior wall with four 12 x 12 in fan openings; building, not a part"

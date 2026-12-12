@@ -1,0 +1,10 @@
+part = "purchased/hammond-rsus1931bk1"
+role = "the GPU lab's sliding shelf, moved into this cabinet with the node on it"
+status = "selected"
+quantity = 1
+systems = ["rack"]
+notes = "Same shelf as the gpulab build. Rails set 711.2 mm apart, the shelf's longest setting, so the 787.4 mm deck clears the rear door."
+
+[assembly]
+match = ["^Hammond_"]
+count_check = false

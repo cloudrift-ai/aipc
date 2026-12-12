@@ -31,13 +31,15 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [cpayne-cp0120-mcio-host-adapter](purchased/cpayne-cp0120-mcio-host-adapter/README.md) | C-Payne CP-0120 MCIO PCIe gen5 Host Adapter x16 (passive) | [gpulab](../projects/gpulab/parts/cpayne-cp0120-mcio-host-adapter.md) |
 | [cpayne-cp0231-mcio-device-adapter](purchased/cpayne-cp0231-mcio-device-adapter/README.md) | C-Payne CP-0231 MCIO PCIe gen5 Device Adapter x8/x16 (BOTTOM) | [gpulab](../projects/gpulab/parts/cpayne-cp0231-mcio-device-adapter.md) |
 | [cpayne-mcio-8i-cable-0p75m](purchased/cpayne-mcio-8i-cable-0p75m/README.md) | C-Payne MCIO 8i to MCIO 8i cable, 0.75 m, 85 ohm (305-CAB-MCIO/MCIO-8i-P0.75M-11-85) | [gpulab](../projects/gpulab/parts/cpayne-mcio-8i-cable-0p75m.md) |
+| [duct-start-collar-14in](purchased/duct-start-collar-14in/README.md) | 14 in round duct start collar (take-off), galvanized steel | [labrack](../projects/labrack/parts/duct-start-collar-14in.md) |
 | [eaton-5px3000irt2ug2](purchased/eaton-5px3000irt2ug2/README.md) | Eaton 5PX 3000i RT2U G2 UPS (5PX3000IRT2UG2), 3000 VA / 3000 W, 230 V | [aipc](../projects/aipc/parts/eaton-5px3000irt2ug2.md), [airack](../projects/airack/parts/eaton-5px3000irt2ug2.md) |
 | [espressif-esp32-s3-devkitc-1](purchased/espressif-esp32-s3-devkitc-1/README.md) | Espressif ESP32-S3-DevKitC-1 v1.1 development board | [fanctl](../projects/fanctl/parts/espressif-esp32-s3-devkitc-1.md) |
 | [fasteners](purchased/fasteners/README.md) | Shelf and component fasteners (metric and UNC screws, washers, nuts) | [aipc](../projects/aipc/parts/fasteners.md), [airack](../projects/airack/parts/fasteners.md), [fanctl](../projects/fanctl/parts/fasteners.md), [gpulab](../projects/gpulab/parts/fasteners.md) |
+| [flex-duct-14in](purchased/flex-duct-14in/README.md) | 14 in wire-supported flexible duct, uninsulated | [labrack](../projects/labrack/parts/flex-duct-14in.md) |
 | [flex-duct-6in](purchased/flex-duct-6in/README.md) | 6 in wire-supported flexible duct, uninsulated | [aipc](../projects/aipc/parts/flex-duct-6in.md) |
 | [generic-mcio-8i-cable-1m](purchased/generic-mcio-8i-cable-1m/README.md) | MCIO 8i to MCIO 8i cable, 1 m, 85 ohm, straight (unbranded, Newegg item 9SIC8J6M934941) | [gpulab](../projects/gpulab/parts/generic-mcio-8i-cable-1m.md) |
 | [gigabyte-x870e-aorus-pro](purchased/gigabyte-x870e-aorus-pro/README.md) | Gigabyte X870E AORUS PRO (ATX) | [aipc](../projects/aipc/parts/gigabyte-x870e-aorus-pro.md) |
-| [hammond-rsus1931bk1](purchased/hammond-rsus1931bk1/README.md) | Hammond RSUS1931BK1 solid sliding shelf with factory slides | [aipc](../projects/aipc/parts/hammond-rsus1931bk1.md), [gpulab](../projects/gpulab/parts/hammond-rsus1931bk1.md) |
+| [hammond-rsus1931bk1](purchased/hammond-rsus1931bk1/README.md) | Hammond RSUS1931BK1 solid sliding shelf with factory slides | [aipc](../projects/aipc/parts/hammond-rsus1931bk1.md), [gpulab](../projects/gpulab/parts/hammond-rsus1931bk1.md), [labrack](../projects/labrack/parts/hammond-rsus1931bk1.md) |
 | [heat-set-insert-m4x8-1](purchased/heat-set-insert-m4x8-1/README.md) | M4 x 8.1 mm brass heat-set insert (CNC Kitchen or ruthex standard) | [aipc](../projects/aipc/parts/heat-set-insert-m4x8-1.md) |
 | [huananzhi-h12d-8d](purchased/huananzhi-h12d-8d/README.md) | HUANANZHI H12D-8D motherboard with BMC | [aipc](../projects/aipc/parts/huananzhi-h12d-8d.md), [gpulab](../projects/gpulab/parts/huananzhi-h12d-8d.md) |
 | [infineon-irf4905pbf](purchased/infineon-irf4905pbf/README.md) | Infineon IRF4905PbF P-channel HEXFET power MOSFET, -55 V, 20 mOhm, TO-220AB | [fanctl](../projects/fanctl/parts/infineon-irf4905pbf.md) |
@@ -48,7 +50,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [linkreal-lrfc6911n](purchased/linkreal-lrfc6911n/README.md) | Linkreal (LR-Link) LRFC6911N, 1 x SFF-8643 to PCIe x16 slot (x4) adapter | [aipc](../projects/aipc/parts/linkreal-lrfc6911n.md) |
 | [littelfuse-37215000411](purchased/littelfuse-37215000411/README.md) | Littelfuse 37215000411 TR5 time-lag fuse, 5 A 250 V, 372 series, short leads | [fanctl](../projects/fanctl/parts/littelfuse-37215000411.md) |
 | [littelfuse-56000001009](purchased/littelfuse-56000001009/README.md) | Littelfuse 56000001009 PCB socket for TR5/TE5 fuses, 560 series, 5.08 mm, 4.3 mm high | [fanctl](../projects/fanctl/parts/littelfuse-56000001009.md) |
-| [mains-power](purchased/mains-power/README.md) | Mains circuit, UPS and PDU (not specified) | [aipc](../projects/aipc/parts/mains-power.md), [airack](../projects/airack/parts/mains-power.md), [gpulab](../projects/gpulab/parts/mains-power.md) |
+| [mains-power](purchased/mains-power/README.md) | Mains circuit, UPS and PDU (not specified) | [aipc](../projects/aipc/parts/mains-power.md), [airack](../projects/airack/parts/mains-power.md), [gpulab](../projects/gpulab/parts/mains-power.md), [labrack](../projects/labrack/parts/mains-power.md) |
 | [mcmaster-53185k52](purchased/mcmaster-53185k52/README.md) | McMaster-Carr 53185K52 lever-release hose clamp | [aipc](../projects/aipc/parts/mcmaster-53185k52.md) |
 | [meanwell-gst60a12-p1j](purchased/meanwell-gst60a12-p1j/README.md) | Mean Well GST60A12-P1J 12 V 5 A 60 W desktop adapter | [fanctl](../projects/fanctl/parts/meanwell-gst60a12-p1j.md) |
 | [micron-3400-2tb](purchased/micron-3400-2tb/README.md) | Micron 3400 2 TB NVMe (MTFDKBA2T0TFH) | [aipc](../projects/aipc/parts/micron-3400-2tb.md) |
@@ -70,7 +72,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [obt-pcie-support](purchased/obt-pcie-support/README.md) | Open Benchtable PCI-E support rod with nut | [aipc](../projects/aipc/parts/obt-pcie-support.md), [gpulab](../projects/gpulab/parts/obt-pcie-support.md) |
 | [onsemi-1n5817](purchased/onsemi-1n5817/README.md) | onsemi 1N5817G Schottky barrier rectifier, 20 V, 1 A, DO-41 axial (case 59-10) | [fanctl](../projects/fanctl/parts/onsemi-1n5817.md) |
 | [onsemi-2n3904](purchased/onsemi-2n3904/README.md) | onsemi 2N3904 NPN general-purpose transistor, TO-92 (2N3904BU / 2N3904TA) | [fanctl](../projects/fanctl/parts/onsemi-2n3904.md) |
-| [orion-oa280ec-22-1tb24a](purchased/orion-oa280ec-22-1tb24a/README.md) | Orion Fans OA280EC-22-1TB24A 280 x 90 mm EC fan, 230 VAC, 0-10 V / PWM and tach, terminals | none |
+| [orion-oa280ec-22-1tb24a](purchased/orion-oa280ec-22-1tb24a/README.md) | Orion Fans OA280EC-22-1TB24A 280 x 90 mm EC fan, 230 VAC, 0-10 V / PWM and tach, terminals | [labrack](../projects/labrack/parts/orion-oa280ec-22-1tb24a.md) |
 | [orion-od254ap-12lb10a](purchased/orion-od254ap-12lb10a/README.md) | Orion Fans OD254AP-12LB10A 254 x 89 mm DC fan, 12 V low speed, PWM and tach | none |
 | [panasonic-eeu-fr1e471](purchased/panasonic-eeu-fr1e471/README.md) | Panasonic EEU-FR1E471 aluminium electrolytic capacitor, 470 uF 25 V, 10 x 12.5 mm radial (FR-A series) | [fanctl](../projects/fanctl/parts/panasonic-eeu-fr1e471.md) |
 | [pcie-8pin-90-adapter](purchased/pcie-8pin-90-adapter/README.md) | 90 degree PCIe 8-pin power adapter (low profile) | [aipc](../projects/aipc/parts/pcie-8pin-90-adapter.md) |
@@ -91,6 +93,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [silicone-gasket-2mm](purchased/silicone-gasket-2mm/README.md) | 2 mm silicone foam gasket sheet, 200 x 200 mm | [aipc](../projects/aipc/parts/silicone-gasket-2mm.md), [airack](../projects/airack/parts/silicone-gasket-2mm.md) |
 | [sullins-pptc221lfbn-rc](purchased/sullins-pptc221lfbn-rc/README.md) | Sullins PPTC221LFBN-RC 1 x 22 female socket header, 2.54 mm, through-hole | [fanctl](../projects/fanctl/parts/sullins-pptc221lfbn-rc.md) |
 | [super-flower-leadex-2800w](purchased/super-flower-leadex-2800w/README.md) | Super Flower Leadex 2800W ATX 3.1 (SF-2800F14HP) | none |
+| [sysracks-srf-22-6-10](purchased/sysracks-srf-22-6-10/README.md) | Sysracks SRF 22.6.10 22U floor-standing cabinet (600 x 1000) | [labrack](../projects/labrack/parts/sysracks-srf-22-6-10.md) |
 | [sysracks-srf-22-6-8](purchased/sysracks-srf-22-6-8/README.md) | Sysracks SRF 22.6.8 22U floor-standing cabinet (600 x 800) | none |
 | [thermaltake-ct200-pwm](purchased/thermaltake-ct200-pwm/README.md) | Thermaltake CT200 PC Cooling Fan, 200 mm 4-pin PWM, black (CL-F177-PL20BL-A) | [airack](../projects/airack/parts/thermaltake-ct200-pwm.md) |
 | [u-channel-edge-trim](purchased/u-channel-edge-trim/README.md) | U-channel push-on edge trim for sheet steel | [airack](../projects/airack/parts/u-channel-edge-trim.md) |
@@ -137,6 +140,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | --- | --- | --- |
 | [fan-power-harness](fabricated/fan-power-harness/README.md) | Fused PCIe-powered harness for the pressure fan | [aipc](../projects/aipc/parts/fan-power-harness.md) |
 | [fanctl-pcb](fabricated/fanctl-pcb/README.md) | Fan controller PCB, 2-layer through-hole, 100 x 82.72 mm | [fanctl](../projects/fanctl/parts/fanctl-pcb.md) |
+| [labrack-fan-hood](fabricated/labrack-fan-hood/README.md) | Lab rack wall fan hood: plywood or sheet-steel box over two wall fans, 14 in spigot | [labrack](../projects/labrack/parts/labrack-fan-hood.md) |
 | [rack-fan-harness](fabricated/rack-fan-harness/README.md) | Rack fan and sensor cabling | [airack](../projects/airack/parts/rack-fan-harness.md) |
 | [rear-aio-steel-extension](fabricated/rear-aio-steel-extension/README.md) | Rear AIO steel extension plate, 400 x 83 x 3 mm | none |
 

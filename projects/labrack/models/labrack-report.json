@@ -1,0 +1,101 @@
+{
+  "status": "preliminary design; nothing bought, cut or measured. Door, rail and wall positions are allowances",
+  "cabinet": {
+    "model": "Sysracks SRF 22.6.10 22U floor-standing cabinet (600 x 1000)",
+    "outer_mm": [
+      600.0,
+      1000.0,
+      1243.0
+    ],
+    "rail_spacing_mm": 711.2,
+    "front_rail_from_front_mm": 100.0,
+    "rail_bottom_mm": 150.0
+  },
+  "rack_units": {
+    "intake_zone": "U1-U9: keep empty; the intake air spreads under the shelf",
+    "gpulab_shelf": "U10-U15 (shelf brackets U10-U11, node to 204.6 mm above the deck)",
+    "free": "U16-U22",
+    "deck_top_mm": 608.0,
+    "node_top_mm": 812.6
+  },
+  "rear_door_collars": {
+    "hole_diameter_mm": 362.0,
+    "centre_from_left_mm": 300.0,
+    "intake_centre_height_mm": 343.0,
+    "exhaust_centre_height_mm": 897.0,
+    "basis": "heights above the cabinet's underside, from the rear door's flat-steel allowances; measure the door first"
+  },
+  "wall": {
+    "opening_mm": 304.79999999999995,
+    "opening_centres_from_cabinet_centre_mm": [
+      -203.2,
+      203.2
+    ],
+    "intake_centre_height_mm": 343.0,
+    "exhaust_centre_height_mm": 897.0,
+    "cabinet_rear_to_wall_mm": 450.0,
+    "hood_mm": [
+      791.2,
+      200.0,
+      384.8
+    ],
+    "free_duct_between_spigots_mm": 100.0,
+    "basis": "openings in adjacent stud bays at 16 in centres, level with the collars; heights above the cabinet's underside (casters on the floor)"
+  },
+  "air_path_round_shelf": {
+    "front_gap_ft2": 0.62,
+    "rear_gap_ft2": 0.714,
+    "side_gaps_ft2": 0.993,
+    "total_ft2": 2.327,
+    "duct_ft2": 1.069,
+    "basis": "gross gaps; rails, cables and the shelf slides block part of them"
+  },
+  "airflow": {
+    "fans_per_side": 2,
+    "free_air_per_side_cfm": 2270.0,
+    "derate": 0.5,
+    "estimated_cfm": 1135.0,
+    "evidence": "allowance: free-air rating, intake and exhaust pairs in series count once, derated for louvers, filter, ducts and the shelf",
+    "heat_removal_w": {
+      "10C_rise": 6449,
+      "15C_rise": 9673,
+      "20C_rise": 12898
+    },
+    "current_load_w": 3260.0,
+    "cfm_needed_current_load": {
+      "10C_rise": 574,
+      "15C_rise": 383,
+      "20C_rise": 287
+    },
+    "cfm_needed_design_target": {
+      "10C_rise": 1760,
+      "15C_rise": 1173,
+      "20C_rise": 880
+    },
+    "design_target_w": 10000.0
+  },
+  "velocities_fpm": {
+    "duct_at_estimated_cfm": 1062,
+    "duct_limit": 1200.0,
+    "louver_free_area_ft2_per_side": 1.0,
+    "louver_at_estimated_cfm": 1135,
+    "louver_at_current_load_15C": 383,
+    "louver_limit": 600.0,
+    "basis": "12 x 12 in louver faces with 50% free area (allowance)"
+  },
+  "electrical": {
+    "fans_w": 480.0,
+    "fans_a_at_240v": 2.0,
+    "gpulab_w": 3260.0,
+    "circuit_capacity_w": 7200.0,
+    "circuit_continuous_w": 5760.0,
+    "circuit_a_w": 3740.0
+  },
+  "mass_kg": {
+    "cabinet": 95.0,
+    "gpulab_shelf_and_node": 19.37,
+    "total": 114.4,
+    "cabinet_rating": 800.0
+  },
+  "collision_pairs_checked": 528
+}

@@ -1,0 +1,8 @@
+part = "purchased/duct-start-collar-14in"
+role = "intake collar low and exhaust collar high on the cabinet's rear door"
+status = "candidate"
+quantity = 2
+systems = ["rack"]
+
+[assembly]
+match = ["^collar_(intake|exhaust)$"]

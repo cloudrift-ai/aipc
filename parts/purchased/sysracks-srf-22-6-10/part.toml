@@ -1,0 +1,115 @@
+id = "sysracks-srf-22-6-10"
+name = "Sysracks SRF 22.6.10 22U floor-standing cabinet (600 x 1000)"
+category = "purchased"
+evidence = "listing"
+notes = """
+22U, 39 in deep, 19 in floor-standing IT cabinet from the SRF series: the 1000 mm
+deep glass-door model of the 22U size, otherwise the same as the SRF 22.6.8. Chosen
+for the lab rack because the 800 mm model is shorter than the GPU lab's 787 mm Hammond
+shelf deck plus its doors and rails. Its rear door faces the garage wall and takes
+round duct collars (intake low, exhaust high).
+
+From Sysracks' series drawing, which is the 37U model's but is the drawing the
+22U product page links:
+- Front: glass door "with hexagonal vented holes" in strips along the frame, with
+  a latch lock. Those strips leak; seal them for a ducted cabinet.
+- Rear: "rear solid metal door". This is where the cutouts go.
+- Sides: each side is a removable side door over a side panel, split by a crossbar.
+- Roof: four fans, the air control panel (assembled with the fans on top) and a
+  brush cable entrance. The product page says the fans are in the roof and the air
+  controller is preinstalled ("you just need to set a temperature").
+- Floor: a "size adjustable cooling hole" and brush cable entries.
+- 2 in casters and M10 x 70 adjustable feet.
+
+The product page's kit contents: the temperature control system with four fans, two
+brush cable entries, one PDU, one fixed shelf, four casters and feet, two latch locks
+and 50 screws and nuts. The 4 mm tempered glass door is from the SRF 800 series page.
+Neither page says what powers the roof fans or what they draw.
+
+Sources disagree on the height: the product page's "Height 38.5 in (97.8 cm)" is
+exactly 22U of rail (977.9 mm), and the catalog lists 600 x 1000 x 1243 mm
+(24 x 39 x 49 in) outside, which is taken here as the outer height. The product
+page gives a rail-to-rail maximum of 34 in (86.4 cm); the minimum is not stated.
+The rear door's sheet thickness, its clear area between the frame and the hinges, and the clear depth from the rear rail
+to the door are unpublished: measure them before laying out the duct cutouts.
+
+Sysracks USA, West Sacramento CA: 887.50 USD, in stock, on sysracks.com
+(December 2026).
+"""
+
+[links]
+product = "https://sysracks.com/product/22u-39-depth-it-telecom-cabinet-srf-22-6-10/"
+series = "https://sysracks.com/catalog/floor-standing-rack-cabinets/sysracks-srf-1000/"
+
+[[datasheets]]
+title = "Sysracks SRF series assembly manual (PDF, 85 MB)"
+url = "https://sracks-api.sysracks.com/storage/files/files/2186/sysracks-srf-manual-14.pdf"
+
+[[datasheets]]
+title = "Sysracks SRF series drawing (37U model, linked from the 22U product page)"
+url = "https://sracks-api.sysracks.com/storage/files/files/2931/design-drawing-37u-1-1-1024x725.png"
+
+[model]
+source = "constructed"
+notes = "Panel envelope from the outer dims, written by the labrack layout; doors, frame and rails are simplified."
+
+[dims]
+outer_width = { value = 600.0, unit = "mm", evidence = "listing", source = "sysracks.com catalog: 600x1000x1243 mm; product page: 24 in (61 cm)" }
+outer_depth = { value = 1000.0, unit = "mm", evidence = "listing", source = "sysracks.com catalog: 600x1000x1243 mm; product page: 39 in (99.1 cm)" }
+outer_height = { value = 1243.0, unit = "mm", evidence = "listing", source = "sysracks.com catalog: 600x1000x1243 mm (49 in)", note = "product page's 38.5 in (97.8 cm) is the rail height; measure, with or without casters" }
+rack_units = { value = 22, unit = "U", evidence = "listing", source = "product page: 22U" }
+rail_height = { value = 977.9, unit = "mm", evidence = "standard", source = "EIA-310: 22 x 44.45 mm; matches the product page's 97.8 cm 'height'" }
+rail_hole_spacing = { value = 465.0, unit = "mm", evidence = "standard", source = "EIA-310 19 in; series drawing shows 465" }
+rail_opening = { value = 450.0, unit = "mm", evidence = "standard", source = "EIA-310 19 in; series drawing shows 450" }
+rail_depth_max = { value = 864.0, unit = "mm", evidence = "listing", source = "product page: rail-to-rail max distance 34 in (86.4 cm)", note = "minimum not stated" }
+front_glass_thickness = { value = 4.0, unit = "mm", evidence = "listing", source = "sysracks.com SRF 800 series page: 4 mm tempered glass door in a perforated frame" }
+roof_fan_count = { value = 4, unit = "count", evidence = "datasheet", source = "series drawing top view; product page: 4 fans in the roof" }
+stock_fan_size = { value = "", evidence = "unknown", note = "not stated; measure" }
+caster_size = { value = 50.8, unit = "mm", evidence = "datasheet", source = "series drawing: 2 in casters", note = "37U drawing; check the 22U uses the same" }
+foot_thread_diameter = { value = 10.0, unit = "mm", evidence = "datasheet", source = "series drawing: M10x70 adjustable feet", note = "37U drawing" }
+foot_length = { value = 70.0, unit = "mm", evidence = "datasheet", source = "series drawing: M10x70 adjustable feet", note = "37U drawing" }
+rear_door_sheet_thickness = { value = "", evidence = "unknown", note = "sets the hole saw or nibbler and the collar screws; measure" }
+rear_door_clear_width = { value = "", evidence = "unknown", note = "flat steel between the door's folded edges, hinges and latch; must take a 10 in collar; measure" }
+rear_door_clear_height = { value = "", evidence = "unknown", note = "flat steel above and below any stiffener; measure" }
+rear_clearance = { value = "", evidence = "unknown", note = "rear rail plane to the inside of the rear door, which bounds collar and duct fittings inside; measure" }
+load_rating = { value = 800.0, unit = "kg", evidence = "listing", source = "sysracks.com SRF 800 series page: loading capacity 800 kg (1763.7 lbs)", note = "stated for the 800 mm series; assumed the same for the 1000 mm models" }
+mass = { value = 95.0, unit = "kg", evidence = "listing", source = "product page: weight 209.4 lbs", note = "five packages; may be the shipping weight" }
+
+[[provides]]
+type = "rack-standard"
+value = "EIA-310 19 in"
+evidence = "datasheet"
+note = "465 mm hole spacing on the series drawing"
+
+[[provides]]
+type = "rack-units"
+count = 22
+evidence = "listing"
+note = "product page: 22U; product page height 97.8 cm = 22U of rail"
+
+[[provides]]
+type = "rack-post-depth"
+evidence = "unknown"
+note = "adjustable, up to 864 mm per the product page; set it and measure once assembled"
+
+[[provides]]
+type = "cabinet-front-clearance"
+evidence = "unknown"
+note = "glass front door; measure from the front rail plane to the door"
+
+[[provides]]
+type = "cabinet-rear-clearance"
+evidence = "unknown"
+note = "solid steel rear door; measure from the rear rail plane to the door"
+
+[[provides]]
+type = "panel-sheet-edge"
+evidence = "unknown"
+note = "cut edge of any opening cut in the rear door (for duct collars); thickness not measured"
+
+[[requires]]
+type = "ac-power"
+load = ""
+unit = "W"
+evidence = "unknown"
+note = "four roof fans and the air controller; supply and draw not published. A build that removes the roof fans drops this."

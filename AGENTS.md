@@ -9,6 +9,7 @@ Notes for coding agents working in this repo. This file is the single list of re
 | [projects/aipc/](projects/aipc/README.md) | AIPC build: two AI workstations (Berserk, Kenshin) on one rack shelf. Fit prototype |
 | [projects/gpulab/](projects/gpulab/README.md) | GPU lab build: seven mixed GPUs from one H12D-8D, one straight in a slot and six on cabled x8 risers, board and risers on standoffs on the deck. Design |
 | [projects/airack/](projects/airack/README.md) | AI rack cooling build: eight 200 mm cabinet fans and an Aqua Computer QUADRO controller. Design |
+| [projects/labrack/](projects/labrack/README.md) | Lab rack build: a sealed 22U Sysracks cabinet in the garage, cooled by outside air through four 230 V Orion EC wall fans and two 14 in ducts; holds the GPU lab for now. Preliminary design |
 | [projects/fanctl/](projects/fanctl/README.md) | Fan controller build: an ESP32-S3 running ESPHome on a custom two-layer PCB, four PWM fan channels, an onboard DS18B20 and two probe ports, in a printed box; runs airack's fans or the garage rack's. Design |
 | [parts/](parts/README.md) | Shared parts library: one folder per part with its spec (`part.toml`), generated README, model, render and fetched datasheets. Builds only reference it |
 | [hwkit/](hwkit) | Shared Python package: part specs, compatibility, assembly registry, export, renders, plates, printers, slicing, shared component models (`hwkit/components`: Hammond shelf, PCIe posts, the AIPC motherboard mount and PSU bracket), and the `hwkit` CLI |
@@ -134,6 +135,15 @@ Cabinet cooling shared by whatever runs in the rack: two 2 x 2 banks of Thermalt
 - The heat load in [projects/airack/system.toml](projects/airack/system.toml) is blank on purpose (generic). The fan spec's `cabinet-heat-removal` derate (0.5) is an allowance; replace it with the airflow measured from the intake-to-exhaust temperature rise.
 - The fan curves live in the QUADRO, set once in aquasuite; keep them in step with [projects/airack/docs/wiring.md](projects/airack/docs/wiring.md#setup-once) and the design notes.
 - No printed parts yet; `cad/print_jobs.py` writes an empty job list.
+
+### labrack
+
+A sealed Sysracks SRF 22.6.10 against the garage wall. Four Orion OA280EC 230 V EC fans in four 12 x 12 in wall openings (intake pair low, exhaust pair high) under two room-side hoods, each joined to a rear-door collar by a 14 in flex duct. The GPU lab node on its Hammond shelf is the first occupant.
+
+- [projects/labrack/cad/layout.py](projects/labrack/cad/layout.py) is the only geometry generator. It asserts on collisions, the collars on the rear door's flat steel, fans in their openings, duct slack, the shelf's rail spacing and rack units, the air path round the shelf against the duct area, and circuit A's continuous load. It writes `models/labrack-report.json`.
+- It reads the GPU lab's deck, node height and mass from `projects/gpulab/models/gpulab-fit-report.json`, and asserts that `system.toml`'s heat and power loads equal the WS3000's library load. Rebuild gpulab before labrack after changing it, and update `system.toml` when equipment is added.
+- The GPU lab node is a keepout box here; gpulab models it. Cabinet door, rail and frame positions are allowances in `parts/sysracks-srf-22-6-10.toml`; replace them with measurements there, never in `layout.py`.
+- fanctl is assumed to drive the fans (an `assumed` provider in `system.toml`); fanctl itself is unchanged. Don't change fanctl for labrack without asking the owner.
 
 ### fanctl
 

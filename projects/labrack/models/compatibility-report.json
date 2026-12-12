@@ -1,0 +1,275 @@
+{
+  "date": "2026-12-12",
+  "summary": {
+    "PROVISIONAL": 9,
+    "PASS": 1,
+    "BLOCKED": 1
+  },
+  "lint": [],
+  "assembly_errors": [],
+  "checks": [
+    {
+      "type": "ac-power",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [],
+      "providers": [
+        "mains-power"
+      ],
+      "rule": "budget",
+      "status": "PROVISIONAL",
+      "detail": "load 3740.0 W of 14400.0 W x derate 0.8 = 11520.0 W (26% of rating)",
+      "contributors": [
+        "orion-oa280ec-22-1tb24a",
+        "system"
+      ],
+      "weak_evidence": [
+        "mains-power:ac-power(allowance)",
+        "system:ac-power(allowance)"
+      ]
+    },
+    {
+      "type": "cabinet-fan-opening",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "orion-oa280ec-22-1tb24a"
+      ],
+      "providers": [
+        "labrack-fan-hood"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "orion-oa280ec-22-1tb24a needs 280 mm square fan, 8 x M6 on a 296 mm circle; provided by labrack-fan-hood",
+      "note": "a wall or panel opening of at least 280 x 280 mm, e.g. a 12 x 12 in opening between studs, with the fan sealed into a plate",
+      "weak_evidence": [
+        "labrack-fan-hood:cabinet-fan-opening(allowance)"
+      ]
+    },
+    {
+      "type": "cabinet-fan-opening",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "orion-oa280ec-22-1tb24a"
+      ],
+      "providers": [
+        "labrack-fan-hood"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 4 x cabinet-fan-opening=280 mm square fan, 8 x m6 on a 296 mm circle, have 4",
+      "weak_evidence": [
+        "labrack-fan-hood:cabinet-fan-opening(allowance)"
+      ]
+    },
+    {
+      "type": "cabinet-heat-removal",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [],
+      "providers": [
+        "orion-oa280ec-22-1tb24a"
+      ],
+      "rule": "budget",
+      "status": "PROVISIONAL",
+      "detail": "load 3260.0 W of 19346.4 W x derate 0.5 = 9673.2 W (17% of rating)",
+      "contributors": [
+        "system"
+      ],
+      "weak_evidence": [
+        "orion-oa280ec-22-1tb24a:cabinet-heat-removal(allowance)",
+        "system:cabinet-heat-removal(allowance)"
+      ]
+    },
+    {
+      "type": "duct-connection",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "flex-duct-14in"
+      ],
+      "providers": [
+        "duct-start-collar-14in",
+        "labrack-fan-hood"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "flex-duct-14in needs 14 in; provided by duct-start-collar-14in, labrack-fan-hood",
+      "note": "one end on the cabinet collar, one on the wall hood spigot; clamp or strap and tape each end",
+      "weak_evidence": [
+        "duct-start-collar-14in:duct-connection(allowance)",
+        "flex-duct-14in:duct-connection(allowance)",
+        "labrack-fan-hood:duct-connection(allowance)"
+      ]
+    },
+    {
+      "type": "duct-connection",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "flex-duct-14in"
+      ],
+      "providers": [
+        "duct-start-collar-14in",
+        "labrack-fan-hood"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 4 x duct-connection=14 in, have 4",
+      "weak_evidence": [
+        "duct-start-collar-14in:duct-connection(allowance)",
+        "flex-duct-14in:duct-connection(allowance)",
+        "labrack-fan-hood:duct-connection(allowance)"
+      ]
+    },
+    {
+      "type": "ec-fan-control",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "orion-oa280ec-22-1tb24a"
+      ],
+      "providers": [
+        "system"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "orion-oa280ec-22-1tb24a needs PWM 300 Hz-30 kHz open-collector pull-down (or 0-10 V), open-collector tach 3 PPR, signal ground; provided by system",
+      "note": "pull the speed input up to the fan's own 10 V output (10 kOhm); the controller sinks at most 1 mA. The tach pull-up must be 10 V or less",
+      "weak_evidence": [
+        "system:ec-fan-control(assumed)"
+      ]
+    },
+    {
+      "type": "ec-fan-control",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "orion-oa280ec-22-1tb24a"
+      ],
+      "providers": [
+        "system"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 4 x ec-fan-control=pwm 300 hz-30 khz open-collector pull-down (or 0-10 v), open-collector tach 3 ppr, signal ground, have 4",
+      "weak_evidence": [
+        "system:ec-fan-control(assumed)"
+      ]
+    },
+    {
+      "type": "rack-post-depth",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "hammond-rsus1931bk1"
+      ],
+      "providers": [
+        "sysracks-srf-22-6-10"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "hammond-rsus1931bk1 needs 457.2..711.2; provided by sysracks-srf-22-6-10",
+      "note": "front-to-rear rack-post spacing range accepted by the slides",
+      "weak_evidence": [
+        "sysracks-srf-22-6-10:rack-post-depth(allowance)"
+      ]
+    },
+    {
+      "type": "rack-standard",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "hammond-rsus1931bk1"
+      ],
+      "providers": [
+        "sysracks-srf-22-6-10"
+      ],
+      "rule": "value",
+      "status": "PASS",
+      "detail": "hammond-rsus1931bk1 needs EIA-310 19 in; provided by sysracks-srf-22-6-10",
+      "note": "",
+      "weak_evidence": []
+    }
+  ],
+  "coverage": [
+    {
+      "part": "mains-power",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: building wiring, receptacles and PDUs; PDU not chosen"
+    }
+  ],
+  "renders": [],
+  "datasheets": [
+    {
+      "part": "duct-start-collar-14in",
+      "status": "BLOCKED",
+      "detail": "Not selected; any 14 in sheet-metal start collar with a flat flange or bend-over tabs. Read the flange size off the chosen part."
+    },
+    {
+      "part": "flex-duct-14in",
+      "status": "BLOCKED",
+      "detail": "Not selected; any 356 mm (14 in) ID wire-supported HVAC flex duct. Pick one rated for the exhaust temperature."
+    },
+    {
+      "part": "orion-oa280ec-22-1tb24a",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://orionfans.com/productFiles/datasheet/OA280EC.pdf (run make datasheets)"
+    },
+    {
+      "part": "sysracks-srf-22-6-10",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://sracks-api.sysracks.com/storage/files/files/2186/sysracks-srf-manual-14.pdf (run make datasheets)"
+    },
+    {
+      "part": "sysracks-srf-22-6-10",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://sracks-api.sysracks.com/storage/files/files/2931/design-drawing-37u-1-1-1024x725.png (run make datasheets)"
+    }
+  ],
+  "weak_evidence_dims": {
+    "duct-start-collar-14in": {
+      "standard": 1,
+      "allowance": 4
+    },
+    "flex-duct-14in": {
+      "standard": 1,
+      "allowance": 1
+    },
+    "hammond-rsus1931bk1": {
+      "datasheet": 10,
+      "allowance": 1,
+      "photo-estimate": 3,
+      "unknown": 1
+    },
+    "labrack-fan-hood": {
+      "allowance": 5
+    },
+    "orion-oa280ec-22-1tb24a": {
+      "datasheet": 36,
+      "unknown": 2
+    },
+    "sysracks-srf-22-6-10": {
+      "listing": 8,
+      "standard": 3,
+      "datasheet": 4,
+      "unknown": 3,
+      "allowance": 9
+    }
+  },
+  "unspecified_parts": [
+    "mains-power"
+  ],
+  "planned_parts": []
+}
