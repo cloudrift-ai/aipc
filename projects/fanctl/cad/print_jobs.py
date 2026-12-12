@@ -1,8 +1,8 @@
 """Print plates for the fan controller enclosure.
 
-Run with ``hwkit plates`` after ``hwkit cad``. Two plates, one part each, centred on the
-bed (docs/printing.md: away from the cooler edges): the tray floor down as exported, and
-the lid flat. Writes the 3MFs, SVG previews, the plate manifest the slicer reads and
+Run with ``hwkit plates`` after ``hwkit cad``. Three plates, centred on the bed
+(docs/printing.md: away from the cooler edges): the test pieces first, then the tray floor
+down as exported, and the lid flat. Writes the 3MFs, SVG previews, the plate manifest the slicer reads and
 the overhang screen.
 """
 
@@ -19,11 +19,15 @@ PRINTER = printers.get()
 BED_W, BED_D = PRINTER.bed
 EDGE_MARGIN = 12.0
 MIN_GAP = 8.0  # 2 mm between neighbouring 3 mm brims
-PALETTE = {"base": "#3b82f6", "lid": "#22c55e"}
-LABELS = {"fanctl_enclosure_base": "tray", "fanctl_enclosure_lid": "lid"}
+PALETTE = {"base": "#3b82f6", "lid": "#22c55e", "test": "#f59e0b"}
+LABELS = {"fanctl_enclosure_base": "tray", "fanctl_enclosure_lid": "lid", "fanctl_test_front": "test front",
+          "fanctl_test_back": "test back", "fanctl_test_lid": "test lid"}
 ORIENTATION = {
     "fanctl_enclosure_base": "floor on the bed, open top up; notches open from the wall tops; no supports",
     "fanctl_enclosure_lid": "flat on the bed; no supports",
+    "fanctl_test_front": "floor on the bed, as the tray; no supports",
+    "fanctl_test_back": "floor on the bed, as the tray; no supports",
+    "fanctl_test_lid": "outer face on the bed, as the lid; no supports",
 }
 
 
@@ -42,29 +46,35 @@ def main():
 
     for stale in (*OUT.glob("*.3mf"), *OUT.glob("*.svg"), *((OUT / "gcode").glob("*.gcode")), *((OUT / "gcode").glob("manifest.json"))):
         stale.unlink()
-    jobs = {"01_enclosure_tray": "fanctl_enclosure_base", "02_enclosure_lid": "fanctl_enclosure_lid"}
+    jobs = {"00_test_pieces": ["fanctl_test_front", "fanctl_test_back", "fanctl_test_lid"],
+            "01_enclosure_tray": ["fanctl_enclosure_base"], "02_enclosure_lid": ["fanctl_enclosure_lid"]}
     summary, counts = {}, Counter()
-    for job, part in jobs.items():
-        placements = center_group([(part, 0, 0)], meshes, PRINTER.bed)
-        for _, x, y in placements:
+    for job, parts in jobs.items():
+        row, x = [], 0.0  # side by side, MIN_GAP apart
+        for part in parts:
+            row.append((part, x, 0.0))
+            x += meshes[part][2][0] + MIN_GAP
+        placements = center_group(row, meshes, PRINTER.bed)
+        for part, x, y in placements:
             w, d, h = meshes[part][2]
             assert x >= EDGE_MARGIN and y >= EDGE_MARGIN, (part, "inside the bed edge margin")
             assert x + w <= BED_W - EDGE_MARGIN + 0.01 and y + d <= BED_D - EDGE_MARGIN + 0.01, (part, "off the bed margin")
             assert h <= 200
+            counts[part] += 1
         make_3mf(OUT / f"{job}.3mf", placements, meshes)
         make_svg(OUT / f"{job}.svg", placements, meshes, PRINTER.bed, EDGE_MARGIN, PALETTE, LABELS)
-        counts[part] += 1
         summary[job] = {
             "process_profile": "printer:process.json",
             "filament_profile": "printer:duramic-petg-240c.json",
             "required_nozzle": "0.4mm; original PETG setup",
             "supports_required": False,
             "copies": 1,
-            "items": {part: 1},
-            "count": 1,
-            "highest_part_mm": meshes[part][2][2],
-            "occupied_bounds_mm": [placements[0][1], placements[0][2], placements[0][1] + meshes[part][2][0],
-                                   placements[0][2] + meshes[part][2][1]],
+            "items": {part: 1 for part in parts},
+            "count": len(parts),
+            "highest_part_mm": max(meshes[part][2][2] for part in parts),
+            "occupied_bounds_mm": [min(x for _, x, _ in placements), min(y for _, _, y in placements),
+                                   max(x + meshes[p][2][0] for p, x, _ in placements),
+                                   max(y + meshes[p][2][1] for p, _, y in placements)],
         }
     assert dict(counts) == intended, (dict(counts), intended)
     (OUT / "manifest.json").write_text(json.dumps({

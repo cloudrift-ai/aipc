@@ -15,12 +15,13 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [amd-radeon-ai-pro-r9700](purchased/amd-radeon-ai-pro-r9700/README.md) | AMD Radeon AI PRO R9700 32 GB (reference blower) | [gpulab](../projects/gpulab/parts/amd-radeon-ai-pro-r9700.md) |
 | [amd-rx-7900-xtx-reference](purchased/amd-rx-7900-xtx-reference/README.md) | AMD Radeon RX 7900 XTX (AMD reference) | [gpulab](../projects/gpulab/parts/amd-rx-7900-xtx-reference.md) |
 | [amd-ryzen-9-9950x3d](purchased/amd-ryzen-9-9950x3d/README.md) | AMD Ryzen 9 9950X3D | [aipc](../projects/aipc/parts/amd-ryzen-9-9950x3d.md) |
+| [analog-devices-ds18b20](purchased/analog-devices-ds18b20/README.md) | Analog Devices (Maxim) DS18B20+ 1-Wire digital thermometer, TO-92 | [fanctl](../projects/fanctl/parts/analog-devices-ds18b20.md) |
 | [aquacomputer-quadro](purchased/aquacomputer-quadro/README.md) | Aquacomputer QUADRO fan controller (53256) | [airack](../projects/airack/parts/aquacomputer-quadro.md) |
 | [aquacomputer-temperature-sensor-70cm](purchased/aquacomputer-temperature-sensor-70cm/README.md) | Aqua Computer temperature sensor 70 cm (art. 53026) | [airack](../projects/airack/parts/aquacomputer-temperature-sensor-70cm.md) |
 | [aquacomputer-usb-cable-53213](purchased/aquacomputer-usb-cable-53213/README.md) | Aqua Computer USB cable, A-plug to 5-pin miniature connector, 200 cm (art. 53213) | [airack](../projects/airack/parts/aquacomputer-usb-cable-53213.md) |
 | [asetek-tr4-bracket](purchased/asetek-tr4-bracket/README.md) | Asetek TR4/SP3 mounting bracket for round-pump AIOs | [aipc](../projects/aipc/parts/asetek-tr4-bracket.md) |
 | [asrock-arc-pro-b60-creator](purchased/asrock-arc-pro-b60-creator/README.md) | ASRock Intel Arc Pro B60 Creator 24 GB (B60 CT 24G) | [gpulab](../projects/gpulab/parts/asrock-arc-pro-b60-creator.md) |
-| [busboard-pad2](purchased/busboard-pad2/README.md) | BusBoard Prototype Systems PAD2 PadBoard, 100 x 80 mm, pad-per-hole, double-sided PTH | [fanctl](../projects/fanctl/parts/busboard-pad2.md) |
+| [busboard-pad2](purchased/busboard-pad2/README.md) | BusBoard Prototype Systems PAD2 PadBoard, 100 x 80 mm, pad-per-hole, double-sided PTH | none |
 | [cablesandkits-c2200072](purchased/cablesandkits-c2200072/README.md) | CablesAndKits AC power cord, C14 to C7, 18 AWG, 6 ft (C2200072) | [airack](../projects/airack/parts/cablesandkits-c2200072.md) |
 | [coolerguys-12v-5v-2a-molex](purchased/coolerguys-12v-5v-2a-molex/README.md) | Coolerguys 100-240V AC to 12V & 5V DC power supply with 4-pin Molex (2A) | [airack](../projects/airack/parts/coolerguys-12v-5v-2a-molex.md) |
 | [corsair-cmp64gx5m4b6400c32](purchased/corsair-cmp64gx5m4b6400c32/README.md) | Corsair CMP64GX5M4B6400C32 DDR5 kit, 4 x 16 GB | [aipc](../projects/aipc/parts/corsair-cmp64gx5m4b6400c32.md) |
@@ -39,11 +40,14 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [hammond-rsus1931bk1](purchased/hammond-rsus1931bk1/README.md) | Hammond RSUS1931BK1 solid sliding shelf with factory slides | [aipc](../projects/aipc/parts/hammond-rsus1931bk1.md), [gpulab](../projects/gpulab/parts/hammond-rsus1931bk1.md) |
 | [heat-set-insert-m4x8-1](purchased/heat-set-insert-m4x8-1/README.md) | M4 x 8.1 mm brass heat-set insert (CNC Kitchen or ruthex standard) | [aipc](../projects/aipc/parts/heat-set-insert-m4x8-1.md) |
 | [huananzhi-h12d-8d](purchased/huananzhi-h12d-8d/README.md) | HUANANZHI H12D-8D motherboard with BMC | [aipc](../projects/aipc/parts/huananzhi-h12d-8d.md), [gpulab](../projects/gpulab/parts/huananzhi-h12d-8d.md) |
+| [infineon-irf4905pbf](purchased/infineon-irf4905pbf/README.md) | Infineon IRF4905PbF P-channel HEXFET power MOSFET, -55 V, 20 mOhm, TO-220AB | [fanctl](../projects/fanctl/parts/infineon-irf4905pbf.md) |
 | [intel-arc-pro-b70](purchased/intel-arc-pro-b70/README.md) | Intel Arc Pro B70 32 GB (Intel reference) | [gpulab](../projects/gpulab/parts/intel-arc-pro-b70.md) |
 | [keystone-1451b](purchased/keystone-1451b/README.md) | Keystone 1451B #6-32 F/F brass standoff, 3/8 in | [aipc](../projects/aipc/parts/keystone-1451b.md) |
 | [keystone-1451d](purchased/keystone-1451d/README.md) | Keystone 1451D #6-32 F/F brass standoff, 5/8 in | [gpulab](../projects/gpulab/parts/keystone-1451d.md) |
 | [lian-li-ga2-lite-360](purchased/lian-li-ga2-lite-360/README.md) | Lian Li GA II LITE Performance 360 (GA2L36PB) | [aipc](../projects/aipc/parts/lian-li-ga2-lite-360.md) |
 | [linkreal-lrfc6911n](purchased/linkreal-lrfc6911n/README.md) | Linkreal (LR-Link) LRFC6911N, 1 x SFF-8643 to PCIe x16 slot (x4) adapter | [aipc](../projects/aipc/parts/linkreal-lrfc6911n.md) |
+| [littelfuse-37215000411](purchased/littelfuse-37215000411/README.md) | Littelfuse 37215000411 TR5 time-lag fuse, 5 A 250 V, 372 series, short leads | [fanctl](../projects/fanctl/parts/littelfuse-37215000411.md) |
+| [littelfuse-56000001009](purchased/littelfuse-56000001009/README.md) | Littelfuse 56000001009 PCB socket for TR5/TE5 fuses, 560 series, 5.08 mm, 4.3 mm high | [fanctl](../projects/fanctl/parts/littelfuse-56000001009.md) |
 | [mains-power](purchased/mains-power/README.md) | Mains circuit, UPS and PDU (not specified) | [aipc](../projects/aipc/parts/mains-power.md), [airack](../projects/airack/parts/mains-power.md), [gpulab](../projects/gpulab/parts/mains-power.md) |
 | [mcmaster-53185k52](purchased/mcmaster-53185k52/README.md) | McMaster-Carr 53185K52 lever-release hose clamp | [aipc](../projects/aipc/parts/mcmaster-53185k52.md) |
 | [meanwell-gst60a12-p1j](purchased/meanwell-gst60a12-p1j/README.md) | Mean Well GST60A12-P1J 12 V 5 A 60 W desktop adapter | [fanctl](../projects/fanctl/parts/meanwell-gst60a12-p1j.md) |
@@ -51,7 +55,9 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [micron-3500-2tb](purchased/micron-3500-2tb/README.md) | Micron 3500 2 TB NVMe (MTFDKBA2T0TGD) | [aipc](../projects/aipc/parts/micron-3500-2tb.md) |
 | [micron-mta36asf4g72pz-2g9](purchased/micron-mta36asf4g72pz-2g9/README.md) | Micron 32 GB DDR4-2933 ECC RDIMM (MTA36ASF4G72PZ-2G9E2UI) | [aipc](../projects/aipc/parts/micron-mta36asf4g72pz-2g9.md) |
 | [moddiy-eps-90-extension](purchased/moddiy-eps-90-extension/README.md) | Low-profile 90 degree CPU/EPS 8-pin extension | none |
+| [molex-22-01-3037](purchased/molex-22-01-3037/README.md) | Molex 22-01-3037 KK 254 crimp housing, friction ramp with polarizing ribs, 3 circuits (2695-3RP) | [fanctl](../projects/fanctl/parts/molex-22-01-3037.md) |
 | [molex-22-01-3047](purchased/molex-22-01-3047/README.md) | Molex 22-01-3047 KK 254 crimp housing, friction ramp with polarizing ribs, 4 circuits (2695-4RP) | [fanctl](../projects/fanctl/parts/molex-22-01-3047.md) |
+| [molex-22-05-7038](purchased/molex-22-05-7038/README.md) | Molex 22-05-7038 KK 254 right-angle wafer with friction lock, 3 circuits, tin (AE-7395-3B) | [fanctl](../projects/fanctl/parts/molex-22-05-7038.md) |
 | [molex-22-05-7048](purchased/molex-22-05-7048/README.md) | Molex 22-05-7048 KK 254 right-angle wafer with friction lock, 4 circuits, tin (AE-7395-4B) | [fanctl](../projects/fanctl/parts/molex-22-05-7048.md) |
 | [molex-47053-1000](purchased/molex-47053-1000/README.md) | Molex 47053-1000 KK 254 vertical header with friction lock, 4 circuits, 3.50 mm tail (4-pin PC fan header) | none |
 | [molex-47054-1000](purchased/molex-47054-1000/README.md) | Molex 47054-1000 KK 254 crimp housing with polarization rib, 4 circuits (4-pin PC fan plug) | none |
@@ -108,6 +114,9 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [fan140_aio_hose_brace](printed/fan140_aio_hose_brace/README.md) | fan140_aio_hose_brace | [aipc](../projects/aipc/parts/fan140_aio_hose_brace.md) |
 | [fanctl_enclosure_base](printed/fanctl_enclosure_base/README.md) | fanctl_enclosure_base | [fanctl](../projects/fanctl/parts/fanctl_enclosure_base.md) |
 | [fanctl_enclosure_lid](printed/fanctl_enclosure_lid/README.md) | fanctl_enclosure_lid | [fanctl](../projects/fanctl/parts/fanctl_enclosure_lid.md) |
+| [fanctl_test_back](printed/fanctl_test_back/README.md) | fanctl_test_back | [fanctl](../projects/fanctl/parts/fanctl_test_back.md) |
+| [fanctl_test_front](printed/fanctl_test_front/README.md) | fanctl_test_front | [fanctl](../projects/fanctl/parts/fanctl_test_front.md) |
+| [fanctl_test_lid](printed/fanctl_test_lid/README.md) | fanctl_test_lid | [fanctl](../projects/fanctl/parts/fanctl_test_lid.md) |
 | [gpu_exhaust_fan_flange](printed/gpu_exhaust_fan_flange/README.md) | gpu_exhaust_fan_flange | [aipc](../projects/aipc/parts/gpu_exhaust_fan_flange.md) |
 | [gpu_exhaust_roof_flange](printed/gpu_exhaust_roof_flange/README.md) | gpu_exhaust_roof_flange | [aipc](../projects/aipc/parts/gpu_exhaust_roof_flange.md) |
 | [gpu_rest](printed/gpu_rest/README.md) | gpu_rest | [aipc](../projects/aipc/parts/gpu_rest.md) |
@@ -121,7 +130,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | Part | Name | Used in |
 | --- | --- | --- |
 | [fan-power-harness](fabricated/fan-power-harness/README.md) | Fused PCIe-powered harness for the pressure fan | [aipc](../projects/aipc/parts/fan-power-harness.md) |
-| [fanctl-board-wiring](fabricated/fanctl-board-wiring/README.md) | Fan controller perfboard wiring | [fanctl](../projects/fanctl/parts/fanctl-board-wiring.md) |
+| [fanctl-pcb](fabricated/fanctl-pcb/README.md) | Fan controller PCB, 2-layer through-hole, 100 x 82.72 mm | [fanctl](../projects/fanctl/parts/fanctl-pcb.md) |
 | [rack-fan-harness](fabricated/rack-fan-harness/README.md) | Rack fan and sensor cabling | [airack](../projects/airack/parts/rack-fan-harness.md) |
 | [rear-aio-steel-extension](fabricated/rear-aio-steel-extension/README.md) | Rear AIO steel extension plate, 400 x 83 x 3 mm | none |
 

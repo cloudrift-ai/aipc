@@ -1,0 +1,8 @@
+part = "fabricated/fanctl-pcb"
+role = "the circuit board: every part on its grid, copper instead of wires"
+status = "design"
+quantity = 1
+systems = ["controller"]
+
+[assembly]
+match = ["^pcb$"]

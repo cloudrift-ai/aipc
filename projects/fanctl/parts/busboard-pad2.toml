@@ -1,8 +1,0 @@
-part = "purchased/busboard-pad2"
-role = "the circuit board: every part sits on its 2.54 mm grid, wired point to point underneath"
-status = "selected"
-quantity = 1
-systems = ["controller"]
-
-[assembly]
-match = ["^perfboard$"]

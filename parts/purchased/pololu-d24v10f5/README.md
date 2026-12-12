@@ -78,6 +78,7 @@ drill-guide DXF (holes 0.05 in from the edge, 0.1 in apart).
 | pin_first_offset | 1.27 mm | datasheet | dimension diagram, connector callouts: 1.27 [50 mil] from the side edge to the first hole centre; drill guide DXF |
 | pin_hole_diameter | 1.02 mm | datasheet | dimension diagram: 5 x dia 1.02 [40 mil] |
 | header_spacer_height | 2.54 mm | allowance | plastic spacer of the loose 0.1 in male header in the bag, on which the board rests when plugged in flat; measure |
+| header_pin_size | 0.64 mm | assumed | the loose 0.1 in male header in the bag: 0.025 in (0.64 mm) square posts, as on Pololu's own 0.1 in headers; not stated for this product, measure |
 | input_min | 5.1 V | datasheet | specs: minimum operating voltage 5.1 V for small loads, rising about linearly to 5.8 V at 1 A |
 | input_max | 36 V | datasheet | specs: maximum operating voltage 36 V |
 | output_voltage | 5 V | datasheet | specs: output voltage 5 V; features: 4% accuracy |

@@ -8,7 +8,7 @@
 | Category | printed |
 | Print | PETG; plates are in each build's print/ |
 
-Lid for the fan controller tray: a front skirt closing the wall above the fan notches, a locating lip inside the other walls (0.3 mm clearance), tabs closing the jack slot and the probe notch, four M3 holes into the corner posts. Printed outer face down, skirt, lip and tabs up.
+Lid for the fan controller tray: a front skirt closing the wall above the fan notches and a short back skirt above the probe notches, a locating lip inside the walls (0.3 mm clearance), a tab closing the jack slot, four M3 holes into the corner posts. Printed outer face down, skirts, lip and tab up.
 
 ![Part views](render.png)
 
@@ -16,7 +16,7 @@ Lid for the fan controller tray: a front skirt closing the wall above the fan no
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/fanctl_enclosure_lid.md) | 1 | design | flat lid, four screws into the tray's corner posts |
+| [fanctl](../../../projects/fanctl/parts/fanctl_enclosure_lid.md) | 1 | design | lid with front and back skirts, four screws into the tray's corner posts |
 
 ## Model
 
@@ -32,5 +32,5 @@ Lid for the fan controller tray: a front skirt closing the wall above the fan no
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| mass | 0.0391 kg | allowance | OrcaSlicer 2.5 filament estimate for plate 02_enclosure_lid, 39.14 g PETG, 2026-12-11 |
+| mass | 0.0413 kg | allowance | OrcaSlicer 2.5 filament estimate for plate 02_enclosure_lid, 41.25 g PETG, 2026-12-11 |
 

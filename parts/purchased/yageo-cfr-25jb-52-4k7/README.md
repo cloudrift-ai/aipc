@@ -40,7 +40,7 @@ Sep. 27, 2023, V.2, hosted by SparkFun.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/yageo-cfr-25jb-52-4k7.md) | 1 | selected | 1-Wire pull-up R9 to 3.3 V |
+| [fanctl](../../../projects/fanctl/parts/yageo-cfr-25jb-52-4k7.md) | 3 | selected | 1-Wire pull-ups to 3.3 V: R9 for the onboard sensor, R10 and R11 for the two probe headers |
 
 ## Model
 

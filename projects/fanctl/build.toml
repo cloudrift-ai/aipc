@@ -1,7 +1,7 @@
 # Build settings read by the shared hwkit library (../../hwkit).
 
 name = "Fan controller"
-title = "ESP32 fan controller (perfboard, printed enclosure)"
+title = "ESP32 fan controller (PCB, printed enclosure)"
 assembly_step = "models/fan-controller-assembly.step"
 printer = "qidi-x-plus"
 

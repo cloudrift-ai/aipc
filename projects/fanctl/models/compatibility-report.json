@@ -1,9 +1,9 @@
 {
   "date": "2026-12-11",
   "summary": {
-    "BLOCKED": 6,
+    "BLOCKED": 9,
     "PROVISIONAL": 4,
-    "PASS": 4
+    "PASS": 8
   },
   "lint": [],
   "assembly_errors": [],
@@ -169,6 +169,72 @@
       "status": "PASS",
       "detail": "need 2 x pin-socket-1x22=1 x 22, 2.54 mm, have 2",
       "weak_evidence": []
+    },
+    {
+      "type": "sensor-header-kk",
+      "systems": [
+        "controller"
+      ],
+      "requirers": [
+        "molex-22-01-3037"
+      ],
+      "providers": [
+        "molex-22-05-7038"
+      ],
+      "rule": "value",
+      "status": "PASS",
+      "detail": "molex-22-01-3037 needs KK 254 3-circuit friction lock; provided by molex-22-05-7038",
+      "note": "Series-level mate: the 7395 product page lists the 2695 housing, and PS-10-07-001 and PS-99020-0088 cover both. The 22-01-3037 page's own Mates With list omits the 7395. Open point: the end ribs need the header's lock wall to be at most 5.58 long; the 3-circuit 7395 wall is not drawn",
+      "weak_evidence": []
+    },
+    {
+      "type": "sensor-header-kk",
+      "systems": [
+        "controller"
+      ],
+      "requirers": [
+        "molex-22-01-3037"
+      ],
+      "providers": [
+        "molex-22-05-7038"
+      ],
+      "rule": "count",
+      "status": "PASS",
+      "detail": "need 2 x sensor-header-kk=kk 254 3-circuit friction lock, have 2",
+      "weak_evidence": []
+    },
+    {
+      "type": "tr5-fuse-socket",
+      "systems": [
+        "controller"
+      ],
+      "requirers": [
+        "littelfuse-37215000411"
+      ],
+      "providers": [
+        "littelfuse-56000001009"
+      ],
+      "rule": "value",
+      "status": "PASS",
+      "detail": "littelfuse-37215000411 needs TR5, 5.08 mm; provided by littelfuse-56000001009",
+      "note": "plugs into a TR5 socket on 5.08 mm (Littelfuse 560); a build that solders the fuse in removes this entry",
+      "weak_evidence": []
+    },
+    {
+      "type": "tr5-fuse-socket",
+      "systems": [
+        "controller"
+      ],
+      "requirers": [
+        "littelfuse-37215000411"
+      ],
+      "providers": [
+        "littelfuse-56000001009"
+      ],
+      "rule": "count",
+      "status": "PASS",
+      "detail": "need 1 x tr5-fuse-socket=tr5, 5.08 mm, have 1",
+      "weak_evidence": []
     }
   ],
   "coverage": [
@@ -178,9 +244,19 @@
       "detail": "not in the assembly: on its 0.91 m lead in the rack's exhaust air, outside the enclosure"
     },
     {
-      "part": "fanctl-board-wiring",
+      "part": "fanctl_test_back",
       "status": "BLOCKED",
-      "detail": "not in the assembly: flexible wires on the solder side; listed hole by hole in models/board-wiring.md"
+      "detail": "not in the assembly: a test piece printed before the tray and lid; not part of the assembly"
+    },
+    {
+      "part": "fanctl_test_front",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: a test piece printed before the tray and lid; not part of the assembly"
+    },
+    {
+      "part": "fanctl_test_lid",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: a test piece printed before the tray and lid; not part of the assembly"
     },
     {
       "part": "fasteners",
@@ -191,6 +267,11 @@
       "part": "meanwell-gst60a12-p1j",
       "status": "BLOCKED",
       "detail": "not in the assembly: desktop adapter outside the enclosure, on its 1 m DC cord"
+    },
+    {
+      "part": "molex-22-01-3037",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: on the probe leads, outside the box; its envelope is checked as a keepout through each back notch"
     },
     {
       "part": "molex-22-01-3047",
@@ -211,9 +292,34 @@
       "detail": "not fetched locally: https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf (run make datasheets)"
     },
     {
-      "part": "busboard-pad2",
+      "part": "analog-devices-ds18b20",
       "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.busboardcom.busboard.us/documents/datasheets/BPS-DAT-(PAD2)-Datasheet.pdf (run make datasheets)"
+      "detail": "not fetched locally: https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf (run make datasheets)"
+    },
+    {
+      "part": "analog-devices-ds18b20",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20261208075509id_/https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf (run make datasheets)"
+    },
+    {
+      "part": "analog-devices-ds18b20",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf (run make datasheets)"
+    },
+    {
+      "part": "analog-devices-ds18b20",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn.sparkfun.com/datasheets/Sensors/Temp/DS18B20.pdf (run make datasheets)"
+    },
+    {
+      "part": "analog-devices-ds18b20",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://mds.analog.com/api/public/content/21-0248.pdf (run make datasheets)"
+    },
+    {
+      "part": "analog-devices-ds18b20",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://mds.analog.com/api/public/content/21-0250.pdf (run make datasheets)"
     },
     {
       "part": "espressif-esp32-s3-devkitc-1",
@@ -251,6 +357,41 @@
       "detail": "Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks."
     },
     {
+      "part": "infineon-irf4905pbf",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf4905-datasheet-en.pdf (run make datasheets)"
+    },
+    {
+      "part": "littelfuse-37215000411",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e (run make datasheets)"
+    },
+    {
+      "part": "littelfuse-37215000411",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://static.chipdip.ru/lib/375/DOC038375639.pdf (run make datasheets)"
+    },
+    {
+      "part": "littelfuse-37215000411",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://static.chipdip.ru/lib/039/DOC012039292.pdf (run make datasheets)"
+    },
+    {
+      "part": "littelfuse-37215000411",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.farnell.com/datasheets/3775863.pdf (run make datasheets)"
+    },
+    {
+      "part": "littelfuse-56000001009",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://static.chipdip.ru/lib/840/DOC012840889.pdf (run make datasheets)"
+    },
+    {
+      "part": "littelfuse-56000001009",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://assets.rs-online.com/v1699472473/Datasheets/93b572a38a4e32eb95e8e32657f8e227.pdf (run make datasheets)"
+    },
+    {
       "part": "meanwell-gst60a12-p1j",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF (run make datasheets)"
@@ -259,6 +400,31 @@
       "part": "meanwell-gst60a12-p1j",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.meanwell.com/upload/pdf/DC_plug.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3037",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/269/2695/022013037_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3037",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20240405021304id_/https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/269/2695/022013037_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3037",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20210606172348id_/https://www.molex.com/pdm_docs/ps/PS-10-07-001.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3037",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20221127032304id_/https://www.molex.com/pdm_docs/ps/PS-99020-0088.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3037",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20220519094427id_/https://www.molex.com/molex/products/part-detail/crimp_housings/0022013037 (run make datasheets)"
     },
     {
       "part": "molex-22-01-3047",
@@ -299,6 +465,26 @@
       "part": "molex-22-01-3047",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://static.rapidonline.com/pdf/05-3254_v1.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7038",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/739/7395/022057038_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7038",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20240808151510id_/https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/739/7395/022057038_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7038",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20221127032304id_/https://www.molex.com/pdm_docs/ps/PS-99020-0088.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7038",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20260515080432id_/https://www.molex.com/en-us/products/part-detail/22057038 (run make datasheets)"
     },
     {
       "part": "molex-22-05-7048",
@@ -397,9 +583,9 @@
       "datasheet": 7,
       "unknown": 1
     },
-    "busboard-pad2": {
-      "datasheet": 14,
-      "assumed": 1
+    "analog-devices-ds18b20": {
+      "datasheet": 20,
+      "unknown": 1
     },
     "espressif-esp32-s3-devkitc-1": {
       "datasheet": 21,
@@ -407,8 +593,8 @@
       "unknown": 4,
       "assumed": 1
     },
-    "fanctl-board-wiring": {
-      "allowance": 1,
+    "fanctl-pcb": {
+      "allowance": 13,
       "assumed": 1
     },
     "fanctl_enclosure_base": {
@@ -417,9 +603,31 @@
     "fanctl_enclosure_lid": {
       "allowance": 1
     },
+    "fanctl_test_back": {
+      "allowance": 1
+    },
+    "fanctl_test_front": {
+      "allowance": 1
+    },
+    "fanctl_test_lid": {
+      "allowance": 1
+    },
+    "littelfuse-37215000411": {
+      "datasheet": 20,
+      "unknown": 3
+    },
+    "littelfuse-56000001009": {
+      "datasheet": 13,
+      "assumed": 1
+    },
     "meanwell-gst60a12-p1j": {
-      "datasheet": 18,
+      "datasheet": 19,
       "photo-estimate": 5
+    },
+    "molex-22-01-3037": {
+      "datasheet": 29,
+      "photo-estimate": 6,
+      "unknown": 1
     },
     "molex-22-01-3047": {
       "datasheet": 29,
@@ -432,7 +640,8 @@
     },
     "pololu-d24v10f5": {
       "datasheet": 18,
-      "allowance": 1
+      "allowance": 1,
+      "assumed": 1
     },
     "same-sky-pj-005a": {
       "datasheet": 17,

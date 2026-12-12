@@ -6,7 +6,7 @@ Library spec: [parts/printed/fanctl_enclosure_lid](../../../parts/printed/fanctl
 
 | | |
 | --- | --- |
-| Role | flat lid, four screws into the tray's corner posts |
+| Role | lid with front and back skirts, four screws into the tray's corner posts |
 | Status | design |
 | Quantity | 1 |
 | Systems | controller |

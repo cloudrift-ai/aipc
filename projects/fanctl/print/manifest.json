@@ -6,10 +6,30 @@
   ],
   "edge_margin_mm": 12.0,
   "minimum_part_gap_mm": 8.0,
-  "parts_total": 2,
+  "parts_total": 5,
   "installation_released": false,
   "gcode_status": "run `make gcode BUILD=fanctl` for provisional fit-prototype G-code",
   "jobs": {
+    "00_test_pieces": {
+      "process_profile": "printer:process.json",
+      "filament_profile": "printer:duramic-petg-240c.json",
+      "required_nozzle": "0.4mm; original PETG setup",
+      "supports_required": false,
+      "copies": 1,
+      "items": {
+        "fanctl_test_front": 1,
+        "fanctl_test_back": 1,
+        "fanctl_test_lid": 1
+      },
+      "count": 3,
+      "highest_part_mm": 27.8,
+      "occupied_bounds_mm": [
+        30.785,
+        50.02,
+        239.21499999999997,
+        149.98
+      ]
+    },
     "01_enclosure_tray": {
       "process_profile": "printer:process.json",
       "filament_profile": "printer:duramic-petg-240c.json",
@@ -23,9 +43,9 @@
       "highest_part_mm": 27.8,
       "occupied_bounds_mm": [
         57.0,
-        53.26,
+        50.02,
         213.0,
-        146.74
+        149.98
       ]
     },
     "02_enclosure_lid": {
@@ -38,12 +58,12 @@
         "fanctl_enclosure_lid": 1
       },
       "count": 1,
-      "highest_part_mm": 13.59,
+      "highest_part_mm": 13.39,
       "occupied_bounds_mm": [
         71.0,
-        53.26,
+        50.02,
         199.0,
-        146.74
+        149.98
       ]
     }
   }

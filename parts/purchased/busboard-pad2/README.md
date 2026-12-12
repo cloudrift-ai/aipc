@@ -40,15 +40,12 @@ not published: the value below is a calculation.
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/busboard-pad2.md) | 1 | selected | the circuit board: every part sits on its 2.54 mm grid, wired point to point underneath |
+- No build references this part.
 
 ## Model
 
 - [busboard-pad2.step](busboard-pad2.step)
 - Source: constructed. Dimensioned envelope: plate with the four mounting holes and the hole grid, built from the dims below.
-- Written by the `fanctl` build's generator
 
 ## Datasheets
 

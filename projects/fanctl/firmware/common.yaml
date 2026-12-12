@@ -1,14 +1,18 @@
-# Shared ESPHome configuration for the fanctl board: an ESP32-S3-DevKitC-1 on
-# perfboard, four 4-pin PWM fan channels and one DS18B20 exhaust probe.
+# Shared ESPHome configuration for the fanctl board: an ESP32-S3-DevKitC-1 on the
+# fanctl PCB, four 4-pin PWM fan channels, a DS18B20 on the board and two DS18B20
+# probe ports, each sensor on its own 1-Wire bus so a probe is known by its port.
 #
 # Each site file (airack.yaml, garage.yaml) includes this package and sets the
 # substitutions below. The pins match the board layout in ../cad/board.py; change
 # them there first.
 #
-# Control: every channel follows one curve on the exhaust temperature, from
-# duty_low at temp_low to 100 % at temp_high, never below duty_min. The intake
-# channels run intake_offset points above the curve, so the cabinet stays slightly
-# above room pressure. If the probe stops reading, every channel goes to 100 %.
+# Control: every channel follows one curve on the temperature from the sensor chosen
+# in "Fan curve sensor" (Onboard, Probe 1, Probe 2 or Hottest probe; kept across
+# reboots), from duty_low at temp_low to 100 % at temp_high, never below duty_min.
+# The intake channels run intake_offset points above the curve, so the cabinet stays
+# slightly above room pressure. If the chosen sensor stops reading, the curve follows
+# the hottest sensor still reading and "Fan curve sensor fault" turns on; with no
+# reading at all, every channel goes to 100 %.
 #
 # Fail-safe in hardware: each PWM line is pulled low by an NPN transistor, and the
 # fan's own pull-up holds it high otherwise. If the ESP32 resets, hangs or loses
@@ -32,6 +36,11 @@ substitutions:
   ch2_name: Fan 2
   ch3_name: Fan 3
   ch4_name: Fan 4
+  # Sensor the curve follows at first boot; the selector keeps later choices.
+  temp_source: Probe 1
+  # Added to the onboard sensor, which reads the box's inside air: a sealed box runs
+  # a few degrees above the air around it.
+  onboard_offset: "0.0"
   # Tach pulses per revolution (2 for Intel 4-wire PWM fans and the Orion OD254AP).
   pulses_per_rev: "2"
   # A running channel reading below this speed for 30 s raises its stall alarm.
@@ -82,15 +91,40 @@ web_server:
 
 one_wire:
   - platform: gpio
+    id: bus_onboard
     pin: GPIO8
+  - platform: gpio
+    id: bus_probe1
+    pin: GPIO9
+  - platform: gpio
+    id: bus_probe2
+    pin: GPIO10
 
 globals:
-  - id: probe_ok
-    type: bool
-    initial_value: "false"
-  - id: last_probe_ms
+  - id: last_onboard_ms
     type: uint32_t
     initial_value: "0"
+  - id: last_probe1_ms
+    type: uint32_t
+    initial_value: "0"
+  - id: last_probe2_ms
+    type: uint32_t
+    initial_value: "0"
+  - id: source_fault
+    type: bool
+    initial_value: "false"
+  - id: no_reading
+    type: bool
+    initial_value: "true"
+
+select:
+  - platform: template
+    id: temp_source_select
+    name: Fan curve sensor
+    options: [Onboard, Probe 1, Probe 2, Hottest probe]
+    initial_option: ${temp_source}
+    optimistic: true
+    restore_value: true
 
 output:
   # The transistor inverts: GPIO high pulls the fan's PWM line low.
@@ -117,14 +151,37 @@ output:
 
 sensor:
   - platform: dallas_temp
-    id: exhaust_temp
-    name: Exhaust temperature
+    id: t_onboard
+    one_wire_id: bus_onboard
+    name: Onboard temperature
+    update_interval: 5s
+    filters:
+      - offset: ${onboard_offset}
+    on_value:
+      then:
+        - lambda: if (!std::isnan(x)) id(last_onboard_ms) = millis();
+  - platform: dallas_temp
+    id: t_probe1
+    one_wire_id: bus_probe1
+    name: Probe 1 temperature
     update_interval: 5s
     on_value:
       then:
-        - lambda: |-
-            id(probe_ok) = !std::isnan(x);
-            if (id(probe_ok)) id(last_probe_ms) = millis();
+        - lambda: if (!std::isnan(x)) id(last_probe1_ms) = millis();
+  - platform: dallas_temp
+    id: t_probe2
+    one_wire_id: bus_probe2
+    name: Probe 2 temperature
+    update_interval: 5s
+    on_value:
+      then:
+        - lambda: if (!std::isnan(x)) id(last_probe2_ms) = millis();
+  - platform: template
+    id: t_curve
+    name: Fan curve temperature
+    unit_of_measurement: "°C"
+    accuracy_decimals: 1
+    update_interval: never
 
   - platform: pulse_counter
     id: rpm_1
@@ -178,8 +235,11 @@ sensor:
 
 binary_sensor:
   - platform: template
-    name: Exhaust probe fault
-    lambda: return !id(probe_ok);
+    name: Fan curve sensor fault
+    lambda: return id(source_fault);
+  - platform: template
+    name: No temperature reading
+    lambda: return id(no_reading);
   - platform: template
     name: ${ch1_name} stalled
     lambda: return std::string("${ch1_role}") != "off" && id(rpm_1).state < ${stall_rpm};
@@ -202,13 +262,29 @@ script:
     mode: single
     then:
       - lambda: |-
-          // Curve on the exhaust temperature; 100 % when the probe is missing or stale.
+          // Pick the curve's temperature: the chosen sensor, else the hottest still reading.
           const float t_low = ${temp_low}, t_high = ${temp_high};
           const float d_low = ${duty_low}, d_min = ${duty_min}, offset = ${intake_offset};
-          const float t = id(exhaust_temp).state;
-          const bool stale = millis() - id(last_probe_ms) > 30000;
-          float base = 100.0f;
-          if (id(probe_ok) && !stale && !std::isnan(t)) {
+          const uint32_t now = millis();
+          auto fresh = [&](float v, uint32_t ms) { return !std::isnan(v) && ms != 0 && now - ms < 30000; };
+          const float on = id(t_onboard).state, p1 = id(t_probe1).state, p2 = id(t_probe2).state;
+          const bool ok_on = fresh(on, id(last_onboard_ms)), ok_p1 = fresh(p1, id(last_probe1_ms)), ok_p2 = fresh(p2, id(last_probe2_ms));
+          const std::string src = id(temp_source_select).current_option();
+          float t = NAN;
+          if (src == "Onboard" && ok_on) t = on;
+          else if (src == "Probe 1" && ok_p1) t = p1;
+          else if (src == "Probe 2" && ok_p2) t = p2;
+          else if (src == "Hottest probe" && (ok_p1 || ok_p2)) t = ok_p1 && ok_p2 ? std::max(p1, p2) : (ok_p1 ? p1 : p2);
+          id(source_fault) = std::isnan(t);
+          if (std::isnan(t)) {
+            if (ok_on) t = on;
+            if (ok_p1 && (std::isnan(t) || p1 > t)) t = p1;
+            if (ok_p2 && (std::isnan(t) || p2 > t)) t = p2;
+          }
+          id(no_reading) = std::isnan(t);
+          id(t_curve).publish_state(t);
+          float base = 100.0f;  // no reading at all: full speed
+          if (!std::isnan(t)) {
             const float f = (t - t_low) / (t_high - t_low);
             base = d_low + std::clamp(f, 0.0f, 1.0f) * (100.0f - d_low);
           }

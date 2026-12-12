@@ -1,8 +1,8 @@
 part = "purchased/yageo-cfr-25jb-52-10k"
-role = "tach pull-ups R5-R8 to 3.3 V"
+role = "tach pull-ups R5-R8 to 3.3 V, and R12, the reverse-polarity MOSFET's gate to ground"
 status = "selected"
-quantity = 4
+quantity = 5
 systems = ["controller"]
 
 [assembly]
-match = ["^r_tach_[1-4]$"]
+match = ["^r_tach_[1-4]$", "^r_gate$"]

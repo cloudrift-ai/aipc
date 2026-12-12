@@ -1,0 +1,16 @@
+part = "purchased/molex-22-01-3037"
+role = "KK 2695 housings the temperature probes' leads are crimped into, so they plug into the back headers"
+status = "selected"
+quantity = 2
+systems = ["controller"]
+notes = """
+One per probe. Crimp KK 2759 terminals (Molex 08-50-0114, 22-30 AWG) on the probe's three
+leads and push them in with the ramp up, looking at the wire end: GND is the right-hand
+cavity, then DQ and VDD. That matches the header's pin 1 GND, 2 DQ, 3 VDD. On a four-wire
+probe, fold the shield drain back under heat shrink: the header has no fourth pin.
+Molex doesn't draw the 3-circuit header's lock-wall length. If the housing's end ribs (5.58 mm
+apart) foul it, use 22-01-2037, the same housing without ribs. Never cut the header's wall.
+"""
+
+[assembly]
+not_modeled = "on the probe leads, outside the box; its envelope is checked as a keepout through each back notch"

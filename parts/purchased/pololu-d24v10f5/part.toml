@@ -72,6 +72,7 @@ pin_row_offset = { value = 1.27, evidence = "datasheet", source = "dimension dia
 pin_first_offset = { value = 1.27, evidence = "datasheet", source = "dimension diagram, connector callouts: 1.27 [50 mil] from the side edge to the first hole centre; drill guide DXF" }
 pin_hole_diameter = { value = 1.02, evidence = "datasheet", source = "dimension diagram: 5 x dia 1.02 [40 mil]" }
 header_spacer_height = { value = 2.54, evidence = "allowance", note = "plastic spacer of the loose 0.1 in male header in the bag, on which the board rests when plugged in flat; measure" }
+header_pin_size = { value = 0.64, evidence = "assumed", note = "the loose 0.1 in male header in the bag: 0.025 in (0.64 mm) square posts, as on Pololu's own 0.1 in headers; not stated for this product, measure" }
 input_min = { value = 5.1, unit = "V", evidence = "datasheet", source = "specs: minimum operating voltage 5.1 V for small loads, rising about linearly to 5.8 V at 1 A" }
 input_max = { value = 36.0, unit = "V", evidence = "datasheet", source = "specs: maximum operating voltage 36 V" }
 output_voltage = { value = 5.0, unit = "V", evidence = "datasheet", source = "specs: output voltage 5 V; features: 4% accuracy" }

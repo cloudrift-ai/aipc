@@ -9,11 +9,11 @@ Notes for coding agents working in this repo. This file is the single list of re
 | [projects/aipc/](projects/aipc/README.md) | AIPC build: two AI workstations (Berserk, Kenshin) on one rack shelf. Fit prototype |
 | [projects/gpulab/](projects/gpulab/README.md) | GPU lab build: seven mixed GPUs from one H12D-8D, one straight in a slot and six on cabled x8 risers, board and risers on standoffs on the deck. Design |
 | [projects/airack/](projects/airack/README.md) | AI rack cooling build: eight 200 mm cabinet fans and an Aqua Computer QUADRO controller. Design |
-| [projects/fanctl/](projects/fanctl/README.md) | Fan controller build: an ESP32-S3 running ESPHome on perfboard, four PWM fan channels and a DS18B20 probe, in a printed box; runs airack's fans or the garage rack's. Design |
+| [projects/fanctl/](projects/fanctl/README.md) | Fan controller build: an ESP32-S3 running ESPHome on a custom two-layer PCB, four PWM fan channels, an onboard DS18B20 and two probe ports, in a printed box; runs airack's fans or the garage rack's. Design |
 | [parts/](parts/README.md) | Shared parts library: one folder per part with its spec (`part.toml`), generated README, model, render and fetched datasheets. Builds only reference it |
 | [hwkit/](hwkit) | Shared Python package: part specs, compatibility, assembly registry, export, renders, plates, printers, slicing, shared component models (`hwkit/components`: Hammond shelf, PCIe posts, the AIPC motherboard mount and PSU bracket), and the `hwkit` CLI |
 | [hwkit/printers/](hwkit/printers) | Printer definitions (`printer.toml`), vendored OrcaSlicer base presets and shared slicer profiles |
-| [docs/](docs) | Shared process and printing guidelines |
+| [docs/](docs) | Shared process, printing and PCB guidelines |
 | [.claude/skills/](.claude/skills) | Agent skills for every build: `part-intake`, `design-review`, `design-audit` |
 | [tests/](tests) | hwkit tests |
 | `Makefile`, `pyproject.toml` | Root build: `make setup` creates `venv/` and installs hwkit; every target runs per build |
@@ -68,6 +68,17 @@ For every new or changed printed part in any build, after the geometry steps abo
 5. **Independent print audit.** Give a separate fresh-context agent the generator, the exported STL/STEP, the renders, the orientation audit, the G-code and [docs/printing.md](docs/printing.md), but not your own conclusions. It reports must-fix, should-fix and notes with measured evidence.
 6. **Fix and recheck.** Fix every must-fix, decide each should-fix with a reason, rerun steps 2-4 for the affected areas, and record the slicer estimate and mass (`dims.mass` from the OrcaSlicer filament estimate) in the build's `print/README.md` and the part spec.
 7. **Fit-test before batch printing.** Print one of each changed part and dry-fit it against the real hardware. A clean CAD, slicer or audit result is a prototype review, not a fit approval. Mark unmeasured interfaces as provisional until then.
+
+### PCBs
+
+For every new or changed printed circuit board, after the geometry steps above. [docs/pcb.md](docs/pcb.md) holds the fab limits, house rules, design guidelines and the review checklist.
+
+1. **Change the generator, not the board.** Placement and netlist live in the build's `cad/`; the KiCad board is built from them by the build's PCB script. Never edit the `.kicad_pcb` by hand.
+2. **Parts:** through-hole first. An SMT part needs a recorded reason (no through-hole part does the job) and a hand-solderable package (SOIC, SOT-23, 0805 or 1206), never QFN, BGA or 0402 and smaller.
+3. **Rebuild the board:** the build's PCB script (for fanctl, `projects/fanctl/pcb/build.sh`). DRC runs at every severity against the house rules, with zero errors, zero unconnected items and every warning fixed or justified in the script. The power-copper checks must pass.
+4. **Look at it:** the top and bottom renders, the silkscreen (references, polarity, pin 1, pinouts) and each connector's seating face against the enclosure.
+5. **Independent PCB review** before ordering. Give a fresh-context agent the generator, the PCB script, the board, the DRC report, the Gerber zip, the renders, the parts' specs and [docs/pcb.md](docs/pcb.md), but not your own conclusions. It reads the netlist back on its own and reports must-fix, should-fix and notes with measured evidence. Fix every must-fix and decide each should-fix with a reason.
+6. **Order and bring up** as [docs/pcb.md](docs/pcb.md) says: the order settings the design assumes, then a current-limited first power-up without the MCU.
 
 ### Auditing a build
 
@@ -126,19 +137,21 @@ Cabinet cooling shared by whatever runs in the rack: two 2 x 2 banks of Thermalt
 
 ### fanctl
 
-An ESP32-S3-DevKitC-1 on a BusBoard PAD2 perfboard: four right-angle KK fan headers (NPN pull-down on PWM, 3.3 V tach pull-up), a DS18B20 exhaust probe and a 12 V panel jack, in a printed PETG tray and lid. ESPHome firmware is in `projects/fanctl/firmware/`: `common.yaml` plus one file per rack (`airack.yaml`, `garage.yaml`).
+An ESP32-S3-DevKitC-1 on a custom two-layer through-hole PCB (projects/fanctl/pcb/): four right-angle KK fan headers (NPN pull-down on PWM, 3.3 V tach pull-up), an onboard DS18B20, two right-angle 3-pin KK probe headers (each sensor on its own 1-Wire GPIO), and a 12 V panel jack behind a TR5 fuse and a reverse-polarity P-MOSFET, in a printed PETG tray and lid. ESPHome firmware is in `projects/fanctl/firmware/`: `common.yaml` plus one file per rack (`airack.yaml`, `garage.yaml`).
 
 - [projects/fanctl/cad/board.py](projects/fanctl/cad/board.py) is the only generator. It places every part on the 2.54 mm grid and builds the enclosure around it. It asserts on:
-  - pins per hole, nets, lead size against the board's holes, mounting-hole keepouts and wires over bosses;
+  - pins per hole, nets and mounting-hole keepouts;
   - collisions between parts, mated KK housings and their cables, the DC plug, screw heads and ear-screw driver paths;
   - drop-in: each part of the soldered board sweeps straight up clear of the tray;
   - the housings' grip and fit under the header's lock wall, and screw engagement against pilot depth;
-  - 4 mm of plastic around every hole and pilot, and lid tab height;
-  - a per-rack heat budget that justifies having no vents.
+  - 4 mm of plastic around every hole and pilot, and the jack's lid tab height;
+  - a per-rack heat budget that justifies having no vents;
+  - the fuse's derated rating against the largest continuous load, the MOSFET's ratings against the supply's over-voltage trip, and support rails clear of solder joints.
 
-  It writes `models/board-wiring.md` and the two board SVGs from the netlist; never wire from anything else.
-- The enclosure follows "Enclosures for boards" in [docs/printing.md](docs/printing.md#enclosures-for-boards). The front wall's position comes from the right-angle header's geometry. The lid's skirt closes the front wall above the fan notches. The jack drops into a slot. Keep connectors reachable with the lid on, and the board drop-in.
-- The generator reads the firmware: the PWM, tach and 1-Wire GPIOs in `firmware/common.yaml` must match the netlist, and each rack file's channel roles and `pulses_per_rev` must match that rack's fans. Change a pin in both places, the board first.
+  It writes `models/pcb-input.json` (placement, footprints, pad-to-pin maps, nets) and `models/board-placement.md`.
+- [projects/fanctl/pcb/build.sh](projects/fanctl/pcb/build.sh) builds the PCB from that file: `make_pcb.py place` puts KiCad footprints on the pins' holes and assigns nets, the Freerouting CLI routes it, `make_pcb.py finish` pours ground and asserts the power tracks' width (IPC-2221) and copper resistance against the heat budget's `PCB_LOOP_OHM`, then `kicad-cli` refills zones and runs DRC at every severity (any error, warning or unrouted item fails, except "not in a library" on make_pcb's own footprints) and exports the Gerber zip and renders. It uses KiCad's SWIG API, which KiCad 11 removes: keep the Flatpak on 10. It needs the KiCad 10 Flatpak and the Freerouting CLI (see projects/fanctl/pcb/README.md); `make` doesn't run it, so run it after any change to `cad/board.py`'s placement or netlist and commit `fanctl.kicad_pcb`, `fanctl.kicad_pro`, `pcb-report.json`, `fanctl-gerbers.zip` and `renders/`. The guidelines are in [docs/pcb.md](docs/pcb.md).
+- The enclosure follows "Enclosures for boards" in [docs/printing.md](docs/printing.md#enclosures-for-boards). The front and back walls' positions come from the right-angle headers' geometry (fan headers on the front edge, probe headers on the back). The lid's skirts close each wall above its notches. The jack drops into a slot. Keep connectors reachable with the lid on, and the board drop-in.
+- The generator reads the firmware: the PWM, tach and three 1-Wire GPIOs (`bus_onboard`, `bus_probe1`, `bus_probe2`) in `firmware/common.yaml` must match the netlist, and each rack file's channel roles and `pulses_per_rev` must match that rack's fans. Change a pin in both places, the board first.
 - It also checks each rack's fans from their library specs (airack: `thermaltake-ct200-pwm`; garage rack: `orion-od254ap-12lb10a`): current per header, total 12 V current against the supply and the jack, PWM frequency and heat. To add a rack, add it to `SITES` in `board.py` and give it its own firmware file.
 - After changing the firmware, run `esphome config` and `esphome compile` on both rack files. ESPHome is not in the repo's venv.
 - airack still selects the QUADRO. Moving airack to this board changes airack's selected hardware (controller, sensor, supply, fan plugs): ask the owner first.

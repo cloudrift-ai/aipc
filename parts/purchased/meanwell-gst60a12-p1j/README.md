@@ -92,6 +92,7 @@ behind the jack.
 | input_voltage_min | 90 V | datasheet | GST60A spec p.2: voltage range 90-264 VAC, 47-63 Hz |
 | input_voltage_max | 264 V | datasheet | GST60A spec p.2: voltage range 90-264 VAC, 47-63 Hz |
 | overload_trip_min | 105 % | datasheet | GST60A spec p.2: overload 105-150 % rated output power, hiccup mode |
+| overvoltage_trip_max | 16.2 V | datasheet | GST60A spec, protection: overvoltage 12.6-16.2 V for the 12 V model, shuts down and latches (as recorded in the notes above) |
 | mass | 0.305 kg | datasheet | GST60A spec p.2: packing 0.305 kg per unit; 40 pcs/13.02 kg/1.04 CUFT |
 
 ## Interfaces

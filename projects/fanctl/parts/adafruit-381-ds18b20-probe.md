@@ -6,12 +6,12 @@ Library spec: [parts/purchased/adafruit-381-ds18b20-probe](../../../parts/purcha
 
 | | |
 | --- | --- |
-| Role | exhaust air temperature probe; every fan curve follows it |
+| Role | exhaust air temperature probe on port 1 (the default sensor for the fan curve); a second on port 2 is optional |
 | Status | selected |
 | Quantity | 1 |
 | Systems | controller |
 
-Three-wire version on its own VDD, not parasite power. Its leads solder straight into the board (no terminal: a 5.08 mm terminal's pins do not pass the board's 0.94 mm holes). A cable tie just inside the wall stops the cable pulling out. Hang the tube in the exhaust air, clear of the fan blades.
+Three-wire version on its own VDD, not parasite power. Its leads are crimped into a KK 2695 3-pin housing (molex-22-01-3037) that plugs into a probe header on the board's back edge, so the probe unplugs with the lid on. Hang the tube in the exhaust air, clear of the fan blades.
 
 ## Changes for this build
 

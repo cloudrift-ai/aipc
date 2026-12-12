@@ -12,8 +12,8 @@
       "not_modeled": "on its 0.91 m lead in the rack's exhaust air, outside the enclosure",
       "instance_names": []
     },
-    "busboard-pad2": {
-      "name": "BusBoard Prototype Systems PAD2 PadBoard, 100 x 80 mm, pad-per-hole, double-sided PTH",
+    "analog-devices-ds18b20": {
+      "name": "Analog Devices (Maxim) DS18B20+ 1-Wire digital thermometer, TO-92",
       "category": "purchased",
       "quantity": 1,
       "state": "modeled",
@@ -22,7 +22,7 @@
       "covered_by": null,
       "not_modeled": null,
       "instance_names": [
-        "perfboard"
+        "onboard_sensor"
       ]
     },
     "espressif-esp32-s3-devkitc-1": {
@@ -38,16 +38,18 @@
         "devkit"
       ]
     },
-    "fanctl-board-wiring": {
-      "name": "Fan controller perfboard wiring",
+    "fanctl-pcb": {
+      "name": "Fan controller PCB, 2-layer through-hole, 100 x 82.72 mm",
       "category": "fabricated",
       "quantity": 1,
-      "state": "not_modeled",
-      "instances": 0,
+      "state": "modeled",
+      "instances": 1,
       "expected_instances": 1,
       "covered_by": null,
-      "not_modeled": "flexible wires on the solder side; listed hole by hole in models/board-wiring.md",
-      "instance_names": []
+      "not_modeled": null,
+      "instance_names": [
+        "pcb"
+      ]
     },
     "fanctl_enclosure_base": {
       "name": "fanctl_enclosure_base",
@@ -75,6 +77,39 @@
         "enclosure_lid"
       ]
     },
+    "fanctl_test_back": {
+      "name": "fanctl_test_back",
+      "category": "printed",
+      "quantity": 1,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": "a test piece printed before the tray and lid; not part of the assembly",
+      "instance_names": []
+    },
+    "fanctl_test_front": {
+      "name": "fanctl_test_front",
+      "category": "printed",
+      "quantity": 1,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": "a test piece printed before the tray and lid; not part of the assembly",
+      "instance_names": []
+    },
+    "fanctl_test_lid": {
+      "name": "fanctl_test_lid",
+      "category": "printed",
+      "quantity": 1,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": "a test piece printed before the tray and lid; not part of the assembly",
+      "instance_names": []
+    },
     "fasteners": {
       "name": "Shelf and component fasteners (metric and UNC screws, washers, nuts)",
       "category": "purchased",
@@ -85,6 +120,43 @@
       "covered_by": null,
       "not_modeled": "small screws; sizes and lengths are listed in docs/assembly.md",
       "instance_names": []
+    },
+    "infineon-irf4905pbf": {
+      "name": "Infineon IRF4905PbF P-channel HEXFET power MOSFET, -55 V, 20 mOhm, TO-220AB",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 1,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "reverse_fet"
+      ]
+    },
+    "littelfuse-37215000411": {
+      "name": "Littelfuse 37215000411 TR5 time-lag fuse, 5 A 250 V, 372 series, short leads",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "covered",
+      "instances": 0,
+      "expected_instances": 1,
+      "covered_by": "littelfuse-56000001009",
+      "not_modeled": null,
+      "instance_names": []
+    },
+    "littelfuse-56000001009": {
+      "name": "Littelfuse 56000001009 PCB socket for TR5/TE5 fuses, 560 series, 5.08 mm, 4.3 mm high",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 1,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "fuse_socket"
+      ]
     },
     "meanwell-gst60a12-p1j": {
       "name": "Mean Well GST60A12-P1J 12 V 5 A 60 W desktop adapter",
@@ -97,6 +169,17 @@
       "not_modeled": "desktop adapter outside the enclosure, on its 1 m DC cord",
       "instance_names": []
     },
+    "molex-22-01-3037": {
+      "name": "Molex 22-01-3037 KK 254 crimp housing, friction ramp with polarizing ribs, 3 circuits (2695-3RP)",
+      "category": "purchased",
+      "quantity": 2,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 2,
+      "covered_by": null,
+      "not_modeled": "on the probe leads, outside the box; its envelope is checked as a keepout through each back notch",
+      "instance_names": []
+    },
     "molex-22-01-3047": {
       "name": "Molex 22-01-3047 KK 254 crimp housing, friction ramp with polarizing ribs, 4 circuits (2695-4RP)",
       "category": "purchased",
@@ -107,6 +190,20 @@
       "covered_by": null,
       "not_modeled": "on the fan cables, outside the box; its envelope is checked as a keepout through each cutout",
       "instance_names": []
+    },
+    "molex-22-05-7038": {
+      "name": "Molex 22-05-7038 KK 254 right-angle wafer with friction lock, 3 circuits, tin (AE-7395-3B)",
+      "category": "purchased",
+      "quantity": 2,
+      "state": "modeled",
+      "instances": 2,
+      "expected_instances": 2,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "probe_header_1",
+        "probe_header_2"
+      ]
     },
     "molex-22-05-7048": {
       "name": "Molex 22-05-7048 KK 254 right-angle wafer with friction lock, 4 circuits, tin (AE-7395-4B)",
@@ -196,17 +293,18 @@
     "yageo-cfr-25jb-52-10k": {
       "name": "Yageo CFR-25JB-52-10K carbon film resistor, 10 kohm, 1/4 W, 5 %",
       "category": "purchased",
-      "quantity": 4,
+      "quantity": 5,
       "state": "modeled",
-      "instances": 4,
-      "expected_instances": 4,
+      "instances": 5,
+      "expected_instances": 5,
       "covered_by": null,
       "not_modeled": null,
       "instance_names": [
         "r_tach_1",
         "r_tach_2",
         "r_tach_3",
-        "r_tach_4"
+        "r_tach_4",
+        "r_gate"
       ]
     },
     "yageo-cfr-25jb-52-1k": {
@@ -228,14 +326,16 @@
     "yageo-cfr-25jb-52-4k7": {
       "name": "Yageo CFR-25JB-52-4K7 carbon film resistor, 4.7 kohm, 1/4 W, 5 %",
       "category": "purchased",
-      "quantity": 1,
+      "quantity": 3,
       "state": "modeled",
-      "instances": 1,
-      "expected_instances": 1,
+      "instances": 3,
+      "expected_instances": 3,
       "covered_by": null,
       "not_modeled": null,
       "instance_names": [
-        "r_onewire"
+        "r_onewire",
+        "r_probe_1",
+        "r_probe_2"
       ]
     }
   },

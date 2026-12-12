@@ -6,7 +6,7 @@ Library spec: [parts/purchased/fasteners](../../../parts/purchased/fasteners/REA
 
 | | |
 | --- | --- |
-| Role | screws for the perfboard and the lid (into printed pilots), and two for the mounting ears |
+| Role | screws for the PCB and the lid (into printed pilots), and two for the mounting ears |
 | Status | candidate |
 | Quantity | 1 |
 | Systems | controller |

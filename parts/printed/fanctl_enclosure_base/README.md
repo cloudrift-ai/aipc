@@ -8,13 +8,14 @@
 | Category | printed |
 | Print | PETG; plates are in each build's print/ |
 
-Open-top tray for the fan controller's perfboard. Everything used in operation plugs in
-from outside with the lid on, and the soldered board drops straight in:
+Open-top tray for the fan controller's PCB. Everything used in operation plugs in from
+outside with the lid on, and the soldered board drops straight in:
 - the front wall stops at the top of the fan openings between its full-height corner
   sections; the openings are notches down from there around the right-angle headers'
-  mated housings, and the lid's skirt closes the wall above;
-- a slot down from the right wall's top takes the panel DC jack's bushing, clamped by its nut;
-- a notch in the left wall, round-floored and chamfered, takes the probe lead.
+  mated housings, and the lid's front skirt closes the wall above;
+- the back wall is lowered the same way across the two temperature-probe headers' notches
+  only, and the lid's back skirt closes it;
+- a slot down from the right wall's top takes the panel DC jack's bushing, clamped by its nut.
 Inside: four board bosses with M3 pilots, each filling its corner into the lid post, four
 corner posts for the lid screws, and a 45-degree fillet inside the jack wall. Four mounting
 ears at the floor corners. No vents: the heat estimate in models/controller-report.json
@@ -26,7 +27,7 @@ shows none are needed. Printed floor down with no supports.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/fanctl_enclosure_base.md) | 1 | design | tray that holds the perfboard, with cable notches, lid posts and mounting ears |
+| [fanctl](../../../projects/fanctl/parts/fanctl_enclosure_base.md) | 1 | design | tray that holds the PCB, with connector notches, lid posts and mounting ears |
 
 ## Model
 
@@ -42,5 +43,5 @@ shows none are needed. Printed floor down with no supports.
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| mass | 0.0741 kg | allowance | OrcaSlicer 2.5 filament estimate for plate 01_enclosure_tray, 74.12 g PETG, 2026-12-11 |
+| mass | 0.0802 kg | allowance | OrcaSlicer 2.5 filament estimate for plate 01_enclosure_tray, 80.16 g PETG, 2026-12-11 |
 

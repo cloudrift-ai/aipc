@@ -1,15 +1,13 @@
 {
   "status": "design; nothing bought or built",
   "board": {
-    "part": "busboard-pad2",
+    "part": "fanctl-pcb",
     "grid": [
       39,
       31
     ],
-    "wires": 47,
-    "power_wire_mm": 411.4,
-    "signal_wire_mm": 825.3,
-    "solder_joints": 102
+    "nets": 26,
+    "solder_joints": 119
   },
   "pins": {
     "pwm": [
@@ -24,14 +22,18 @@
       "GPIO17",
       "GPIO18"
     ],
-    "one_wire": "GPIO8",
+    "one_wire": {
+      "onboard": "GPIO8",
+      "probe1": "GPIO9",
+      "probe2": "GPIO10"
+    },
     "pwm_hz": 25000.0,
     "checked_against": "firmware/common.yaml"
   },
   "enclosure_mm": {
     "outer": [
       128.0,
-      93.5,
+      100.0,
       30.3
     ],
     "inside_height": 25.3,
@@ -63,11 +65,29 @@
         16.5
       ]
     ],
+    "probe_cutouts": [
+      [
+        76.7,
+        9.2,
+        8.9,
+        16.5
+      ],
+      [
+        91.9,
+        9.2,
+        8.9,
+        16.5
+      ]
+    ],
     "fan_housing_proud_of_wall": 4.2,
-    "header_proud_of_wall": 0.0
+    "probe_housing_proud_of_wall": 4.2,
+    "header_proud_of_wall": [
+      0.0,
+      0.0
+    ]
   },
   "heat": {
-    "cooling_area_m2": 0.0254,
+    "cooling_area_m2": 0.0266,
     "area": "lid and four walls; the floor is mounted",
     "ambient_max_c": 45.0,
     "module_limit_c": 65.0,
@@ -77,27 +97,31 @@
         "inside_w": {
           "devkit_and_regulator": 0.88,
           "jack": 0.07,
+          "fuse": 0.02,
+          "reverse_fet": 0.05,
           "kk_contacts": 0.03,
-          "power_wiring": 0.02
+          "pcb_copper": 0.07
         },
-        "total_w": 1.0,
-        "rise_c": 8.9,
-        "inside_c_at_ambient_max": 53.9,
-        "devkit_w_allowed": 1.47,
-        "devkit_ma_at_5v_allowed": 295
+        "total_w": 1.11,
+        "rise_c": 9.4,
+        "inside_c_at_ambient_max": 54.4,
+        "devkit_w_allowed": 1.45,
+        "devkit_ma_at_5v_allowed": 289
       },
       "garage": {
         "inside_w": {
           "devkit_and_regulator": 0.88,
-          "jack": 0.19,
+          "jack": 0.21,
+          "fuse": 0.05,
+          "reverse_fet": 0.13,
           "kk_contacts": 0.1,
-          "power_wiring": 0.07
+          "pcb_copper": 0.19
         },
-        "total_w": 1.24,
-        "rise_c": 10.8,
-        "inside_c_at_ambient_max": 55.8,
-        "devkit_w_allowed": 1.26,
-        "devkit_ma_at_5v_allowed": 252
+        "total_w": 1.56,
+        "rise_c": 12.9,
+        "inside_c_at_ambient_max": 57.9,
+        "devkit_w_allowed": 1.05,
+        "devkit_ma_at_5v_allowed": 209
       }
     },
     "vents": "none needed: every site stays 5 C or more under the module's rating"
@@ -179,26 +203,75 @@
       "npn_ic_max_a": 0.2
     }
   },
+  "protection": {
+    "fuse": {
+      "part": "littelfuse-37215000411",
+      "socket": "littelfuse-56000001009",
+      "rating_a": 5.0,
+      "rating_at_60c_a": 4.58,
+      "continuous_at_60c_a": 3.43,
+      "largest_continuous_load_a": 3.1,
+      "largest_load_a": 3.5,
+      "dc_rating_v": "not rated for DC by the maker"
+    },
+    "reverse_fet": {
+      "part": "infineon-irf4905pbf",
+      "rds_on_hot_ohm": 0.0252,
+      "vgs_max_v": 20.0,
+      "supply_overvoltage_trip_max_v": 16.2,
+      "gate": "to ground through 10 kOhm; no zener: the gate never sees more than the supply's over-voltage trip"
+    }
+  },
   "printed_parts": [
     {
       "part": "fanctl_enclosure_base",
       "quantity": 1,
       "bounding_box_mm": [
         156.0,
-        93.48,
+        99.96,
         27.8
       ],
-      "purpose": "tray: four bosses, four lid posts, four fan cutouts, probe notch, jack slot, four corner ears; floor down"
+      "purpose": "tray: four bosses, four lid posts, four fan notches, two probe notches, jack slot, four corner ears; floor down"
     },
     {
       "part": "fanctl_enclosure_lid",
       "quantity": 1,
       "bounding_box_mm": [
         128.0,
-        93.48,
-        13.59
+        99.96,
+        13.39
       ],
-      "purpose": "lid with locating lip, jack and probe tabs, four M3 holes; outer face down"
+      "purpose": "lid with locating lip, front and back skirts, jack tab, four M3 holes; outer face down"
+    },
+    {
+      "part": "fanctl_test_front",
+      "quantity": 1,
+      "bounding_box_mm": [
+        60.65,
+        22.67,
+        27.8
+      ],
+      "purpose": "test piece: tray front-right corner with FAN4's notch, post, boss and ear; floor down"
+    },
+    {
+      "part": "fanctl_test_back",
+      "quantity": 1,
+      "bounding_box_mm": [
+        65.89,
+        49.74,
+        27.8
+      ],
+      "purpose": "test piece: tray back-right corner with both probe notches, the jack slot, post and boss; floor down"
+    },
+    {
+      "part": "fanctl_test_lid",
+      "quantity": 1,
+      "bounding_box_mm": [
+        65.89,
+        99.96,
+        13.39
+      ],
+      "purpose": "test piece: lid right-hand edge with both skirt ends, the jack tab, lip and two screw holes; outer face down"
     }
   ]
 }

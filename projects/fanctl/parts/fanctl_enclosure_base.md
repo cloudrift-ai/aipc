@@ -6,7 +6,7 @@ Library spec: [parts/printed/fanctl_enclosure_base](../../../parts/printed/fanct
 
 | | |
 | --- | --- |
-| Role | tray that holds the perfboard, with cable notches, lid posts and mounting ears |
+| Role | tray that holds the PCB, with connector notches, lid posts and mounting ears |
 | Status | design |
 | Quantity | 1 |
 | Systems | controller |

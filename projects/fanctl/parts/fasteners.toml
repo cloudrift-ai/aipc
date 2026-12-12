@@ -1,5 +1,5 @@
 part = "purchased/fasteners"
-role = "screws for the perfboard and the lid (into printed pilots), and two for the mounting ears"
+role = "screws for the PCB and the lid (into printed pilots), and two for the mounting ears"
 status = "candidate"
 quantity = 1
 systems = ["controller"]

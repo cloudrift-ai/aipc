@@ -1,0 +1,16 @@
+part = "purchased/analog-devices-ds18b20"
+role = "onboard temperature sensor U3: the air inside the box, on its own 1-Wire bus (GPIO8)"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+notes = """
+Flat face toward the front edge. Bulk DS18B20+ comes with straight leads at 1.27 mm: spread the
+outer two to the 2.54 mm footprint, as for the 2N3904s (ADI's formed-lead option, on reels only,
+is 2.44-2.94 mm). It reads the box's inside air, which runs warmer than the
+room by the enclosure's rise (see the heat table in docs/design.md); the firmware's
+onboard_offset corrects for it. Buy from an authorised distributor: marketplace DS18B20s are
+often clones.
+"""
+
+[assembly]
+match = ["^onboard_sensor$"]

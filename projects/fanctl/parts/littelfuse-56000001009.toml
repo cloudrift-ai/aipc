@@ -1,0 +1,13 @@
+part = "purchased/littelfuse-56000001009"
+role = "F1's TR5 socket, so the fuse plugs out for replacement"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+notes = """
+Soldered at F1, behind the reverse-polarity MOSFET. The fuse pushes straight into its two sleeve
+contacts and pulls straight out; it isn't polarised. The modelled height with the fuse in (13.6 mm)
+assumes the fuse sits flat on the socket: measure it at the first fit.
+"""
+
+[assembly]
+match = ["^fuse_socket$"]

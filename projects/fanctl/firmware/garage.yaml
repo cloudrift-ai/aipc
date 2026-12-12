@@ -19,6 +19,7 @@ substitutions:
   ch4_role: "off"
   ch1_name: Exhaust fan
   ch2_name: Intake fan
+  temp_source: Probe 1  # exhaust probe on port 1; plug an intake probe into port 2 to watch the rise
   pulses_per_rev: "2"
   stall_rpm: "200"
 

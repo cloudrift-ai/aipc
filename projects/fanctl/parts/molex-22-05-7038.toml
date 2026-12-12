@@ -1,0 +1,14 @@
+part = "purchased/molex-22-05-7038"
+role = "two right-angle 3-pin temperature-probe headers on the board's back edge, facing out through the back wall"
+status = "selected"
+quantity = 2
+systems = ["controller"]
+notes = """
+Tails in the second hole row from the back edge, mirroring the fan headers: the seating face
+sits 1.46 mm past the board edge and the lock-wall tips are flush with the outside of the back
+wall. Lock wall up; seen from the back, pin 1 (GND) is on the right, then DQ and VDD (3.3 V).
+Same 0.64 mm square tails as the fan headers: the PCB's holes are drilled for them.
+"""
+
+[assembly]
+match = ["^probe_header_[12]$"]

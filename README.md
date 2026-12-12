@@ -6,10 +6,10 @@ Designs for self-built AI compute, one folder per build under `projects/`. Each 
 | --- | --- | --- |
 | [projects/aipc/](projects/aipc/README.md) | **AIPC**: two AI workstations on one rack shelf. Berserk (EPYC 7702P, 4 × V100) and Kenshin (Ryzen 9 9950X3D, RTX 5090), with printed mounts instead of cases | Fit prototype |
 | [projects/gpulab/](projects/gpulab/README.md) | **GPU lab**: seven test GPUs (RTX 3090/4090/5090, R9700, 7900 XTX, Arc Pro B60/B70) on cabled x8 risers from one H12D-8D, on a Hammond shelf | Design; GPUs power-capped |
-| [projects/airack/](projects/airack/README.md) | **Rack cooling**: eight 200 mm Noctua fans (4 intake, 4 exhaust) on the cabinet, run by an ESP32/ESPHome controller from intake and exhaust temperature probes | Design; cabinet not identified |
-| [projects/fanctl/](projects/fanctl/README.md) | **Fan controller**: ESP32-S3 on perfboard running ESPHome, four PWM fan channels and an exhaust probe, in a printed box; runs airack's fans or the garage rack's wall fans | Design; firmware compiles |
+| [projects/airack/](projects/airack/README.md) | **Rack cooling**: eight 200 mm Thermaltake CT200 fans in two banks (4 intake, 4 exhaust) in a SysRacks cabinet, run by an Aqua Computer QUADRO on one exhaust sensor | Design |
+| [projects/fanctl/](projects/fanctl/README.md) | **Fan controller**: ESP32-S3 on a custom through-hole PCB running ESPHome, four PWM fan channels, an onboard temperature sensor and two probe ports, in a printed box; runs airack's fans or the garage rack's wall fans | Design; firmware compiles |
 
-The builds share one [parts library](parts/README.md): each part's spec, datasheet links and model live once in `parts/`, and a build references the parts it uses from its own `parts/<id>.toml` (quantity, role, systems, assembly mapping and build-specific limits). They also share [hwkit](hwkit), a Python package for part specs, compatibility checks, assembly coverage, renders, print plates and slicing, plus the [design process](docs/process.md) and [printing guidelines](docs/printing.md).
+The builds share one [parts library](parts/README.md): each part's spec, datasheet links and model live once in `parts/`, and a build references the parts it uses from its own `parts/<id>.toml` (quantity, role, systems, assembly mapping and build-specific limits). They also share [hwkit](hwkit), a Python package for part specs, compatibility checks, assembly coverage, renders, print plates and slicing, plus the [design process](docs/process.md), [printing guidelines](docs/printing.md) and [PCB guidelines](docs/pcb.md).
 
 ## Getting started
 

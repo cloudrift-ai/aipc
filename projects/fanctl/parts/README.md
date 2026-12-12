@@ -8,32 +8,40 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 
 | Part | Qty | Status | Systems | Worst check | Role |
 | --- | ---: | --- | --- | --- | --- |
-| [adafruit-381-ds18b20-probe](adafruit-381-ds18b20-probe.md) | 1 | selected | controller | - | exhaust air temperature probe; every fan curve follows it |
-| [busboard-pad2](busboard-pad2.md) | 1 | selected | controller | - | the circuit board: every part sits on its 2.54 mm grid, wired point to point underneath |
+| [adafruit-381-ds18b20-probe](adafruit-381-ds18b20-probe.md) | 1 | selected | controller | - | exhaust air temperature probe on port 1 (the default sensor for the fan curve); a second on port 2 is optional |
+| [analog-devices-ds18b20](analog-devices-ds18b20.md) | 1 | selected | controller | - | onboard temperature sensor U3: the air inside the box, on its own 1-Wire bus (GPIO8) |
 | [espressif-esp32-s3-devkitc-1](espressif-esp32-s3-devkitc-1.md) | 1 | selected | controller | pass | controller running ESPHome: four PWM outputs, four tach counters and the 1-Wire probe, all on header J1 |
-| [fasteners](fasteners.md) | 1 | candidate | controller | - | screws for the perfboard and the lid (into printed pilots), and two for the mounting ears |
+| [fasteners](fasteners.md) | 1 | candidate | controller | - | screws for the PCB and the lid (into printed pilots), and two for the mounting ears |
+| [infineon-irf4905pbf](infineon-irf4905pbf.md) | 1 | selected | controller | - | Q5: reverse-polarity protection, high side in the +12 V input after the fuse |
+| [littelfuse-37215000411](littelfuse-37215000411.md) | 1 | selected | controller | pass | F1: 5 A time-lag fuse in the +12 V input, between the jack and the reverse-polarity MOSFET |
+| [littelfuse-56000001009](littelfuse-56000001009.md) | 1 | selected | controller | pass | F1's TR5 socket, so the fuse plugs out for replacement |
 | [meanwell-gst60a12-p1j](meanwell-gst60a12-p1j.md) | 1 | selected | controller | provisional | 12 V 5 A supply for the controller and the fans |
+| [molex-22-01-3037](molex-22-01-3037.md) | 2 | selected | controller | pass | KK 2695 housings the temperature probes' leads are crimped into, so they plug into the back headers |
 | [molex-22-01-3047](molex-22-01-3047.md) | 4 | selected | controller | pass | KK 2695 housings the fan cables are re-pinned into, so they mate with the right-angle headers |
+| [molex-22-05-7038](molex-22-05-7038.md) | 2 | selected | controller | pass | two right-angle 3-pin temperature-probe headers on the board's back edge, facing out through the back wall |
 | [molex-22-05-7048](molex-22-05-7048.md) | 4 | selected | controller | pass | four right-angle 4-pin fan headers on the board's front edge, facing out through the front wall |
 | [onsemi-2n3904](onsemi-2n3904.md) | 4 | selected | controller | - | one per channel: pulls the fan's PWM line low; off means full speed |
 | [panasonic-eeu-fr1e471](panasonic-eeu-fr1e471.md) | 1 | selected | controller | - | C1, bulk capacitor across the 12 V input, next to the regulator |
 | [pololu-d24v10f5](pololu-d24v10f5.md) | 1 | selected | controller | provisional | 12 V to 5 V regulator for the DevKit, lying flat on its own header |
 | [same-sky-pj-005a](same-sky-pj-005a.md) | 1 | selected | controller | provisional | 12 V input jack in the enclosure's right wall, wired to the board by two short leads |
 | [sullins-pptc221lfbn-rc](sullins-pptc221lfbn-rc.md) | 2 | selected | controller | pass | sockets for the DevKit's two header rows, so the board can be swapped |
-| [yageo-cfr-25jb-52-10k](yageo-cfr-25jb-52-10k.md) | 4 | selected | controller | - | tach pull-ups R5-R8 to 3.3 V |
+| [yageo-cfr-25jb-52-10k](yageo-cfr-25jb-52-10k.md) | 5 | selected | controller | - | tach pull-ups R5-R8 to 3.3 V, and R12, the reverse-polarity MOSFET's gate to ground |
 | [yageo-cfr-25jb-52-1k](yageo-cfr-25jb-52-1k.md) | 4 | selected | controller | - | base resistors R1-R4, GPIO to transistor base |
-| [yageo-cfr-25jb-52-4k7](yageo-cfr-25jb-52-4k7.md) | 1 | selected | controller | - | 1-Wire pull-up R9 to 3.3 V |
+| [yageo-cfr-25jb-52-4k7](yageo-cfr-25jb-52-4k7.md) | 3 | selected | controller | - | 1-Wire pull-ups to 3.3 V: R9 for the onboard sensor, R10 and R11 for the two probe headers |
 
 ## Printed
 
 | Part | Qty | Status | Systems | Worst check | Role |
 | --- | ---: | --- | --- | --- | --- |
-| [fanctl_enclosure_base](fanctl_enclosure_base.md) | 1 | design | controller | - | tray that holds the perfboard, with cable notches, lid posts and mounting ears |
-| [fanctl_enclosure_lid](fanctl_enclosure_lid.md) | 1 | design | controller | - | flat lid, four screws into the tray's corner posts |
+| [fanctl_enclosure_base](fanctl_enclosure_base.md) | 1 | design | controller | - | tray that holds the PCB, with connector notches, lid posts and mounting ears |
+| [fanctl_enclosure_lid](fanctl_enclosure_lid.md) | 1 | design | controller | - | lid with front and back skirts, four screws into the tray's corner posts |
+| [fanctl_test_back](fanctl_test_back.md) | 1 | design | controller | - | test piece: tray back-right corner (probe notches, jack slot, post, boss, ear) |
+| [fanctl_test_front](fanctl_test_front.md) | 1 | design | controller | - | test piece: tray front-right corner (fan notch, post, boss, ear) |
+| [fanctl_test_lid](fanctl_test_lid.md) | 1 | design | controller | - | test piece: lid right-hand strip (skirt ends, jack tab, lip, holes) |
 
 ## Fabricated
 
 | Part | Qty | Status | Systems | Worst check | Role |
 | --- | ---: | --- | --- | --- | --- |
-| [fanctl-board-wiring](fanctl-board-wiring.md) | 1 | design | controller | - | point-to-point wires on the solder side, from the generated wire list |
+| [fanctl-pcb](fanctl-pcb.md) | 1 | design | controller | - | the circuit board: every part on its grid, copper instead of wires |
 

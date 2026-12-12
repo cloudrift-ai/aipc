@@ -1,0 +1,1481 @@
+{
+ "generated_by": "projects/fanctl/cad/board.py",
+ "board": {
+  "length": 100.0,
+  "width": 82.72,
+  "thickness": 1.6,
+  "mount_holes": [
+   [
+    4.28,
+    5.8
+   ],
+   [
+    4.28,
+    76.92
+   ],
+   [
+    95.72,
+    5.8
+   ],
+   [
+    95.72,
+    76.92
+   ]
+  ],
+  "mount_hole_diameter": 3.2,
+  "mount_keepout": 6.4,
+  "copper_oz": 2.0
+ },
+ "coordinates": "mm from the board's front-left corner, X right, Y toward the back; KiCad flips Y",
+ "nets": [
+  "+12V",
+  "+12V-F",
+  "+12V-IN",
+  "+3V3",
+  "+5V",
+  "BASE1",
+  "BASE2",
+  "BASE3",
+  "BASE4",
+  "GATE",
+  "GND",
+  "GPIO-PWM1",
+  "GPIO-PWM2",
+  "GPIO-PWM3",
+  "GPIO-PWM4",
+  "OW-BOARD",
+  "OW-PROBE1",
+  "OW-PROBE2",
+  "PWM1",
+  "PWM2",
+  "PWM3",
+  "PWM4",
+  "TACH1",
+  "TACH2",
+  "TACH3",
+  "TACH4"
+ ],
+ "power_nets": [
+  "+12V",
+  "+12V-F",
+  "+12V-IN",
+  "GND"
+ ],
+ "power_current_a": 3.5,
+ "pcb_loop_ohm_max": 0.04,
+ "power_chain": [
+  {
+   "net": "+12V-IN",
+   "from": [
+    95.72,
+    54.06
+   ],
+   "to": [
+    [
+     93.18,
+     46.44
+    ]
+   ]
+  },
+  {
+   "net": "+12V-F",
+   "from": [
+    93.18,
+    41.36
+   ],
+   "to": [
+    [
+     93.18,
+     36.28
+    ]
+   ]
+  },
+  {
+   "net": "+12V",
+   "from": [
+    95.72,
+    36.28
+   ],
+   "to": [
+    [
+     19.52,
+     5.8
+    ],
+    [
+     39.84,
+     5.8
+    ],
+    [
+     60.16,
+     5.8
+    ],
+    [
+     80.48,
+     5.8
+    ]
+   ]
+  }
+ ],
+ "components": [
+  {
+   "ref": "FAN1",
+   "name": "fan_header_1",
+   "part": "molex-22-05-7048",
+   "footprint": "custom:kk254_right_angle_1x04",
+   "symmetric": true,
+   "min_drill": 1.21,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      22.06,
+      5.8
+     ],
+     "net": "GND"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      19.52,
+      5.8
+     ],
+     "net": "+12V"
+    },
+    "3": {
+     "pin": "3",
+     "xy": [
+      16.98,
+      5.8
+     ],
+     "net": "TACH1"
+    },
+    "4": {
+     "pin": "4",
+     "xy": [
+      14.44,
+      5.8
+     ],
+     "net": "PWM1"
+    }
+   },
+   "hole": 1.19,
+   "facing": "front",
+   "face_y": -0.1,
+   "tip_y": -8.62,
+   "pin_labels": {
+    "1": "GND",
+    "2": "12V",
+    "3": "TACH",
+    "4": "PWM"
+   }
+  },
+  {
+   "ref": "Q1",
+   "name": "npn_1",
+   "part": "onsemi-2n3904",
+   "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "symmetric": false,
+   "min_drill": 1.06,
+   "pads": {
+    "1": {
+     "pin": "E",
+     "xy": [
+      19.52,
+      15.96
+     ],
+     "net": "GND"
+    },
+    "2": {
+     "pin": "B",
+     "xy": [
+      16.98,
+      15.96
+     ],
+     "net": "BASE1"
+    },
+    "3": {
+     "pin": "C",
+     "xy": [
+      14.44,
+      15.96
+     ],
+     "net": "PWM1"
+    }
+   }
+  },
+  {
+   "ref": "R1",
+   "name": "r_base_1",
+   "part": "yageo-cfr-25jb-52-1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "symmetric": true,
+   "min_drill": 0.85,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      16.98,
+      21.04
+     ],
+     "net": "GPIO-PWM1"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      16.98,
+      31.2
+     ],
+     "net": "BASE1"
+    }
+   }
+  },
+  {
+   "ref": "R5",
+   "name": "r_tach_1",
+   "part": "yageo-cfr-25jb-52-10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "symmetric": true,
+   "min_drill": 0.85,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      22.06,
+      21.04
+     ],
+     "net": "TACH1"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      22.06,
+      31.2
+     ],
+     "net": "+3V3"
+    }
+   }
+  },
+  {
+   "ref": "FAN2",
+   "name": "fan_header_2",
+   "part": "molex-22-05-7048",
+   "footprint": "custom:kk254_right_angle_1x04",
+   "symmetric": true,
+   "min_drill": 1.21,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      42.38,
+      5.8
+     ],
+     "net": "GND"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      39.84,
+      5.8
+     ],
+     "net": "+12V"
+    },
+    "3": {
+     "pin": "3",
+     "xy": [
+      37.3,
+      5.8
+     ],
+     "net": "TACH2"
+    },
+    "4": {
+     "pin": "4",
+     "xy": [
+      34.76,
+      5.8
+     ],
+     "net": "PWM2"
+    }
+   },
+   "hole": 1.19,
+   "facing": "front",
+   "face_y": -0.1,
+   "tip_y": -8.62,
+   "pin_labels": {
+    "1": "GND",
+    "2": "12V",
+    "3": "TACH",
+    "4": "PWM"
+   }
+  },
+  {
+   "ref": "Q2",
+   "name": "npn_2",
+   "part": "onsemi-2n3904",
+   "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "symmetric": false,
+   "min_drill": 1.06,
+   "pads": {
+    "1": {
+     "pin": "E",
+     "xy": [
+      39.84,
+      15.96
+     ],
+     "net": "GND"
+    },
+    "2": {
+     "pin": "B",
+     "xy": [
+      37.3,
+      15.96
+     ],
+     "net": "BASE2"
+    },
+    "3": {
+     "pin": "C",
+     "xy": [
+      34.76,
+      15.96
+     ],
+     "net": "PWM2"
+    }
+   }
+  },
+  {
+   "ref": "R2",
+   "name": "r_base_2",
+   "part": "yageo-cfr-25jb-52-1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "symmetric": true,
+   "min_drill": 0.85,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      37.3,
+      21.04
+     ],
+     "net": "GPIO-PWM2"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      37.3,
+      31.2
+     ],
+     "net": "BASE2"
+    }
+   }
+  },
+  {
+   "ref": "R6",
+   "name": "r_tach_2",
+   "part": "yageo-cfr-25jb-52-10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "symmetric": true,
+   "min_drill": 0.85,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      42.38,
+      21.04
+     ],
+     "net": "TACH2"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      42.38,
+      31.2
+     ],
+     "net": "+3V3"
+    }
+   }
+  },
+  {
+   "ref": "FAN3",
+   "name": "fan_header_3",
+   "part": "molex-22-05-7048",
+   "footprint": "custom:kk254_right_angle_1x04",
+   "symmetric": true,
+   "min_drill": 1.21,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      62.7,
+      5.8
+     ],
+     "net": "GND"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      60.16,
+      5.8
+     ],
+     "net": "+12V"
+    },
+    "3": {
+     "pin": "3",
+     "xy": [
+      57.62,
+      5.8
+     ],
+     "net": "TACH3"
+    },
+    "4": {
+     "pin": "4",
+     "xy": [
+      55.08,
+      5.8
+     ],
+     "net": "PWM3"
+    }
+   },
+   "hole": 1.19,
+   "facing": "front",
+   "face_y": -0.1,
+   "tip_y": -8.62,
+   "pin_labels": {
+    "1": "GND",
+    "2": "12V",
+    "3": "TACH",
+    "4": "PWM"
+   }
+  },
+  {
+   "ref": "Q3",
+   "name": "npn_3",
+   "part": "onsemi-2n3904",
+   "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "symmetric": false,
+   "min_drill": 1.06,
+   "pads": {
+    "1": {
+     "pin": "E",
+     "xy": [
+      60.16,
+      15.96
+     ],
+     "net": "GND"
+    },
+    "2": {
+     "pin": "B",
+     "xy": [
+      57.62,
+      15.96
+     ],
+     "net": "BASE3"
+    },
+    "3": {
+     "pin": "C",
+     "xy": [
+      55.08,
+      15.96
+     ],
+     "net": "PWM3"
+    }
+   }
+  },
+  {
+   "ref": "R3",
+   "name": "r_base_3",
+   "part": "yageo-cfr-25jb-52-1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "symmetric": true,
+   "min_drill": 0.85,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      57.62,
+      21.04
+     ],
+     "net": "GPIO-PWM3"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      57.62,
+      31.2
+     ],
+     "net": "BASE3"
+    }
+   }
+  },
+  {
+   "ref": "R7",
+   "name": "r_tach_3",
+   "part": "yageo-cfr-25jb-52-10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "symmetric": true,
+   "min_drill": 0.85,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      62.7,
+      21.04
+     ],
+     "net": "TACH3"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      62.7,
+      31.2
+     ],
+     "net": "+3V3"
+    }
+   }
+  },
+  {
+   "ref": "FAN4",
+   "name": "fan_header_4",
+   "part": "molex-22-05-7048",
+   "footprint": "custom:kk254_right_angle_1x04",
+   "symmetric": true,
+   "min_drill": 1.21,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      83.02,
+      5.8
+     ],
+     "net": "GND"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      80.48,
+      5.8
+     ],
+     "net": "+12V"
+    },
+    "3": {
+     "pin": "3",
+     "xy": [
+      77.94,
+      5.8
+     ],
+     "net": "TACH4"
+    },
+    "4": {
+     "pin": "4",
+     "xy": [
+      75.4,
+      5.8
+     ],
+     "net": "PWM4"
+    }
+   },
+   "hole": 1.19,
+   "facing": "front",
+   "face_y": -0.1,
+   "tip_y": -8.62,
+   "pin_labels": {
+    "1": "GND",
+    "2": "12V",
+    "3": "TACH",
+    "4": "PWM"
+   }
+  },
+  {
+   "ref": "Q4",
+   "name": "npn_4",
+   "part": "onsemi-2n3904",
+   "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "symmetric": false,
+   "min_drill": 1.06,
+   "pads": {
+    "1": {
+     "pin": "E",
+     "xy": [
+      80.48,
+      15.96
+     ],
+     "net": "GND"
+    },
+    "2": {
+     "pin": "B",
+     "xy": [
+      77.94,
+      15.96
+     ],
+     "net": "BASE4"
+    },
+    "3": {
+     "pin": "C",
+     "xy": [
+      75.4,
+      15.96
+     ],
+     "net": "PWM4"
+    }
+   }
+  },
+  {
+   "ref": "R4",
+   "name": "r_base_4",
+   "part": "yageo-cfr-25jb-52-1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "symmetric": true,
+   "min_drill": 0.85,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      77.94,
+      21.04
+     ],
+     "net": "GPIO-PWM4"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      77.94,
+      31.2
+     ],
+     "net": "BASE4"
+    }
+   }
+  },
+  {
+   "ref": "R8",
+   "name": "r_tach_4",
+   "part": "yageo-cfr-25jb-52-10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "symmetric": true,
+   "min_drill": 0.85,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      83.02,
+      21.04
+     ],
+     "net": "TACH4"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      83.02,
+      31.2
+     ],
+     "net": "+3V3"
+    }
+   }
+  },
+  {
+   "ref": "J1",
+   "name": "socket_j1",
+   "part": "sullins-pptc221lfbn-rc",
+   "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical",
+   "symmetric": false,
+   "min_drill": 1.15,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      1.74,
+      46.44
+     ],
+     "net": "+3V3"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      4.28,
+      46.44
+     ],
+     "net": null
+    },
+    "3": {
+     "pin": "3",
+     "xy": [
+      6.82,
+      46.44
+     ],
+     "net": null
+    },
+    "4": {
+     "pin": "4",
+     "xy": [
+      9.36,
+      46.44
+     ],
+     "net": "GPIO-PWM1"
+    },
+    "5": {
+     "pin": "5",
+     "xy": [
+      11.9,
+      46.44
+     ],
+     "net": "GPIO-PWM2"
+    },
+    "6": {
+     "pin": "6",
+     "xy": [
+      14.44,
+      46.44
+     ],
+     "net": "GPIO-PWM3"
+    },
+    "7": {
+     "pin": "7",
+     "xy": [
+      16.98,
+      46.44
+     ],
+     "net": "GPIO-PWM4"
+    },
+    "8": {
+     "pin": "8",
+     "xy": [
+      19.52,
+      46.44
+     ],
+     "net": "TACH1"
+    },
+    "9": {
+     "pin": "9",
+     "xy": [
+      22.06,
+      46.44
+     ],
+     "net": "TACH2"
+    },
+    "10": {
+     "pin": "10",
+     "xy": [
+      24.6,
+      46.44
+     ],
+     "net": "TACH3"
+    },
+    "11": {
+     "pin": "11",
+     "xy": [
+      27.14,
+      46.44
+     ],
+     "net": "TACH4"
+    },
+    "12": {
+     "pin": "12",
+     "xy": [
+      29.68,
+      46.44
+     ],
+     "net": "OW-BOARD"
+    },
+    "13": {
+     "pin": "13",
+     "xy": [
+      32.22,
+      46.44
+     ],
+     "net": null
+    },
+    "14": {
+     "pin": "14",
+     "xy": [
+      34.76,
+      46.44
+     ],
+     "net": null
+    },
+    "15": {
+     "pin": "15",
+     "xy": [
+      37.3,
+      46.44
+     ],
+     "net": "OW-PROBE1"
+    },
+    "16": {
+     "pin": "16",
+     "xy": [
+      39.84,
+      46.44
+     ],
+     "net": "OW-PROBE2"
+    },
+    "17": {
+     "pin": "17",
+     "xy": [
+      42.38,
+      46.44
+     ],
+     "net": null
+    },
+    "18": {
+     "pin": "18",
+     "xy": [
+      44.92,
+      46.44
+     ],
+     "net": null
+    },
+    "19": {
+     "pin": "19",
+     "xy": [
+      47.46,
+      46.44
+     ],
+     "net": null
+    },
+    "20": {
+     "pin": "20",
+     "xy": [
+      50.0,
+      46.44
+     ],
+     "net": null
+    },
+    "21": {
+     "pin": "21",
+     "xy": [
+      52.54,
+      46.44
+     ],
+     "net": "+5V"
+    },
+    "22": {
+     "pin": "22",
+     "xy": [
+      55.08,
+      46.44
+     ],
+     "net": "GND"
+    }
+   },
+   "hole": 1.02
+  },
+  {
+   "ref": "J3",
+   "name": "socket_j3",
+   "part": "sullins-pptc221lfbn-rc",
+   "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x22_P2.54mm_Vertical",
+   "symmetric": false,
+   "min_drill": 1.15,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      1.74,
+      69.3
+     ],
+     "net": "GND"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      4.28,
+      69.3
+     ],
+     "net": null
+    },
+    "3": {
+     "pin": "3",
+     "xy": [
+      6.82,
+      69.3
+     ],
+     "net": null
+    },
+    "4": {
+     "pin": "4",
+     "xy": [
+      9.36,
+      69.3
+     ],
+     "net": null
+    },
+    "5": {
+     "pin": "5",
+     "xy": [
+      11.9,
+      69.3
+     ],
+     "net": null
+    },
+    "6": {
+     "pin": "6",
+     "xy": [
+      14.44,
+      69.3
+     ],
+     "net": null
+    },
+    "7": {
+     "pin": "7",
+     "xy": [
+      16.98,
+      69.3
+     ],
+     "net": null
+    },
+    "8": {
+     "pin": "8",
+     "xy": [
+      19.52,
+      69.3
+     ],
+     "net": null
+    },
+    "9": {
+     "pin": "9",
+     "xy": [
+      22.06,
+      69.3
+     ],
+     "net": null
+    },
+    "10": {
+     "pin": "10",
+     "xy": [
+      24.6,
+      69.3
+     ],
+     "net": null
+    },
+    "11": {
+     "pin": "11",
+     "xy": [
+      27.14,
+      69.3
+     ],
+     "net": null
+    },
+    "12": {
+     "pin": "12",
+     "xy": [
+      29.68,
+      69.3
+     ],
+     "net": null
+    },
+    "13": {
+     "pin": "13",
+     "xy": [
+      32.22,
+      69.3
+     ],
+     "net": null
+    },
+    "14": {
+     "pin": "14",
+     "xy": [
+      34.76,
+      69.3
+     ],
+     "net": null
+    },
+    "15": {
+     "pin": "15",
+     "xy": [
+      37.3,
+      69.3
+     ],
+     "net": null
+    },
+    "16": {
+     "pin": "16",
+     "xy": [
+      39.84,
+      69.3
+     ],
+     "net": null
+    },
+    "17": {
+     "pin": "17",
+     "xy": [
+      42.38,
+      69.3
+     ],
+     "net": null
+    },
+    "18": {
+     "pin": "18",
+     "xy": [
+      44.92,
+      69.3
+     ],
+     "net": null
+    },
+    "19": {
+     "pin": "19",
+     "xy": [
+      47.46,
+      69.3
+     ],
+     "net": null
+    },
+    "20": {
+     "pin": "20",
+     "xy": [
+      50.0,
+      69.3
+     ],
+     "net": null
+    },
+    "21": {
+     "pin": "21",
+     "xy": [
+      52.54,
+      69.3
+     ],
+     "net": "GND"
+    },
+    "22": {
+     "pin": "22",
+     "xy": [
+      55.08,
+      69.3
+     ],
+     "net": "GND"
+    }
+   },
+   "hole": 1.02
+  },
+  {
+   "ref": "U2",
+   "name": "regulator",
+   "part": "pololu-d24v10f5",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+   "symmetric": false,
+   "min_drill": 1.21,
+   "pads": {
+    "1": {
+     "pin": "VOUT",
+     "xy": [
+      72.86,
+      54.06
+     ],
+     "net": "+5V"
+    },
+    "2": {
+     "pin": "GND",
+     "xy": [
+      75.4,
+      54.06
+     ],
+     "net": "GND"
+    },
+    "3": {
+     "pin": "VIN",
+     "xy": [
+      77.94,
+      54.06
+     ],
+     "net": "+12V"
+    },
+    "4": {
+     "pin": "SHDN",
+     "xy": [
+      80.48,
+      54.06
+     ],
+     "net": null
+    },
+    "5": {
+     "pin": "PG",
+     "xy": [
+      83.02,
+      54.06
+     ],
+     "net": null
+    }
+   },
+   "module_outline": [
+    71.59,
+    37.53,
+    84.29,
+    55.33
+   ]
+  },
+  {
+   "ref": "C1",
+   "name": "cap_bulk",
+   "part": "panasonic-eeu-fr1e471",
+   "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm",
+   "symmetric": false,
+   "min_drill": 0.9,
+   "pads": {
+    "1": {
+     "pin": "+",
+     "xy": [
+      85.56,
+      64.22
+     ],
+     "net": "+12V"
+    },
+    "2": {
+     "pin": "-",
+     "xy": [
+      90.64,
+      64.22
+     ],
+     "net": "GND"
+    }
+   },
+   "ref_at": [
+    81.3,
+    64.22
+   ]
+  },
+  {
+   "ref": "U3",
+   "name": "onboard_sensor",
+   "part": "analog-devices-ds18b20",
+   "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "symmetric": false,
+   "min_drill": 1.05,
+   "pads": {
+    "1": {
+     "pin": "GND",
+     "xy": [
+      1.74,
+      26.12
+     ],
+     "net": "GND"
+    },
+    "2": {
+     "pin": "DQ",
+     "xy": [
+      4.28,
+      26.12
+     ],
+     "net": "OW-BOARD"
+    },
+    "3": {
+     "pin": "VDD",
+     "xy": [
+      6.82,
+      26.12
+     ],
+     "net": "+3V3"
+    }
+   }
+  },
+  {
+   "ref": "R9",
+   "name": "r_onewire",
+   "part": "yageo-cfr-25jb-52-4k7",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "symmetric": true,
+   "min_drill": 0.85,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      9.36,
+      31.2
+     ],
+     "net": "OW-BOARD"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      9.36,
+      41.36
+     ],
+     "net": "+3V3"
+    }
+   }
+  },
+  {
+   "ref": "PROBE1",
+   "name": "probe_header_1",
+   "part": "molex-22-05-7038",
+   "footprint": "custom:kk254_right_angle_1x03",
+   "symmetric": true,
+   "min_drill": 1.21,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      60.16,
+      76.92
+     ],
+     "net": "GND"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      62.7,
+      76.92
+     ],
+     "net": "OW-PROBE1"
+    },
+    "3": {
+     "pin": "3",
+     "xy": [
+      65.24,
+      76.92
+     ],
+     "net": "+3V3"
+    }
+   },
+   "hole": 1.19,
+   "facing": "back",
+   "face_y": 82.82,
+   "tip_y": 91.34,
+   "pin_labels": {
+    "1": "GND",
+    "2": "DQ",
+    "3": "3V3"
+   }
+  },
+  {
+   "ref": "R10",
+   "name": "r_probe_1",
+   "part": "yageo-cfr-25jb-52-4k7",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "symmetric": true,
+   "min_drill": 0.85,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      65.24,
+      71.84
+     ],
+     "net": "OW-PROBE1"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      75.4,
+      71.84
+     ],
+     "net": "+3V3"
+    }
+   }
+  },
+  {
+   "ref": "PROBE2",
+   "name": "probe_header_2",
+   "part": "molex-22-05-7038",
+   "footprint": "custom:kk254_right_angle_1x03",
+   "symmetric": true,
+   "min_drill": 1.21,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      75.4,
+      76.92
+     ],
+     "net": "GND"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      77.94,
+      76.92
+     ],
+     "net": "OW-PROBE2"
+    },
+    "3": {
+     "pin": "3",
+     "xy": [
+      80.48,
+      76.92
+     ],
+     "net": "+3V3"
+    }
+   },
+   "hole": 1.19,
+   "facing": "back",
+   "face_y": 82.82,
+   "tip_y": 91.34,
+   "pin_labels": {
+    "1": "GND",
+    "2": "DQ",
+    "3": "3V3"
+   }
+  },
+  {
+   "ref": "R11",
+   "name": "r_probe_2",
+   "part": "yageo-cfr-25jb-52-4k7",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "symmetric": true,
+   "min_drill": 0.85,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      80.48,
+      71.84
+     ],
+     "net": "OW-PROBE2"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      90.64,
+      71.84
+     ],
+     "net": "+3V3"
+    }
+   }
+  },
+  {
+   "ref": "Q5",
+   "name": "reverse_fet",
+   "part": "infineon-irf4905pbf",
+   "footprint": "Package_TO_SOT_THT:TO-220-3_Horizontal_TabUp",
+   "symmetric": false,
+   "min_drill": 1.48,
+   "pads": {
+    "1": {
+     "pin": "G",
+     "xy": [
+      90.64,
+      36.28
+     ],
+     "net": "GATE"
+    },
+    "2": {
+     "pin": "D",
+     "xy": [
+      93.18,
+      36.28
+     ],
+     "net": "+12V-F"
+    },
+    "3": {
+     "pin": "S",
+     "xy": [
+      95.72,
+      36.28
+     ],
+     "net": "+12V"
+    }
+   },
+   "body_shift": [
+    0.0,
+    -0.9
+   ],
+   "hole": 1.4,
+   "pad_size": [
+    2.0,
+    3.0
+   ],
+   "no_mount_hole": true,
+   "silk_letters": {
+    "G": "G",
+    "D": "D",
+    "S": "S"
+   },
+   "ref_at": [
+    87.64,
+    36.28
+   ]
+  },
+  {
+   "ref": "R12",
+   "name": "r_gate",
+   "part": "yageo-cfr-25jb-52-10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "symmetric": true,
+   "min_drill": 0.85,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      85.56,
+      13.42
+     ],
+     "net": "GATE"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      95.72,
+      13.42
+     ],
+     "net": "GND"
+    }
+   },
+   "ref_at": [
+    90.64,
+    11.12
+   ]
+  },
+  {
+   "ref": "F1",
+   "name": "fuse_socket",
+   "part": "littelfuse-56000001009",
+   "footprint": "Fuse:Fuseholder_TR5_Littelfuse_No560_No460",
+   "symmetric": true,
+   "min_drill": 0.8,
+   "pads": {
+    "1": {
+     "pin": "1",
+     "xy": [
+      93.18,
+      41.36
+     ],
+     "net": "+12V-F"
+    },
+    "2": {
+     "pin": "2",
+     "xy": [
+      93.18,
+      46.44
+     ],
+     "net": "+12V-IN"
+    }
+   },
+   "hole": 1.0
+  }
+ ],
+ "lead_pads": {
+  "jack": {
+   "drill": 1.3,
+   "pad": 2.6,
+   "labels": {
+    "+": "+12V red",
+    "-": "GND blk"
+   },
+   "label_dy": {
+    "-": -0.85
+   },
+   "note": "20 AWG leads to the panel jack: centre pin +, sleeve -",
+   "pads": {
+    "+": {
+     "xy": [
+      95.72,
+      54.06
+     ],
+     "net": "+12V-IN"
+    },
+    "-": {
+     "xy": [
+      95.72,
+      59.14
+     ],
+     "net": "GND"
+    }
+   }
+  }
+ },
+ "devkit": {
+  "outline": [
+   0.34,
+   45.17,
+   63.08,
+   70.57
+  ],
+  "antenna_left": -5.94,
+  "usb_end": "right"
+ }
+}

@@ -1,5 +1,5 @@
 part = "printed/fanctl_enclosure_lid"
-role = "flat lid, four screws into the tray's corner posts"
+role = "lid with front and back skirts, four screws into the tray's corner posts"
 status = "design"
 quantity = 1
 systems = ["controller"]

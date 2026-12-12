@@ -1,0 +1,15 @@
+id = "fanctl_test_front"
+name = "fanctl_test_front"
+category = "printed"
+evidence = "allowance"
+notes = "Test piece cut from the fan controller tray: its front-right corner with FAN4's notch and the web beside it, the corner post with its pilot, the board boss with its pilot and a mounting ear. Printed floor down, before the full tray, to fit a KK housing on a right-angle header, an M3 x 6 board screw, an M3 x 10 lid screw and an ear screw with its 12 mm washer."
+
+[print]
+material = "PETG"
+
+[model]
+source = "generated"
+notes = "Exported by projects/fanctl/cad/board.py at its own origin, in print orientation."
+
+[dims]
+mass = { value = 0.0116, unit = "kg", evidence = "allowance", note = "share by volume of the OrcaSlicer 2.5 estimate for plate 00_test_pieces, 35.99 g PETG, 2026-12-11" }

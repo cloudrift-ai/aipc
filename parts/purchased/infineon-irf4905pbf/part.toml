@@ -1,0 +1,125 @@
+id = "infineon-irf4905pbf"
+name = "Infineon IRF4905PbF P-channel HEXFET power MOSFET, -55 V, 20 mOhm, TO-220AB"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Infineon (ex-International Rectifier) IRF4905PbF: fifth-generation P-channel HEXFET in
+a 3-lead TO-220 with a drain tab. Orderable part number IRF4905PbF (SP001571330),
+tube of 50 (datasheet p.1); Infineon ships 20 tubes, 1000 pieces, per box.
+
+Status (checked 2026-12-11): Infineon's IRF4905 product page lists IRF4905PBF with
+Product Status "active", no replacement and 29,748 in stock. It is not obsolete, so no
+alternative is proposed. (The D2PAK IRF4905SPBF is a different part; a distributor
+listed it as obsolete. Not used here.)
+
+Pinout (datasheet Rev 2.2 p.1 symbol and package picture, confirmed): pin 1 gate, pin 2
+drain, pin 3 source, tab drain. Hold it with the marked plastic face toward you, tab at
+the top and leads pointing down: from left to right G, D, S. The p.8 outline numbers the
+leads 1, 2, 3 from left to right in the same view. The tab is drain, so it is live at
+the input voltage.
+
+Ratings and characteristics (datasheet Rev 2.2, TJ = 25 C unless stated):
+- V(BR)DSS -55 V min at VGS 0 V, ID -250 uA.
+- ID -74 A at TC 25 C and -52 A at TC 100 C (VGS -10 V); IDM -260 A.
+- PD 200 W at TC 25 C, derated 1.3 W/C. TJ -55 to +175 C.
+- RthJC 0.75 C/W max, RthCS 0.50 C/W typ (flat, greased), RthJA 62 C/W max.
+- RDS(on) 0.020 ohm max at VGS -10 V, ID -38 A. The datasheet gives no RDS(on) at any
+  other gate voltage.
+- Fig. 4 (typical, ID -64 A, VGS -10 V) normalised RDS(on) read from the graph: 1.00 at
+  25 C, 1.23 at 70 C, 1.26 at 75 C, about 1.5 at 120 C. It is a typical curve; applied
+  to the 20 mOhm maximum it gives about 25 mOhm at TJ 75 C, an estimate, not a guarantee.
+- VGS +-20 V absolute maximum.
+- VGS(th) -2.0 to -4.0 V at VDS = VGS, ID -250 uA.
+- IGSS (gate-source leakage) -100 nA max at VGS -20 V (forward) and +100 nA max at
+  VGS +20 V (reverse), TJ 25 C. No value at higher temperature is given.
+- IDSS -25 uA max at VDS -55 V; -250 uA max at VDS -44 V, TJ 150 C.
+- Qg 180 nC max, Qgs 32 nC max, Qgd 86 nC max (ID -38 A, VDS -44 V, VGS -10 V).
+- Ciss 3400 pF, Coss 1400 pF, Crss 640 pF typ (VDS -25 V, 1 MHz).
+- Body diode: IS -74 A continuous; VSD -1.6 V max at IS -38 A, TJ 25 C; trr 89 ns typ,
+  130 ns max.
+- Mounting torque 1.1 N m (10 lbf in), 6-32 or M3 screw. Soldering 300 C for 10 s,
+  1.6 mm from the case.
+
+Gate clamp, for the build: with the gate pulled to ground through a resistor and the
+source on the protected rail, |VGS| equals the input voltage less the body-diode drop
+at start-up and the input voltage once on. The absolute maximum is +-20 V, so the gate
+needs no clamp as long as the input, transients included, stays below 20 V. The gate
+leakage of at most 100 nA at 20 V is negligible through a 10 kOhm gate resistor
+(at most 1 mV).
+
+Package (outline PG-TO220-3-U05 on datasheet p.8; Infineon's product page links the
+package PG-TO220-3-904, "TO220", 3 leads, exposed tab). Dimension letters below are the
+drawing's: A overall thickness (back of the tab to the front of the plastic), A1 tab
+thickness, A2 back of the tab to the leads, b lead width, b1 lead shoulder width, c lead
+thickness, D overall length (plastic plus tab), D1 plastic length, E plastic width,
+e lead pitch 2.54, H tab past the plastic, L lead length below the plastic, L1 shoulder
+length, P tab hole, Q hole centre to the tab's free end. Body sizes below are the
+drawing maximums, for an envelope; the lead length is the minimum; the hole is the
+smallest diameter. Mold flash, protrusions and gate burrs are not included (gate burrs
+are under 0.5 mm).
+- D (overall, plastic plus tab) 14.22-16.51 mm; D2 11.68-12.88 mm and E1 6.86-8.89 mm
+  are the exposed metal on the back.
+- The leads are wide (b1 1.14-1.78 mm) for the first L1 = 3.56-4.06 mm below the
+  plastic and narrow (b 0.38-1.01 mm) below that. A bend closer than 4.06 mm to the
+  plastic may fall on the wide shoulder. The datasheet gives no minimum bend distance;
+  Infineon's TO package page asks for special care when bending leads.
+- The leads leave the plastic A2 = 2.03-2.92 mm from the back of the tab, so a part
+  lying flat on its plastic face has its leads A - A2 above the board (0.64-2.80 mm
+  across the tolerances).
+- Narrow lead section at the maximums: 1.01 x 0.61 mm, 1.18 mm across the diagonal.
+- Tab hole 3.54-4.08 mm: an M3 screw passes.
+
+Lead-free status: the datasheet lists "Lead-Free" as a feature, and Infineon's product
+page says RoHS compliant yes, halogen free yes, but "Lead-free: No" (probably a RoHS
+exemption, not checked).
+
+Mass: 1.952 g, from Infineon's package data for PG-TO220-3-904 (the package the IRF4905
+product page links). That record appears in the product page's data for other products
+in the same package (IRF1018EPBF, IRFB7440PBF); the page shows no weight for IRF4905
+itself, and the datasheet gives none.
+
+Sources read: datasheet IRF4905PbF Rev. 2.2, 2026-07-23 (its PDF properties say
+Rev. 1.1), fetched from the URL Infineon's product page links; the product page and the
+PG-TO220-3-904 package page, both read 2026-12-11.
+"""
+
+[links]
+product = "https://www.infineon.com/part/IRF4905"
+package = "https://www.infineon.com/package/PG-TO220-3-904"
+
+[[datasheets]]
+title = "Infineon IRF4905PbF datasheet Rev. 2.2, 2026-07-23"
+url = "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf4905-datasheet-en.pdf"
+
+[model]
+source = "constructed"
+vendor_cad = ""
+notes = "Dimensioned envelope built from the dims below: TO-220 plastic body, metal tab with its hole, three leads with their wide shoulders. Not vendor CAD."
+
+[dims]
+body_width = { value = 10.67, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline PG-TO220-3-U05: E 9.65-10.67, plastic width, max used (Infineon package page PG-TO220-3-904: body width 10.75)" }
+body_length = { value = 9.20, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline: D1 8.38-9.20, plastic only, from the lead exit to the start of the tab, max used (D overall with tab 14.22-16.51)" }
+body_thickness = { value = 4.83, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline: A 3.56-4.83, back of the tab to the front of the plastic (the tab forms the back face), max used" }
+tab_length = { value = 6.86, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline: H 5.84-6.86, metal tab beyond the plastic, max used" }
+tab_thickness = { value = 1.40, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline: A1 1.14-1.40, max used" }
+tab_hole_diameter = { value = 3.54, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline: P 3.54-4.08, min used (smallest hole)" }
+tab_hole_to_tab_end = { value = 2.54, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline: Q 2.54-3.42, hole centre to the tab's free end, min used; range 2.54-3.42" }
+lead_pitch = { value = 2.54, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline: e 2.54 basic" }
+lead_width = { value = 1.01, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline: b 0.38-1.01, narrow lead below the shoulder, max used" }
+lead_thickness = { value = 0.61, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline: c 0.36-0.61, max used" }
+lead_length = { value = 12.70, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline: L 12.70-14.73, below the plastic, min used" }
+lead_shoulder_width = { value = 1.78, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline: b1 1.14-1.78, wide lead section next to the plastic, max used" }
+lead_shoulder_length = { value = 4.06, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline: L1 3.56-4.06, length of the wide section below the plastic, max used" }
+lead_to_tab_back = { value = 2.03, evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.8 outline: A2 2.03-2.92, back of the tab to the leads, min used; range 2.03-2.92" }
+vds_max = { value = 55.0, unit = "V", evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.1-2: V(BR)DSS -55 V min (VGS 0 V, ID -250 uA); stored as a magnitude" }
+id_max = { value = 74.0, unit = "A", evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.1: ID -74 A at TC 25 C, VGS -10 V (-52 A at TC 100 C); stored as a magnitude" }
+rds_on_max = { value = 0.020, unit = "ohm", evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.2: RDS(on) 0.02 ohm max at VGS -10 V, ID -38 A, TJ 25 C" }
+rds_on_factor_75c = { value = 1.26, unit = "", evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.3 Fig. 4 (typical, ID -64 A, VGS -10 V), read from the graph: 1.26 at TJ 75 C (1.00 at 25 C, 1.23 at 70 C)" }
+vgs_max = { value = 20.0, unit = "V", evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.1 absolute maximum: VGS +-20 V; stored as a magnitude" }
+vgs_th_max = { value = 4.0, unit = "V", evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.2: VGS(th) -2.0 min, -4.0 max at VDS = VGS, ID -250 uA; stored as a magnitude" }
+igss_max = { value = 1.0e-7, unit = "A", evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.2: IGSS -100 nA max at VGS -20 V (forward), +100 nA max at VGS +20 V (reverse), TJ 25 C; stored as a magnitude" }
+qg_max = { value = 1.8e-7, unit = "C", evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.2: Qg 180 nC max at ID -38 A, VDS -44 V, VGS -10 V" }
+body_diode_vf_max = { value = 1.6, unit = "V", evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.2: VSD -1.6 V max at TJ 25 C, IS -38 A, VGS 0 V; stored as a magnitude" }
+rth_ja = { value = 62.0, unit = "C/W", evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.1: RthJA 62 C/W max (RthJC 0.75 C/W max)" }
+tj_max = { value = 175.0, unit = "C", evidence = "datasheet", source = "IRF4905PbF Rev 2.2 p.1: TJ -55 to +175 C" }
+mass = { value = 0.001952, unit = "kg", evidence = "datasheet", source = "Infineon package data for PG-TO220-3-904 (the package the IRF4905 product page links): weight 1.952 g; read from the product page's package records, not stated in the datasheet" }

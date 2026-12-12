@@ -1,0 +1,8 @@
+part = "printed/fanctl_test_lid"
+role = "test piece: lid right-hand strip (skirt ends, jack tab, lip, holes)"
+status = "design"
+quantity = 1
+systems = ["controller"]
+
+[assembly]
+not_modeled = "a test piece printed before the tray and lid; not part of the assembly"

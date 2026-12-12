@@ -2,7 +2,7 @@ id = "fanctl_enclosure_lid"
 name = "fanctl_enclosure_lid"
 category = "printed"
 evidence = "allowance"
-notes = "Lid for the fan controller tray: a front skirt closing the wall above the fan notches, a locating lip inside the other walls (0.3 mm clearance), tabs closing the jack slot and the probe notch, four M3 holes into the corner posts. Printed outer face down, skirt, lip and tabs up."
+notes = "Lid for the fan controller tray: a front skirt closing the wall above the fan notches and a short back skirt above the probe notches, a locating lip inside the walls (0.3 mm clearance), a tab closing the jack slot, four M3 holes into the corner posts. Printed outer face down, skirts, lip and tab up."
 
 [print]
 material = "PETG"
@@ -12,4 +12,4 @@ source = "generated"
 notes = "Exported by projects/fanctl/cad/board.py at its own origin, flat on Z = 0, in print orientation."
 
 [dims]
-mass = { value = 0.0391, unit = "kg", evidence = "allowance", note = "OrcaSlicer 2.5 filament estimate for plate 02_enclosure_lid, 39.14 g PETG, 2026-12-11" }
+mass = { value = 0.0413, unit = "kg", evidence = "allowance", note = "OrcaSlicer 2.5 filament estimate for plate 02_enclosure_lid, 41.25 g PETG, 2026-12-11" }

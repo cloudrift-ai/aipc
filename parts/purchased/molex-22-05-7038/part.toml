@@ -1,0 +1,147 @@
+id = "molex-22-05-7038"
+name = "Molex 22-05-7038 KK 254 right-angle wafer with friction lock, 3 circuits, tin (AE-7395-3B)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Molex 22-05-7038 (0022057038, engineering number AE-7395-3B): the 3-circuit version of
+22-05-7048. It is a 7395-series KK 254 right-angle through-hole header with friction
+lock, 3 circuits of 0.64 mm square brass pins at 2.54 mm. It has a natural nylon 6/6
+UL94V-0 wafer and tin-plated pins. Molex's title for it is "KK 254 Wire-to-Board
+Header, Right-Angle, with Friction Lock, 3 Circuits".
+- Sales drawing SD-7395-001 rev C (2012-02-02) covers 2 to 16 circuits and draws the
+  12-circuit part. The 3-circuit values come from its table: A = 5.08 mm (pin 1 to
+  pin 3), B = 7.62 mm overall. The per-part drawing URL for 22-05-7038 serves the same
+  file as the 22-05-7048 one (identical bytes).
+- Every other dimension is common to the series and is drawn once (heights, depths,
+  offsets, pin size, tails, board layout), so it is the same as on 22-05-7048.
+- The gold version is 22-12-4032 (AE-7395-3BG).
+- The product specification is PS-99020-0088 rev F. The ratings below are series-level
+  values carried over from the molex-22-05-7048 spec, which read that document.
+
+Mating housing (read before buying):
+- Molex lists the 7395 mates at series level as the 2695, 6471 and 7720 KK housings
+  (22-05-7048 product page "Mates With"). PS-99020-0088 covers the 2695 and 6471
+  housings with these headers.
+- The 3-circuit 2695 housing with friction ramp and polarizing ribs is 22-01-3037
+  (2695-3RP, library part molex-22-01-3037). Its ribs leave 5.58 mm between their
+  inner edges (5.08 + 2 x 0.25, drawing 26950000-SD).
+- SD-7395-001 draws the 12-circuit part with one lock wall over each end group of
+  three pins, running from the first to the third pin's centre line, so 5.08 mm long.
+  It does not draw the 3-circuit wall. If that wall also ends on the end pins' centre
+  lines, it is 5.08 mm long and fits between the 2695-3RP ribs with 0.25 mm each side.
+  If it runs the full body length (7.62 mm), the ribs will not pass it: use 22-01-2037
+  (2695-3R, ramp without ribs) or cut the housing's ribs off, as the 2695 drawing allows
+  for breakaway friction-lock headers. Never cut the header's wall. Check one real
+  header.
+
+Geometry (SD-7395-001, plug axis parallel to the board):
+- Wafer: sits on the PCB and is 5.80 mm high. Its front (mating) face, datum C,
+  is where a housing seats.
+- Wafer depth: 3.18 mm along the plug axis.
+- Mating pins: run 6.71 mm forward of C.
+- Friction-lock wall: 1.00 mm thick, on the side away from the PCB (top). It runs
+  8.52 mm forward of C, so the body measures 11.70 mm overall from the wall tip to
+  the back of the wafer.
+- Friction-lock ramp: on the wall's inner (lower) face, facing down toward the pins
+  and the PCB. The wall's inner face is 1.88 mm above the pin centre line, which
+  puts the pin centre line 2.92 mm above the PCB.
+- Tails: leave the back of the wafer and bend down (R1.00) into the board 2.72 mm
+  behind it, so the tail row is 5.90 mm behind face C.
+- Board edge: Molex's recommended layout puts it 5.80 mm (REF) in front of the
+  tail row, flush with face C to within 0.1 mm. The pins and the lock wall overhang
+  the board edge.
+- Keep the board edge at or behind face C. A mated 2695 housing reaches 3.63 mm below
+  the pin centre line (26950000-SD), 0.71 mm below the top of the PCB, so a board
+  running past C would stop it seating.
+
+PCB holes: Molex recommends 1.19 +-0.05 mm holes on a 2.54 +-0.05 mm non-accumulating
+pitch, in one row, for a 1.60 mm board. The 0.64 mm square pins are 0.905 mm across
+the diagonal.
+
+No locating pegs: the product page says PCB locator No and polarized to PCB No, and
+the drawing shows none. The tails alone hold it. The page says polarized to mating
+part Yes: the lock wall sets which way the housing goes on.
+
+Pin 1: SD-7395-001 numbers no circuits, and the header is symmetric end to end apart
+from the wall. The mating housing sets circuit 1: the 2695 housing has a molded "1" at
+the circuit-1 end on parts of 3 circuits and more (26950000-SD note 7). Pick the
+sensor pin order in the build and mark circuit 1 on the board.
+
+Ratings (series-level, PS-99020-0088 rev F and the 22-05-7038 product page):
+- Current: 4.0 A per contact (product page). PS-99020-0088 4.2 gives 4.00 A with
+  22 AWG, 3.75 A with 24, 3.50 A with 26 and 3.00 A with 28 AWG, single circuit,
+  30 C rise. Agency rating: CSA, 4 A for the 7395.
+- Voltage: 250 V (PS-99020-0088 4.1 and CSA). The product page says 500 V maximum;
+  the dims use the lower spec value.
+- Mating cycles: 25 for tin (product page).
+- Operating temperature: -40 to +80 C with brass pins, including the temperature
+  rise (PS 4.3).
+- Soldering: wave solder at 235 C max, 5 s, 1 cycle. Recommended PCB thickness
+  1.60 mm.
+
+molex.com refuses scripted downloads. The drawing was read from the Wayback Machine
+copy of the 22-05-7038 drawing URL (the same file as 22-05-7048's), and the product
+page from the Wayback Machine copy of 2026-05-15.
+"""
+
+[links]
+product = "https://www.molex.com/en-us/products/part-detail/22057038"
+product_page_copy = "https://web.archive.org/web/20260515080432id_/https://www.molex.com/en-us/products/part-detail/22057038"
+
+[[datasheets]]
+title = "Molex SD-7395-001 rev C sales drawing (molex.com refuses scripted downloads)"
+url = "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/739/7395/022057038_sd.pdf"
+
+[[datasheets]]
+title = "Molex SD-7395-001 rev C sales drawing, copy read (Wayback Machine, 2024-08-08; same file as the 22-05-7048 drawing)"
+url = "https://web.archive.org/web/20240808151510id_/https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/739/7395/022057038_sd.pdf"
+
+[[datasheets]]
+title = "Molex PS-99020-0088 rev F product specification, 2.54 mm center KK connectors (Wayback Machine copy)"
+url = "https://web.archive.org/web/20221127032304id_/https://www.molex.com/pdm_docs/ps/PS-99020-0088.pdf"
+
+[[datasheets]]
+title = "Molex 22-05-7038 product page, copy read (Wayback Machine, 2026-05-15)"
+url = "https://web.archive.org/web/20260515080432id_/https://www.molex.com/en-us/products/part-detail/22057038"
+
+[model]
+source = "constructed"
+vendor_cad = "Molex part page 3D model (STEP): https://www.molex.com/en-us/products/part-detail/22057038"
+notes = "Dimensioned envelope built from the dims below: the wafer block, the full-length friction-lock wall on the top side, three square pins forward of the wafer and three tails bent down into the board. Not the vendor STEP; the wall's ramp is not modeled, and the real 3-circuit wall length is not drawn (see notes)."
+
+[dims]
+pitch = { value = 2.54, evidence = "datasheet", source = "SD-7395-001 rev C front view: 2.54 +-0.08 between pins; recommended PCB board: 2.54 +-0.05 TYP non-accumulating" }
+pin_count = { value = 3, unit = "count", evidence = "datasheet", source = "SD-7395-001 table: 3 circuits = AE-7395-3B = 22-05-7038; product page: circuits loaded 3" }
+length = { value = 7.62, evidence = "datasheet", source = "SD-7395-001 table, 3 circuits: DIM. B 7.62/.300 REF, overall along the pin row" }
+pin_span = { value = 5.08, evidence = "datasheet", source = "SD-7395-001 table, 3 circuits: DIM. A 5.08/.200 REF, pin 1 to pin 3 centres" }
+end_overhang = { value = 1.27, evidence = "datasheet", source = "SD-7395-001 front view: 1.27/.050 MAX TYP from the end pin centre to the body end; consistent with the 3-circuit table: (7.62 - 5.08) / 2 = 1.27" }
+body_height = { value = 5.80, evidence = "datasheet", source = "SD-7395-001 side view: 5.80/.228 from the PCB face to the outer face of the wafer and lock wall" }
+body_depth = { value = 11.70, evidence = "datasheet", source = "SD-7395-001 front view: 11.70/.461 overall along the plug axis, from the lock-wall tip to the back of the wafer (the frontmost point is the wall tip, not the pin tips)" }
+wafer_depth = { value = 3.18, evidence = "datasheet", source = "SD-7395-001 front view: 3.18/.125 from datum C (the wafer's mating face, where the housing seats) to the back of the wafer" }
+pin_length_mating = { value = 6.71, evidence = "datasheet", source = "SD-7395-001 side view: 6.71/.264 from datum C to the pin tips" }
+wall_length = { value = 8.52, evidence = "datasheet", source = "computed from SD-7395-001: 11.70 overall - 3.18 wafer = 8.52 from datum C to the lock-wall tip" }
+wall_thickness = { value = 1.00, evidence = "datasheet", source = "SD-7395-001 side view: 1.00/.039 friction-lock wall thickness" }
+wall_inner_offset = { value = 1.88, evidence = "datasheet", source = "SD-7395-001 side view: 1.88/.074 from the pin centre line to the wall's inner face (the ramp bump stands further in; not dimensioned)" }
+mating_axis_height = { value = 2.92, evidence = "datasheet", source = "computed from SD-7395-001 side view: 5.80 body height - 1.00 wall - 1.88 wall to pin centre = 2.92 from the PCB top to the pin centre line" }
+tail_row_offset = { value = 2.72, evidence = "datasheet", source = "SD-7395-001 side view: 2.72/.107 from the back of the wafer to the tail centre line" }
+tail_row_to_face = { value = 5.90, evidence = "datasheet", source = "computed from SD-7395-001: 2.72 + 3.18 = 5.90 from the tail row to datum C, the mating face where the housing seats" }
+tail_row_to_front = { value = 14.42, evidence = "datasheet", source = "computed from SD-7395-001: 2.72 + 11.70 = 14.42 from the tail row to the lock-wall tip, the frontmost point of the header" }
+tail_row_to_board_edge = { value = 5.80, evidence = "datasheet", source = "SD-7395-001 recommended PCB board: 5.80/.228 REF from the hole row to the board edge" }
+tail_rows = { value = 1, unit = "count", evidence = "datasheet", source = "SD-7395-001: single row of tails at the pin pitch; recommended PCB board shows one row of holes" }
+tail_length = { value = 3.80, evidence = "datasheet", source = "SD-7395-001 side view: 3.80/.150 REF from the seating plane (PCB face) to the tail tip; 22-05-7038 product page PC tail length 3.80 mm" }
+tail_bend_radius = { value = 1.00, evidence = "datasheet", source = "SD-7395-001 side view: R1.00/.039" }
+pin_size = { value = 0.64, evidence = "datasheet", source = "SD-7395-001 note 1: pin 0.64/.025 brass, square; title (0.64)/.025 SQ. PIN; no size tolerance given" }
+pin_diagonal = { value = 0.91, evidence = "datasheet", source = "computed from SD-7395-001: sqrt(2) x 0.64 mm square pin = 0.905" }
+pcb_hole_diameter = { value = 1.19, evidence = "datasheet", source = "SD-7395-001 recommended PCB board: 1.19 +-0.05 TYP" }
+pcb_thickness = { value = 1.60, evidence = "datasheet", source = "22-05-7038 product page: PCB thickness recommended 1.60 mm" }
+contact_current = { value = 4.0, unit = "A", evidence = "datasheet", source = "22-05-7038 product page: current maximum per contact 4.0 A; PS-99020-0088 4.2: 4.00 A with 22 AWG, single circuit, 30 C rise; 2.3: CSA 4 A for series 7395 (PS values as transcribed in the molex-22-05-7048 spec)" }
+voltage = { value = 250.0, unit = "V", evidence = "datasheet", source = "PS-99020-0088 rev F 4.1: 250 V; 2.3: CSA 250 V for 7395, as transcribed in the molex-22-05-7048 spec (the 22-05-7038 product page says 500 V maximum)" }
+operating_temp_max = { value = 80.0, unit = "C", evidence = "datasheet", source = "PS-99020-0088 4.3: -40 to +80 C with brass terminals, including the terminal temperature rise (as transcribed in the molex-22-05-7048 spec; the product page says see product specification)" }
+mass = { value = 0.000462, unit = "kg", evidence = "datasheet", source = "22-05-7038 product page (Wayback 2026-05-15): net weight 462.000 mg" }
+
+[[provides]]
+type = "sensor-header-kk"
+value = "KK 254 3-circuit friction lock"
+count = 1
+evidence = "datasheet"
+note = "Series-level mate: the 7395 product page lists the 2695 KK crimp housing, and PS-99020-0088 covers the 2695 with the 7395. Open point: the 3-circuit lock wall is not drawn; the 2695-3RP ribs need it to be at most 5.58 long (see notes)"

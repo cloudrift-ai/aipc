@@ -11,6 +11,21 @@
       "orientation": "flat on the bed; no supports",
       "original_downward_overhang_projected_mm2": 0.0,
       "print_downward_overhang_projected_mm2": 0.0
+    },
+    "fanctl_test_front": {
+      "orientation": "floor on the bed, as the tray; no supports",
+      "original_downward_overhang_projected_mm2": 0.0,
+      "print_downward_overhang_projected_mm2": 0.0
+    },
+    "fanctl_test_back": {
+      "orientation": "floor on the bed, as the tray; no supports",
+      "original_downward_overhang_projected_mm2": 0.0,
+      "print_downward_overhang_projected_mm2": 0.0
+    },
+    "fanctl_test_lid": {
+      "orientation": "outer face on the bed, as the lid; no supports",
+      "original_downward_overhang_projected_mm2": 0.0,
+      "print_downward_overhang_projected_mm2": 0.0
     }
   }
 }

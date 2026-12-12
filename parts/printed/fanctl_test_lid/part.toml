@@ -1,0 +1,15 @@
+id = "fanctl_test_lid"
+name = "fanctl_test_lid"
+category = "printed"
+evidence = "allowance"
+notes = "Test piece cut from the fan controller lid: its right-hand edge with both skirts from over a web to their ends, the jack tab, the locating lip and two screw holes. Printed outer face down, before the full lid, to check the skirts' 0.4 mm gaps, the tab and the lip against the two tray test pieces."
+
+[print]
+material = "PETG"
+
+[model]
+source = "generated"
+notes = "Exported by projects/fanctl/cad/board.py at its own origin, in print orientation."
+
+[dims]
+mass = { value = 0.0097, unit = "kg", evidence = "allowance", note = "share by volume of the OrcaSlicer 2.5 estimate for plate 00_test_pieces, 35.99 g PETG, 2026-12-11" }

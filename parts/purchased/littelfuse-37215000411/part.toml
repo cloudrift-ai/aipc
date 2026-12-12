@@ -1,0 +1,125 @@
+id = "littelfuse-37215000411"
+name = "Littelfuse 37215000411 TR5 time-lag fuse, 5 A 250 V, 372 series, short leads"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Littelfuse 372 series: TR5 subminiature radial fuse, time-lag (T), 250 V, 40 mA to 6.3 A,
+designed to IEC 60127-3. Amp code 1500 is 5.00 A. The 372 is the plain time-lag TR5;
+the 382 is a time-lag TR5 with extended breaking capacity and the 383 a 300 V time-lag
+TR5. All three offer 5 A; the 372 is used here.
+
+Orderable part number: 37215000411 = series 372, amp code 1500 (5 A), packaging 0411:
+short leads (L = 4.3 mm), bulk, 1,000 pieces. 37215000431 is the same fuse with short
+leads in a bulk bag of 200. Other forms: 0001 tape/ammopack with long leads
+(L = 18.8 mm), 0511 3.3 mm leads, bulk 1,000; 0075 7.5 mm lead pitch (2022 datasheet).
+The 4.3 mm short leads suit the plug-in socket (Littelfuse 560, A height 4.3 mm) or
+direct soldering ("direct solderable or plug-in versions").
+
+Status (checked 2026-12-11): littelfuse.com refuses scripted access, so the current
+product page was not read. Littelfuse's 372 product page printed in Oct 2022 lists
+37215000001/0411/0431/0511/0811 with no obsolete flag (only a 4 A 0811 part is marked
+obsolete, 2022-06-17), and the datasheet was revised again in 2025. Distributors list
+and stock 37215000411 (listing evidence). Treat it as active; confirm at order.
+
+DC use: the datasheet gives only a 250 V rating with a breaking capacity of 50 A at
+250 VAC, and IEC 60127-3 is an AC standard. It gives no DC voltage rating, no DC
+breaking capacity and no DC approval, so it is not rated or approved for DC by
+Littelfuse, even at 12 V. Using it on a 12 V DC input relies on the AC rating; there is
+no manufacturer statement that covers it.
+
+Time-current table (datasheet p.1, % of rating vs opening time):
+- 150 %: 1 hour min.
+- 210 %: 2 minutes max.
+- 275 %: 400 ms min, 10 s max.
+- 400 %: 150 ms min, 3 s max.
+- 1000 %: 20 ms min, 150 ms max.
+The table has no 200 % row: 210 % (10.5 A) opens within 120 s, and at exactly 200 %
+no maximum is given, so blow_time_2x_max stays unknown.
+
+Derating (datasheet p.2, temperature re-rating curve and its note 1): the curve gives
+the percentage of rating against ambient temperature, read from the graph: 120 % at
+-40 C, 102 % at 23 C, 100 % at about 30 C, 94 % at 50 C, 93 % at 56 C, 91.5 % at 60 C,
+86 % at 80 C. The note says this re-rating is in addition to the standard derating of
+25 % for continuous operation. So the continuous current for a 5 A fuse is
+5 x 0.75 x 0.93 = 3.5 A at 56 C ambient and 5 x 0.75 x 0.915 = 3.4 A at 60 C.
+Operating range -40 to +85 C ("consider re-rating").
+
+5 A row (amp code 1500, datasheet p.2): breaking capacity 50 A at 250 VAC (the 5 A and
+6.3 A ratings; note 1 says per UL it is 50 A at 250 V); nominal cold resistance
+0.0094 ohm, measured at 10 % of rated current, 25 C; voltage drop at most 80 mV at
+1.0 x IN; power dissipation at most 1300 mW at 1.5 x IN; melting integral 115.0 A2s at
+10 x IN. The 2018 and 2022 datasheets head that column "min."; the 2016 one heads it
+"max.". Littelfuse's 2022 product page lists 0.00943 ohm and a nominal melting I2t of
+94 A2s for every 37215000xxx part, lower than the datasheet's 115 A2s. i2t below holds
+the lower value, for inrush checks.
+Approvals for 5 A (2022 datasheet): all six agency columns are marked for amp code 1500.
+The series is recognized to UL/CSA/NMX 248-1 and 248-14 and conforms to EN 60127-1/-3.
+
+Construction: brown thermoplastic base and cap, polyamide PA 6.6, UL 94 V-0; round
+tin-plated copper pins. Lead pull strength 10 N. Wave solder 260 C for at most 3 s;
+not for IR or convection reflow. Body: diameter 8.5 (no tolerance shown), height
+8 mm max measured from the bottom of the 0.5 mm min stand-off bumps under the body.
+Lead pitch 5.08 mm; mounting holes 1.0 +0.1 mm.
+
+Mass is not in the datasheets or the 2022 product page.
+
+Sources read: the 372 datasheet revisions GD. 09/12/22 (primary) and 12/17/18
+(cross-check; same values and curve), both Arrow downloads hosted by chipdip, and the
+Littelfuse 372 product page printed 2022-10-12 (hosted by Farnell). The current
+datasheet (2025) on littelfuse.com was not read: the site refuses scripted downloads.
+"""
+
+[links]
+product = "https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/axial-radial-thru-hole-fuses/tr5-fuses/372"
+
+[[datasheets]]
+title = "Littelfuse 372 series datasheet, current (2025), littelfuse.com (refuses scripted downloads; not read)"
+url = "https://www.littelfuse.com/assetdocs/littelfuse-fuse-372-datasheet?assetguid=1a83e408-fdbe-48de-8389-c4f8ebb8232e"
+
+[[datasheets]]
+title = "Littelfuse 372 series datasheet rev GD 09-12-22, copy read (Arrow download hosted by chipdip)"
+url = "https://static.chipdip.ru/lib/375/DOC038375639.pdf"
+
+[[datasheets]]
+title = "Littelfuse 372 series datasheet rev 12-17-18, copy hosted by chipdip (cross-checked)"
+url = "https://static.chipdip.ru/lib/039/DOC012039292.pdf"
+
+[[datasheets]]
+title = "Littelfuse 372 series product page printout 2022-10 (Farnell copy): resistance and nominal melting I2t per catalog number"
+url = "https://www.farnell.com/datasheets/3775863.pdf"
+
+[model]
+source = "constructed"
+vendor_cad = ""
+notes = "Dimensioned envelope built from the dims below: cylindrical TR5 body and two round leads at 5.08 mm. Not vendor CAD."
+
+[dims]
+body_diameter = { value = 8.5, evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.3 dimensions: diameter 8.5 (no tolerance shown; same in 12/17/18)" }
+body_height = { value = 8.0, evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.3 dimensions: max. 8, top of the body to the bottom of the stand-off bumps" }
+standoff_height = { value = 0.5, evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.3 dimensions: 0.5 min, stand-off bumps under the body" }
+lead_pitch = { value = 5.08, evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.3 dimensions: 5.08" }
+lead_diameter = { value = 0.6, evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.3 dimensions: diameter 0.6" }
+lead_length = { value = 4.3, evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.3: short leads L = 4.3 mm (packaging 0411 and 0431); long leads 18.8 mm" }
+pcb_hole_diameter = { value = 1.0, evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.3 hole drawing: 1 +0.1" }
+current_rating = { value = 5.0, unit = "A", evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.2: amp code 1500, rated current 5.00 A" }
+voltage_rating_ac = { value = 250.0, unit = "V", evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.1-2: 250 V rated; breaking capacity stated at 250 VAC" }
+voltage_rating_dc = { value = "", unit = "V", evidence = "unknown", source = "372 datasheets 2016-2022 and 2022 product page: no DC voltage rating, DC breaking capacity or DC approval" }
+breaking_capacity = { value = 50.0, unit = "A", evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.2: 50 A / 250 VAC for 5.00 A and 6.30 A; note 1: per UL, 50 A at 250 V" }
+cold_resistance = { value = 0.0094, unit = "ohm", evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.2: nominal cold resistance 0.0094 ohm, measured at 10 % of rated current, 25 C (2022 product page: 0.00943)" }
+i2t = { value = 94.0, unit = "A2s", evidence = "datasheet", source = "Littelfuse 372 product page 2022-10: nominal melting I2t 94 A2s for 37215000xxx; the datasheet GD 09/12/22 p.2 gives a melting integral of 115.0 A2s at 10 x IN, headed min. (2016 rev: max.); the lower value is used" }
+rerating_60c = { value = 0.915, unit = "", evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.2 temperature re-rating curve, read from the graph: 91.5 % of rating at 60 C ambient (93 % at 56 C); note 1: in addition to the standard 25 % derating for continuous operation" }
+continuous_derating = { value = 0.75, unit = "", evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.2 note 1 under the re-rating curve: standard derating of 25 % for continuous operation, applied on top of the re-rating" }
+blow_time_2x_max = { value = "", unit = "s", evidence = "unknown", source = "372 datasheet GD 09/12/22 p.1: the table has no 200 % row; the nearest is 210 %, 2 minutes max (blow_time_210pct_max)" }
+blow_time_210pct_max = { value = 120.0, unit = "s", evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.1 electrical characteristics: 210 % of rating, 2 minutes max" }
+blow_time_10x_min = { value = 0.020, unit = "s", evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.1 electrical characteristics: 1000 % of rating, 20 ms min, 150 ms max" }
+blow_time_10x_max = { value = 0.150, unit = "s", evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.1 electrical characteristics: 1000 % of rating, 150 ms max" }
+voltage_drop_max = { value = 0.080, unit = "V", evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.2: 5.00 A voltage drop 80 mV max at 1.0 x IN" }
+power_dissipation_max = { value = 1.3, unit = "W", evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.2: 5.00 A power dissipation 1300 mW max at 1.5 x IN" }
+operating_temp_max = { value = 85.0, unit = "C", evidence = "datasheet", source = "372 datasheet GD 09/12/22 p.3: operating temperature -40 to +85 C (consider re-rating)" }
+mass = { value = "", unit = "kg", evidence = "unknown", source = "not in the 372 datasheets (2016, 2018, 2022) or the 2022 product page" }
+
+[[requires]]
+type = "tr5-fuse-socket"
+value = "TR5, 5.08 mm"
+count = 1
+note = "plugs into a TR5 socket on 5.08 mm (Littelfuse 560); a build that solders the fuse in removes this entry"

@@ -1,8 +1,0 @@
-part = "fabricated/fanctl-board-wiring"
-role = "point-to-point wires on the solder side, from the generated wire list"
-status = "design"
-quantity = 1
-systems = ["controller"]
-
-[assembly]
-not_modeled = "flexible wires on the solder side; listed hole by hole in models/board-wiring.md"

@@ -44,7 +44,7 @@ intake (analog.com did not respond). Recheck them against ADI's current revision
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [fanctl](../../../projects/fanctl/parts/adafruit-381-ds18b20-probe.md) | 1 | selected | exhaust air temperature probe; every fan curve follows it |
+| [fanctl](../../../projects/fanctl/parts/adafruit-381-ds18b20-probe.md) | 1 | selected | exhaust air temperature probe on port 1 (the default sensor for the fan curve); a second on port 2 is optional |
 
 ## Model
 

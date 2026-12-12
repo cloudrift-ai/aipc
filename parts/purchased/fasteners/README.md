@@ -15,7 +15,7 @@
 | --- | ---: | --- | --- |
 | [aipc](../../../projects/aipc/parts/fasteners.md) | 1 | candidate | 45 shelf joints plus radiator, fan, flange and roof screws |
 | [airack](../../../projects/airack/parts/fasteners.md) | 1 | candidate | fan-to-panel screws (four per fan, 32 in all) plus spares |
-| [fanctl](../../../projects/fanctl/parts/fasteners.md) | 1 | candidate | screws for the perfboard and the lid (into printed pilots), and two for the mounting ears |
+| [fanctl](../../../projects/fanctl/parts/fasteners.md) | 1 | candidate | screws for the PCB and the lid (into printed pilots), and two for the mounting ears |
 | [gpulab](../../../projects/gpulab/parts/fasteners.md) | 1 | candidate | post, board, riser and PSU bracket fasteners |
 
 ## Model
