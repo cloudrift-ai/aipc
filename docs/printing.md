@@ -32,6 +32,46 @@ These are the design and printability guidelines for printed parts in every buil
 - **Real interfaces first.** Model the real component hole patterns, port clearances and tool access from manufacturer drawings or measurements, mark anything unmeasured as provisional, and use elongated shelf slots for adjustment.
 - **Ports and plugs are keepouts.** A printed part beside a board, card or device must clear every port with the mated plug in it: the connector, the plug body and latch, the cable's bend radius, and a hand's room to plug and unplug. Use the plug, not the bare socket: measure the plug and cable you will use, and until then reserve at least 40 mm in front of the socket (an allowance, not a measurement). Where only an area reserve exists, such as the ATX rear I/O service reserve, the part clears all of it and the generator asserts it, until a fit against the real plugs shows how much is needed. Keep the cutout to that fit, as a simple shape. An overlap is a geometry fix, never a "dry fit later" note. The AIPC hood's first print hit a Berserk mini-jack and was cut by hand (2026-12-04).
 
+## Enclosures for boards
+
+For a printed box that holds a circuit board, such as the fan controller in [projects/fanctl/](../projects/fanctl/README.md). These add to the design rules above.
+
+- **Plug in from outside.** Everything used in normal operation connects with the lid on: power, fans, sensors and network.
+  - Put those connectors on the board's edge, as right-angle headers or board-mounted jacks, facing the wall. Give each a cutout in the wall.
+  - Use a panel-mount part on short leads only when no board connector fits the board, or when its plug forces are too high for the board to carry.
+  - Opening the box is for building, the first flash and repairs. If the firmware updates over the network, the programming port can stay inside.
+- **Size each cutout from the mating plug, not the socket.** Allow for the plug body, latch or locking ramp, overmould or boot, and the cable's bend.
+  - Start at 0.5 mm clearance per side on a rectangular opening and 0.25–0.3 mm on a round one ([QIDI](https://qidi3d.com/blogs/guides/3d-printed-electronics-enclosure), [PCBWay](https://www.pcbway.com/blog/PCB_Design_Layout/PCB_Enclosure_Design_Guide_Materials_IP_Ratings_and_DFM_Considerations_3349fb77.html)), and print a test piece of that wall.
+  - The plug must seat fully through the wall: keep the connector's face within the plug's reach of the outside surface, usually flush with the inside of the wall or just behind it.
+  - Derive each cutout from the same coordinates as the connector on the board (along the edge, in from the edge, and height above the board), in the generator, so the two can't drift apart. Assert that the mated plug passes the opening.
+- **Let the box take the plug forces.**
+  - Fit the cutout closely around the connector's sides so the wall takes sideways and twisting loads.
+  - Support the board right behind or under each connector that gets plugged, with a boss, rail or ledge clear of solder joints, so the push into the connector doesn't bend the board.
+  - Board connectors carry the plug forces into their solder joints ([Predictable Designs](https://predictabledesigns.com/enclosure-decisions-before-pcb/)). Choose ones with through-hole pins, and with retention pegs where they land on the grid.
+- **Holding the board.**
+  - Leave at least 0.5 mm between the board's edges and the walls ([All About Circuits](https://www.allaboutcircuits.com/industry-articles/six-steps-for-designing-a-custom-3d-printed-electronics-enclosure/)), plus room for wires and printed corner rounding.
+  - Bosses go under the board's mounting holes, clear of every solder joint and wire on the underside. Join them to the walls with no gap under 2 mm.
+  - Check screw length against pilot depth: a screw must never bottom out.
+  - Drop-in assembly order: the board must go in past every connector and cutout, with nothing fitted afterwards needing a tilt.
+- **Lid.**
+  - Screws into bosses or posts. Use heat-set inserts if the lid comes off often ([QIDI](https://qidi3d.com/blogs/guides/3d-printed-electronics-enclosure)).
+  - Add a locating lip that drops inside the walls, with about 0.3 mm clearance per side to start. It aligns the lid, stiffens it and closes the joint.
+- **Mounting.**
+  - Mounting ears or a flange outside the box, with at least 4 mm from each hole to an edge.
+  - Two or more holes on each side of the centre of mass, so the box holds on a wall in any orientation.
+  - A straight screwdriver path from the front with the box closed, and a washer under each head.
+  - Keep mounting holes out of the plug and cable envelopes.
+- **Cables that stay attached** (probes, pigtails) are anchored inside: a tie point or clamp that grips the jacket without crushing it, and rounded exit edges ([QIDI](https://qidi3d.com/blogs/guides/3d-printed-electronics-enclosure)). Plugged cables are tied off outside, to the rack.
+- **Heat, then vents.** Estimate the inside temperature before cutting vents:
+  - A sealed box rises roughly ΔT ≈ 0.21 · Q / A + 0.6 °C above the air around it. Q is the power inside in W; A is the outside surface in m². This is the [AutomationDirect](https://support.automationdirect.com/notes/enclosure_environment.html) rule, ΔT(°F) = 4.08 Q/A(ft²) + 1.1, in metric units.
+  - Add vents only when the hottest ambient plus that rise comes within about 5 °C of a component's rating. Vents let dust in, which matters in a rack or a garage.
+  - When needed:
+    - inlet low and outlet high in the installed orientation, with a clear path past the hot parts ([QIDI](https://qidi3d.com/blogs/guides/3d-printed-electronics-enclosure));
+    - slots no wider than 2.5 mm, so a 2.5 mm probe can't enter (IP3X, IEC 60529), or 1 mm for IP4X.
+- **Radio.** Keep a Wi-Fi module's antenna over no copper, and away from steel by its keep-out, inside a plastic box. Don't mount the box with the antenna end against the cabinet steel.
+- **Walls.** 2–2.5 mm, thicker or backed around screws and connectors ([QIDI](https://qidi3d.com/blogs/guides/3d-printed-electronics-enclosure), [All About Circuits](https://www.allaboutcircuits.com/industry-articles/six-steps-for-designing-a-custom-3d-printed-electronics-enclosure/)).
+- **Test pieces first.** Before the full box, print a small piece of each connector wall, one boss with its screw and a corner of the lid lip, in the final material, and fit them against the real parts. Elephant's foot binds at the bottom: chamfer the first layer rather than enlarging the box.
+
 ## Printability
 
 - Choose a broad, stable bed face and minimize large unsupported horizontal surfaces. Small or gradual overhangs and short anchored bridges are fine when the sliced preview and a test print look clean; do not add supports or split a sound part just to remove every overhang.
@@ -47,7 +87,14 @@ The independent print auditor (step 5 of the required steps) checks each new or 
 1. **Every overhang and span, layer by layer.** Slice the solid into thin slabs and compare each layer with the one below: where does each feature start, bridge or close? Accept short anchored bridges and 45-degree-or-steeper faces; flag flat ceilings over air and cantilevered ledges. Reconcile the part's figure in `<build>/print/orientation-audit.json` and the sliced G-code (`;TYPE:Bridge` regions) with what you find.
 2. **Load path and stiffness.** Name the real loads (plug forces, cable pull, component weight) and check that they run along layers and through broad sections; flag thin or tall slender features and claims in the code or docs about what bears where that the geometry does not support.
 3. **Edges, walls and small features.** At least 4 mm from any hole or slot to a free edge, ribs and gussets per the starting dimensions, and every lip, sliver, isolated pad, tiny peg, internal rib and thick plate justified by a fit, load or tool-access need. Flag material sized for a fastener or feature that is no longer there.
-4. **Ports and plugs.** List every connector within 50 mm of the part and check its mated plug, latch, cable bend and hand access are clear. Flag any overlap with a port or rear I/O reserve.
+4. **Ports and plugs.** List every connector within 50 mm of the part and check its mated plug, latch, cable bend and hand access are clear. Flag any overlap with a port or rear I/O reserve. For an enclosure, also check:
+   - every connector used in operation plugs in with the lid on;
+   - each cutout clears the mated plug and holds the connector's sides;
+   - the board is supported behind each connector;
+   - permanent cables are anchored;
+   - the board drops in past every connector;
+   - the mounting holes have a driver path with the box closed;
+   - the heat estimate justifies having vents or not.
 5. **Fasteners.** Pilot and clearance sizes, engagement and screw length, washer and head envelopes across slot travel, and a straight driver path to each fastener in the documented assembly order.
 6. **Dimensions the part depends on.** Mark every interface that rests on a photo estimate, allowance or assumption, and check that the part either tolerates the error (slot, drill-at-assembly, shim) or is flagged to measure before printing.
 7. **First layer and warping.** Bed footprint, long thin features, brim and plate position.

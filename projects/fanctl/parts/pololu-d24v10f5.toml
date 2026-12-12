@@ -1,0 +1,9 @@
+part = "purchased/pololu-d24v10f5"
+role = "12 V to 5 V regulator for the DevKit, lying flat on its own header"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+notes = "SHDN and PG are left unconnected: SHDN has its own pull-up to VIN."
+
+[assembly]
+match = ["^regulator$"]

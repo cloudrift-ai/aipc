@@ -1,0 +1,68 @@
+id = "sullins-pptc221lfbn-rc"
+name = "Sullins PPTC221LFBN-RC 1 x 22 female socket header, 2.54 mm, through-hole"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+0.100 in (2.54 mm) female header, one row of 22, straight through-hole, 8.50 mm
+insulator. Part number coding (catalog pp. 114-115, drawing 10492): PP = polyester
+(PBT, UL 94V-0) insulator with phosphor bronze contacts, T = tin overall (product
+page: matte tin, 100 uin, on contact and tail), C = 0.100 in centres, 22 positions,
+1 = single row, LFB = straight, N = no mounting peg, -RC = RoHS.
+
+Mates with Sullins 0.100 in male headers with 0.025 in (0.64 mm) square posts
+(drawing note 11), the usual post of 2.54 mm male headers; Espressif does not state
+the DevKit's header post size, so check it with calipers. Insertion depth
+6.00 mm (reference), first contact point 2.29 mm (reference) below the top face.
+With the DevKit plugged in, its header's plastic body rests on this socket's top
+face if the DevKit's pins are at most 6.00 mm long below that body: measure them.
+
+Polyester insulator: wave or hand soldering only, not reflow (drawing 10492 rev L).
+Operating -40 to +105 C. Voltage rating 250 V AC, contact resistance 20 mOhm max.
+Recommended PCB hole 1.02 +-0.05 mm. The tail is 0.75 x 0.40 mm (0.85 mm across
+the diagonal), so it also fits 0.94 mm perfboard holes. Bow up to 0.30 mm for
+21-30 positions. Two per DevKit, rows 22.86 mm (9 pitches) apart.
+
+Drawing revisions: rev E (2008) gave the single-row width as 0.098 in (2.50 mm);
+rev L (2019, linked from the product page) gives 0.100 in (2.54 mm). The dims use
+rev L.
+"""
+
+[links]
+product = "https://www.sullinscorp.com/product/?pn=PPTC221LFBN-RC&toggle=in"
+
+[[datasheets]]
+title = "Sullins drawing 10492 rev L, header female 2.54 mm CC straight (_P_C___LFBN-RC)"
+url = "https://drawings-pdf.s3.amazonaws.com/10492.pdf"
+
+[[datasheets]]
+title = "Sullins catalog pp. 114-115, 0.100 in female headers"
+url = "https://sullinscorp.com/catalogs/78_PAGE114-115_.100_FEMALE_HDR.pdf"
+
+[model]
+source = "constructed"
+vendor_cad = "STEP and IGES on the Sullins product page (after accepting its terms)"
+notes = "Dimensioned envelope: insulator block and 22 tails, built from the dims below."
+
+[dims]
+pitch = { value = 2.54, evidence = "datasheet", source = "drawing 10492 rev L: .100 [2.54]" }
+positions = { value = 22, unit = "count", evidence = "datasheet", source = "part number coding (drawing 10492): 22 positions, 1 row; product page 22/22" }
+length = { value = 56.38, evidence = "datasheet", source = "drawing 10492 rev L table, 22 positions: B = 2.220 in [56.38] +-0.35" }
+width = { value = 2.54, evidence = "datasheet", source = "drawing 10492 rev L, single row end view: .100 [2.54]; product page width 2.54 mm" }
+insulator_height = { value = 8.50, evidence = "datasheet", source = "drawing 10492 rev L: .335 [8.50]; product page height 8.50 mm" }
+tail_length = { value = 3.20, evidence = "datasheet", source = "drawing 10492 rev L, single row: .126 +-.012 [3.20 +-0.30]; product page 3.20 mm" }
+contact_current = { value = 3.0, unit = "A", evidence = "datasheet", source = "drawing 10492 rev L note 4: current rating 3 amps" }
+mass = { value = "", unit = "kg", evidence = "unknown", source = "not published by Sullins" }
+pin_span = { value = 53.34, evidence = "datasheet", source = "drawing 10492 rev L table, 22 positions: A = 2.100 in [53.34], first to last contact" }
+tail_width = { value = 0.75, evidence = "datasheet", source = "drawing 10492 rev L: .030 +-.002 [0.75 +-0.05]" }
+tail_thickness = { value = 0.40, evidence = "datasheet", source = "drawing 10492 rev L: .016 +-.002 [0.40 +-0.05]" }
+insertion_depth = { value = 6.00, evidence = "datasheet", source = "drawing 10492 rev L: (.236 [6.00]) reference" }
+contact_point_depth = { value = 2.29, evidence = "datasheet", source = "drawing 10492 rev L: (.090 [2.29]) reference, top face to first contact" }
+pcb_hole_diameter = { value = 1.02, evidence = "datasheet", source = "drawing 10492 rev L recommended PCB layout: .040 +-.002 [1.02 +-0.05]" }
+mating_post = { value = 0.64, evidence = "datasheet", source = "drawing 10492 rev L note 11: mates with .025 [0.64] square posts" }
+operating_temp_max = { value = 105.0, unit = "C", evidence = "datasheet", source = "drawing 10492 rev L: polyester, -40 to +105 C" }
+
+[[provides]]
+type = "pin-socket-1x22"
+value = "1 x 22, 2.54 mm"
+count = 1
+note = "takes one 22-pin row of 0.64 mm square posts"

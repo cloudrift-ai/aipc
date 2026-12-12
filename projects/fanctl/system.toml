@@ -1,0 +1,22 @@
+# System-level interfaces for the fan controller.
+#
+# The fans belong to the rack builds, not to this one. The generator
+# (cad/board.py) checks each rack's fans against the board from their library
+# specs; the 12 V load below is the larger of the two, so the supply budget
+# covers both.
+
+[[requires]]
+type = "dc-12v"
+load = 36.0
+unit = "W"
+evidence = "datasheet"
+note = """garage rack: two Orion OD254AP-12LB10A at 18 W each (parts/purchased/orion-od254ap-12lb10a). \
+airack's eight Thermaltake CT200 draw 15.4 W. cad/board.py asserts both from the specs."""
+
+[[provides]]
+type = "ac-power"
+capacity = ""
+unit = "W"
+derate = 0.8
+evidence = "unknown"
+note = "the rack's power strip or UPS outlet; its rating belongs to the rack build"

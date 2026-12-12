@@ -1,0 +1,244 @@
+{
+  "rule": "every assembly instance belongs to a part folder or a declared keepout; every part is modeled, covered or explicitly not modeled",
+  "parts": {
+    "adafruit-381-ds18b20-probe": {
+      "name": "Adafruit 381 waterproof DS18B20 temperature probe, 91 cm cable",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": "on its 0.91 m lead in the rack's exhaust air, outside the enclosure",
+      "instance_names": []
+    },
+    "busboard-pad2": {
+      "name": "BusBoard Prototype Systems PAD2 PadBoard, 100 x 80 mm, pad-per-hole, double-sided PTH",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 1,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "perfboard"
+      ]
+    },
+    "espressif-esp32-s3-devkitc-1": {
+      "name": "Espressif ESP32-S3-DevKitC-1 v1.1 development board",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 1,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "devkit"
+      ]
+    },
+    "fanctl-board-wiring": {
+      "name": "Fan controller perfboard wiring",
+      "category": "fabricated",
+      "quantity": 1,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": "flexible wires on the solder side; listed hole by hole in models/board-wiring.md",
+      "instance_names": []
+    },
+    "fanctl_enclosure_base": {
+      "name": "fanctl_enclosure_base",
+      "category": "printed",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 1,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "enclosure_base"
+      ]
+    },
+    "fanctl_enclosure_lid": {
+      "name": "fanctl_enclosure_lid",
+      "category": "printed",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 1,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "enclosure_lid"
+      ]
+    },
+    "fasteners": {
+      "name": "Shelf and component fasteners (metric and UNC screws, washers, nuts)",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": null,
+      "covered_by": null,
+      "not_modeled": "small screws; sizes and lengths are listed in docs/assembly.md",
+      "instance_names": []
+    },
+    "meanwell-gst60a12-p1j": {
+      "name": "Mean Well GST60A12-P1J 12 V 5 A 60 W desktop adapter",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": "desktop adapter outside the enclosure, on its 1 m DC cord",
+      "instance_names": []
+    },
+    "molex-22-01-3047": {
+      "name": "Molex 22-01-3047 KK 254 crimp housing, friction ramp with polarizing ribs, 4 circuits (2695-4RP)",
+      "category": "purchased",
+      "quantity": 4,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 4,
+      "covered_by": null,
+      "not_modeled": "on the fan cables, outside the box; its envelope is checked as a keepout through each cutout",
+      "instance_names": []
+    },
+    "molex-22-05-7048": {
+      "name": "Molex 22-05-7048 KK 254 right-angle wafer with friction lock, 4 circuits, tin (AE-7395-4B)",
+      "category": "purchased",
+      "quantity": 4,
+      "state": "modeled",
+      "instances": 4,
+      "expected_instances": 4,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "fan_header_1",
+        "fan_header_2",
+        "fan_header_3",
+        "fan_header_4"
+      ]
+    },
+    "onsemi-2n3904": {
+      "name": "onsemi 2N3904 NPN general-purpose transistor, TO-92 (2N3904BU / 2N3904TA)",
+      "category": "purchased",
+      "quantity": 4,
+      "state": "modeled",
+      "instances": 4,
+      "expected_instances": 4,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "npn_1",
+        "npn_2",
+        "npn_3",
+        "npn_4"
+      ]
+    },
+    "panasonic-eeu-fr1e471": {
+      "name": "Panasonic EEU-FR1E471 aluminium electrolytic capacitor, 470 uF 25 V, 10 x 12.5 mm radial (FR-A series)",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 1,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "cap_bulk"
+      ]
+    },
+    "pololu-d24v10f5": {
+      "name": "Pololu D24V10F5 5 V 1 A step-down voltage regulator (item 2831)",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 1,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "regulator"
+      ]
+    },
+    "same-sky-pj-005a": {
+      "name": "Same Sky (CUI Devices) PJ-005A panel-mount DC power jack, 2.0 mm pin, 5 A",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 1,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "jack"
+      ]
+    },
+    "sullins-pptc221lfbn-rc": {
+      "name": "Sullins PPTC221LFBN-RC 1 x 22 female socket header, 2.54 mm, through-hole",
+      "category": "purchased",
+      "quantity": 2,
+      "state": "modeled",
+      "instances": 2,
+      "expected_instances": 2,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "socket_j1",
+        "socket_j3"
+      ]
+    },
+    "yageo-cfr-25jb-52-10k": {
+      "name": "Yageo CFR-25JB-52-10K carbon film resistor, 10 kohm, 1/4 W, 5 %",
+      "category": "purchased",
+      "quantity": 4,
+      "state": "modeled",
+      "instances": 4,
+      "expected_instances": 4,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "r_tach_1",
+        "r_tach_2",
+        "r_tach_3",
+        "r_tach_4"
+      ]
+    },
+    "yageo-cfr-25jb-52-1k": {
+      "name": "Yageo CFR-25JB-52-1K carbon film resistor, 1 kohm, 1/4 W, 5 %",
+      "category": "purchased",
+      "quantity": 4,
+      "state": "modeled",
+      "instances": 4,
+      "expected_instances": 4,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "r_base_1",
+        "r_base_2",
+        "r_base_3",
+        "r_base_4"
+      ]
+    },
+    "yageo-cfr-25jb-52-4k7": {
+      "name": "Yageo CFR-25JB-52-4K7 carbon film resistor, 4.7 kohm, 1/4 W, 5 %",
+      "category": "purchased",
+      "quantity": 1,
+      "state": "modeled",
+      "instances": 1,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "r_onewire"
+      ]
+    }
+  },
+  "keepouts": {},
+  "errors": []
+}

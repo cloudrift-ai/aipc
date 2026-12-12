@@ -1,0 +1,17 @@
+part = "purchased/molex-22-01-3047"
+role = "KK 2695 housings the fan cables are re-pinned into, so they mate with the right-angle headers"
+status = "selected"
+quantity = 4
+systems = ["controller"]
+notes = """
+One per channel in use (two for either rack; four with spares). airack: move the 2759
+terminals out of each bank's first PWM cable plug into one of these. Garage rack: crimp
+the Orion leads into KK terminals in these. Keep Intel's order: with the ramp up, looking
+at the wire end, GND is the right-hand cavity, then +12 V, tach and PWM.
+If the housing's end ribs foul the header's lock wall (the 4-circuit wall length isn't drawn),
+use 22-01-2047, the same housing without ribs, or trim the housing's ribs. Never cut the
+header's wall: it is what keeps the plug the right way up. Extraction tool: Molex 11-03-0022.
+"""
+
+[assembly]
+not_modeled = "on the fan cables, outside the box; its envelope is checked as a keepout through each cutout"

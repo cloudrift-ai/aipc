@@ -1,0 +1,8 @@
+part = "purchased/panasonic-eeu-fr1e471"
+role = "C1, bulk capacitor across the 12 V input, next to the regulator"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+
+[assembly]
+match = ["^cap_bulk$"]

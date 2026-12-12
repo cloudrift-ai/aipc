@@ -1,0 +1,8 @@
+part = "purchased/yageo-cfr-25jb-52-4k7"
+role = "1-Wire pull-up R9 to 3.3 V"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+
+[assembly]
+match = ["^r_onewire$"]

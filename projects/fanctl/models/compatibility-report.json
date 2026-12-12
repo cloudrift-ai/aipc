@@ -1,0 +1,465 @@
+{
+  "date": "2026-12-11",
+  "summary": {
+    "BLOCKED": 6,
+    "PROVISIONAL": 4,
+    "PASS": 4
+  },
+  "lint": [],
+  "assembly_errors": [],
+  "checks": [
+    {
+      "type": "ac-power",
+      "systems": [
+        "controller"
+      ],
+      "requirers": [],
+      "providers": [
+        "system"
+      ],
+      "rule": "budget",
+      "status": "BLOCKED",
+      "detail": "load 67.0 W; capacity unknown",
+      "contributors": [
+        "meanwell-gst60a12-p1j"
+      ],
+      "weak_evidence": [
+        "meanwell-gst60a12-p1j:ac-power(allowance)",
+        "system:ac-power(unknown)"
+      ]
+    },
+    {
+      "type": "dc-12v",
+      "systems": [
+        "controller"
+      ],
+      "requirers": [],
+      "providers": [
+        "meanwell-gst60a12-p1j"
+      ],
+      "rule": "budget",
+      "status": "PROVISIONAL",
+      "detail": "load 42.0 W of 60.0 W x derate 0.8 = 48.0 W (70% of rating)",
+      "contributors": [
+        "pololu-d24v10f5",
+        "system"
+      ],
+      "weak_evidence": [
+        "pololu-d24v10f5:dc-12v(allowance)"
+      ]
+    },
+    {
+      "type": "dc-5v",
+      "systems": [
+        "controller"
+      ],
+      "requirers": [],
+      "providers": [
+        "pololu-d24v10f5"
+      ],
+      "rule": "budget",
+      "status": "PROVISIONAL",
+      "detail": "load 2.5 W of 5.0 W x derate 0.8 = 4.0 W (50% of rating)",
+      "contributors": [
+        "espressif-esp32-s3-devkitc-1"
+      ],
+      "weak_evidence": [
+        "espressif-esp32-s3-devkitc-1:dc-5v(allowance)"
+      ]
+    },
+    {
+      "type": "dc-jack",
+      "systems": [
+        "controller"
+      ],
+      "requirers": [
+        "meanwell-gst60a12-p1j"
+      ],
+      "providers": [
+        "same-sky-pj-005a"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "meanwell-gst60a12-p1j needs 5.5 x 2.1 mm; provided by same-sky-pj-005a",
+      "note": "P1J plug: 5.5 mm OD, 2.1 mm ID, 11 mm long, centre positive",
+      "weak_evidence": [
+        "same-sky-pj-005a:dc-jack(assumed)"
+      ]
+    },
+    {
+      "type": "dc-jack",
+      "systems": [
+        "controller"
+      ],
+      "requirers": [
+        "meanwell-gst60a12-p1j"
+      ],
+      "providers": [
+        "same-sky-pj-005a"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 1 x dc-jack=5.5 x 2.1 mm, have 1",
+      "weak_evidence": [
+        "same-sky-pj-005a:dc-jack(assumed)"
+      ]
+    },
+    {
+      "type": "fan-header-kk",
+      "systems": [
+        "controller"
+      ],
+      "requirers": [
+        "molex-22-01-3047"
+      ],
+      "providers": [
+        "molex-22-05-7048"
+      ],
+      "rule": "value",
+      "status": "PASS",
+      "detail": "molex-22-01-3047 needs KK 254 4-circuit friction lock; provided by molex-22-05-7048",
+      "note": "Series-level mate: the 7395 (22-05-7048) product page lists the 2695 housing, and PS-10-07-001 and PS-99020-0088 cover both. The 22-01-3047 page's own Mates With list omits the 7395. Open point: the end ribs need the header's lock wall to be at most 8.12 long; the 4-circuit 7395 wall is not drawn",
+      "weak_evidence": []
+    },
+    {
+      "type": "fan-header-kk",
+      "systems": [
+        "controller"
+      ],
+      "requirers": [
+        "molex-22-01-3047"
+      ],
+      "providers": [
+        "molex-22-05-7048"
+      ],
+      "rule": "count",
+      "status": "PASS",
+      "detail": "need 4 x fan-header-kk=kk 254 4-circuit friction lock, have 4",
+      "weak_evidence": []
+    },
+    {
+      "type": "pin-socket-1x22",
+      "systems": [
+        "controller"
+      ],
+      "requirers": [
+        "espressif-esp32-s3-devkitc-1"
+      ],
+      "providers": [
+        "sullins-pptc221lfbn-rc"
+      ],
+      "rule": "value",
+      "status": "PASS",
+      "detail": "espressif-esp32-s3-devkitc-1 needs 1 x 22, 2.54 mm; provided by sullins-pptc221lfbn-rc",
+      "note": "J1 and J3 male headers, rows 22.86 mm apart (9 pitches)",
+      "weak_evidence": []
+    },
+    {
+      "type": "pin-socket-1x22",
+      "systems": [
+        "controller"
+      ],
+      "requirers": [
+        "espressif-esp32-s3-devkitc-1"
+      ],
+      "providers": [
+        "sullins-pptc221lfbn-rc"
+      ],
+      "rule": "count",
+      "status": "PASS",
+      "detail": "need 2 x pin-socket-1x22=1 x 22, 2.54 mm, have 2",
+      "weak_evidence": []
+    }
+  ],
+  "coverage": [
+    {
+      "part": "adafruit-381-ds18b20-probe",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: on its 0.91 m lead in the rack's exhaust air, outside the enclosure"
+    },
+    {
+      "part": "fanctl-board-wiring",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: flexible wires on the solder side; listed hole by hole in models/board-wiring.md"
+    },
+    {
+      "part": "fasteners",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: small screws; sizes and lengths are listed in docs/assembly.md"
+    },
+    {
+      "part": "meanwell-gst60a12-p1j",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: desktop adapter outside the enclosure, on its 1 m DC cord"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: on the fan cables, outside the box; its envelope is checked as a keepout through each cutout"
+    }
+  ],
+  "renders": [],
+  "datasheets": [
+    {
+      "part": "adafruit-381-ds18b20-probe",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf (run make datasheets)"
+    },
+    {
+      "part": "adafruit-381-ds18b20-probe",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf (run make datasheets)"
+    },
+    {
+      "part": "busboard-pad2",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.busboardcom.busboard.us/documents/datasheets/BPS-DAT-(PAD2)-Datasheet.pdf (run make datasheets)"
+    },
+    {
+      "part": "espressif-esp32-s3-devkitc-1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html (run make datasheets)"
+    },
+    {
+      "part": "espressif-esp32-s3-devkitc-1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf (run make datasheets)"
+    },
+    {
+      "part": "espressif-esp32-s3-devkitc-1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf (run make datasheets)"
+    },
+    {
+      "part": "espressif-esp32-s3-devkitc-1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://dl.espressif.com/dl/schematics/PCB_ESP32-S3-DevKitC-1_V1.1_20220429.pdf (run make datasheets)"
+    },
+    {
+      "part": "espressif-esp32-s3-devkitc-1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf (run make datasheets)"
+    },
+    {
+      "part": "espressif-esp32-s3-devkitc-1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf (run make datasheets)"
+    },
+    {
+      "part": "fasteners",
+      "status": "BLOCKED",
+      "detail": "Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks."
+    },
+    {
+      "part": "meanwell-gst60a12-p1j",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF (run make datasheets)"
+    },
+    {
+      "part": "meanwell-gst60a12-p1j",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.meanwell.com/upload/pdf/DC_plug.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/269/2695/022013047_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20240404235340id_/https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/269/2695/022013047_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20210606172348id_/https://www.molex.com/pdm_docs/ps/PS-10-07-001.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20221127032304id_/https://www.molex.com/pdm_docs/ps/PS-99020-0088.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20220519094456id_/https://www.molex.com/molex/products/part-detail/crimp_housings/0022013047 (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20221025234730id_/https://www.molex.com/molex/products/part-detail/crimp_terminals/0008500113 (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20230406002612id_/https://www.molex.com/molex/products/part-detail/crimp_terminals/0008500114 (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://static.rapidonline.com/pdf/05-3254_v1.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7048",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/739/7395/022057048_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7048",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20240401105557id_/https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/739/7395/022057048_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7048",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20221127032304id_/https://www.molex.com/pdm_docs/ps/PS-99020-0088.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7048",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://static.rapidonline.com/pdf/05-3254_v1.pdf (run make datasheets)"
+    },
+    {
+      "part": "onsemi-2n3904",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf (run make datasheets)"
+    },
+    {
+      "part": "onsemi-2n3904",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf (run make datasheets)"
+    },
+    {
+      "part": "panasonic-eeu-fr1e471",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://mediap.industry.panasonic.eu/assets/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/RDF0000C1266.pdf (run make datasheets)"
+    },
+    {
+      "part": "panasonic-eeu-fr1e471",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://na.industrial.panasonic.com/products/capacitors/aluminum-electrolytic-capacitors/series/83367/model/83716 (run make datasheets)"
+    },
+    {
+      "part": "pololu-d24v10f5",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.pololu.com/product/2831 (run make datasheets)"
+    },
+    {
+      "part": "pololu-d24v10f5",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.pololu.com/file/0J1662/d24v10fx-step-down-voltage-regulator-dimensions.pdf (run make datasheets)"
+    },
+    {
+      "part": "pololu-d24v10f5",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.pololu.com/file/0J843/step-down-voltage-regulator-d24v10fx-schematic-diagram.pdf (run make datasheets)"
+    },
+    {
+      "part": "pololu-d24v10f5",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.pololu.com/file/0J842/isl85410-datasheet.pdf (run make datasheets)"
+    },
+    {
+      "part": "same-sky-pj-005a",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.sameskydevices.com/product/resource/pj-005a.pdf (run make datasheets)"
+    },
+    {
+      "part": "sullins-pptc221lfbn-rc",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://drawings-pdf.s3.amazonaws.com/10492.pdf (run make datasheets)"
+    },
+    {
+      "part": "sullins-pptc221lfbn-rc",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://sullinscorp.com/catalogs/78_PAGE114-115_.100_FEMALE_HDR.pdf (run make datasheets)"
+    },
+    {
+      "part": "yageo-cfr-25jb-52-10k",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn.sparkfun.com/assets/a/9/3/0/e/yageo-cfr_datasheet.pdf (run make datasheets)"
+    },
+    {
+      "part": "yageo-cfr-25jb-52-1k",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn.sparkfun.com/assets/a/9/3/0/e/yageo-cfr_datasheet.pdf (run make datasheets)"
+    },
+    {
+      "part": "yageo-cfr-25jb-52-4k7",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn.sparkfun.com/assets/a/9/3/0/e/yageo-cfr_datasheet.pdf (run make datasheets)"
+    }
+  ],
+  "weak_evidence_dims": {
+    "adafruit-381-ds18b20-probe": {
+      "listing": 5,
+      "datasheet": 7,
+      "unknown": 1
+    },
+    "busboard-pad2": {
+      "datasheet": 14,
+      "assumed": 1
+    },
+    "espressif-esp32-s3-devkitc-1": {
+      "datasheet": 21,
+      "allowance": 2,
+      "unknown": 4,
+      "assumed": 1
+    },
+    "fanctl-board-wiring": {
+      "allowance": 1,
+      "assumed": 1
+    },
+    "fanctl_enclosure_base": {
+      "allowance": 1
+    },
+    "fanctl_enclosure_lid": {
+      "allowance": 1
+    },
+    "meanwell-gst60a12-p1j": {
+      "datasheet": 18,
+      "photo-estimate": 5
+    },
+    "molex-22-01-3047": {
+      "datasheet": 29,
+      "photo-estimate": 6,
+      "unknown": 1
+    },
+    "onsemi-2n3904": {
+      "datasheet": 17,
+      "unknown": 1
+    },
+    "pololu-d24v10f5": {
+      "datasheet": 18,
+      "allowance": 1
+    },
+    "same-sky-pj-005a": {
+      "datasheet": 17,
+      "standard": 1,
+      "allowance": 2,
+      "unknown": 2
+    },
+    "sullins-pptc221lfbn-rc": {
+      "datasheet": 15,
+      "unknown": 1
+    },
+    "yageo-cfr-25jb-52-10k": {
+      "datasheet": 8,
+      "allowance": 1,
+      "unknown": 1
+    },
+    "yageo-cfr-25jb-52-1k": {
+      "datasheet": 8,
+      "allowance": 1,
+      "unknown": 1
+    },
+    "yageo-cfr-25jb-52-4k7": {
+      "datasheet": 8,
+      "allowance": 1,
+      "unknown": 1
+    }
+  },
+  "unspecified_parts": [],
+  "planned_parts": []
+}

@@ -1,0 +1,114 @@
+id = "molex-47054-1000"
+name = "Molex 47054-1000 KK 254 crimp housing with polarization rib, 4 circuits (4-pin PC fan plug)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+The plug housing on a 4-wire PWM PC fan. Intel's 4-wire PWM fan specification
+names it, together with Wieson 2510C888-001, as the fan's connector housing, and
+generic fan plugs copy it.
+- Material: natural (ivory) nylon, UL94V-0.
+- Terminals: Molex 2759-series crimp terminals for 22-30 AWG wire with at most
+  1.57 mm insulation (SD-47054-001 notes 1-2).
+- Mate: Molex lists it as mating with the 47053 vertical KK header with friction lock
+  (drawing note 5; product page "Mates With").
+- Specification: it conforms to PS-47053-001 rev C, which also covers the 2695
+  housings and the 4030, 4094, 6373, 7478, 42227, 42228, 42375, 42376, 42377 and
+  47053 headers. That spec does not cover the 7395 right-angle header.
+This spec describes the plug so wall cutouts can be sized. The fan's own spec
+carries the fan-header interface, so this one declares none.
+
+Shape (SD-47054-001 rev B, 2016-12-08):
+- Envelope: a 10.80 mm (along the row) x 12.70 mm (along the plug axis) block,
+  5.82 mm deep across the row including the ribs.
+- Cavities: four 1.35 mm square, at 2.54 mm. The outer cavities are 1.59 mm from
+  each end.
+- Ribs: two polarization ribs, 1.20 mm wide, on one long face. They run 8.00 mm back
+  from the mating end, and their outer face is 2.55 mm from the cavity centre line.
+  - The outer rib sits at the circuit-1 end, its inner edge 0.13 mm outboard of the
+    circuit-1 cavity centre.
+  - The ribs are 5.34 mm apart (inner edges), straddling circuits 1-3, so the inner
+    rib sits between circuits 3 and 4. They straddle a 3-pin-wide lock wall; that is
+    why the plug also fits 3-pin fan headers.
+- Front face: the face opposite the ribs, 3.27 mm from the cavity centre line. It
+  carries the terminal-lance windows and the molded circuit-1 arrow.
+
+Lock ramp, between the ribs: a hidden-line wedge on the drawing, not dimensioned.
+Scaled from the drawing:
+- It rises from the body face at the mating end to about 2.2 mm above the cavity
+  centre line, about 2.2 mm back from the mating end, then drops in a square latch
+  face.
+- The body face beside and between the ribs is about 1.5 mm from the cavity centre
+  line.
+- These scaled values are photo-estimates. The scale was checked against the
+  dimensioned 2.55 and 5.82 mm, which it reproduces to 0.01 mm.
+
+Mating on a header: the drawings do not dimension where the housing stops on the
+header.
+- A KK housing normally bottoms on the header base: the 2.50 mm base of a 47053, or
+  datum C (the wafer face) of a right-angle KK wafer.
+- It then reaches 12.70 mm out from that face, the wire end included. The wires
+  leave straight out of the back.
+
+Pin 1: the circuit-1 cavity is at the outer-rib end. Seen into the mating end with
+the ribs up, circuit 1 is on the left. When mated, the ribs face the header's lock
+wall. Fan pinout (Intel rev 1.3 table 1): 1 GND, 2 +12 V, 3 tach, 4 PWM.
+
+Not a fit for the Molex 7395 right-angle header (22-05-7048):
+- That header's lock wall has its inner face 1.88 mm above the pin centre line
+  (SD-7395-001).
+- This housing's ramp stands about 2.2 mm and its ribs 2.55 mm from the cavity
+  centre line.
+- Molex lists only the 2695, 6471 and 7720 housings for the 7395.
+- See the molex-22-05-7048 notes.
+
+molex.com refuses scripted downloads. The drawing was read from a Wayback Machine copy
+of the Molex URL, the product page from Rapid's copy (generated 08/17/2021), and
+PS-47053-001 from a mirrored copy.
+"""
+
+[links]
+product = "https://www.molex.com/en-us/products/part-detail/470541000"
+product_page_copy = "https://static.rapidonline.com/pdf/05-3771_v1.pdf"
+
+[[datasheets]]
+title = "Molex SD-47054-001 rev B sales drawing (molex.com refuses scripted downloads)"
+url = "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/470/47054/470541000_sd.pdf"
+
+[[datasheets]]
+title = "Molex SD-47054-001 rev B sales drawing, copy read (Wayback Machine, 2023-12-18)"
+url = "https://web.archive.org/web/20231218152143id_/https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/470/47054/470541000_sd.pdf"
+
+[[datasheets]]
+title = "Molex PS-47053-001 rev C product specification, .100 center KK connectors (copy read)"
+url = "https://extranet.mandieselturbo.com/electronics/datasheets/Molex/47053_Series/PS-47053-001-001.pdf"
+
+[[datasheets]]
+title = "Molex 0470541000 product page PDF, generated 08/17/2021 (copy read, Rapid)"
+url = "https://static.rapidonline.com/pdf/05-3771_v1.pdf"
+
+[model]
+source = "constructed"
+vendor_cad = "Molex part page 3D model: https://www.molex.com/en-us/products/part-detail/470541000"
+notes = "Dimensioned envelope built from the dims below: the 10.80 x 12.70 x 5.82 mm block with the two ribs on one long face. The lock ramp and the cavities are not modeled."
+
+[dims]
+pitch = { value = 2.54, evidence = "datasheet", source = "SD-47054-001 rev B mating-face view: 2.54 TYP; product page: pitch 2.54 mm" }
+pin_count = { value = 4, unit = "count", evidence = "datasheet", source = "SD-47054-001 title: 4 pin housing; product page: circuits (maximum) 4" }
+length = { value = 12.70, evidence = "datasheet", source = "SD-47054-001 rib-face view: 12.70 along the plug axis, mating end to wire end" }
+width = { value = 10.80, evidence = "datasheet", source = "SD-47054-001 rib-face view: 10.80 along the pin row" }
+height = { value = 5.82, evidence = "datasheet", source = "SD-47054-001 mating-face view: 5.82 across the row, from the rib outer face to the front (window) face" }
+rib_face_offset = { value = 2.55, evidence = "datasheet", source = "SD-47054-001 mating-face view: 2.55 from the rib outer face to the cavity centre line" }
+front_face_offset = { value = 3.27, evidence = "datasheet", source = "computed from SD-47054-001: 5.82 - 2.55 = 3.27 from the cavity centre line to the front (window) face" }
+rib_width = { value = 1.20, evidence = "datasheet", source = "SD-47054-001 rib-face view: 1.20 (2X)" }
+rib_gap = { value = 5.34, evidence = "datasheet", source = "SD-47054-001 rib-face view: 5.34 between the ribs' inner edges, over circuits 1-3" }
+rib_length = { value = 8.00, evidence = "datasheet", source = "SD-47054-001 rib-face view: 8.00 from the mating end" }
+rib_inset = { value = 0.13, evidence = "datasheet", source = "SD-47054-001 mating-face view: 0.13 from the circuit-1 cavity centre outward to the outer rib's inner edge" }
+end_margin = { value = 1.59, evidence = "datasheet", source = "SD-47054-001 mating-face view: 1.59 (2X) from the outer cavity centres to the housing ends" }
+cavity_size = { value = 1.35, evidence = "datasheet", source = "SD-47054-001 mating-face view: 1.35 +-0.10 square cavity opening" }
+ramp_face_offset = { value = 2.2, evidence = "photo-estimate", source = "scaled from SD-47054-001 at 800 dpi (102 px/mm; the scale reproduces the dimensioned 2.55 and 5.82): lock-ramp crest between the ribs 2.23 mm from the cavity centre line; not dimensioned" }
+ramp_length = { value = 2.2, evidence = "photo-estimate", source = "scaled from SD-47054-001 side view at 800 dpi (102 px/mm against the 12.70 length): hidden ramp rises over 2.18 mm from the mating end to its latch face; not dimensioned" }
+body_face_offset = { value = 1.5, evidence = "photo-estimate", source = "scaled from SD-47054-001 mating-face view at 800 dpi: body face beside the ribs 1.53 mm from the cavity centre line (ribs stand about 1.0 mm proud); not dimensioned" }
+mated_offset = { value = "", evidence = "unknown", note = "where the housing's mating end stops on the header is not dimensioned; a KK housing normally bottoms on the header base (47053) or wafer face (right-angle KK)" }
+wire_insulation_max = { value = 1.57, evidence = "datasheet", source = "SD-47054-001 note 2: 2759 terminals, 22-30 AWG wire with 1.57 diameter maximum insulation" }
+contact_current = { value = 4.0, unit = "A", evidence = "datasheet", source = "product page: current maximum per contact 4.0 A; PS-47053-001 4.2: 4.00 A with 22 AWG, single circuit, 30 C rise" }
+mass = { value = 0.000522, unit = "kg", evidence = "datasheet", source = "product page: net weight 0.522 g" }

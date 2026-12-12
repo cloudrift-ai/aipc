@@ -1,0 +1,67 @@
+id = "busboard-pad2"
+name = "BusBoard Prototype Systems PAD2 PadBoard, 100 x 80 mm, pad-per-hole, double-sided PTH"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+PadBoard Size 2: etched FR4 glass-epoxy, double-sided 1 oz copper with plated-through
+holes and an anti-tarnish coating, same pad-per-hole pattern on both sides, lead
+free and RoHS. A square pad marks every 5th hole. 31 x 39 holes of 0.94 mm on
+2.54 mm centres; four 0.125 in (3.18 mm) mounting holes. Chosen because BusBoard
+publishes a dimensioned drawing; generic 70 x 90 mm boards have only seller
+listings. 100 x 80 mm is a little larger than 90 x 70.
+
+Orientation used by the dims: length (x) is the 100 mm side with 39 columns, width
+(y) the 80 mm side with 31 rows.
+
+Hole positions: the datasheet dimensions the board (100 x 80 mm) and the mounting-hole
+spacing (3.600 x 2.800 in) but not the distance from the holes or the grid to the
+edges. The drawing shows the mounting holes symmetric, which puts their centres
+4.28 mm from the 80 mm edges and 4.44 mm from the 100 mm edges. A centred grid puts
+the first hole 1.74 mm from the left edge and 1.90 mm from the front edge. Scaling
+the actual-size layout on p.2 gives the same (1.71-1.72 mm and 1.88-1.92 mm at both
+ends). It also shows each mounting hole on the second grid position from each corner
+(1.74 + 2.54 = 4.28 mm, 1.90 + 2.54 = 4.44 mm), with that grid hole left out, so
+1205 grid holes are usable. Measure the board in hand before drilling a mounting
+plate to match it.
+
+The ESP32-S3-DevKitC-1's header rows (22.86 mm, 9 pitches) and the Pololu
+regulator's pins (2.54 mm) sit on this grid. The 0.94 mm holes take 0.64 mm square
+pins (0.91 mm diagonal) and the Sullins socket tails (0.85 mm diagonal).
+
+Mounting holes clear M3 and #4-40 screws; 3.18 mm is a close fit for M3. Mass is
+not published: the value below is a calculation.
+"""
+
+[links]
+product = "https://www.busboard.com/PAD2"
+
+[[datasheets]]
+title = "BusBoard PAD2 datasheet (BPS-MAR-(PAD2)-001 Rev 4.00)"
+url = "https://www.busboardcom.busboard.us/documents/datasheets/BPS-DAT-(PAD2)-Datasheet.pdf"
+
+[model]
+source = "constructed"
+notes = "Dimensioned envelope: plate with the four mounting holes and the hole grid, built from the dims below."
+
+[dims]
+length = { value = 100.0, evidence = "datasheet", source = "datasheet p.1: Size 2 = 100 x 80 mm; p.2 drawing 3.937 in (100 mm)" }
+width = { value = 80.0, evidence = "datasheet", source = "datasheet p.1: Size 2 = 100 x 80 mm; p.2 drawing 3.150 in (80 mm)" }
+thickness = { value = 1.6, evidence = "datasheet", source = "datasheet p.1: 1/16 in thick (1.6 mm)" }
+pitch = { value = 2.54, evidence = "datasheet", source = "datasheet p.1: holes drilled on 0.1 in (2.54 mm) centres" }
+columns = { value = 39, unit = "count", evidence = "datasheet", source = "datasheet p.1: 31 x 39 holes; p.2 layout: 39 along the 100 mm side" }
+rows = { value = 31, unit = "count", evidence = "datasheet", source = "datasheet p.1: 31 x 39 holes; p.2 layout: 31 along the 80 mm side" }
+hole_diameter = { value = 0.94, evidence = "datasheet", source = "datasheet p.1: 0.037 in (0.94 mm) holes" }
+first_hole_x = { value = 1.74, evidence = "datasheet", source = "derived: (100 - 38 x 2.54) / 2 for the centred grid the p.2 layout shows; scaling that actual-size layout gives 1.71-1.72 mm; not a dimensioned value" }
+first_hole_y = { value = 1.90, evidence = "datasheet", source = "derived: (80 - 30 x 2.54) / 2 for the centred grid the p.2 layout shows; scaling that actual-size layout gives 1.88-1.92 mm; not a dimensioned value" }
+mount_hole_diameter = { value = 3.175, evidence = "datasheet", source = "datasheet p.1 and p.2: four 0.125 in mounting holes" }
+mount_hole_pitch_x = { value = 91.44, evidence = "datasheet", source = "datasheet p.2 drawing: 3.600 in between hole centres along the 100 mm side" }
+mount_hole_pitch_y = { value = 71.12, evidence = "datasheet", source = "datasheet p.2 drawing: 2.800 in between hole centres along the 80 mm side" }
+mount_hole_x = { value = 4.28, evidence = "datasheet", source = "derived: (100 - 91.44) / 2, holes symmetric as drawn on p.2, on the second grid column; same from the left and right edges" }
+mount_hole_y = { value = 4.44, evidence = "datasheet", source = "derived: (80 - 71.12) / 2, holes symmetric as drawn on p.2, on the second grid row; same from the front and back edges" }
+mass = { value = 0.023, unit = "kg", evidence = "assumed", source = "calculated: 100 x 80 x 1.6 mm FR4 at about 1.85 g/cm3, less 1205 holes of 0.94 mm and four of 3.18 mm (about 21 g), plus about 2 g of copper; not published" }
+
+[[provides]]
+type = "board-mount-hole"
+value = "M3"
+count = 4
+note = "0.125 in (3.18 mm) holes at 91.44 x 71.12 mm centres; close fit for M3, also clears #4-40"

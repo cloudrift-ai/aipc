@@ -1,0 +1,13 @@
+part = "purchased/meanwell-gst60a12-p1j"
+role = "12 V 5 A supply for the controller and the fans"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+notes = """
+Replaces airack's Coolerguys 12 V 2 A Molex adapter if airack switches to this
+controller: the board takes a 5.5 x 2.1 mm barrel plug, not a Molex plug. Needs an
+IEC C13 cord (not in the box).
+"""
+
+[assembly]
+not_modeled = "desktop adapter outside the enclosure, on its 1 m DC cord"

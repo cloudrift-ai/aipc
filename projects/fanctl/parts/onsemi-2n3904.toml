@@ -1,0 +1,9 @@
+part = "purchased/onsemi-2n3904"
+role = "one per channel: pulls the fan's PWM line low; off means full speed"
+status = "selected"
+quantity = 4
+systems = ["controller"]
+notes = "Leads spread from 1.27 to 2.54 mm; flat face toward the back (the DevKit), so the leads are C, B, E left to right."
+
+[assembly]
+match = ["^npn_[1-4]$"]

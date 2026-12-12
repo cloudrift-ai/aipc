@@ -1,0 +1,54 @@
+id = "yageo-cfr-25jb-52-4k7"
+name = "Yageo CFR-25JB-52-4K7 carbon film resistor, 4.7 kohm, 1/4 W, 5 %"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Reading the part number: CFR series, -25 (normal size, 1/4 W), J (+-5 %), B (bulk
+bag of 1000), "-" (TCR per spec), 52- (52.4 mm forming code), 4K7 (4.7 kohm, E24).
+Colour bands: yellow, violet, red, gold (marking table p.14).
+
+Ratings:
+- 1/4 W at 70 C ambient, derated linearly to 0 at 155 C (derating curve p.3).
+- Maximum working voltage 250 V; maximum overload 500 V.
+- TCR -500 to +350 ppm/C below 100 kohm. Operating range -55 to +155 C. AEC-Q200
+  qualified.
+
+Leads: Yageo gives 0.55 +-0.05 mm for the CFR-25 with the plain 52- code (52A/52B/52C
+codes are 0.40/0.45/0.50 mm). That fits 0.94 mm and 1.0 mm perfboard holes.
+
+Lead pitch: Yageo gives no recommended bend pitch for the straight-lead -52 part. Its
+factory M-type forming for the CFR-25 is P = 10.0 +-1 mm (p.9), which agrees with
+bending to 0.4 in (10.16 mm, four grid pitches). The lead_pitch below is our
+allowance. At the 6.8 mm maximum body length, a 10.16 mm pitch leaves about 1.7 mm of
+straight lead between the body and each bend.
+
+Mass is not published.
+
+Datasheet: Yageo's own link (yageo.com/upload/media/product/productsearch/datasheet/
+lr/Yageo_LR_CFR_1.pdf) now returns a 404 page on yageogroup.com. The copy read is
+Yageo's "Carbon Film Resistors, General Purpose, CFR Series" product specification,
+Sep. 27, 2023, V.2, hosted by SparkFun.
+"""
+
+[links]
+product = "https://www.yageogroup.com"
+
+[[datasheets]]
+title = "Yageo CFR series product specification, Sep 27 2023 V.2 (SparkFun-hosted copy)"
+url = "https://cdn.sparkfun.com/assets/a/9/3/0/e/yageo-cfr_datasheet.pdf"
+
+[model]
+source = "constructed"
+notes = "Dimensioned envelope built from the dims below: cylindrical body and two leads bent down at lead_pitch. Not vendor CAD."
+
+[dims]
+body_length = { value = 6.3, evidence = "datasheet", source = "Yageo CFR spec V.2 p.3 dimensions, CFR-25: L 6.3 +-0.5" }
+body_diameter = { value = 2.4, evidence = "datasheet", source = "Yageo CFR spec V.2 p.3 dimensions, CFR-25: D 2.4 +-0.2" }
+lead_diameter = { value = 0.55, evidence = "datasheet", source = "Yageo CFR spec V.2 p.3 dimensions, CFR-25: d 0.55 +-0.05 (forming code 52-; p.2)" }
+lead_length = { value = 28.0, evidence = "datasheet", source = "Yageo CFR spec V.2 p.3 dimensions, CFR-25: H 28 +-2.0 per lead" }
+lead_pitch = { value = 10.16, evidence = "allowance", source = "our choice: 0.4 in (4 x 2.54 mm grid) bend; Yageo M-type factory forming for CFR-25 is P 10.0 +-1 (spec V.2 p.9), not a recommendation for -52 parts" }
+power = { value = 0.25, unit = "W", evidence = "datasheet", source = "Yageo CFR spec V.2 p.3 table 1, CFR-25: 1/4 W at 70 C" }
+voltage_max = { value = 250.0, unit = "V", evidence = "datasheet", source = "Yageo CFR spec V.2 p.3 table 1, CFR-25: maximum working voltage 250 V" }
+tolerance = { value = 5.0, unit = "%", evidence = "datasheet", source = "Yageo CFR spec V.2 p.2 ordering code: J = +-5 %" }
+resistance = { value = 4700.0, unit = "ohm", evidence = "datasheet", source = "Yageo CFR spec V.2 p.2 ordering code: E24 value 4K7 = 4,700 ohm" }
+mass = { value = "", unit = "kg", evidence = "unknown", note = "not published by Yageo" }

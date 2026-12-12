@@ -1,0 +1,27 @@
+id = "fanctl_enclosure_base"
+name = "fanctl_enclosure_base"
+category = "printed"
+evidence = "allowance"
+notes = """
+Open-top tray for the fan controller's perfboard. Everything used in operation plugs in
+from outside with the lid on, and the soldered board drops straight in:
+- the front wall stops at the top of the fan openings between its full-height corner
+  sections; the openings are notches down from there around the right-angle headers'
+  mated housings, and the lid's skirt closes the wall above;
+- a slot down from the right wall's top takes the panel DC jack's bushing, clamped by its nut;
+- a notch in the left wall, round-floored and chamfered, takes the probe lead.
+Inside: four board bosses with M3 pilots, each filling its corner into the lid post, four
+corner posts for the lid screws, and a 45-degree fillet inside the jack wall. Four mounting
+ears at the floor corners. No vents: the heat estimate in models/controller-report.json
+shows none are needed. Printed floor down with no supports.
+"""
+
+[print]
+material = "PETG"
+
+[model]
+source = "generated"
+notes = "Exported by projects/fanctl/cad/board.py at its own origin, floor on Z = 0, in print orientation."
+
+[dims]
+mass = { value = 0.0741, unit = "kg", evidence = "allowance", note = "OrcaSlicer 2.5 filament estimate for plate 01_enclosure_tray, 74.12 g PETG, 2026-12-11" }

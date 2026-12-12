@@ -1,0 +1,232 @@
+# Shared ESPHome configuration for the fanctl board: an ESP32-S3-DevKitC-1 on
+# perfboard, four 4-pin PWM fan channels and one DS18B20 exhaust probe.
+#
+# Each site file (airack.yaml, garage.yaml) includes this package and sets the
+# substitutions below. The pins match the board layout in ../cad/board.py; change
+# them there first.
+#
+# Control: every channel follows one curve on the exhaust temperature, from
+# duty_low at temp_low to 100 % at temp_high, never below duty_min. The intake
+# channels run intake_offset points above the curve, so the cabinet stays slightly
+# above room pressure. If the probe stops reading, every channel goes to 100 %.
+#
+# Fail-safe in hardware: each PWM line is pulled low by an NPN transistor, and the
+# fan's own pull-up holds it high otherwise. If the ESP32 resets, hangs or loses
+# power, the transistors turn off and the fans run at full speed.
+
+substitutions:
+  name: fanctl
+  friendly_name: Fan controller
+  # Curve on the exhaust temperature (degrees C, duty in %).
+  temp_low: "30.0"
+  temp_high: "38.0"
+  duty_low: "25.0"
+  duty_min: "25.0"
+  intake_offset: "5.0"
+  # What each channel drives: "exhaust", "intake" or "off".
+  ch1_role: exhaust
+  ch2_role: intake
+  ch3_role: "off"
+  ch4_role: "off"
+  ch1_name: Fan 1
+  ch2_name: Fan 2
+  ch3_name: Fan 3
+  ch4_name: Fan 4
+  # Tach pulses per revolution (2 for Intel 4-wire PWM fans and the Orion OD254AP).
+  pulses_per_rev: "2"
+  # A running channel reading below this speed for 30 s raises its stall alarm.
+  stall_rpm: "200"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  on_boot:
+    priority: -100
+    then:
+      - lambda: id(control_loop).execute();
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+logger:
+
+# Home Assistant is optional. With no client connected, don't reboot.
+api:
+  encryption:
+    key: !secret api_key
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    # Bare block: OTA uses the API encryption key.
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Keep controlling the fans without Wi-Fi; never reboot for it.
+  reboot_timeout: 0s
+  ap:
+    ssid: ${name} fallback
+    password: !secret fallback_password
+
+captive_portal:
+
+# Local status page. Firmware updates go only through the encrypted OTA above.
+web_server:
+  port: 80
+  version: 3
+  ota: false
+
+one_wire:
+  - platform: gpio
+    pin: GPIO8
+
+globals:
+  - id: probe_ok
+    type: bool
+    initial_value: "false"
+  - id: last_probe_ms
+    type: uint32_t
+    initial_value: "0"
+
+output:
+  # The transistor inverts: GPIO high pulls the fan's PWM line low.
+  - platform: ledc
+    id: pwm_1
+    pin: GPIO4
+    frequency: 25000 Hz
+    inverted: true
+  - platform: ledc
+    id: pwm_2
+    pin: GPIO5
+    frequency: 25000 Hz
+    inverted: true
+  - platform: ledc
+    id: pwm_3
+    pin: GPIO6
+    frequency: 25000 Hz
+    inverted: true
+  - platform: ledc
+    id: pwm_4
+    pin: GPIO7
+    frequency: 25000 Hz
+    inverted: true
+
+sensor:
+  - platform: dallas_temp
+    id: exhaust_temp
+    name: Exhaust temperature
+    update_interval: 5s
+    on_value:
+      then:
+        - lambda: |-
+            id(probe_ok) = !std::isnan(x);
+            if (id(probe_ok)) id(last_probe_ms) = millis();
+
+  - platform: pulse_counter
+    id: rpm_1
+    name: ${ch1_name} speed
+    pin: { number: GPIO15, mode: INPUT }
+    unit_of_measurement: rpm
+    internal_filter: 13us
+    update_interval: 10s
+    filters:
+      - multiply: !lambda return 1.0 / ${pulses_per_rev};
+  - platform: pulse_counter
+    id: rpm_2
+    name: ${ch2_name} speed
+    pin: { number: GPIO16, mode: INPUT }
+    unit_of_measurement: rpm
+    internal_filter: 13us
+    update_interval: 10s
+    filters:
+      - multiply: !lambda return 1.0 / ${pulses_per_rev};
+  - platform: pulse_counter
+    id: rpm_3
+    name: ${ch3_name} speed
+    pin: { number: GPIO17, mode: INPUT }
+    unit_of_measurement: rpm
+    internal_filter: 13us
+    update_interval: 10s
+    filters:
+      - multiply: !lambda return 1.0 / ${pulses_per_rev};
+  - platform: pulse_counter
+    id: rpm_4
+    name: ${ch4_name} speed
+    pin: { number: GPIO18, mode: INPUT }
+    unit_of_measurement: rpm
+    internal_filter: 13us
+    update_interval: 10s
+    filters:
+      - multiply: !lambda return 1.0 / ${pulses_per_rev};
+
+  - platform: template
+    id: duty_exhaust
+    name: Exhaust channel duty
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: template
+    id: duty_intake
+    name: Intake channel duty
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: never
+
+binary_sensor:
+  - platform: template
+    name: Exhaust probe fault
+    lambda: return !id(probe_ok);
+  - platform: template
+    name: ${ch1_name} stalled
+    lambda: return std::string("${ch1_role}") != "off" && id(rpm_1).state < ${stall_rpm};
+    filters: [delayed_on: 30s]
+  - platform: template
+    name: ${ch2_name} stalled
+    lambda: return std::string("${ch2_role}") != "off" && id(rpm_2).state < ${stall_rpm};
+    filters: [delayed_on: 30s]
+  - platform: template
+    name: ${ch3_name} stalled
+    lambda: return std::string("${ch3_role}") != "off" && id(rpm_3).state < ${stall_rpm};
+    filters: [delayed_on: 30s]
+  - platform: template
+    name: ${ch4_name} stalled
+    lambda: return std::string("${ch4_role}") != "off" && id(rpm_4).state < ${stall_rpm};
+    filters: [delayed_on: 30s]
+
+script:
+  - id: control_loop
+    mode: single
+    then:
+      - lambda: |-
+          // Curve on the exhaust temperature; 100 % when the probe is missing or stale.
+          const float t_low = ${temp_low}, t_high = ${temp_high};
+          const float d_low = ${duty_low}, d_min = ${duty_min}, offset = ${intake_offset};
+          const float t = id(exhaust_temp).state;
+          const bool stale = millis() - id(last_probe_ms) > 30000;
+          float base = 100.0f;
+          if (id(probe_ok) && !stale && !std::isnan(t)) {
+            const float f = (t - t_low) / (t_high - t_low);
+            base = d_low + std::clamp(f, 0.0f, 1.0f) * (100.0f - d_low);
+          }
+          const float exhaust = std::clamp(std::max(base, d_min), 0.0f, 100.0f);
+          const float intake = std::clamp(exhaust + offset, 0.0f, 100.0f);
+          auto duty = [&](const std::string &role) {
+            if (role == "exhaust") return exhaust / 100.0f;
+            if (role == "intake") return intake / 100.0f;
+            return 0.0f;  // "off": nothing connected
+          };
+          id(pwm_1).set_level(duty("${ch1_role}"));
+          id(pwm_2).set_level(duty("${ch2_role}"));
+          id(pwm_3).set_level(duty("${ch3_role}"));
+          id(pwm_4).set_level(duty("${ch4_role}"));
+          id(duty_exhaust).publish_state(exhaust);
+          id(duty_intake).publish_state(intake);
+
+interval:
+  - interval: 2s
+    then:
+      - script.execute: control_loop

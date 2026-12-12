@@ -1,0 +1,119 @@
+id = "molex-47053-1000"
+name = "Molex 47053-1000 KK 254 vertical header with friction lock, 4 circuits, 3.50 mm tail (4-pin PC fan header)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+The standard 4-pin PC fan header. The customer on Molex drawing SD-47053-001 is Intel.
+Intel's 4-wire PWM fan specification names this header as the mate for the fan's
+connector housing, along with Wieson 2366C888-007, Foxconn HF27040-M1 and Tyco
+1470947-1. It has one row of four 0.65 mm square pins at 2.54 mm. The pins are copper
+alloy, matte tin over nickel. They sit in a natural (white) nylon UL94V-0 base 2.50 mm
+high. A 7.50 mm friction-lock wall with the locking ramp runs along one long side. The
+mating housing's polarization rib sits against that wall, so a 3-pin fan plug also fits
+pins 1-3. Seen from the open side (wall behind the pins), circuit 1 is the right-hand
+end pin (SD-47053-001 front view).
+
+PCB locating peg: the header has a half-round plastic peg below the seating plane:
+0.95 mm wide, 0.70 mm deep, 2.30 mm long. It is on the open side (opposite the wall),
+in line with circuit 3. Molex's recommended layout puts the peg in a 1.25 +-0.05 mm
+hole 2.16 mm from the pin row and 5.08 mm from circuit 1. On a 2.54 mm grid board
+that hole is 0.38 mm short of the next grid row, so the peg will not drop into a grid
+hole. Either cut the peg off flush (the four soldered pins hold the header) or drill
+the 1.25 mm hole where the drawing puts it. The peg also shows which end is pin 1:
+circuit 1 is the end pin two places from the peg, and circuit 4 is next to it. Check
+this against a fan plug before soldering.
+
+Pins in perfboard: 0.65 +-0.03 mm square, which is 0.92 mm across the diagonal (0.96 mm
+at the upper tolerance). Molex recommends 1.02 +-0.05 mm holes. A 1.0 mm hole takes
+the pin with 0.04-0.08 mm to spare on the diagonal. A 0.94 mm hole (BusBoard PAD2) is
+tight: it clears a nominal pin by 0.02 mm and is a 0.02 mm interference fit at the
+upper tolerance.
+
+Current: 4.0 A maximum per contact (Molex product page). PS-47053-001 section 4.2
+rates the current by wire size: 4.00 A with 22 AWG, 3.75 A with 24 AWG, 3.50 A with
+26 AWG, 3.00 A with 28 AWG and 2.50 A with 30 AWG. These are single-circuit figures
+for a 30 C rise, and Molex calls them application dependent. Rated 500 V AC (600 V DC)
+and 25 mating cycles. Operating range -40 to +80 C with brass terminals, or to +105 C
+with phosphor bronze (PS 4.3). Wave solder: 235 C max, 5 s, 1 cycle. Recommended PCB
+thickness 1.60 mm.
+
+Mating parts: the housing is Molex 47054-1000 (KK 254 housing with polarization rib,
+4 pin, nylon, 0.522 g). Its product page says it mates with the 47053 and lists the
+Molex 2759 series KK 254 crimp terminal for 22-30 AWG wire under "use with". Examples
+are 08-50-0114 (0008500114, tin, loose piece) and 08-50-0113 (reel); those two part
+numbers come from distributor listings. PS-47053-001 also lists the 41572 and 6459
+terminal series for these housings.
+
+Fan pin assignment comes from Intel's "4-Wire Pulse Width Modulation (PWM) Controlled
+Fans" specification, revision 1.3, September 2005, Table 1 (section 4.1.6, p.19):
+pin 1 GND (black), pin 2 +12 V (yellow), pin 3 Sense, i.e. tach (green), pin 4
+Control, i.e. PWM (blue). Other limits from the same spec:
+- Fan current: at most 1.5 A steady at 12.6 V; start-up spikes may reach 2.2 A for up
+  to 1 s (2.1.2).
+- Tach: open collector or open drain, two pulses per revolution (2.1.3). Motherboards
+  pull it up to 12 V; pull it up to 3.3 V instead for an ESP32 input.
+- PWM: 25 kHz target, 21-28 kHz accepted, VIL 0.8 V. The fan pulls the input up to at
+  most 5.25 V and sources at most 5 mA when shorted (2.1.4).
+Intel's URL
+https://www.intel.com/content/dam/support/us/en/documents/intel-nuc/intel-4wire-pwm-fans-specs.pdf
+now redirects to a 404 page. The values above are from the archived copy at
+https://web.archive.org/web/20221121035614/https://www.intel.com/content/dam/support/us/en/documents/intel-nuc/intel-4wire-pwm-fans-specs.pdf
+(read 2026-12-11). Its Figure 8 shows the same header dimensions (10.2 x 5.84 mm,
+7.5 mm wall, 2.16 mm peg).
+
+molex.com refuses scripted downloads. The drawing, product specification and product
+page were read from verbatim copies, listed under datasheets after the Molex URLs.
+"""
+
+[links]
+product = "https://www.molex.com/en-us/products/part-detail/470531000"
+
+[[datasheets]]
+title = "Molex SD-47053-001 sales drawing (molex.com refuses scripted downloads)"
+url = "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/470/47053/470531000_sd.pdf"
+
+[[datasheets]]
+title = "Molex SD-47053-001 rev C3 sales drawing, copy read (Farnell)"
+url = "https://www.farnell.com/cad/2280406.pdf"
+
+[[datasheets]]
+title = "Molex PS-47053-001 rev C product specification, .100 center KK connectors (copy read)"
+url = "https://extranet.mandieselturbo.com/electronics/datasheets/Molex/47053_Series/PS-47053-001-001.pdf"
+
+[[datasheets]]
+title = "Molex 470531000 product page PDF, generated 2026-03-23 (copy read)"
+url = "https://extranet.mandieselturbo.com/electronics/datasheets/Molex/47053_Series/470531000.pdf"
+
+[model]
+source = "constructed"
+vendor_cad = "Molex part page 3D model (STEP AP242): https://www.molex.com/en-us/products/part-detail/470531000"
+notes = "Dimensioned envelope built from the dims below: base block, friction-lock wall, four square pins and the locating peg. Not the vendor STEP."
+
+[dims]
+pitch = { value = 2.54, evidence = "datasheet", source = "SD-47053-001 rev C3 bottom view: 2.54 +-0.08; recommended PCB layout 2.54 +-0.05 TYP" }
+pin_count = { value = 4, unit = "count", evidence = "datasheet", source = "SD-47053-001 title: 4 pin header housing; product page: circuits (loaded) 4" }
+length = { value = 10.20, evidence = "datasheet", source = "SD-47053-001 front view: 10.20 overall along the pin row" }
+width = { value = 5.84, evidence = "datasheet", source = "SD-47053-001 bottom view: 5.84 front to back, including the friction-lock wall" }
+height = { value = 10.00, evidence = "datasheet", source = "SD-47053-001 table for 47053-1000: B 13.50 pin length minus A 3.50 tail below the seating plane = 10.00 pin tips above the PCB (C 7.50 above the 2.50 base, Intel Fig. 8)" }
+wall_height = { value = 7.50, evidence = "datasheet", source = "SD-47053-001 side view: friction-lock wall 7.50 above the seating plane" }
+base_height = { value = 2.50, evidence = "datasheet", source = "Intel 4-wire PWM spec rev 1.3 Fig. 8 (baseboard connector): 2.5; matches SD-47053-001 B - A - C = 2.50" }
+pin_row_offset = { value = 3.30, evidence = "datasheet", source = "SD-47053-001: 5.84 depth minus 2.54 from the open face = 3.30 from the friction-lock wall (ramp) face to the pin centre line" }
+pin_row_offset_open_side = { value = 2.54, evidence = "datasheet", source = "SD-47053-001 side view: 2.54 from the open (peg-side) face to the pin centre line" }
+tail_length = { value = 3.50, evidence = "datasheet", source = "SD-47053-001 table, 47053-1000: A = 3.50 +-0.25 below the seating plane; product page PC tail length 3.50 mm" }
+pin_size = { value = 0.65, evidence = "datasheet", source = "SD-47053-001 bottom view: 0.65 +-0.03 (4X) square; PS-47053-001 scope: 0.64 mm (.025) square pins" }
+pin_diagonal = { value = 0.92, evidence = "datasheet", source = "computed from SD-47053-001: sqrt(2) x 0.65 mm square pin (0.96 at 0.68 upper tolerance)" }
+pcb_hole_diameter = { value = 1.02, evidence = "datasheet", source = "SD-47053-001 recommended PCB layout: 1.02 +-0.05 (4X)" }
+peg_hole_diameter = { value = 1.25, evidence = "datasheet", source = "SD-47053-001 recommended PCB layout: 1.25 +-0.05 locating-peg hole" }
+peg_offset = { value = 2.16, evidence = "datasheet", source = "SD-47053-001 recommended PCB layout: 2.16 +-0.05 from the pin row to the peg hole, on the open side; 5.08 +-0.05 along the row from circuit 1 (in line with circuit 3)" }
+peg_length = { value = 2.30, evidence = "datasheet", source = "SD-47053-001 side view: peg 2.30 below the seating plane" }
+peg_width = { value = 0.95, evidence = "datasheet", source = "SD-47053-001 front view: 0.95 +-0.05; bottom view half-round R0.475" }
+peg_depth = { value = 0.70, evidence = "datasheet", source = "SD-47053-001 side view: 0.70 +-0.05" }
+contact_current = { value = 4.0, unit = "A", evidence = "datasheet", source = "Molex 470531000 product page: current maximum per contact 4.0 A; PS-47053-001 4.2: 4.00 A with 22 AWG, single circuit, 30 C rise" }
+voltage = { value = 500.0, unit = "V", evidence = "datasheet", source = "PS-47053-001 4.1: 500 V AC (600 V DC); product page voltage maximum 500 V" }
+mass = { value = 0.000386, unit = "kg", evidence = "datasheet", source = "Molex 470531000 product page: net weight 0.386 g" }
+
+[[provides]]
+type = "fan-header-4pin"
+value = "12 V 4-pin PWM"
+count = 1
+note = "Intel 4-wire pinout: 1 GND, 2 +12 V, 3 tach, 4 PWM; 4.0 A per contact (PS-47053-001 with 22 AWG); the board supplies the 12 V and drives the PWM"

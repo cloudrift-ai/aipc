@@ -1,0 +1,16 @@
+part = "purchased/adafruit-381-ds18b20-probe"
+role = "exhaust air temperature probe; every fan curve follows it"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+notes = """Three-wire version on its own VDD, not parasite power. Its leads solder straight into the board (no terminal: \
+a 5.08 mm terminal's pins do not pass the board's 0.94 mm holes). A cable tie just inside the wall stops the cable pulling out. \
+Hang the tube in the exhaust air, clear of the fan blades."""
+
+[[requires]]
+type = "wire-terminal"
+remove = true
+
+[assembly]
+not_modeled = "on its 0.91 m lead in the rack's exhaust air, outside the enclosure"
+

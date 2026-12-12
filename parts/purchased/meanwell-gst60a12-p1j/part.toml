@@ -1,0 +1,108 @@
+id = "meanwell-gst60a12-p1j"
+name = "Mean Well GST60A12-P1J 12 V 5 A 60 W desktop adapter"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Class I desktop adapter from the GST60A series. Mean Well's current
+specification (GST60A-SPEC, 2026-04-03) still lists GST60A12-P1J as the order
+number for the 12 V model with the standard straight P1J plug. GST60A12-P1JR
+is the right-angle plug variant (P1JR, spec p.4).
+
+Polarity: centre positive (spec p.1 model encoding, p.3 pin assignment). -V is
+not connected to AC FG, so the output floats from earth.
+
+Plug P1J: 5.5 mm OD x 2.1 mm ID x 11 mm barrel with a tuning-fork centre
+contact (spec p.1, p.3).
+
+Protection (spec p.2):
+- overload: trips at 105-150 % of rated power, hiccup mode, recovers by itself
+  once the fault is removed;
+- short circuit: listed as a protection on p.1 with no mode of its own; the
+  spec gives no other behaviour than the overload hiccup, so verify it;
+- overvoltage (12.6-16.2 V) and overtemperature: shut the output down and
+  latch. Re-power (unplug the AC) to recover.
+
+Derating (spec p.3): full load from -30 to +50 C ambient, then linear to 50 %
+load at +70 C (horizontal mounting). Below 100 VAC input the load derates to
+90 % at 90 VAC. Mean Well also derates 3.5 C per 1000 m above 2000 m. In a warm
+cabinet at full load, keep the brick in moving air or below 50 C.
+
+Safety approvals (spec p.2): UL62368-1, CSA C22.2 No.62368-1, TUV BS
+EN/EN62368-1, BSMI CNS 15598-1, CCC GB4943.1, PSE J62368-1, AS/NZS 62368.1, BIS
+IS13252, KC K60950-1 and EAC TP TC 004. Page 1 adds the CB (IEC62368-1), CE,
+UKCA and FCC marks, efficiency level VI and LPS.
+
+AC inlet: IEC 320-C14, 3-pole, Class I (earthed). No AC cord comes with it
+(distributors list the cord as sold separately). Use a C13 cord to a mains plug,
+or a C14-to-C13 jumper from a PDU or UPS C13 outlet.
+
+Input: 90-264 VAC, 47-63 Hz; 1.4 A typical at 115 VAC, 1 A at 230 VAC.
+Cold-start inrush is 35 A at 115 VAC and 65 A at 230 VAC. No-load power is under
+0.075 W.
+
+DC cord (spec p.3): UL1185 16 AWG, 1000 +-50 mm for the 12-15 V models. The
+drawing shows a cylindrical bead 70 +-10 mm before the plug; leave room for it
+behind the jack.
+"""
+
+[links]
+product = "https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST60A12-P1J/7703712"
+
+[[datasheets]]
+title = "GST60A series specification (GST60A-SPEC 2026-04-03)"
+url = "https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF"
+
+[[datasheets]]
+title = "Mean Well DC plug selection guide"
+url = "https://www.meanwell.com/upload/pdf/DC_plug.pdf"
+
+[model]
+source = "constructed"
+notes = "Dimensioned envelope: the 125 x 50 x 31.5 mm case box only; the DC cord and plug are not modeled."
+
+[dims]
+length = { value = 125.0, evidence = "datasheet", source = "GST60A spec p.2: dimension 125*50*31.5 mm (L*W*H); p.3 drawing, case GS60A, tolerance +-1 mm" }
+width = { value = 50.0, evidence = "datasheet", source = "GST60A spec p.2: dimension 125*50*31.5 mm (L*W*H)" }
+height = { value = 31.5, evidence = "datasheet", source = "GST60A spec p.2: dimension 125*50*31.5 mm (L*W*H)" }
+cable_length = { value = 1000.0, evidence = "datasheet", source = "GST60A spec p.3: UL1185 16AWG 1000+-50 mm for 12-15 V models" }
+output_voltage = { value = 12.0, unit = "V", evidence = "datasheet", source = "GST60A spec p.2: GST60A12-P1J DC voltage 12 V, tolerance +-3.0 %" }
+output_current = { value = 5.0, unit = "A", evidence = "datasheet", source = "GST60A spec p.2: rated current 5 A, range 0-5 A" }
+output_power = { value = 60.0, unit = "W", evidence = "datasheet", source = "GST60A spec p.2: rated power (max.) 60 W" }
+plug_od = { value = 5.5, evidence = "datasheet", source = "GST60A spec p.1 model encoding and p.3: P1J plug 2.1 x 5.5 x 11 mm, C+" }
+plug_id = { value = 2.1, evidence = "datasheet", source = "GST60A spec p.1 model encoding and p.3: P1J plug 2.1 x 5.5 x 11 mm, C+" }
+plug_length = { value = 11.0, evidence = "datasheet", source = "GST60A spec p.3: P1J barrel 11 +-0.5 mm" }
+plug_overmold_diameter = { value = 10.3, evidence = "photo-estimate", source = "scaled from the undimensioned P1J side-view sketch, GST60A spec p.3 (2026-04-03), at 600 dpi: the barrel scales to 5.50 x 11.0 mm (12.4 px/mm both ways), and the smooth overmold section next to the barrel to 10.3 mm", note = "Mean Well dimensions only the barrel; measure the plug before sizing a wall cutout to it" }
+plug_overmold_diameter_max = { value = 10.9, evidence = "photo-estimate", source = "scaled from the GST60A spec p.3 P1J sketch (same scale): the ribbed grip behind the smooth section reaches 10.8-10.9 mm over its ribs", note = "measure" }
+plug_overmold_length = { value = 18.7, evidence = "photo-estimate", source = "scaled from the GST60A spec p.3 P1J sketch (same scale): rigid overmold 18.7 mm from the barrel shoulder to the start of the segmented strain relief", note = "measure" }
+plug_strain_relief_length = { value = 12.1, evidence = "photo-estimate", source = "scaled from the GST60A spec p.3 P1J sketch (same scale): segmented strain relief 12.1 mm long, tapering from about 8.3 to 6.0 mm diameter toward the cord", note = "flexible; measure" }
+plug_overall_length = { value = 41.9, evidence = "photo-estimate", source = "scaled from the GST60A spec p.3 P1J sketch (same scale): 41.9 mm from the barrel tip to the end of the strain relief; the parts scale to 11.0 barrel, 18.7 overmold and 12.1 strain relief", note = "measure" }
+efficiency = { value = 89.5, unit = "%", evidence = "datasheet", source = "GST60A spec p.2: efficiency (typ.) 89.5 % for the 12 V model, at 230 VAC and rated load (note 1)" }
+ripple = { value = 120.0, unit = "mVp-p", evidence = "datasheet", source = "GST60A spec p.2: ripple & noise (max.) 120 mVp-p, 20 MHz bandwidth (note 3)" }
+operating_temp_max = { value = 50.0, unit = "C", evidence = "datasheet", source = "GST60A spec p.3 derating curve: 100 % load up to 50 C, linear to 50 % at 70 C (horizontal)" }
+operating_temp_max_derated = { value = 70.0, unit = "C", evidence = "datasheet", source = "GST60A spec p.2: working temp. -30 to +70 C; p.3: 50 % load at 70 C" }
+input_voltage_min = { value = 90.0, unit = "V", evidence = "datasheet", source = "GST60A spec p.2: voltage range 90-264 VAC, 47-63 Hz" }
+input_voltage_max = { value = 264.0, unit = "V", evidence = "datasheet", source = "GST60A spec p.2: voltage range 90-264 VAC, 47-63 Hz" }
+overload_trip_min = { value = 105.0, unit = "%", evidence = "datasheet", source = "GST60A spec p.2: overload 105-150 % rated output power, hiccup mode" }
+mass = { value = 0.305, unit = "kg", evidence = "datasheet", source = "GST60A spec p.2: packing 0.305 kg per unit; 40 pcs/13.02 kg/1.04 CUFT" }
+
+[[provides]]
+type = "dc-12v"
+capacity = 60.0
+unit = "W"
+derate = 0.8
+evidence = "datasheet"
+note = "12 V x 5 A; full load to 50 C ambient, 50 % at 70 C (spec p.3)"
+
+[[requires]]
+type = "dc-jack"
+value = "5.5 x 2.1 mm"
+count = 1
+evidence = "datasheet"
+note = "P1J plug: 5.5 mm OD, 2.1 mm ID, 11 mm long, centre positive"
+
+[[requires]]
+type = "ac-power"
+load = 67.0
+unit = "W"
+evidence = "allowance"
+note = "worst case: 60 W rated output at the 89.5 % typical efficiency (230 VAC); a lighter fan load draws less"

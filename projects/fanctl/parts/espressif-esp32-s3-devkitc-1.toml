@@ -1,0 +1,14 @@
+part = "purchased/espressif-esp32-s3-devkitc-1"
+role = "controller running ESPHome: four PWM outputs, four tach counters and the 1-Wire probe, all on header J1"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+notes = """
+Espressif's own v1.1 board (two Micro-USB ports, not USB-C); a clone has another
+outline and pinout. Plugs into two sockets with J1 toward the fan headers and the
+antenna end over the board's left edge. Powered from the regulator through its 5V
+pin: don't plug USB in while the 12 V supply is on.
+"""
+
+[assembly]
+match = ["^devkit$"]

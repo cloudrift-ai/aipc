@@ -1,0 +1,168 @@
+id = "molex-22-05-7048"
+name = "Molex 22-05-7048 KK 254 right-angle wafer with friction lock, 4 circuits, tin (AE-7395-4B)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Molex 22-05-7048 (0022057048, engineering number AE-7395-4B): a 7395-series KK 254
+right-angle through-hole header with friction lock, 4 circuits of 0.64 mm square
+brass pins at 2.54 mm. It has a natural nylon 6/6 UL94V-0 wafer and tin-plated
+pins. Sales drawing SD-7395-001 rev C (2012-02-02) covers 2 to 16 circuits and
+draws the 12-circuit part. The 4-circuit values come from its table: A = 7.62 mm
+(pin 1 to pin 4), B = 10.16 mm overall. The product spec is PS-99020-0088 rev F.
+The gold version is 22-12-4042 (AE-7395-4BG).
+
+Fan plug fit (read before buying):
+- Molex lists the 7395 mates as the 2695, 6471 and 7720 KK housings (product page
+  "Mates With"). PS-99020-0088 covers the 2695 and 6471 housings with these headers.
+- Neither document names the 47054-1000 PC fan housing. Its own drawing
+  (SD-47054-001 note 5) says to mate it with the vertical 47053 header series.
+- The drawings suggest it does not fit. On this header the lock wall's inner face
+  is 1.88 mm from the pin centre line (SD-7395-001 side view). The 47054 has two
+  1.20 mm polarization ribs that stand 2.55 mm from the cavity centre line
+  (SD-47054-001). Its lock ramp sits between the ribs, about 2.2 mm out (scaled
+  from the drawing).
+- The 2695 housing that this header is made for is only 4.82 mm deep, with no ribs
+  (drawing 26950000-SD).
+- SD-7395-001 draws the 12-circuit part with one wall over each end group of
+  three pins, and does not show the 4-circuit wall. The LCSC product photos of
+  22-05-7048 appear to show one wall along the full length. Either way the ramp
+  sits over circuits 1-3, under the wall. So a 47054 plug would have to bend the
+  1.00 mm wall outward by about 0.35 mm at the ramp, and by 0.67 mm at the ribs
+  wherever they meet the wall.
+- Expect the fan plug not to seat. Test one with a real fan plug before designing
+  around this part.
+- Fallback: move the fan's 2759 crimp terminals into a 4-circuit KK 2695
+  friction-ramp housing. The 2695 drawing lists the 2759 terminal series, and the
+  47054 uses the same 2759 terminals.
+- Do not shave the wall off. The wall is what polarizes the plug, and without it a
+  fan plug can go on upside down, which puts 12 V on the wrong pins.
+
+Geometry (SD-7395-001, plug axis parallel to the board):
+- Wafer: sits on the PCB and is 5.80 mm high. Its front (mating) face, datum C,
+  is where a housing seats.
+- Wafer depth: 3.18 mm along the plug axis.
+- Mating pins: run 6.71 mm forward of C.
+- Friction-lock wall: 1.00 mm thick, on the side away from the PCB (top). It runs
+  8.52 mm forward of C, so the body measures 11.70 mm overall from the wall tip to
+  the back of the wafer.
+- Friction-lock ramp: on the wall's inner (lower) face, facing down toward the pins
+  and the PCB. The wall's inner face is 1.88 mm above the pin centre line, which
+  puts the pin centre line 2.92 mm above the PCB.
+- Tails: leave the back of the wafer and bend down (R1.00) into the board 2.72 mm
+  behind it, so the tail row is 5.90 mm behind face C.
+- Board edge: Molex's recommended layout puts it 5.80 mm (REF) in front of the
+  tail row, flush with face C to within 0.1 mm. The pins and the lock wall overhang
+  the board edge.
+
+Keep the board edge at or behind face C. A mated 47054 housing reaches 3.27 mm below
+the cavity centre line, 0.35 mm below the top of the PCB, so a board running past C
+would stop it seating.
+
+Tails on the BusBoard PAD2 (0.94 mm holes):
+- All four tails sit in one row at 2.54 mm (+-0.05 non-accumulating), so they land
+  on the 2.54 mm grid relative to each other.
+- The pins are 0.64 mm square. That is 0.905 mm across the diagonal, 0.035 mm
+  inside a 0.94 mm hole, and Molex gives no size tolerance. The tail true-position
+  tolerance is 0.64 mm diameter at datum C.
+- Molex recommends 1.19 +-0.05 mm holes. Drill the four PAD2 holes out to
+  1.1-1.2 mm.
+- PAD2 rows sit 1.90 mm + n x 2.54 mm from its 100 mm edges and 1.74 mm +
+  n x 2.54 mm from its 80 mm edges. None of them is 5.80-5.90 mm from an edge.
+  - Use the second row from the edge: 4.44 mm (or 4.28 mm). Face C then overhangs
+    the edge by 1.46 mm (1.62 mm).
+  - Or use the third row and cut the board back to 5.8 mm in front of it.
+  - The 4.44 mm row puts 1.72 mm of the 3.18 mm wafer on the board.
+
+No locating pegs: the product page says PCB locator No and polarized to PCB No, and
+the drawing shows none. The tails alone hold it.
+
+Pin 1: SD-7395-001 numbers no circuits, and the header is symmetric end to end apart
+from the wall. The mating housing sets circuit 1. For a PC fan plug:
+- SD-47054-001 marks circuit 1 at the end where the outer rib sits flush, and the
+  ribs face the lock wall.
+- So, seen from outside the board edge looking into the mating face with the lock
+  wall on top, fan pin 1 (GND) is the right-hand pin. Seen from above with the
+  board edge toward you, it is also on the right.
+- Wire it as Intel's pinout, from right to left: 1 GND, 2 +12 V, 3 tach, 4 PWM.
+- For a re-housed 2695 plug, circuit 1 is whichever cavity holds the GND terminal.
+  Keep the same order.
+
+Ratings:
+- Current: 4.0 A per contact (product page). PS-99020-0088 4.2 gives 4.00 A with
+  22 AWG, 3.75 A with 24, 3.50 A with 26 and 3.00 A with 28 AWG, single circuit,
+  30 C rise. Agency rating: CSA, 4 A for the 7395.
+- Voltage: 250 V (PS-99020-0088 4.1 and CSA). The product page says 500 V maximum;
+  the dims use the lower spec value.
+- Mating cycles: 25 for tin (product page).
+- Operating temperature: -40 to +80 C with brass pins, including the temperature
+  rise (PS 4.3).
+- Soldering: wave solder at 235 C max, 5 s, 1 cycle. Recommended PCB thickness
+  1.60 mm.
+
+molex.com refuses scripted downloads. The drawing and the product specification
+were read from Wayback Machine copies of the Molex URLs, and the product page from
+Rapid's copy (generated 07/31/2021); those copies are listed under datasheets.
+"""
+
+[links]
+product = "https://www.molex.com/en-us/products/part-detail/22057048"
+product_page_copy = "https://static.rapidonline.com/pdf/05-3254_v1.pdf"
+photos = "https://www.lcsc.com/product-detail/C586999.html"
+
+[[datasheets]]
+title = "Molex SD-7395-001 rev C sales drawing (molex.com refuses scripted downloads)"
+url = "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/739/7395/022057048_sd.pdf"
+
+[[datasheets]]
+title = "Molex SD-7395-001 rev C sales drawing, copy read (Wayback Machine, 2024-04-01)"
+url = "https://web.archive.org/web/20240401105557id_/https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/739/7395/022057048_sd.pdf"
+
+[[datasheets]]
+title = "Molex PS-99020-0088 rev F product specification, 2.54 mm center KK connectors, copy read (Wayback Machine)"
+url = "https://web.archive.org/web/20221127032304id_/https://www.molex.com/pdm_docs/ps/PS-99020-0088.pdf"
+
+[[datasheets]]
+title = "Molex 0022057048 product page PDF, generated 07/31/2021 (copy read, Rapid)"
+url = "https://static.rapidonline.com/pdf/05-3254_v1.pdf"
+
+[model]
+source = "constructed"
+vendor_cad = "Molex part page 3D model (STEP): https://www.molex.com/en-us/products/part-detail/22057048"
+notes = "Dimensioned envelope built from the dims below: the wafer block, the full-length friction-lock wall on the top side, four square pins forward of the wafer and four tails bent down into the board. Not the vendor STEP; the wall's ramp is not modeled."
+
+[dims]
+pitch = { value = 2.54, evidence = "datasheet", source = "SD-7395-001 rev C front view: 2.54 +-0.08 between pins; recommended PCB board: 2.54 +-0.05 TYP non-accumulating" }
+pin_count = { value = 4, unit = "count", evidence = "datasheet", source = "SD-7395-001 table: 4 circuits = AE-7395-4B = 22-05-7048; product page: circuits (loaded) 4" }
+length = { value = 10.16, evidence = "datasheet", source = "SD-7395-001 table, 4 circuits: DIM. B 10.16/.400 REF, overall along the pin row" }
+pin_span = { value = 7.62, evidence = "datasheet", source = "SD-7395-001 table, 4 circuits: DIM. A 7.62/.300 REF, pin 1 to pin 4 centres" }
+end_overhang = { value = 1.27, evidence = "datasheet", source = "SD-7395-001 front view: 1.27/.050 MAX TYP from the end pin centre to the body end" }
+body_height = { value = 5.80, evidence = "datasheet", source = "SD-7395-001 side view: 5.80/.228 from the PCB face to the outer face of the wafer and lock wall" }
+body_depth = { value = 11.70, evidence = "datasheet", source = "SD-7395-001 front view: 11.70/.461 overall along the plug axis, from the lock-wall tip to the back of the wafer (the frontmost point is the wall tip, not the pin tips)" }
+wafer_depth = { value = 3.18, evidence = "datasheet", source = "SD-7395-001 front view: 3.18/.125 from datum C (the wafer's mating face, where the housing seats) to the back of the wafer" }
+pin_length_mating = { value = 6.71, evidence = "datasheet", source = "SD-7395-001 side view: 6.71/.264 from datum C to the pin tips" }
+wall_length = { value = 8.52, evidence = "datasheet", source = "computed from SD-7395-001: 11.70 overall - 3.18 wafer = 8.52 from datum C to the lock-wall tip" }
+wall_thickness = { value = 1.00, evidence = "datasheet", source = "SD-7395-001 side view: 1.00/.039 friction-lock wall thickness" }
+wall_inner_offset = { value = 1.88, evidence = "datasheet", source = "SD-7395-001 side view: 1.88/.074 from the pin centre line to the wall's inner face (the ramp bump stands further in; not dimensioned)" }
+mating_axis_height = { value = 2.92, evidence = "datasheet", source = "computed from SD-7395-001 side view: 5.80 body height - 1.00 wall - 1.88 wall to pin centre = 2.92 from the PCB top to the pin centre line" }
+tail_row_offset = { value = 2.72, evidence = "datasheet", source = "SD-7395-001 side view: 2.72/.107 from the back of the wafer to the tail centre line" }
+tail_row_to_face = { value = 5.90, evidence = "datasheet", source = "computed from SD-7395-001: 2.72 + 3.18 = 5.90 from the tail row to datum C, the mating face where the housing seats" }
+tail_row_to_front = { value = 14.42, evidence = "datasheet", source = "computed from SD-7395-001: 2.72 + 11.70 = 14.42 from the tail row to the lock-wall tip, the frontmost point of the header" }
+tail_row_to_board_edge = { value = 5.80, evidence = "datasheet", source = "SD-7395-001 recommended PCB board: 5.80/.228 REF from the hole row to the board edge" }
+tail_rows = { value = 1, unit = "count", evidence = "datasheet", source = "SD-7395-001: single row of tails at the pin pitch; recommended PCB board shows one row of holes" }
+tail_length = { value = 3.80, evidence = "datasheet", source = "SD-7395-001 side view: 3.80/.150 REF from the seating plane (PCB face) to the tail tip; product page PC tail length 3.80 mm" }
+tail_bend_radius = { value = 1.00, evidence = "datasheet", source = "SD-7395-001 side view: R1.00/.039" }
+pin_size = { value = 0.64, evidence = "datasheet", source = "SD-7395-001 note 1: pin 0.64/.025 brass, square; title (0.64)/.025 SQ. PIN; no size tolerance given" }
+pin_diagonal = { value = 0.91, evidence = "datasheet", source = "computed from SD-7395-001: sqrt(2) x 0.64 mm square pin = 0.905" }
+pcb_hole_diameter = { value = 1.19, evidence = "datasheet", source = "SD-7395-001 recommended PCB board: 1.19 +-0.05 TYP" }
+pcb_thickness = { value = 1.60, evidence = "datasheet", source = "product page: PCB thickness recommended 1.60 mm" }
+contact_current = { value = 4.0, unit = "A", evidence = "datasheet", source = "product page: current maximum per contact 4.0 A; PS-99020-0088 4.2: 4.00 A with 22 AWG, single circuit, 30 C rise; 2.3: CSA 4 A for series 7395" }
+voltage = { value = 250.0, unit = "V", evidence = "datasheet", source = "PS-99020-0088 rev F 4.1: 250 V; 2.3: CSA 250 V for 7395 (the product page says 500 V maximum)" }
+operating_temp_max = { value = 80.0, unit = "C", evidence = "datasheet", source = "PS-99020-0088 4.3: -40 to +80 C with brass terminals, including the terminal temperature rise" }
+mass = { value = 0.000524, unit = "kg", evidence = "datasheet", source = "product page: net weight 0.524 g" }
+
+[[provides]]
+type = "fan-header-4pin"
+value = "12 V 4-pin PWM"
+count = 1
+evidence = "assumed"
+note = "Intel 4-wire pinout once wired: 1 GND, 2 +12 V, 3 tach, 4 PWM, right to left seen from outside with the lock wall up. Molex lists 2695/6471/7720 KK housings as mates, not the 47054 fan housing, whose ribs and ramp stand 0.35-0.67 mm past this wall's inner face; fit-test with a real fan plug"

@@ -1,0 +1,97 @@
+id = "pololu-d24v10f5"
+name = "Pololu D24V10F5 5 V 1 A step-down voltage regulator (item 2831)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+The 5 V member of the D24V10Fx family (PCB dev code reg17a, marking 0J8557).
+Intersil ISL85410 synchronous buck, 500 kHz (lower in power-save mode at light
+load), 2 ms soft start, 4% output accuracy, over-current, short-circuit and
+over-temperature protection. No reverse-voltage protection. Typical efficiency
+80-93%. Can get hot enough to burn.
+
+Pins: five 0.1 in holes along one 12.7 mm edge, labelled on the bottom silkscreen
+in this order: VOUT, GND (square pad), VIN, SHDN (with overbar, active low), PG.
+Seen from the component side with the pin edge toward you, VOUT is at the right
+end, next to the inductor (dimension diagram top and isometric views).
+- SHDN has a 100 kOhm pull-up to VIN: leave it open to stay on; below 0.4 V turns
+  the output off.
+- PG is open-drain and needs an external pull-up; it is low when VOUT is outside
+  80-120% of 5 V, during soft start and during faults.
+A 5 x 1 straight and a 5 x 1 right-angle male header come loose in the bag.
+
+Input: 5.1 V minimum at small loads, rising roughly linearly to 5.8 V at 1 A
+(dropout); 36 V maximum. Pololu measured LC spikes over 36 V from supplies above
+20 V on long leads and recommends a 33 uF, 50 V electrolytic across VIN-GND for
+those; at 12 V this is margin, not a requirement.
+
+Output current: Pololu rates 1 A ("typical max output current") and notes that the
+achievable continuous current depends on the input voltage and is limited by heat;
+it publishes no current-versus-input curve for this family. The efficiency graph
+(Vout 5 V) reads about 91% at 12 V and 0.5 A and about 88% at 12 V and 1 A.
+
+Size: the 2023 dimension diagram gives 12.7 x 17.8 mm, a 1.02 mm PCB and 2.8 mm to
+the tallest component; the product page's 0.14 in (3.5 mm) overall height is less
+than 1.02 + 2.8 = 3.82 mm. The dims use the diagram. Hole positions match Pololu's
+drill-guide DXF (holes 0.05 in from the edge, 0.1 in apart).
+"""
+
+[links]
+product = "https://www.pololu.com/product/2831"
+drill_guide = "https://www.pololu.com/file/0J1027/reg17a01-drill.dxf"
+step_model = "https://www.pololu.com/file/0J1375/pololu-1a-step-down-voltage-regulator-d24v10fx.step"
+
+[[datasheets]]
+title = "Pololu D24V10F5 product page (description, specs, efficiency and dropout graphs)"
+url = "https://www.pololu.com/product/2831"
+
+[[datasheets]]
+title = "Pololu D24V10Fx dimension diagram (2023-01-04)"
+url = "https://www.pololu.com/file/0J1662/d24v10fx-step-down-voltage-regulator-dimensions.pdf"
+
+[[datasheets]]
+title = "Pololu D24V10Fx schematic diagram"
+url = "https://www.pololu.com/file/0J843/step-down-voltage-regulator-d24v10fx-schematic-diagram.pdf"
+
+[[datasheets]]
+title = "Intersil ISL85410 regulator datasheet"
+url = "https://www.pololu.com/file/0J842/isl85410-datasheet.pdf"
+
+[model]
+source = "constructed"
+vendor_cad = "https://www.pololu.com/file/0J1375/pololu-1a-step-down-voltage-regulator-d24v10fx.step"
+notes = "Dimensioned envelope: PCB, component block and five pins, built from the dims below."
+
+[dims]
+length = { value = 17.8, evidence = "datasheet", source = "dimension diagram, board dimensions: 17.8 [700 mil]" }
+width = { value = 12.7, evidence = "datasheet", source = "dimension diagram, board dimensions: 12.7 [500 mil], the pin edge" }
+pcb_thickness = { value = 1.02, evidence = "datasheet", source = "dimension diagram, profile: 1.02 [40 mil]" }
+height = { value = 2.8, evidence = "datasheet", source = "dimension diagram, profile: 2.8 [110 mil] above the PCB top" }
+pin_pitch = { value = 2.54, evidence = "datasheet", source = "dimension diagram, connector callouts: 2.54 [100 mil]" }
+pin_count = { value = 5, unit = "count", evidence = "datasheet", source = "product page: five connections; diagram 5 x 1.02 holes" }
+pin_row_offset = { value = 1.27, evidence = "datasheet", source = "dimension diagram, connector callouts: 1.27 [50 mil] from the pin edge to the hole centres" }
+pin_first_offset = { value = 1.27, evidence = "datasheet", source = "dimension diagram, connector callouts: 1.27 [50 mil] from the side edge to the first hole centre; drill guide DXF" }
+pin_hole_diameter = { value = 1.02, evidence = "datasheet", source = "dimension diagram: 5 x dia 1.02 [40 mil]" }
+header_spacer_height = { value = 2.54, evidence = "allowance", note = "plastic spacer of the loose 0.1 in male header in the bag, on which the board rests when plugged in flat; measure" }
+input_min = { value = 5.1, unit = "V", evidence = "datasheet", source = "specs: minimum operating voltage 5.1 V for small loads, rising about linearly to 5.8 V at 1 A" }
+input_max = { value = 36.0, unit = "V", evidence = "datasheet", source = "specs: maximum operating voltage 36 V" }
+output_voltage = { value = 5.0, unit = "V", evidence = "datasheet", source = "specs: output voltage 5 V; features: 4% accuracy" }
+output_current = { value = 1.0, unit = "A", evidence = "datasheet", source = "specs table: typical max output current 1 A (achievable continuous current depends on input voltage, thermally limited); no curve versus input voltage published" }
+efficiency_12v = { value = 91.0, unit = "%", evidence = "datasheet", source = "read from Pololu's D24V10F5 efficiency graph: Vin 12 V curve at 500 mA, about 91% (pixel reading 91.4%)" }
+efficiency_12v_1a = { value = 88.0, unit = "%", evidence = "datasheet", source = "read from Pololu's D24V10F5 efficiency graph: Vin 12 V curve at 1000 mA, about 88%" }
+quiescent_current = { value = 0.0002, unit = "A", evidence = "datasheet", source = "specs: maximum quiescent current 0.2 mA, enabled, no load" }
+switching_frequency = { value = 500.0, unit = "kHz", evidence = "datasheet", source = "features: 500 kHz switching frequency when not in power-save mode" }
+mass = { value = 0.001, unit = "kg", evidence = "datasheet", source = "specs: weight 1.0 g without the included headers" }
+
+[[provides]]
+type = "dc-5v"
+capacity = 5.0
+unit = "W"
+derate = 0.8
+note = "5 V x 1 A, Pololu's typical maximum continuous current; thermally limited"
+
+[[requires]]
+type = "dc-12v"
+load = 6.0
+unit = "W"
+evidence = "allowance"
+note = "capacity 5.0 W / 0.91 efficiency (Vin 12 V, 0.5 A on Pololu's graph) = 5.49 W, rounded up to 6 W; at 1 A the graph gives 88%, 5.68 W, still under 6 W. About 0.5 A at 12 V."

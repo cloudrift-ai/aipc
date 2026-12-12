@@ -1,0 +1,8 @@
+part = "purchased/sullins-pptc221lfbn-rc"
+role = "sockets for the DevKit's two header rows, so the board can be swapped"
+status = "selected"
+quantity = 2
+systems = ["controller"]
+
+[assembly]
+match = ["^socket_j[13]$"]

@@ -1,0 +1,67 @@
+id = "orion-od254ap-12lb10a"
+name = "Orion Fans OD254AP-12LB10A 254 x 89 mm DC fan, 12 V low speed, PWM and tach"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Round 10 in tube-axial fan, 3.5 in deep: the depth of a 2 x 4 stud, so it can sit
+inside a garage wall bay. Low-speed 12 V model of the OD254AP series with the
+factory PWM input and open-collector tach (suffix 10A, datasheet page "OD254AP
+Series with PWM and Tach", revised 12/26/2024). Die-cast aluminium frame, ball
+bearings, brushless with auto restart and polarity protection.
+
+Control (datasheet page 2): PWM 1-40 kHz, typically 25 kHz, at most 5 V high and
+5 mA sink. 0 % duty stops the fan (0 rpm); with the PWM wire disconnected it runs
+at full speed. Tach is open collector, pull-up at most the fan supply, sink at most
+8 mA, 2 cycles per revolution.
+
+Four bare lead wires (UL 1007, 20/22 AWG) with no connector: crimp a 4-pin fan
+housing on them, or splice a fan extension. The datasheet text does not give the
+wire colours or the mounting hole pattern; read them off the fan or Orion's drawing
+before wiring or drilling. Medium speed (OD254AP-12MB10A, 690 CFM, 0.58 in H2O,
+47.4 dBA, 1.9 A rated, 3.1 A max) and IP68 versions exist in the same frame.
+"""
+
+[links]
+product = "https://www.orionfans.com/"
+
+[[datasheets]]
+title = "Orion Fans OD254AP series datasheet, with the PWM and tach page (revised 12/26/2024)"
+url = "https://assets.testequity.com/te1/Documents/pdf/orion/OrionFans_DCFan_OD254APSeries_Datasheet_0125.pdf"
+
+[model]
+source = "constructed"
+notes = "Cylinder envelope at the datasheet diameter and depth."
+
+[dims]
+diameter = { value = 254.0, evidence = "datasheet", source = "OD254AP datasheet header: 254 mm x 89 mm (10 in x 3.5 in)" }
+depth = { value = 89.0, evidence = "datasheet", source = "OD254AP datasheet header: 254 mm x 89 mm (10 in x 3.5 in)" }
+rated_voltage = { value = 12.0, unit = "V", evidence = "datasheet", source = "OD254AP PWM and tach table, OD254AP-12LB10A" }
+voltage_min = { value = 9.0, unit = "V", evidence = "datasheet", source = "OD254AP PWM and tach table: 9 ~ 13.8 V" }
+voltage_max = { value = 13.8, unit = "V", evidence = "datasheet", source = "OD254AP PWM and tach table: 9 ~ 13.8 V" }
+power = { value = 18.0, unit = "W", evidence = "datasheet", source = "OD254AP PWM and tach table: input power 18 W" }
+current = { value = 1.1, unit = "A", evidence = "datasheet", source = "OD254AP PWM and tach table: rated current 1.10 A" }
+current_max = { value = 1.5, unit = "A", evidence = "datasheet", source = "OD254AP PWM and tach table: (max) 1.5 A" }
+speed = { value = 1650.0, unit = "rpm", evidence = "datasheet", source = "OD254AP PWM and tach table" }
+airflow = { value = 550.0, unit = "CFM", evidence = "datasheet", source = "OD254AP PWM and tach table, max airflow" }
+static_pressure = { value = 0.37, unit = "inH2O", evidence = "datasheet", source = "OD254AP PWM and tach table, max static pressure" }
+noise = { value = 39.4, unit = "dBA", evidence = "datasheet", source = "OD254AP PWM and tach table" }
+pwm_freq_min = { value = 1000.0, unit = "Hz", evidence = "datasheet", source = "OD254AP PWM and tach page: PWM frequency range 1 kHz-40 kHz" }
+pwm_freq_max = { value = 40000.0, unit = "Hz", evidence = "datasheet", source = "OD254AP PWM and tach page: PWM frequency range 1 kHz-40 kHz" }
+pwm_high_max = { value = 5.0, unit = "V", evidence = "datasheet", source = "OD254AP PWM and tach page: PWM max high voltage 5 V" }
+pwm_sink_max = { value = 0.005, unit = "A", evidence = "datasheet", source = "OD254AP PWM and tach page: PWM max sink current 5 mA" }
+tach_sink_max = { value = 0.008, unit = "A", evidence = "datasheet", source = "OD254AP PWM and tach page: tach max sink current 8 mA" }
+tach_pulses_per_rev = { value = 2.0, unit = "count", evidence = "datasheet", source = "OD254AP PWM and tach page: tach cycles per rotation 2" }
+operating_temp_min = { value = -20.0, unit = "C", evidence = "datasheet", source = "OD254AP datasheet: operating temperature -20 ~ +65 C" }
+operating_temp_max = { value = 65.0, unit = "C", evidence = "datasheet", source = "OD254AP datasheet: operating temperature -20 ~ +65 C" }
+life_l10 = { value = 90000.0, unit = "h", evidence = "datasheet", source = "OD254AP datasheet: 90,000 hours (L10 at 35 C)" }
+mass = { value = 1.81, unit = "kg", evidence = "datasheet", source = "OD254AP datasheet: weight 4.0 lbs" }
+
+[[requires]]
+type = "fan-power"
+value = "12 V PWM 4-wire, 1.5 A"
+count = 1
+note = "bare leads; needs a 4-pin fan housing crimped on, or a spliced extension, to plug into a fan header"
+
+[[requires]]
+type = "dc-power"
+load = 18.0

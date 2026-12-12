@@ -1,0 +1,15 @@
+part = "purchased/same-sky-pj-005a"
+role = "12 V input jack in the enclosure's right wall, wired to the board by two short leads"
+status = "selected"
+quantity = 1
+systems = ["controller"]
+notes = """
+Rated 5 A, the adapter's full output. The garage rack draws about 3.5 A at most
+and airack about 1.8 A (controller-report.json), so the jack runs below its rating.
+"""
+
+[dims]
+panel_hole_diameter = { value = 8.4, evidence = "allowance", note = "7.94 mm 5/16-32 thread plus 0.25 mm per side for a printed hole (docs/printing.md); equals the washer bore. Print-test it" }
+
+[assembly]
+match = ["^jack$"]

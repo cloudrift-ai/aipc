@@ -9,6 +9,7 @@ Notes for coding agents working in this repo. This file is the single list of re
 | [projects/aipc/](projects/aipc/README.md) | AIPC build: two AI workstations (Berserk, Kenshin) on one rack shelf. Fit prototype |
 | [projects/gpulab/](projects/gpulab/README.md) | GPU lab build: seven mixed GPUs from one H12D-8D, one straight in a slot and six on cabled x8 risers, board and risers on standoffs on the deck. Design |
 | [projects/airack/](projects/airack/README.md) | AI rack cooling build: eight 200 mm cabinet fans and an Aqua Computer QUADRO controller. Design |
+| [projects/fanctl/](projects/fanctl/README.md) | Fan controller build: an ESP32-S3 running ESPHome on perfboard, four PWM fan channels and a DS18B20 probe, in a printed box; runs airack's fans or the garage rack's. Design |
 | [parts/](parts/README.md) | Shared parts library: one folder per part with its spec (`part.toml`), generated README, model, render and fetched datasheets. Builds only reference it |
 | [hwkit/](hwkit) | Shared Python package: part specs, compatibility, assembly registry, export, renders, plates, printers, slicing, shared component models (`hwkit/components`: Hammond shelf, PCIe posts, the AIPC motherboard mount and PSU bracket), and the `hwkit` CLI |
 | [hwkit/printers/](hwkit/printers) | Printer definitions (`printer.toml`), vendored OrcaSlicer base presets and shared slicer profiles |
@@ -122,3 +123,22 @@ Cabinet cooling shared by whatever runs in the rack: two 2 x 2 banks of Thermalt
 - The heat load in [projects/airack/system.toml](projects/airack/system.toml) is blank on purpose (generic). The fan spec's `cabinet-heat-removal` derate (0.5) is an allowance; replace it with the airflow measured from the intake-to-exhaust temperature rise.
 - The fan curves live in the QUADRO, set once in aquasuite; keep them in step with [projects/airack/docs/wiring.md](projects/airack/docs/wiring.md#setup-once) and the design notes.
 - No printed parts yet; `cad/print_jobs.py` writes an empty job list.
+
+### fanctl
+
+An ESP32-S3-DevKitC-1 on a BusBoard PAD2 perfboard: four right-angle KK fan headers (NPN pull-down on PWM, 3.3 V tach pull-up), a DS18B20 exhaust probe and a 12 V panel jack, in a printed PETG tray and lid. ESPHome firmware is in `projects/fanctl/firmware/`: `common.yaml` plus one file per rack (`airack.yaml`, `garage.yaml`).
+
+- [projects/fanctl/cad/board.py](projects/fanctl/cad/board.py) is the only generator. It places every part on the 2.54 mm grid and builds the enclosure around it. It asserts on:
+  - pins per hole, nets, lead size against the board's holes, mounting-hole keepouts and wires over bosses;
+  - collisions between parts, mated KK housings and their cables, the DC plug, screw heads and ear-screw driver paths;
+  - drop-in: each part of the soldered board sweeps straight up clear of the tray;
+  - the housings' grip and fit under the header's lock wall, and screw engagement against pilot depth;
+  - 4 mm of plastic around every hole and pilot, and lid tab height;
+  - a per-rack heat budget that justifies having no vents.
+
+  It writes `models/board-wiring.md` and the two board SVGs from the netlist; never wire from anything else.
+- The enclosure follows "Enclosures for boards" in [docs/printing.md](docs/printing.md#enclosures-for-boards). The front wall's position comes from the right-angle header's geometry. The lid's skirt closes the front wall above the fan notches. The jack drops into a slot. Keep connectors reachable with the lid on, and the board drop-in.
+- The generator reads the firmware: the PWM, tach and 1-Wire GPIOs in `firmware/common.yaml` must match the netlist, and each rack file's channel roles and `pulses_per_rev` must match that rack's fans. Change a pin in both places, the board first.
+- It also checks each rack's fans from their library specs (airack: `thermaltake-ct200-pwm`; garage rack: `orion-od254ap-12lb10a`): current per header, total 12 V current against the supply and the jack, PWM frequency and heat. To add a rack, add it to `SITES` in `board.py` and give it its own firmware file.
+- After changing the firmware, run `esphome config` and `esphome compile` on both rack files. ESPHome is not in the repo's venv.
+- airack still selects the QUADRO. Moving airack to this board changes airack's selected hardware (controller, sensor, supply, fan plugs): ask the owner first.

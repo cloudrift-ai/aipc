@@ -1,0 +1,204 @@
+{
+  "status": "design; nothing bought or built",
+  "board": {
+    "part": "busboard-pad2",
+    "grid": [
+      39,
+      31
+    ],
+    "wires": 47,
+    "power_wire_mm": 411.4,
+    "signal_wire_mm": 825.3,
+    "solder_joints": 102
+  },
+  "pins": {
+    "pwm": [
+      "GPIO4",
+      "GPIO5",
+      "GPIO6",
+      "GPIO7"
+    ],
+    "tach": [
+      "GPIO15",
+      "GPIO16",
+      "GPIO17",
+      "GPIO18"
+    ],
+    "one_wire": "GPIO8",
+    "pwm_hz": 25000.0,
+    "checked_against": "firmware/common.yaml"
+  },
+  "enclosure_mm": {
+    "outer": [
+      128.0,
+      93.5,
+      30.3
+    ],
+    "inside_height": 25.3,
+    "with_ears_length": 156.0,
+    "jack_slot_width": 8.4,
+    "fan_cutouts": [
+      [
+        32.2,
+        11.7,
+        8.9,
+        16.5
+      ],
+      [
+        52.6,
+        11.7,
+        8.9,
+        16.5
+      ],
+      [
+        72.9,
+        11.7,
+        8.9,
+        16.5
+      ],
+      [
+        93.2,
+        11.7,
+        8.9,
+        16.5
+      ]
+    ],
+    "fan_housing_proud_of_wall": 4.2,
+    "header_proud_of_wall": 0.0
+  },
+  "heat": {
+    "cooling_area_m2": 0.0254,
+    "area": "lid and four walls; the floor is mounted",
+    "ambient_max_c": 45.0,
+    "module_limit_c": 65.0,
+    "margin_c": 5.0,
+    "sites": {
+      "airack": {
+        "inside_w": {
+          "devkit_and_regulator": 0.88,
+          "jack": 0.07,
+          "kk_contacts": 0.03,
+          "power_wiring": 0.02
+        },
+        "total_w": 1.0,
+        "rise_c": 8.9,
+        "inside_c_at_ambient_max": 53.9,
+        "devkit_w_allowed": 1.47,
+        "devkit_ma_at_5v_allowed": 295
+      },
+      "garage": {
+        "inside_w": {
+          "devkit_and_regulator": 0.88,
+          "jack": 0.19,
+          "kk_contacts": 0.1,
+          "power_wiring": 0.07
+        },
+        "total_w": 1.24,
+        "rise_c": 10.8,
+        "inside_c_at_ambient_max": 55.8,
+        "devkit_w_allowed": 1.26,
+        "devkit_ma_at_5v_allowed": 252
+      }
+    },
+    "vents": "none needed: every site stays 5 C or more under the module's rating"
+  },
+  "screws": {
+    "board": "4 x M3 x 6 pan head + washer, 3.9 mm in a 5 mm pilot",
+    "lid": "4 x M3 x 10 pan head, 7.5 mm in a 12 mm pilot",
+    "ears": "4 x M4 or #8 with 12 mm washers (ISO 7093), length to suit"
+  },
+  "sites": {
+    "airack": {
+      "fan": "thermaltake-ct200-pwm",
+      "connection": "re-pin each bank's first PWM cable plug into a KK 2695 housing (2759 terminals move across)",
+      "channels": {
+        "1": {
+          "role": "exhaust",
+          "fans": 4,
+          "current_a": 0.64
+        },
+        "2": {
+          "role": "intake",
+          "fans": 4,
+          "current_a": 0.64
+        }
+      },
+      "total_12v_current_a": 1.78,
+      "supply_current_a": 5.0,
+      "jack_current_a": 5.0,
+      "header_contact_current_a": 4.0,
+      "pwm_hz": 25000.0,
+      "fan_pwm_range_hz": [
+        21000.0,
+        28000.0
+      ],
+      "fan_pwm_source": "Intel 4-wire PWM spec (standard)",
+      "tach_pulses_per_rev": 2,
+      "curve": {
+        "temp_low": 30.0,
+        "temp_high": 38.0,
+        "duty_low": 25.0,
+        "duty_min": 25.0,
+        "intake_offset": 5.0
+      },
+      "npn_ic_max_a": 0.2
+    },
+    "garage": {
+      "fan": "orion-od254ap-12lb10a",
+      "connection": "crimp KK terminals on the Orion's bare leads into a KK 2695 housing",
+      "channels": {
+        "1": {
+          "role": "exhaust",
+          "fans": 1,
+          "current_a": 1.5
+        },
+        "2": {
+          "role": "intake",
+          "fans": 1,
+          "current_a": 1.5
+        }
+      },
+      "total_12v_current_a": 3.5,
+      "supply_current_a": 5.0,
+      "jack_current_a": 5.0,
+      "header_contact_current_a": 4.0,
+      "pwm_hz": 25000.0,
+      "fan_pwm_range_hz": [
+        1000.0,
+        40000.0
+      ],
+      "fan_pwm_source": "datasheet",
+      "tach_pulses_per_rev": 2.0,
+      "curve": {
+        "temp_low": 30.0,
+        "temp_high": 40.0,
+        "duty_low": 20.0,
+        "duty_min": 20.0,
+        "intake_offset": 5.0
+      },
+      "npn_ic_max_a": 0.2
+    }
+  },
+  "printed_parts": [
+    {
+      "part": "fanctl_enclosure_base",
+      "quantity": 1,
+      "bounding_box_mm": [
+        156.0,
+        93.48,
+        27.8
+      ],
+      "purpose": "tray: four bosses, four lid posts, four fan cutouts, probe notch, jack slot, four corner ears; floor down"
+    },
+    {
+      "part": "fanctl_enclosure_lid",
+      "quantity": 1,
+      "bounding_box_mm": [
+        128.0,
+        93.48,
+        13.59
+      ],
+      "purpose": "lid with locating lip, jack and probe tabs, four M3 holes; outer face down"
+    }
+  ]
+}

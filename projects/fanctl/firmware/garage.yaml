@@ -1,0 +1,26 @@
+# Garage rack: a closed cabinet against an exterior wall, with one Orion
+# OD254AP-12LB10A fan built into each wall opening (exhaust high, intake low).
+# Channel 1: exhaust fan. Channel 2: intake fan. Channels 3 and 4: not connected.
+# 20 % at 30 C rising to 100 % at 40 C on the cabinet exhaust, intake 5 points
+# higher. The Orion stops at 0 % PWM, so the floor keeps both turning; check
+# at setup that they start and run at 20 %, and raise duty_min if not.
+
+substitutions:
+  name: fanctl-garage
+  friendly_name: Garage rack fans
+  temp_low: "30.0"
+  temp_high: "40.0"
+  duty_low: "20.0"
+  duty_min: "20.0"
+  intake_offset: "5.0"
+  ch1_role: exhaust
+  ch2_role: intake
+  ch3_role: "off"
+  ch4_role: "off"
+  ch1_name: Exhaust fan
+  ch2_name: Intake fan
+  pulses_per_rev: "2"
+  stall_rpm: "200"
+
+packages:
+  common: !include common.yaml

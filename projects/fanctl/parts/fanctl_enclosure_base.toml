@@ -1,0 +1,8 @@
+part = "printed/fanctl_enclosure_base"
+role = "tray that holds the perfboard, with cable notches, lid posts and mounting ears"
+status = "design"
+quantity = 1
+systems = ["controller"]
+
+[assembly]
+match = ["^enclosure_base$"]

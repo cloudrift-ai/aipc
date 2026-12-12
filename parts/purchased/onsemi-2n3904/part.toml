@@ -1,0 +1,72 @@
+id = "onsemi-2n3904"
+name = "onsemi 2N3904 NPN general-purpose transistor, TO-92 (2N3904BU / 2N3904TA)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Pinout: hold the transistor with the flat (marked) face toward you and the leads
+pointing down. From left to right the leads are 1 emitter, 2 base, 3 collector
+(E B C). Sources: the 2N3904/D marking diagram (1: Emitter, 2: Base, 3: Collector,
+numbered under the marked flat face) and the case 135AN bottom view.
+
+onsemi sells two 2N3904 lines with the same electrical limits:
+- 2N3904/D (rev. 3, Oct 2024, ex-Fairchild). 2N3904BU is a bulk bag of straight-lead
+  parts (case 135AN). 2N3904TA/TAR (ammo) and 2N3904TF/TFR (tape and reel) have
+  formed leads (case 135AR). onsemi lists 2N3904BU as active.
+- 2N3903/D (case 29): 2N3904G, 2N3904RL1G, 2N3904RLRAG and so on. onsemi's 2N3904
+  product page lists these as obsolete (checked 2026-12-11).
+Buy the 2N3904BU or the 2N3904TA.
+
+Lead pitch as supplied: 2N3904BU has straight leads at 1.27 mm, with 2.54 mm between
+the outer leads. For a 2.54 mm grid, bend the outer leads out to the neighbouring
+holes. The formed TA/TAR/TF/TFR parts already have 2.40-2.80 mm between centre and
+outer leads, so they drop into a 2.54 mm grid. The leads are rectangular,
+0.36-0.56 x 0.30-0.52 mm, at most 0.76 mm across the diagonal. They fit 0.94 mm and
+1.0 mm perfboard holes.
+
+Ratings (2N3904/D):
+- VCEO 40 V, VCBO 60 V, VEBO 6.0 V. IC 200 mA continuous.
+- PD 625 mW at 25 C, derated 5.0 mW/C. RthJA 200 C/W. TJ -55 to +150 C.
+- hFE 100-300 at IC 10 mA, VCE 1 V. Minimum 70 at 1 mA, 60 at 50 mA, 30 at 100 mA.
+- VCE(sat) at most 0.2 V at IC 10 mA, IB 1 mA, and 0.3 V at 50 mA, 5 mA.
+- VBE(sat) 0.65-0.85 V at 10 mA, 1 mA, and at most 0.95 V at 50 mA, 5 mA.
+- fT at least 300 MHz. Switching: td and tr at most 35 ns, ts 200 ns, tf 50 ns.
+Body sizes below are the drawing maximums, for an envelope. The lead length is the
+drawing minimum.
+
+Mass is not published in either datasheet or on the product page.
+"""
+
+[links]
+product = "https://www.onsemi.com/products/discrete-power-modules/general-purpose-and-low-vcesat-transistors/2n3904"
+
+[[datasheets]]
+title = "onsemi 2N3904/D rev 3, Oct 2024 (2N3904BU/TA/TAR/TF/TFR, cases 135AN and 135AR)"
+url = "https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf"
+
+[[datasheets]]
+title = "onsemi 2N3903/D rev 9, Aug 2021 (TO-92 case 29; these orderables are obsolete)"
+url = "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf"
+
+[model]
+source = "constructed"
+notes = "Dimensioned envelope built from the dims below: TO-92 body (flat face plus half round) and three leads. Not vendor CAD."
+
+[dims]
+body_width = { value = 5.20, evidence = "datasheet", source = "2N3904/D case 135AN (98AON13880G): body width 4.32-5.20, max used" }
+body_thickness = { value = 4.19, evidence = "datasheet", source = "2N3904/D case 135AN: flat face to back of the round 3.05-4.19, max used" }
+body_height = { value = 5.33, evidence = "datasheet", source = "2N3904/D case 135AN: body height 4.32-5.33, max used" }
+lead_pitch = { value = 1.27, evidence = "datasheet", source = "2N3904/D case 135AN (2N3904BU, straight leads): 1.27 basic between adjacent leads, 2.54 basic outer to outer" }
+lead_pitch_formed_min = { value = 2.40, evidence = "datasheet", source = "2N3904/D case 135AR (2N3904TA/TAR/TF/TFR, lead-formed): centre to outer lead 2.40-2.80" }
+lead_pitch_formed_max = { value = 2.80, evidence = "datasheet", source = "2N3904/D case 135AR: centre to outer lead 2.40-2.80" }
+lead_length = { value = 13.20, evidence = "datasheet", source = "2N3904/D case 135AN: lead length below the body 13.20-15.62, min used" }
+lead_width = { value = 0.56, evidence = "datasheet", source = "2N3904/D case 135AN: lead width 0.36-0.56, max used" }
+lead_thickness = { value = 0.52, evidence = "datasheet", source = "2N3904/D case 135AN: lead thickness 0.30-0.52, max used" }
+vceo = { value = 40.0, unit = "V", evidence = "datasheet", source = "2N3904/D p.1 maximum ratings: VCEO 40 V" }
+ic_max = { value = 0.2, unit = "A", evidence = "datasheet", source = "2N3904/D p.1 maximum ratings: IC 200 mA continuous" }
+pd_max = { value = 0.625, unit = "W", evidence = "datasheet", source = "2N3904/D p.1 thermal characteristics: PD 625 mW at 25 C, derate 5.0 mW/C" }
+hfe_min_10ma = { value = 100, unit = "", evidence = "datasheet", source = "2N3904/D p.2: hFE 100 min, 300 max at IC 10 mA, VCE 1.0 V" }
+vce_sat = { value = 0.2, unit = "V", evidence = "datasheet", source = "2N3904/D p.2: VCE(sat) max 0.2 V at IC 10 mA, IB 1.0 mA" }
+vce_sat_50ma = { value = 0.3, unit = "V", evidence = "datasheet", source = "2N3904/D p.2: VCE(sat) max 0.3 V at IC 50 mA, IB 5.0 mA" }
+vbe_sat = { value = 0.85, unit = "V", evidence = "datasheet", source = "2N3904/D p.2: VBE(sat) 0.65 min, 0.85 max at IC 10 mA, IB 1.0 mA" }
+vbe_sat_50ma = { value = 0.95, unit = "V", evidence = "datasheet", source = "2N3904/D p.2: VBE(sat) max 0.95 V at IC 50 mA, IB 5.0 mA" }
+mass = { value = "", unit = "kg", evidence = "unknown", note = "not in 2N3904/D, 2N3903/D or on the product page" }

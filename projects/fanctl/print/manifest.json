@@ -1,0 +1,50 @@
+{
+  "printer": "Qidi X-Plus first generation, 0.4 mm nozzle Orca preset",
+  "bed_mm": [
+    270.0,
+    200.0
+  ],
+  "edge_margin_mm": 12.0,
+  "minimum_part_gap_mm": 8.0,
+  "parts_total": 2,
+  "installation_released": false,
+  "gcode_status": "run `make gcode BUILD=fanctl` for provisional fit-prototype G-code",
+  "jobs": {
+    "01_enclosure_tray": {
+      "process_profile": "printer:process.json",
+      "filament_profile": "printer:duramic-petg-240c.json",
+      "required_nozzle": "0.4mm; original PETG setup",
+      "supports_required": false,
+      "copies": 1,
+      "items": {
+        "fanctl_enclosure_base": 1
+      },
+      "count": 1,
+      "highest_part_mm": 27.8,
+      "occupied_bounds_mm": [
+        57.0,
+        53.26,
+        213.0,
+        146.74
+      ]
+    },
+    "02_enclosure_lid": {
+      "process_profile": "printer:process.json",
+      "filament_profile": "printer:duramic-petg-240c.json",
+      "required_nozzle": "0.4mm; original PETG setup",
+      "supports_required": false,
+      "copies": 1,
+      "items": {
+        "fanctl_enclosure_lid": 1
+      },
+      "count": 1,
+      "highest_part_mm": 13.59,
+      "occupied_bounds_mm": [
+        71.0,
+        53.26,
+        199.0,
+        146.74
+      ]
+    }
+  }
+}

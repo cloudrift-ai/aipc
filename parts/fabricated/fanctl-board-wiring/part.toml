@@ -1,0 +1,18 @@
+id = "fanctl-board-wiring"
+name = "Fan controller perfboard wiring"
+category = "fabricated"
+evidence = "allowance"
+notes = """
+Point-to-point wires on the solder side of the fan controller's perfboard, as listed
+in projects/fanctl/models/board-wiring.md (generated from the netlist in cad/board.py).
+The +12 V and ground runs to the fan headers carry the fan current; use 20 AWG
+(0.5 mm2) or heavier for them. The signal runs can be 24-26 AWG insulated wire or the
+components' own bent leads. Lead-free or 60/40 solder with flux core.
+"""
+
+[model]
+source = "constructed"
+
+[dims]
+power_wire_gauge = { value = 20.0, unit = "AWG", evidence = "allowance", note = "for the +12 V and ground runs to the fan headers" }
+mass = { value = 0.01, unit = "kg", evidence = "assumed" }

@@ -1,0 +1,16 @@
+{
+  "metric": "projected area of elevated mesh faces with normals within 45 degrees of downward vertical; bed contact excluded",
+  "limit": "screening only; bridges and layer paths must also be checked in OrcaSlicer",
+  "parts": {
+    "fanctl_enclosure_base": {
+      "orientation": "floor on the bed, open top up; notches open from the wall tops; no supports",
+      "original_downward_overhang_projected_mm2": 0.0,
+      "print_downward_overhang_projected_mm2": 0.0
+    },
+    "fanctl_enclosure_lid": {
+      "orientation": "flat on the bed; no supports",
+      "original_downward_overhang_projected_mm2": 0.0,
+      "print_downward_overhang_projected_mm2": 0.0
+    }
+  }
+}

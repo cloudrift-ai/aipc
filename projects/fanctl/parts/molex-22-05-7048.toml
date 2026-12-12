@@ -1,0 +1,23 @@
+part = "purchased/molex-22-05-7048"
+role = "four right-angle 4-pin fan headers on the board's front edge, facing out through the front wall"
+status = "selected"
+quantity = 4
+systems = ["controller"]
+notes = """
+Tails in the second hole row from the front edge (R2), so the seating face sits 1.46 mm past
+the board edge and the lock-wall tips are flush with the outside of the front wall. Lock
+wall up; seen from the front, pin 1 (GND) is on the right. Drill the four tail holes to
+1.1-1.2 mm: the 0.64 mm square tails only just pass the board's 0.94 mm holes.
+A standard PC fan plug (Molex 47054) doesn't fit this header: the fan cables are re-pinned
+into KK 2695 housings (molex-22-01-3047).
+"""
+
+[[provides]]
+type = "fan-header-kk"
+value = "KK 254 4-circuit friction lock"
+count = 1
+evidence = "datasheet"
+note = "the 22-05-7048 product page lists the 2695 housing as a mate; PS-99020-0088 covers both"
+
+[assembly]
+match = ["^fan_header_[1-4]$"]
