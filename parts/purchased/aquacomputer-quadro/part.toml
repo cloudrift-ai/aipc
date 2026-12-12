@@ -3,12 +3,12 @@ name = "Aquacomputer QUADRO fan controller (53256)"
 category = "purchased"
 evidence = "datasheet"
 notes = """
-Each output is rated 25 W (2 A at 12 V). On Linux the aquacomputer_d5next
-hwmon driver exposes writable pwm1-4 and fan tach. A running QUADRO holds its
-last duty if a host service writing the duty dies; curves set in aquasuite run
-on the controller itself. Initial configuration software (aquasuite) is
-Windows-only; Linux control needs no configuration. Whether its outputs float
-when unpowered is not documented.
+Each output is rated 25 W (2 A at 12 V). Curves set in aquasuite run on the
+controller itself, with no PC attached. aquasuite is Windows-only, and Aqua
+Computer does not support Linux (an administrator on its forum, 2020); the same
+administrator says aquasuite runs in a Windows VM with hardware monitoring
+turned off. A running QUADRO holds its last duty if a host service writing the
+duty dies. Whether its outputs float when unpowered is not documented.
 
 From the manual: power comes in on a 4-pin Molex (HDD) connector, pin 1 +12 V,
 pins 2-3 GND, pin 4 +5 V; each fan output (pin 1 GND, 2 +12 V, 3 speed, 4 PWM)
@@ -19,11 +19,43 @@ virtual sensors need the PC running. "Hold minimum power" keeps fans turning at
 0% demand. USB is a 5-pin miniature socket; the cable in the box (53215) runs to a motherboard
 internal USB header, and 53213 runs to an ordinary USB-A port. Ambient 10 to 40 C.
 What the outputs do when a sensor fails is not documented.
+
+Configuring it from Linux (researched 2026-12-11 from source code, issues and
+forum posts; none of it tried on our hardware):
+
+- The mainline aquacomputer_d5next hwmon driver reads the sensors and fan tach.
+  It writes pwm1-4 (a fixed duty), temp1-4_offset and fan5_pulses, and nothing
+  else: no curves, no choice of the sensor a fan follows, no hold minimum
+  power. A pwm write sets the channel's manual value without changing its mode,
+  and every write rewrites the whole settings report and sends the device's
+  save command. A service that writes pwm often therefore also writes the
+  device's memory often; no endurance figure is published.
+- Community tools write the settings report (report 0x03, 961 bytes, CRC-16/USB
+  over bytes 1-958) through hidraw. quadroctl sets a 16-point curve on one of
+  the QUADRO's sensors, minimum, maximum and fallback power and start boost, and
+  dumps and restores the raw settings; it reads hold minimum power but has no
+  command to set it. aquacontrol is a self-hosted web page that sets mode,
+  curve, sensor, minimum and maximum, and reports a setting kept across a power
+  cut. Both date from 2026 and were each tested on one unit (firmware 1033).
+  The settings report has kept the same size on firmware 1028-1034.
+- The driver author's out-of-tree version adds curve attributes, but asking it
+  for hold minimum power sets start boost instead (issue 118, open).
+- liquidctl sets fixed speeds only; its QUADRO curve pull requests are unmerged.
+- No report of aquasuite running under Wine was found.
+
+Plan: set the curves once in aquasuite on a Windows PC or in a Windows VM with
+the USB passed through. From Linux, save `quadroctl dump-settings --raw`,
+cut power, dump again and compare, and keep the dump as a restore point.
 """
 
 [links]
 product = "https://shop.aquacomputer.de/Monitoring-and-Controlling/QUADRO-and-OCTO/QUADRO-fan-controller-for-PWM-fans::3773.html"
 linux_driver = "https://docs.kernel.org/hwmon/aquacomputer_d5next.html"
+quadroctl = "https://github.com/TimSC/quadroctl"
+aquacontrol = "https://github.com/stefanriegel/aquacontrol"
+out_of_tree_driver_bug = "https://github.com/aleksamagicka/aquacomputer_d5next-hwmon/issues/118"
+linux_support_forum = "https://forum.aquacomputer.de/weitere-foren/english-forum/109905-when-linux-version"
+aquasuite_vm_forum = "https://forum.aquacomputer.de/weitere-foren/english-forum/109885-aquasuite-linux-support/"
 
 [[datasheets]]
 title = "QUADRO product page"

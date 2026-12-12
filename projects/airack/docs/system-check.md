@@ -41,7 +41,7 @@ These parts belong to a later stage of the build and are left out of the checks 
 | provisional | count | `switch-rack-kit` | need 1 x switch-rack-kit=uacc-pro-max-16-rm, have 1 |
 | pass | value | `aquacomputer-temp-input` | aquacomputer-temperature-sensor-70cm needs Aqua Computer 2-pin temperature sensor; provided by aquacomputer-quadro |
 | pass | count | `aquacomputer-temp-input` | need 1 x aquacomputer-temp-input=aqua computer 2-pin temperature sensor, have 4 |
-| pass | value | `fan-header-4pin` | noctua-na-sec3 needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-na-sec3, thermaltake-ct200-pwm (per chained run; one run in the rack build) |
+| pass | value | `fan-header-4pin` | noctua-na-sec3 needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-na-sec3, thermaltake-ct200-pwm (per chained run; one run in the airack build) |
 | pass | value | `fan-header-4pin` | thermaltake-ct200-pwm needs 12 V 4-pin PWM; provided by aquacomputer-quadro, noctua-na-sec3, thermaltake-ct200-pwm (the fan's own lead: a controller header, an extension or the previous fan's pass-through) |
 | pass | count | `fan-header-4pin` | need 9 x fan-header-4pin=12 v 4-pin pwm, have 13 |
 
@@ -74,7 +74,7 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 - **ubiquiti-uacc-pro-max-16-rm**: no datasheet recorded. Ubiquiti publishes only a store listing for the kit; no drawing or tech specs page was found (2026-11-27).
 - **woanger-pvc-dust-mesh-sheet**: no datasheet recorded. generic mesh sold with retailer listings only
 
-Not fetched locally (run `make datasheets`): eaton-5px3000irt2ug2, noctua-na-fg1-20, noctua-na-sec3, thermaltake-ct200-pwm.
+Not fetched locally (run `make datasheets`): aquacomputer-temperature-sensor-70cm, noctua-na-fg1-20, noctua-na-sec3, thermaltake-ct200-pwm, ubiquiti-usw-pro-max-16.
 
 ## Weak-evidence dimensions
 
