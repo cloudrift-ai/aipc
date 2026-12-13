@@ -100,7 +100,7 @@ The owner's order (2026-12-12), top to bottom: GPU lab, switch, UPSs, then room 
 
 ## Heat and airflow
 
-The intake and exhaust fans run **in series**: the same air passes both, so their ratings don't add. One fan moves 1,135 CFM in free air. The 0.5 derate (an allowance for louvers, filter, dampers and the shelf) gives about **570 CFM**.
+The intake and exhaust fans run **in series**: the same air passes both, so their ratings don't add. One fan moves 1,135 CFM in free air. The 0.5 derate (an allowance for louvers, screens, filter and the shelf) gives about **570 CFM**.
 
 | Temperature rise, intake to exhaust | 10 °C | 15 °C | 20 °C |
 | --- | --- | --- | --- |
@@ -110,7 +110,11 @@ The intake and exhaust fans run **in series**: the same air passes both, so thei
 
 The heat in the cabinet is the GPU lab at full load (3.26 kW) plus both UPSs' full-load losses (2 × 150 W, an upper bound). It needs about three quarters of the fans' estimated airflow at a 15 °C rise, leaving about 1.3 kW. **This layout tops out near 5–6 kW.** Adding the AIPC workstations (about 2.8 kW) would take it to about 6 kW, at a 20 °C rise or more. The 10 kW goal needs two fans per side, which needs an 800 mm wide cabinet. These are estimates from the free-air rating; measure the rise once the rack runs.
 
-**Louvers.** A 12 × 12 in exterior louver with 50 % free area gives 0.5 ft². That is 836 fpm at the current load, over the 600 fpm limit where louvers whistle and pull in rain, and 1,135 fpm at full speed. Fit exterior hoods with at least 0.70 ft² free area for the current load and 0.95 ft² for full speed: a 15 × 15 in louver face (about 0.78 ft² free) covers the current load, a 17 × 17 in face (about 1 ft²) full speed.
+**Louvers.** A 12 × 12 in exterior louver with 50 % free area gives 0.5 ft². That is 836 fpm at the current load, over the 600 fpm limit where louvers whistle and pull in rain, and 1,135 fpm at full speed. Fit exterior hoods with at least 0.70 ft² free area for the current load and 0.95 ft² for full speed: a 15 × 15 in louver face (about 0.78 ft² free) covers the current load, a 17 × 17 in face (about 1 ft²) full speed. Use the listed net free area with the insect screen fitted: at least 101 sq in, 137 sq in for full speed; a 16 × 16 in aluminium louver usually gets there.
+
+**Mount each louver on a stand-off box.** Mounted flat on the wall over the 12 × 12 in hole, only the part of the louver over the hole passes air, about 0.5 ft² whatever its size. A shallow box (about 3–4 in deep, treated wood or aluminium angle) screwed to the siding round the hole, flashed and sealed, with the louver on its front, spreads the air over the whole face. The hole stays 12 × 12 in, inside one stud bay; the box and louver can overlap the studs.
+
+**No dampers** (owner, 2026-12-12). The fan fills most of the wall's depth, and the openings lead into the sealed cabinet, not the garage, so with the fans stopped outside air only reaches the cabinet. The louvers and screens keep out rain, insects and leaves. The cost: with the rack off, cold damp air and wind can move through the cabinet (open item 10). A gravity shutter fits in a 5–6 in box if that turns out to matter.
 
 **Hot days.** The GPUs breathe outside air, so on a 35 °C day their inlet is at least 35 °C, plus whatever recirculates inside the cabinet, and the exhaust is 15–20 °C hotter. Cap GPU power on hot days, or accept throttling.
 
@@ -157,7 +161,7 @@ The cabinet (80 kg listed), the GPU lab (19.4 kg) and the two UPSs (2 × 27.4 kg
 
 1. **Measure the cabinet** once assembled: the front door's depth, the rear frame's flat width, rail positions and bottom height, the underside height on casters. Then rebuild the layout before cutting the wall.
 2. **Open the garage wall:** stud positions, wall thickness, and a curb, sill or baseboard at the seal's bottom edge.
-3. **Exterior hoods:** louvers with backdraft dampers and screens, at least 0.64 ft² free area each (0.95 ft² for full speed); an intake filter. Not chosen.
+3. **Exterior louvers:** aluminium louvers with insect screens on stand-off boxes, no dampers, at least 101 sq in net free area each (137 sq in for full speed), about 16 × 16 in; an intake filter. Not chosen.
 4. **Circuits:** two 20 A 240 V circuits with L6-20R receptacles. `mains-power` is BLOCKED in the check until they're installed and recorded.
 5. **Right-angle C19 cord and slim Ethernet** for the 50 mm in front of the deck.
 6. **fanctl for the OA280EC:** fanctl's garage site is redesigned for these fans (e617864). Still open: the fans' signal isolation (ask Orion, then the diode test), the stall alarm and the shutdown, and a test on the real fans.

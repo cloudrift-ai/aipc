@@ -21,7 +21,7 @@ A 22U Sysracks SRF 22.6.8 with its rear door off, pushed against the garage's ex
 
 The GPU lab node itself (board, cards, risers, PSU, cables) is imported from the gpulab build's model; its parts are listed in [gpulab](../gpulab/README.md).
 
-Not chosen yet and not in the parts list: the switch, the exterior louver hoods with backdraft dampers and screens, the intake filter, the right-angle C19 cord, and the fan wiring. See [Open items](docs/design.md#open-items).
+Not chosen yet and not in the parts list: the switch, the exterior louvers with screens on stand-off boxes (no dampers), the intake filter, the right-angle C19 cord, and the fan wiring. See [Open items](docs/design.md#open-items).
 
 ## Docs
 
