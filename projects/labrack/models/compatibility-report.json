@@ -306,21 +306,6 @@
       "detail": "not fetched locally: https://www.eaton.com/us/en-us/skuPage.9PX3000GRT.html (run make datasheets)"
     },
     {
-      "part": "hammond-rsus1931bk1",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.hammfg.com/dci/products/accessories/rsus (run make datasheets)"
-    },
-    {
-      "part": "hammond-rsus1931bk1",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.hammfg.com/files/parts/pdf/RSUS1931BK1.pdf (run make datasheets)"
-    },
-    {
-      "part": "hammond-rsus1931bk1",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.hammfg.com/files/parts/bulletins/BUL87361.pdf (run make datasheets)"
-    },
-    {
       "part": "leviton-2320",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://leviton.com/products/2320 (run make datasheets)"

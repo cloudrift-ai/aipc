@@ -22,8 +22,8 @@ deck. The riser cards stand upright across the width, turned round: bracket on
 the left (low X) on two metal posts, tail to the right, cooler side toward the
 front, PCB planes normal to Y. Each C-Payne CP-0231 riser lies under its own
 card on four M3 standoffs, so its MCIO input opens toward the host; the flat
-MCIO cables come down behind the board and run along the deck under the cards
-to it.
+MCIO cables come down behind the board through slots in the deck, run in the
+tray under it and come back up through a slot in front of each riser's plug.
 
 Values below that are not part dimensions are layout allowances or come from
 the PCIe CEM drawing and the AIPC survey; see the fit report for evidence.
@@ -90,7 +90,10 @@ DROP_Z = 15.0  # leads come down to this height above the slot before they go th
 HOST_BAND_OFFSET = 15.0  # MCIO ribbon centre beside its host adapter's component side once it runs back over the board
 HOST_RUN_Z = 82.0  # MCIO ribbons run back over the board at this height (the plug exits at about 72 mm)
 DROP_SETBACK = 9.0  # MCIO ribbons come down to the deck this far behind the board's far edge (clear of its standoffs)
-S_BEND_LENGTH = 17.0  # MCIO ribbon rise from the deck into a riser-end plug
+MCIO_PAN_Z = PAN_Z  # MCIO ribbon centre where it runs flat in the tray under the deck
+TRAY_STRAIGHT = 10.0  # straight ribbon in the tray before and after each bend, so the folds clear the bends (allowance)
+MCIO_SLOT_WIDTH = 0.5 * 25.4  # MCIO slots: two 1/2 in holes joined by straight cuts; pass a plug and its ribbons
+MCIO_SLOT_LENGTH = 36.0
 TOP_BEND = 40.0  # straight lead above a top-edge connector before it bends (12V-2x6 guidance is about 35 mm)
 CABLE_SLACK_FACTOR = 1.1  # buy leads 10% longer than the modeled route
 
@@ -570,10 +573,13 @@ for kind, xl, idx in (("atx-24pin", BOARD.dim("atx24_x"), 1), ("eps-8pin-cpu", B
 
 
 # --- MCIO cables ----------------------------------------------------------------------------------
-# Each flat ribbon leaves its host plug upward beside the adapter, runs back over the board beside the adapters,
-# comes down to the deck in the strip behind the board, crosses the deck diagonally under the cards, enters the
-# riser region through a gap between standoffs, and rises into the riser-end plug from the front. Segments are
-# modeled flat at their nominal orientation; twists and folds at the corners are not modeled.
+# Each flat ribbon leaves its host plug upward beside the adapter, runs back over the board beside the adapters and
+# comes down behind the board through a slot in the deck (one per adapter, both its ribbons). In the tray under the
+# deck it bends flat, runs diagonally to a point in front of its riser, and comes back up through a slot of its own
+# in front of the riser-end plug. Above the deck it bends straight into the plug, which enters the riser's
+# right-angle socket from the front. Both bends at each slot are arcs at the cable's least bend radius (an
+# allowance), so the ribbons stay off the deck under the cards. Segments are modeled flat at their nominal
+# orientation; folds at the corners in the tray are not modeled.
 def band(p, q, width_dir):
     """Flat ribbon segment from p to q: RIB_W wide along width_dir, RIB_T thick across both, ends padded for corners."""
     a, b = cq.Vector(*p), cq.Vector(*q)
@@ -587,45 +593,66 @@ def band(p, q, width_dir):
     return cq.Solid.makeBox(length, RIB_W, RIB_T).transformGeometry(m)
 
 
-def flat(p, q):  # lying on the deck: width horizontal, across the run
+def flat(p, q):  # lying in the tray: width horizontal, across the run
     d = cq.Vector(*q) - cq.Vector(*p)
-    return band(p, q, (-d.y, d.x, 0.0) if abs(d.z) < 1e-6 else (1.0, 0.0, 0.0))
+    return band(p, q, (-d.y, d.x, 0.0))
 
 
-DECK_Z = 1.0 + RIB_T / 2  # ribbon centre on the deck
+MCIO_R = CABLE.dim("bend_radius") + RIB_T / 2  # ribbon centreline radius in a bend
+ARC_SEGMENTS = 6  # straight pieces per quarter bend in the model
 column_x = sorted({round(x, 2) for hs in riser_holes.values() for x, _ in hs})
-inner_x = (column_x[0] + RISER_STANDOFF_AF, column_x[1] - RISER_STANDOFF_AF)  # free between the standoff columns
-standoff_ys = sorted({y for p in placements for y in p["riser_standoff_y"]})
+# The upper bend at a riser slot rises from vertical to the plug axis; it may start just above the steel's underside
+# (inside the slot), never lower, or the ribbon would cross the steel.
+UPPER_BEND_START_Z = MCIO_AXIS_Z - MCIO_R
+assert UPPER_BEND_START_Z >= -T, ("riser-end plug too low for the ribbon's bend above the deck", round(UPPER_BEND_START_Z, 2))
+# The lower bends in the tray stay below the steel and above the folds' bottom edge.
+assert MCIO_PAN_Z + MCIO_R <= -T, "MCIO tray run too high for its bend into a slot"
+assert MCIO_PAN_Z - RIB_T / 2 >= -FOLD_H + deck_openings.PAN_MARGIN, "MCIO tray run below the folds"
 
 
-def crossing_y(limit):
-    """Ribbon centre Y where a run along X passes the right-hand standoff column, as far back as allowed."""
-    clear = RIB_W / 2 + RISER_STANDOFF_AF / math.sqrt(3) + 1.0
-    edges = [-math.inf, *standoff_ys, math.inf]
-    best = None
-    for lo, hi in zip(edges, edges[1:], strict=False):
-        y = min(hi - clear, limit)
-        if y >= lo + clear:
-            best = y if best is None else max(best, y)
-    assert best is not None, ("no standoff gap for an MCIO ribbon", limit)
-    return best
+def arc(x, cy, cz, a0, a1):
+    """Bend in the YZ plane at X = x about (cy, cz), from angle a0 to a1 (radians): the points after the first."""
+    return [(x, cy + MCIO_R * math.cos(a0 + (a1 - a0) * k / ARC_SEGMENTS), cz + MCIO_R * math.sin(a0 + (a1 - a0) * k / ARC_SEGMENTS))
+            for k in range(1, ARC_SEGMENTS + 1)]
+
+
+def drop_y(port):
+    """Y of a ribbon's vertical drop behind the board: the two ribbons from one adapter drop side by side."""
+    return BY + BD + DROP_SETBACK + (port["port"] - 1) * (RIB_T + 1.0)
+
+
+def riser_slot_y(place):
+    """Y of the vertical ribbon in a riser's slot: one bend radius in front of the plug's ribbon exit."""
+    return place["riser_mcio_mate"][1] - PLUG_L - MCIO_R
 
 
 def mcio_route(port, place):
-    """Centreline from a host plug's ribbon exit to a riser plug's, and the run between the socket faces."""
+    """Centreline from a host plug's ribbon exit to a riser plug's as (points, segment kinds), and the cable run."""
     mx, my, mz = place["riser_mcio_mate"]
-    plug_exit = (mx, my - PLUG_L, mz)
-    s_start = (mx, plug_exit[1] - S_BEND_LENGTH, DECK_Z)
-    lane_in = (mx, s_start[1] - RIB_W / 2, DECK_Z)
-    c_in_y = crossing_y(lane_in[1] - RIB_W)
-    bx = port["plane_x"] + HOST_BAND_OFFSET
-    dy = BY + BD + DROP_SETBACK + (port["port"] - 1) * (RIB_T + 1.0)  # the two ribbons from one adapter drop side by side
-    z_run = HOST_RUN_Z + (4.0 if port["port"] == 1 else 0.0)  # the front port's ribbon runs over the rear port's
     ex, ey, ez = port["exit"]
-    pts = [(ex, ey, ez), (ex, ey, z_run), (bx, ey, z_run), (bx, dy, z_run), (bx, dy, DECK_Z),
-           (column_x[1] + RIB_W / 2 + 3.0, c_in_y, DECK_Z), (inner_x[1] - RIB_W / 2, c_in_y, DECK_Z),
-           lane_in, s_start, plug_exit]
-    return path_length(pts) + 2 * PLUG_L + CABLE_SLACK, pts
+    bx = port["plane_x"] + HOST_BAND_OFFSET
+    dy = drop_y(port)
+    yv = riser_slot_y(place)
+    z_run = HOST_RUN_Z + (4.0 if port["port"] == 1 else 0.0)  # the front port's ribbon runs over the rear port's
+    pz = MCIO_PAN_Z
+    across = (1.0, 0.0, 0.0)
+    segs = [((ex, ey, ez), (ex, ey, z_run), (0.0, 1.0, 0.0)),  # up beside the adapter, as it leaves the plug
+            ((ex, ey, z_run), (bx, ey, z_run), None),  # fold over to the run (not modeled as a solid)
+            ((bx, ey, z_run), (bx, dy, z_run), across),  # back over the board, flat
+            ((bx, dy, z_run), (bx, dy, pz + MCIO_R), across)]  # down behind the board, through the drop slot
+    pts = [segs[-1][1], *arc(bx, dy + MCIO_R, pz + MCIO_R, math.pi, 1.5 * math.pi)]  # into the tray, heading back
+    pts += [(bx, dy + MCIO_R + TRAY_STRAIGHT, pz)]
+    diag = [(mx, yv - MCIO_R - TRAY_STRAIGHT, pz), (mx, yv - MCIO_R, pz)]
+    pts += diag
+    pts += arc(mx, yv - MCIO_R, pz + MCIO_R, -0.5 * math.pi, 0.0)  # up to the riser slot
+    pts += [(mx, yv, UPPER_BEND_START_Z)]
+    pts += arc(mx, yv + MCIO_R, UPPER_BEND_START_Z, math.pi, 0.5 * math.pi)  # over into the plug
+    assert math.dist(pts[-1], (mx, my - PLUG_L, mz)) < 1e-6
+    for a, b in zip(pts, pts[1:], strict=False):
+        segs.append((a, b, "flat" if a[2] == b[2] == pz and (a[0] != b[0]) else across))
+    assert dy + MCIO_R + TRAY_STRAIGHT < yv - MCIO_R - TRAY_STRAIGHT, ("riser slot too close to the board", place["card"])
+    run = sum(math.dist(a, b) for a, b, _ in segs)
+    return run + 2 * PLUG_L + CABLE_SLACK, segs
 
 
 def shortest_cable(run):
@@ -645,28 +672,65 @@ def assignment_score(order):
 
 
 best_order = min(itertools.permutations(range(len(host_ports)), len(placements)), key=assignment_score)
-routes, mcio_paths = [], []
+routes, mcio_paths, mcio_names = [], [], []
 for n, (place, i) in enumerate(zip(placements, best_order, strict=True), 1):
     port = host_ports[i]
-    run, pts = pair[(i, n - 1)]
+    run, segs = pair[(i, n - 1)]
     mx, my, mz = place["riser_mcio_mate"]
-    pieces = [port["plug"].val(),
-              band(pts[0], pts[1], (0, 1, 0)),  # up beside the adapter, as it leaves the plug
-              band(pts[2], pts[3], (1, 0, 0)),  # back over the board, flat
-              band(pts[3], pts[4], (1, 0, 0)),  # down behind the board
-              *[flat(a, b) for a, b in zip(pts[4:8], pts[5:9], strict=False)],
-              band(pts[8], pts[9], (1, 0, 0)),  # rising into the riser plug
-              box(mx - PLUG_W / 2, my - PLUG_L, mz - PLUG_T / 2, PLUG_W, PLUG_L, PLUG_T).val()]
+    pieces = [port["plug"].val()]
+    for a, b, kind in segs:
+        if kind is None or math.dist(a, b) < 1e-6:
+            continue
+        pieces.append(flat(a, b) if kind == "flat" else band(a, b, kind))
+    pieces.append(box(mx - PLUG_W / 2, my - PLUG_L, mz - PLUG_T / 2, PLUG_W, PLUG_L, PLUG_T).val())
     shape = pieces[0].fuse(*pieces[1:], tol=1e-3).clean()
     chosen, prefix = shortest_cable(run) or MCIO_CABLES[-1]
     name = f"{prefix}{n}"
     add(name, cq.Workplane("XY").add(shape), cq.Color(0.12, 0.12, 0.14))
+    mcio_names.append(name)
     cable_targets[name] = {f"host_adapter_slot{port['slot']}_CP0120", f"riser_{n}_CP0231"}
     cable = chosen.dim("length")
     routes.append({"card": place["card"], "riser": n, "host_slot": port["slot"], "host_port": port["port"], "cable": chosen.id,
                    "route_mm": round(run), "cable_mm": cable, "spare_mm": round(cable - run),
-                   "basis": "ribbon path between the plug exits + both plugs + slack; folds and twists at corners not counted"})
+                   "basis": "ribbon path between the plug exits (bends at the allowance radius) + both plugs + slack; "
+                            "folds at the corners in the tray not counted"})
+    pts = [segs[0][0], *[b for _, b, _ in segs]]
     mcio_paths.append({"cable": name, "points": [[round(c, 1) for c in pt] for pt in pts]})
+
+# MCIO slots in the deck: one behind the board per host adapter (both its ribbons) and one in front of each riser
+# plug. Each passes a plug fed through it square (the host-end plug up through the drop slot, the riser-end plug up
+# through its riser slot) and its ribbons inside the edge trim. Ribbons are flat, so the round-bundle fill rule
+# does not apply; the ribbon fit is checked instead.
+MCIO_SLOT_TOOL = "two 1/2 in step-drill holes, joined by two straight cuts, filed smooth"
+mcio_slots = []
+for slot in ADAPTER_SLOTS:
+    ports = [p for p in host_ports if p["slot"] == slot]
+    ys = [drop_y(p) for p in ports]
+    mcio_slots.append((deck_openings.Opening(
+        f"MCIO drop slot behind the board (slot {slot} adapter)", "deck", ports[0]["plane_x"] + HOST_BAND_OFFSET,
+        (min(ys) + max(ys)) / 2, MCIO_SLOT_LENGTH, MCIO_SLOT_WIDTH, axis="x", plug=(PLUG_W, PLUG_T), tool=MCIO_SLOT_TOOL),
+        ys))
+for place in placements:
+    mcio_slots.append((deck_openings.Opening(
+        f"MCIO riser slot {place['riser']} ({place['card']})", "deck", place["riser_mcio_mate"][0], riser_slot_y(place),
+        MCIO_SLOT_LENGTH, MCIO_SLOT_WIDTH, axis="x", plug=(PLUG_W, PLUG_T), tool=MCIO_SLOT_TOOL), [riser_slot_y(place)]))
+mcio_slot_report = []
+for opening, ys in mcio_slots:
+    fl, fw = opening.free()
+    for y in ys:  # each ribbon's cross-section, at its offset across the slot, inside the free outline
+        reach = abs(y - opening.v) + RIB_T / 2
+        assert reach <= fw / 2, (opening.name, "ribbon on the edge trim")
+        assert RIB_W <= fl - fw + 2 * math.sqrt((fw / 2) ** 2 - reach**2), (opening.name, "ribbon wider than the slot")
+    cable_openings.append(opening)
+    entry = {"name": opening.name, "ribbons": len(ys)}
+    if opening.name.startswith("MCIO riser slot"):
+        n = int(opening.name.split()[3])
+        if n > 1:  # the riser in front: its PCB may stand over the slot, so the plug goes up before that riser is fitted
+            front = placements[n - 2]
+            y0, y1 = sorted(riser_xy(0, yy, front["pcb_plane_y_mm"])[1] for yy in (0, RW))
+            under = opening.v - opening.width / 2 < y1 and opening.v + opening.width / 2 > y0
+            entry["under_riser_in_front"] = under
+    mcio_slot_report.append(entry)
 
 # --- Collision checks -----------------------------------------------------------------------------
 def overlaps(a, b):
@@ -735,8 +799,8 @@ for hole in drill:
     deck = deck.cut(cq.Workplane("XY").center(*hole["xy_mm"]).circle(hole["diameter_mm"] / 2).extrude(T).translate((0, 0, -T)))
 deck = deck.cut(deck_openings.deck_cutter(cable_openings, D, T, FOLD_H))
 assert len(deck.solids().vals()) == 1 and deck.val().isValid()
-# Leads pass the steel only through the openings, and stay in the tray under it.
-for name in cables_names():
+# Leads and MCIO ribbons pass the steel only through the openings, and stay in the tray under it.
+for name in [*cables_names(), *mcio_names]:
     vol = solids[name].val().intersect(deck.val()).Volume()
     assert vol < 0.01, ("lead through the steel deck", name, round(vol, 3))
     deck_openings.check_under_deck(name, solids[name].val(), W, D, FOLD_H)
@@ -787,8 +851,14 @@ report = {
                               or c["cable"].startswith(f"cable_{SLOT_CARD.replace('-', '_')}")],
                    "on_top_reason": "the board's 24-pin and EPS leads and the R9700's lead are short runs from the PSU beside "
                                     "the board; under the deck they would come up in the strip behind the board, where the "
-                                    "MCIO ribbons lie on the deck",
+                                    "MCIO ribbons come down through the deck",
                    "pan_z_mm": PAN_Z, "rise_x_mm": RISE_X, "openings": opening_report,
+                   "mcio": {"tray_z_mm": MCIO_PAN_Z, "bend_centreline_radius_mm": MCIO_R,
+                            "upper_bend_start_z_mm": round(UPPER_BEND_START_Z, 2), "slots": mcio_slot_report,
+                            "basis": "plug, ribbon and bend radius are allowances (cpayne-mcio-8i-cable-0p75m); measure one "
+                                     "cable before cutting the slots",
+                            "assembly": "lay each cable in the tray and feed both plugs up through their slots before "
+                                        "fitting the risers; a riser slot under the riser in front is reachable only then"},
                    "edge_protection": "edge trim or grommet in every opening; not chosen (EDGE_TRIM allowance)"},
     "shelf_mass_kg": round(sum(masses.values()), 2), "shelf_rating_kg": SHELF.dim("load_rating"),
     "drill_plan": drill, "collision_pairs_checked": collision_pairs,

@@ -42,7 +42,7 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 
 - **byson-gable-vent-16x16**: no datasheet recorded. Sold on Amazon and Walmart with no manufacturer datasheet; sizes are from the Amazon listing's size table (owner, 2026-12-12 and 2026-12-13). Net free area is not published.
 
-Not fetched locally (run `make datasheets`): eaton-9px3000grt, hammond-rsus1931bk1, leviton-2320, orion-oa280ec-22-1tb24a, sysracks-srf-27-6-8.
+Not fetched locally (run `make datasheets`): eaton-9px3000grt, leviton-2320, orion-oa280ec-22-1tb24a, sysracks-srf-27-6-8.
 
 ## Weak-evidence dimensions
 

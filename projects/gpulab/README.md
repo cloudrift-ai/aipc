@@ -16,7 +16,7 @@ A test node for mixed GPUs. One HUANANZHI H12D-8D feeds seven cards: the R9700 s
 | [Radeon AI PRO R9700](parts/amd-radeon-ai-pro-r9700.md) | Straight in slot 3 at PCIe 4.0 x16, bracket toward the rack front on two posts 8 mm behind the deck front. A two-slot blower, so slot 4 beside it stays usable; its tail reaches 20 mm past the board's far edge |
 | [C-Payne CP-0120](parts/cpayne-cp0120-mcio-host-adapter.md) × 3 | In slots 1, 2 and 4, two MCIO 8i sockets each (x8x8). Low-profile, 145 × 69 mm from the product photo; the sockets open toward the card's top edge, so each cable plugs in from above and leaves upward (from C-Payne's STEP of its retimer adapter, which uses the same Amphenol G97R22312HR socket) |
 | [C-Payne CP-0231](parts/cpayne-cp0231-mcio-device-adapter.md) × 6 | Riser boards from C-Payne's 3D model (125 × 40 mm), each under its own card on four 16 mm [Würth 970160321](parts/wurth-970160321.md) M3 standoffs screwed from under the deck. The input used at x8 (the one nearest the 6-pin header) sits under the board and opens toward the front |
-| MCIO 8i cables × 6 | Four [C-Payne 0.75 m](parts/cpayne-mcio-8i-cable-0p75m.md) and two [1 m](parts/generic-mcio-8i-cable-1m.md) for the B60's and the 3090's risers. Flat ribbons, modeled whole: up beside the host adapter, back over the board at 82–86 mm, down to the deck behind it, diagonally across the deck under the cards, into the riser area through a gap between standoffs, and up into the riser plug from the front |
+| MCIO 8i cables × 6 | Four [C-Payne 0.75 m](parts/cpayne-mcio-8i-cable-0p75m.md) and two [1 m](parts/generic-mcio-8i-cable-1m.md) for the B60's and the 3090's risers. Flat ribbons, modeled whole: up beside the host adapter, back over the board at 82–86 mm, down through a slot in the deck behind the board, diagonally across the tray under the deck at Z−20, and back up through a slot in front of the riser plug, bending straight into it from the front (see [MCIO cables under the deck](#mcio-cables-under-the-deck)) |
 | [Power leads](parts/psu-modular-cables.md) | GPU and riser leads under the deck: down through a slot behind the PSU, back under the steel, and up through one hole beside each card's tail; then to the card's tail end or over its top edge, and low under the cooler to the riser's 6-pin header. The R9700's and the board's leads stay on top, across the strip behind the board |
 | Posts × 14 | [Würth 970140324](parts/wurth-970140324.md) hex bases straight on the steel, Open Benchtable rods on top: two per card under the bracket tabs, as in AIPC. The riser cards' stand along the left edge; the R9700's two stand in front of the board's I/O edge, like Berserk's |
 
@@ -31,22 +31,22 @@ The riser cards are turned round compared with a motherboard slot: they stand ac
 | 18–20 | [ASRock Arc Pro B60 Creator](parts/asrock-arc-pro-b60-creator.md) | blower | 22.0 mm |
 | 21–24 | [RTX 3090 FE](parts/nvidia-rtx-3090-fe.md) | flow-through | 27.3 mm; 32.8 mm to the deck end behind it |
 
-Positions 0 and 1 stay empty. In front of the first card's air gap there is an 18 mm strip behind the R9700's tail (Y 278.8–296.8 mm), where the MCIO cables come down to the deck and the R9700's and the board's leads cross. Position 25 is spare.
+Positions 0 and 1 stay empty. In front of the first card's air gap there is an 18 mm strip behind the R9700's tail (Y 278.8–296.8 mm), where the MCIO cables come down through the deck and the R9700's and the board's leads cross. Position 25 is spare.
 
 No printed part holds the board or the risers. The board's I/O edge sits 14 mm behind the deck front, so the R9700's posts (6 mm in front of the I/O edge, as on Berserk) keep their 12 mm backing washers clear of the shelf's front fold. The board PCB sits 15.9 mm above the steel and the risers at 16 mm, where the printed baseboards had them, so every card and post keeps the heights from the AIPC survey: the R9700's bracket flange rests 0.35 mm above its post seat, the riser cards' 0.445 mm.
 
 Each card is modeled from its edge finger, 4 mm above its riser or board, up to its listed height, but its cooler and backplate only from 12 mm up. The card's main PCB edge rests on the slot top (11.0 mm in C-Payne's model), and the riser's 6-pin header, 11.4 mm tall, sits under the cooler. The 12 mm is an allowance; check every card (open question 5).
 
-The layout generator asserts on collisions (the MCIO cables included, against every rigid part), air gaps, the standoff screw stacks, deck hole spacing (at least 3 mm of steel between holes and 6 mm to the edges), cards staying on the deck, and MCIO cable reach. A cable's route is its modeled ribbon path plus both 30 mm plugs plus 60 mm of slack. Each riser gets the shortest cable that reaches it, and the ports are assigned (over all 720 ways) to need as few 1 m cables as possible, then to leave the most spare on the tightest one:
+The layout generator asserts on collisions (the MCIO cables included, against every rigid part), air gaps, the standoff screw stacks, deck hole spacing (at least 3 mm of steel between holes and 6 mm to the edges), cards staying on the deck, and MCIO cable reach. A cable's route is its modeled ribbon path (bends at the allowance radius) plus both 30 mm plugs plus 60 mm of slack. Each riser gets the shortest cable that reaches it, and the ports are assigned (over all 720 ways) to need as few 1 m cables as possible, then to leave the most spare on the tightest one:
 
 | Riser card | Host port | Route | Cable | Spare |
 | --- | --- | ---: | --- | ---: |
-| RTX 5090 | slot 1, port 1 | 542 mm | C-Payne 0.75 m | 208 mm |
-| RTX 4090 | slot 2, port 1 | 627 mm | C-Payne 0.75 m | 123 mm |
-| RX 7900 XTX | slot 2, port 2 | 654 mm | C-Payne 0.75 m | 96 mm |
-| Arc Pro B70 | slot 1, port 2 | 711 mm | C-Payne 0.75 m | 39 mm |
-| Arc Pro B60 | slot 4, port 1 | 849 mm | 1 m | 151 mm |
-| RTX 3090 | slot 4, port 2 | 873 mm | 1 m | 127 mm |
+| RTX 5090 | slot 1, port 1 | 594 mm | C-Payne 0.75 m | 156 mm |
+| RTX 4090 | slot 2, port 1 | 663 mm | C-Payne 0.75 m | 87 mm |
+| RX 7900 XTX | slot 2, port 2 | 676 mm | C-Payne 0.75 m | 74 mm |
+| Arc Pro B70 | slot 1, port 2 | 708 mm | C-Payne 0.75 m | 42 mm |
+| Arc Pro B60 | slot 4, port 1 | 867 mm | 1 m | 133 mm |
+| RTX 3090 | slot 4, port 2 | 890 mm | 1 m | 110 mm |
 
 The cards top out at 160 mm above the deck, and the leads over the top-edge connectors at 205 mm. The parts with a known mass put 19.4 kg on the shelf (the R9700's mass is unknown). Coordinates, cable paths and the deck drill plan are in [models/gpulab-fit-report.json](models/gpulab-fit-report.json).
 
@@ -73,7 +73,20 @@ The Hammond deck is an upside-down tray: its folds hang 38.1 mm below the steel 
 
 The leads drop from the PSU's face through the slot, run back in the tray at Z−20 under X382 (past every card tail, 6 mm of steel to the right edge) and come up beside their card. Fill is the bundles' area over the free area after 1.5 mm of edge trim per side; the rule is 40 %. Each hole passes its biggest plug face (a 21 × 13 mm 8-pin with its latch, an allowance), so the GPU end goes through first. The holes are in the fit report's `under_deck` section and are checked with the drill plan: 6 mm to the deck edge, 3 mm of steel to every other hole. Each lead is checked against the cut deck and must stay 2 mm above the folds' bottom edge. Fit edge trim or a grommet in every opening (not chosen yet), and deburr and coat the cut steel.
 
-The R9700's 12V-2x6 and the board's 24-pin and EPS leads stay on top. They are short runs from the PSU beside the board, and under the deck they would come up in the strip behind the board, where the MCIO ribbons lie on the deck.
+The R9700's 12V-2x6 and the board's 24-pin and EPS leads stay on top. They are short runs from the PSU beside the board, and under the deck they would come up in the strip behind the board, where the MCIO ribbons come down through the deck.
+
+### MCIO cables under the deck
+
+The MCIO ribbons also run in the tray (changed 2026-12-13), so the deck under the cards stays clear. Each ribbon comes down behind the board through its adapter's drop slot, bends flat at Z−20, runs diagonally under the deck to a point in front of its riser, and comes back up through a slot of its own. Above the deck it bends straight into the plug, which enters the riser's right-angle socket from the front as before.
+
+| Opening | Where | Size | Ribbons |
+| --- | --- | --- | ---: |
+| Drop slots × 3 | Y270, behind the board, at X187, X228 and X309 (beside the slot 1, 2 and 4 adapters) | 36 × 12.7 mm obround, along X (two 1/2 in holes joined by straight cuts) | 2 each |
+| Riser slots × 6 | X93, 11.5 mm in front of each riser plug's ribbon exit (Y325, 406, 487, 548, 609, 690) | 36 × 12.7 mm obround, along X | 1 each |
+
+Each slot passes the 27 × 8 mm plug square through it, with 1.5 mm of edge trim per side, and its ribbons. The tight spot is the bend above each riser slot. The plug's axis is 11.35 mm above the steel, and a 90° bend at the cable's 10 mm least radius (an allowance) needs 11.5 mm to the ribbon's centreline. So the ribbon goes straight up through the steel and starts to bend 0.15 mm below the deck top, inside the slot. A plug longer than 30 mm or a stiffer ribbon moves the slot forward. A ribbon that needs a radius much over 10 mm doesn't fit this way at all: measure one cable's plug length and least bend radius before cutting the slots (open question 10). The routes are 0–50 mm longer than on the deck, and the B60 and the 3090 still need 1 m cables.
+
+**Fitting order.** Lay each cable in the tray and push both plugs up through their slots before the risers go on. The B70's and the B60's riser slots lie under the riser in front of them, so their plugs can't be fed up once that riser is fitted. Then fit the risers, plug the cables in from the front and fit the cards last. The ribbons in the tray need holding up against the deck (adhesive tie mounts or tape; not chosen), like the power leads.
 
 ### Power leads
 
@@ -130,10 +143,10 @@ The full list is in [docs/system-check.md](docs/system-check.md). The ones that 
 4. **Power caps** are enforced only by software (above). Also open: the **240 V circuit**, the **rack cabinet** and the **CPU cooler**, which is not chosen yet (100 mm envelope reserved).
 5. **Cooler clearance and bracket seating.** Each riser's right-angle 6-pin header (11.4 mm tall) and its plug sit under the card's own cooler; the model assumes every cooler and backplate starts 12 mm above the riser PCB. Measure each card from its slot top before buying it into this layout. On their standoffs the riser PCBs sit 0.445 mm and the H12D 0.35 mm higher than the H12D PCB the AIPC posts were surveyed for; check that brackets seat on the posts with each card fully inserted.
 6. **Lead lengths and connector positions**: check the extensions in the table above with the real cables, and measure each card's connector position. Measure the plugs before cutting the deck: the holes assume an 8-pin plug face of at most 21 × 13 mm.
-7. **Card support and airflow.** Cards hang from bracket and slot only, with no tail rest yet. There is no forced airflow; the riser cards' coolers face the front, the open-air ones dump heat around themselves, and the R9700's blower exhausts through its bracket toward the rack front, the cabinet's intake side. The MCIO ribbons pass under the cards on the deck and come down in the strip in front of the 5090's fans.
+7. **Card support and airflow.** Cards hang from bracket and slot only, with no tail rest yet. There is no forced airflow; the riser cards' coolers face the front, the open-air ones dump heat around themselves, and the R9700's blower exhausts through its bracket toward the rack front, the cabinet's intake side. The MCIO ribbons now run under the deck; only their short bends up into the riser plugs sit under the cards.
 8. **Reused AIPC PSU bracket.** It assumes the WS3000's rear face carries the standard ATX screw holes and that the PSU lies on the same side as AIPC's PSUs; check both.
 9. **Standoff screw stacks.** The Keystone 1451D's thread depth is not published; each board screw needs 4.75 mm of thread at its end. Try one standoff with both screws before drilling.
-10. **Host adapter and MCIO plug sizes.** The CP-0120 outline and socket positions are scaled from a photo, and the MCIO plug and ribbon sizes are allowances. Measure one adapter and one cable before relying on the clearances around the slot-4 adapter, which stands 0.6 mm from the R9700's back, and on the 3.4 mm between a deck ribbon and the riser-end plugs it passes under.
+10. **Host adapter and MCIO plug sizes.** The CP-0120 outline and socket positions are scaled from a photo, and the MCIO plug and ribbon sizes are allowances. Measure one adapter and one cable before relying on the clearances around the slot-4 adapter, which stands 0.6 mm from the R9700's back, and on the bend above each riser slot (see [MCIO cables under the deck](#mcio-cables-under-the-deck)).
 11. **Riser STEP and holes.** The riser geometry is from C-Payne's 3D model (`mcio_x16_bottom_rev3`); check one real board, especially the hole pattern and which input is nearest the 6-pin header, before drilling the 24 riser holes.
 
 ## What's here
