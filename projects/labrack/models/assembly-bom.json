@@ -1,6 +1,20 @@
 {
   "rule": "every assembly instance belongs to a part folder or a declared keepout; every part is modeled, covered or explicitly not modeled",
   "parts": {
+    "eaton-9px3000grt": {
+      "name": "Eaton 9PX UPS 9PX3000GRT, 3000 VA / 3000 W, 208 V, 2U",
+      "category": "purchased",
+      "quantity": 2,
+      "state": "modeled",
+      "instances": 2,
+      "expected_instances": 2,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "ups_a",
+        "ups_b"
+      ]
+    },
     "hammond-rsus1931bk1": {
       "name": "Hammond RSUS1931BK1 solid sliding shelf with factory slides",
       "category": "purchased",
@@ -79,7 +93,7 @@
       "instances": 0,
       "expected_instances": 2,
       "covered_by": null,
-      "not_modeled": "PDUs not chosen. The two L6-30R receptacles and the PDU plugs are modeled as building wiring (system.toml keepout garage-receptacles)",
+      "not_modeled": "building wiring; the two L6-20R receptacles and the UPS plugs are modeled as building wiring (system.toml keepout garage-receptacles)",
       "instance_names": []
     },
     "orion-oa280ec-22-1tb24a": {
@@ -126,7 +140,6 @@
     ],
     "keepout:rack-reservations": [
       "reserve_switch",
-      "reserve_ups",
       "reserve_future"
     ],
     "keepout:garage-receptacles": [

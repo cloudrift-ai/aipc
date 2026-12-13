@@ -45,5 +45,6 @@ is assembled and measured.
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
 | provisional | value | `rack-post-depth` | hammond-rsus1931bk1 needs 457.2..711.2; provided by sysracks-srf-22-6-8 |
+| provisional | count | `rack-units` | need 4 x rack-units, have 22 |
 | pass | value | `rack-standard` | hammond-rsus1931bk1 needs EIA-310 19 in; provided by sysracks-srf-22-6-8 |
 

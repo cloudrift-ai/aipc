@@ -1,7 +1,7 @@
 {
   "date": "2026-12-12",
   "summary": {
-    "PROVISIONAL": 7,
+    "PROVISIONAL": 10,
     "PASS": 1,
     "BLOCKED": 1
   },
@@ -15,17 +15,16 @@
       ],
       "requirers": [],
       "providers": [
-        "mains-power"
+        "eaton-9px3000grt"
       ],
       "rule": "budget",
       "status": "PROVISIONAL",
-      "detail": "load 3500.0 W of 14400.0 W x derate 0.8 = 11520.0 W (24% of rating)",
+      "detail": "load 3500.0 W of 6000.0 W x derate 0.8 = 4800.0 W (58% of rating)",
       "contributors": [
         "orion-oa280ec-22-1tb24a",
         "system"
       ],
       "weak_evidence": [
-        "mains-power:ac-power(allowance)",
         "system:ac-power(allowance)"
       ]
     },
@@ -77,7 +76,7 @@
       ],
       "rule": "budget",
       "status": "PROVISIONAL",
-      "detail": "load 3260.0 W of 9673.2 W x derate 0.5 = 4836.6 W (34% of rating)",
+      "detail": "load 3560.6 W of 9673.2 W x derate 0.5 = 4836.6 W (37% of rating)",
       "contributors": [
         "system"
       ],
@@ -124,6 +123,43 @@
       ]
     },
     {
+      "type": "mains-circuit",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "eaton-9px3000grt"
+      ],
+      "providers": [
+        "mains-power"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "eaton-9px3000grt needs NEMA L6-20R, 200-240 V, 20 A; provided by mains-power",
+      "note": "input cord C19 to L6-20P, 6 ft",
+      "weak_evidence": [
+        "mains-power:mains-circuit(allowance)"
+      ]
+    },
+    {
+      "type": "mains-circuit",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "eaton-9px3000grt"
+      ],
+      "providers": [
+        "mains-power"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 2 x mains-circuit=nema l6-20r, 200-240 v, 20 a, have 2",
+      "weak_evidence": [
+        "mains-power:mains-circuit(allowance)"
+      ]
+    },
+    {
       "type": "rack-post-depth",
       "systems": [
         "rack"
@@ -140,6 +176,24 @@
       "note": "front-to-rear rack-post spacing range accepted by the slides",
       "weak_evidence": [
         "sysracks-srf-22-6-8:rack-post-depth(listing)"
+      ]
+    },
+    {
+      "type": "rack-units",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "eaton-9px3000grt"
+      ],
+      "providers": [
+        "sysracks-srf-22-6-8"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 4 x rack-units, have 22",
+      "weak_evidence": [
+        "sysracks-srf-22-6-8:rack-units(listing)"
       ]
     },
     {
@@ -164,11 +218,39 @@
     {
       "part": "mains-power",
       "status": "BLOCKED",
-      "detail": "not in the assembly: PDUs not chosen. The two L6-30R receptacles and the PDU plugs are modeled as building wiring (system.toml keepout garage-receptacles)"
+      "detail": "not in the assembly: building wiring; the two L6-20R receptacles and the UPS plugs are modeled as building wiring (system.toml keepout garage-receptacles)"
     }
   ],
-  "renders": [],
+  "renders": [
+    "eaton-9px3000grt: render.png missing or older than its model (run make render)",
+    "labrack-fan-plate: render.png missing or older than its model (run make render)",
+    "labrack-rear-baffle: render.png missing or older than its model (run make render)",
+    "labrack-rear-seal: render.png missing or older than its model (run make render)",
+    "orion-oa280ec-22-1tb24a: render.png missing or older than its model (run make render)",
+    "sysracks-srf-22-6-8: render.png missing or older than its model (run make render)",
+    "models/renders/assembly.png missing or older than the assembly (run make render)"
+  ],
   "datasheets": [
+    {
+      "part": "eaton-9px3000grt",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.eaton.com/us/en-us/skuPage.9PX3000GRT.html (run make datasheets)"
+    },
+    {
+      "part": "hammond-rsus1931bk1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.hammfg.com/dci/products/accessories/rsus (run make datasheets)"
+    },
+    {
+      "part": "hammond-rsus1931bk1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.hammfg.com/files/parts/pdf/RSUS1931BK1.pdf (run make datasheets)"
+    },
+    {
+      "part": "hammond-rsus1931bk1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.hammfg.com/files/parts/bulletins/BUL87361.pdf (run make datasheets)"
+    },
     {
       "part": "orion-oa280ec-22-1tb24a",
       "status": "PROVISIONAL",
@@ -186,6 +268,10 @@
     }
   ],
   "weak_evidence_dims": {
+    "eaton-9px3000grt": {
+      "datasheet": 10,
+      "unknown": 1
+    },
     "hammond-rsus1931bk1": {
       "datasheet": 10,
       "allowance": 1,
@@ -200,6 +286,9 @@
     },
     "labrack-rear-seal": {
       "allowance": 5
+    },
+    "mains-power": {
+      "allowance": 2
     },
     "orion-oa280ec-22-1tb24a": {
       "datasheet": 36,

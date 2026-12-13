@@ -8,8 +8,9 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 
 | Part | Qty | Status | Systems | Worst check | Role |
 | --- | ---: | --- | --- | --- | --- |
+| [eaton-9px3000grt](eaton-9px3000grt.md) | 2 | selected | rack | provisional | one online UPS per circuit: UPS A (U11-U12) for the GPU lab and the intake fan, UPS B (U9-U10) for the future server and the exhaust fan |
 | [hammond-rsus1931bk1](hammond-rsus1931bk1.md) | 1 | selected | rack | provisional | the GPU lab's sliding shelf, moved into this cabinet with the node on it |
-| [mains-power](mains-power.md) | 2 | unspecified | rack | provisional | two 30 A 240 V circuits, each to one NEMA L6-30R and a 30 A 240 V rack PDU |
+| [mains-power](mains-power.md) | 2 | unspecified | rack | provisional | two 20 A 240 V circuits, each to one NEMA L6-20R feeding one Eaton 9PX 3 kVA UPS |
 | [orion-oa280ec-22-1tb24a](orion-oa280ec-22-1tb24a.md) | 2 | selected | rack | provisional | wall fans embedded in the garage wall behind the cabinet: one intake below the shelf, one exhaust above it, each in a 12 x 12 in opening |
 | [sysracks-srf-22-6-8](sysracks-srf-22-6-8.md) | 1 | selected | rack | provisional | 22U cabinet with its rear door off, pushed against the garage wall on a foam seal; the wall is its back |
 

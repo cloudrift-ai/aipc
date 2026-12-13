@@ -8,10 +8,10 @@
 
 [[requires]]
 type = "cabinet-heat-removal"
-load = 3260.0
+load = 3560.6
 unit = "W"
 evidence = "allowance"
-note = "GPU lab node at full load: the WS3000's 3,260 W wall draw, all of it heat in the cabinet. The design target with both circuits in use is 10 kW; see docs/design.md"
+note = "GPU lab node at full load (the WS3000's 3,260 W wall draw) plus the two Eaton 9PX3000GRT UPSs' full-load heat (2 x 150.3 W, datasheet 513 BTU/h): an upper bound, all of it heat in the cabinet. See docs/design.md"
 
 [[requires]]
 type = "ac-power"
@@ -39,10 +39,10 @@ reason = "the garage's exterior wall with two 12 x 12 in fan openings, and its f
 
 [[keepouts]]
 id = "rack-reservations"
-match = ["^reserve_(switch|ups|future)$"]
-reason = "rack units reserved under the GPU lab, between the rails from the front to the rear rails: a 1U network switch, a 3U Eaton 9PX 6 kVA class UPS and, below them, another server. None chosen yet"
+match = ["^reserve_(switch|future)$"]
+reason = "rack units reserved between the rails, from the front to the rear rails: a 1U network switch under the GPU lab, and another server under the two UPSs. Neither chosen yet"
 
 [[keepouts]]
 id = "garage-receptacles"
 match = ["^garage_receptacle_[ab](_plug)?$"]
-reason = "building wiring: the NEMA L6-30R receptacles of circuits A and B (parts/mains-power.toml) on the wall beside the cabinet, and the envelope of each PDU's L6-30P plug in them"
+reason = "building wiring: the NEMA L6-20R receptacles of circuits A and B (parts/mains-power.toml) on the wall beside the cabinet, and the envelope of each UPS's L6-20P plug in them"

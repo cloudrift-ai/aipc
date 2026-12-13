@@ -1,0 +1,76 @@
+id = "eaton-9px3000grt"
+name = "Eaton 9PX UPS 9PX3000GRT, 3000 VA / 3000 W, 208 V, 2U"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Online double-conversion UPS, true sine wave, output power factor 1 (3000 W at
+3000 VA). 208 V default, selectable 200/208/220/230/240 V in and out. Input: a
+detachable 6 ft C19-to-L6-20P cord (so a C20 inlet on the UPS) for a NEMA L6-20R on
+a 20 A 240 V circuit. Outputs 8 x C13 and 2 x C19, some in switched load-shedding
+banks. 2U rack or tower, rack-mounting hardware and tower stands included.
+Internal 72 V 9 Ah VRLA battery (648 Wh, hot-swappable, cartridge EBP-1617):
+6 min at full load; up to four 9PXEBM72RT extended battery modules (2U each).
+93% efficient at full load: 513 BTU/h (150 W) of heat online, 741 BTU/h on battery.
+Ambient 0-40 C. Mini-Slot for the optional NETWORK-M3 card. List price 5,820 USD
+(Eaton, 2026-12-12). Input current at full load is not stated: about 15.5 A at
+208 V and 13.4 A at 240 V from 3000 W / 0.93.
+Values are from Eaton's product page specification table, read in a browser on
+2026-12-12 (eaton.com refuses automated downloads, so `make datasheets` reports it
+as failed).
+"""
+
+[links]
+product = "https://www.eaton.com/us/en-us/skuPage.9PX3000GRT.html"
+runtime = "http://eg.eaton.com/ups-battery-runtime/en-us/9PX3000GRT"
+
+[[datasheets]]
+title = "Eaton 9PX3000GRT product specifications (product page)"
+url = "https://www.eaton.com/us/en-us/skuPage.9PX3000GRT.html"
+
+[model]
+source = "constructed"
+notes = "Case envelope only, written by the labrack layout."
+
+[dims]
+width = { value = 439.4, unit = "mm", evidence = "datasheet", source = "product page: product width 17.3 in" }
+depth = { value = 604.5, unit = "mm", evidence = "datasheet", source = "product page: product length/depth 23.8 in" }
+height = { value = 86.4, unit = "mm", evidence = "datasheet", source = "product page: product height 3.4 in (2U)" }
+mass = { value = 27.4, unit = "kg", evidence = "datasheet", source = "product page: product weight 60.4 lb" }
+rated_power = { value = 3000.0, unit = "W", evidence = "datasheet", source = "product page: 3000 VA, 3000 W, output power factor 1" }
+efficiency = { value = 0.93, unit = "", evidence = "datasheet", source = "product page: efficiency at max. load 93%" }
+heat_online = { value = 150.3, unit = "W", evidence = "datasheet", source = "product page: BTU rating online 513 (513 / 3.412)" }
+heat_battery = { value = 217.2, unit = "W", evidence = "datasheet", source = "product page: BTU rating battery 741 (741 / 3.412)" }
+runtime_full_load = { value = 6.0, unit = "min", evidence = "datasheet", source = "product page: runtime at full load 6 min" }
+ambient_max = { value = 40.0, unit = "C", evidence = "datasheet", source = "product page: temperature range 0 to 40 C" }
+input_current_max = { value = "", unit = "A", evidence = "unknown", note = "not on the product page; about 15.5 A at 208 V from 3000 W / 0.93" }
+
+[[provides]]
+type = "ac-power"
+capacity = 3000.0
+unit = "W"
+derate = 0.8
+evidence = "datasheet"
+note = "3000 W output; 80% for continuous load"
+
+[[provides]]
+type = "ac-outlet-c13"
+count = 8
+evidence = "datasheet"
+
+[[provides]]
+type = "ac-outlet-c19"
+count = 2
+evidence = "datasheet"
+
+[[requires]]
+type = "rack-units"
+count = 2
+evidence = "datasheet"
+note = "2U, 19 in; rack-mounting hardware included"
+
+[[requires]]
+type = "mains-circuit"
+value = "NEMA L6-20R, 200-240 V, 20 A"
+count = 1
+evidence = "datasheet"
+note = "input cord C19 to L6-20P, 6 ft"

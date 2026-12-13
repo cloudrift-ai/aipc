@@ -6,34 +6,39 @@ Library spec: [parts/purchased/mains-power](../../../parts/purchased/mains-power
 
 | | |
 | --- | --- |
-| Role | two 30 A 240 V circuits, each to one NEMA L6-30R and a 30 A 240 V rack PDU |
+| Role | two 20 A 240 V circuits, each to one NEMA L6-20R feeding one Eaton 9PX 3 kVA UPS |
 | Status | unspecified |
 | Quantity | 2 |
 | Systems | rack |
 
-Planned, not installed. Each circuit: a 30 A 2-pole breaker, 10 AWG copper, one
-NEMA L6-30R (NEC 210.21(B)(3): a 30 A circuit takes 30 A receptacles) feeding a
-30 A 240 V rack PDU with 20 A breakered banks. 7,200 W per circuit, 5,760 W
-continuous. One big machine per circuit: the GPU lab node (WS3000, about 13.6 A)
-and the two wall fans (2 x 120 W, 1 A) on circuit A; circuit B free for the AIPC
-workstations later (Berserk and Kenshin together about 11.6 A). The compatibility
-check pools both circuits; the per-circuit split is in docs/design.md. Garage
-receptacles need GFCI protection (NEC 210.8(A)(2)): check the PSUs' leakage
-against a 5 mA trip before buying the breakers. PDU not chosen. The receptacles go on the
-wall beside the cabinet, one above the other, outside the foam seal: reachable without
-moving the cabinet.
+Planned, not installed. Each circuit: a 20 A 2-pole breaker, 12 AWG copper, one NEMA
+L6-20R (NEC 210.21(B)(3): a 20 A circuit takes 20 A receptacles) on the wall beside
+the cabinet, outside the foam seal, feeding one Eaton 9PX3000GRT through its
+C19-to-L6-20P cord. 4,800 W per circuit, 3,840 W continuous (16 A). Circuit A: UPS A,
+the GPU lab node and the intake fan; circuit B: UPS B, the future server and the
+exhaust fan. Changed 2026-12-12 from two 30 A circuits with L6-30R (owner): a 3 kVA
+UPS draws about 15.5 A at most, and the cabinet's fans cool about 5 kW, so 7.7 kW
+continuous across the two circuits is enough for this cabinet. Garage receptacles need
+GFCI protection (NEC 210.8(A)(2)): check the UPSs' leakage against a 5 mA trip
+before buying the breakers.
 
 ## Changes for this build
 
-- provides `ac-power`: sets capacity 7200, unit W, derate 0.8, evidence allowance — 30 A x 240 V per circuit; 80% continuous. Planned circuits, not installed
+| Key | Value | Evidence | Source / note |
+| --- | --- | --- | --- |
+| circuit_voltage | 240 V | allowance | planned 240 V split-phase circuit |
+| circuit_current | 20 A | allowance | planned 20 A 2-pole breaker |
+
+- provides `mains-circuit`: replaces `ac-power`, sets value NEMA L6-20R, 200-240 V, 20 A, count 1, evidence allowance — one L6-20R per planned circuit, feeding one UPS; planned, not installed
 
 ## Assembly
 
-- **not in the assembly**: PDUs not chosen. The two L6-30R receptacles and the PDU plugs are modeled as building wiring (system.toml keepout garage-receptacles)
+- **not in the assembly**: building wiring; the two L6-20R receptacles and the UPS plugs are modeled as building wiring (system.toml keepout garage-receptacles)
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| provisional | budget | `ac-power` | load 3500.0 W of 14400.0 W x derate 0.8 = 11520.0 W (24% of rating) |
+| provisional | value | `mains-circuit` | eaton-9px3000grt needs NEMA L6-20R, 200-240 V, 20 A; provided by mains-power |
+| provisional | count | `mains-circuit` | need 2 x mains-circuit=nema l6-20r, 200-240 v, 20 a, have 2 |
 

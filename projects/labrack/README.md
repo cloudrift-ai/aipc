@@ -1,6 +1,6 @@
 # Lab rack: garage cabinet cooled by outside air
 
-A 22U Sysracks SRF 22.6.8 with its rear door off, pushed against the garage's exterior wall on a foam seal, so the wall is its back. Two 230 V Orion EC fans are embedded in the wall behind it: an intake fan below the shelf and an exhaust fan above it. A baffle at shelf height keeps the two zones apart. The GPU lab goes in first, on its Hammond sliding shelf. It stands in a 34.5 × 31.5 × 60 in garage alcove, 75 mm too shallow for it for now. Two 30 A 240 V circuits feed the rack through two L6-30R receptacles on the wall beside the cabinet. fanctl is assumed to run the fans.
+A 22U Sysracks SRF 22.6.8 with its rear door off, pushed against the garage's exterior wall on a foam seal, so the wall is its back. Two 230 V Orion EC fans are embedded in the wall behind it: an intake fan below the shelf and an exhaust fan above it. A baffle at shelf height keeps the two zones apart. The GPU lab goes in first, on its Hammond sliding shelf. It stands in a 34.5 × 31.5 × 60 in garage alcove, 75 mm too shallow for it for now. Two 20 A 240 V circuits feed it through two L6-20R receptacles on the wall beside the cabinet, each to its own Eaton 9PX 3 kVA UPS in the rack. fanctl is assumed to run the fans.
 
 **Status: preliminary design.** Nothing is bought, cut or measured. The cabinet's door, frame, rail and caster positions, the wall's framing and thickness, and the airflow derate are allowances. Every interface is provisional until the cabinet is assembled and measured and the wall is opened.
 
@@ -15,12 +15,13 @@ A 22U Sysracks SRF 22.6.8 with its rear door off, pushed against the garage's ex
 | [Lab rack rear baffle](parts/labrack-rear-baffle.md) | 1 | Board at shelf height from the rear rails to the wall: intake zone below, exhaust zone above |
 | [Orion OA280EC-22-1TB24A](parts/orion-oa280ec-22-1tb24a.md) | 2 | 280 mm 230 V EC fans in 12 × 12 in wall openings: intake below the shelf, exhaust above |
 | [Lab rack fan plate](parts/labrack-fan-plate.md) | 2 | Mounting plate and opening sleeve for each fan, on the room side of the wall |
-| [Hammond RSUS1931BK1](parts/hammond-rsus1931bk1.md) | 1 | The GPU lab's sliding shelf, with the node on it, at U14, the top of the rack; a switch (U13), a UPS (U10–U12) and room for another server (U1–U9) below |
-| [Mains power](parts/mains-power.md) | 2 | Two 30 A 240 V circuits, each to an L6-30R on the wall beside the cabinet and a 30 A rack PDU (not chosen) |
+| [Hammond RSUS1931BK1](parts/hammond-rsus1931bk1.md) | 1 | The GPU lab's sliding shelf, with the node on it, at U14, the top of the rack; a switch (U13), the two UPSs (U9–U12) and room for another server (U1–U8) below |
+| [Eaton 9PX3000GRT](parts/eaton-9px3000grt.md) | 2 | 3 kVA online UPS, 2U: UPS A (U11–U12) for the GPU lab and the intake fan, UPS B (U9–U10) for the future server and the exhaust fan |
+| [Mains power](parts/mains-power.md) | 2 | Two 20 A 240 V circuits, each to an L6-20R on the wall beside the cabinet feeding one UPS |
 
 The GPU lab node itself (board, cards, risers, PSU, cables) is imported from the gpulab build's model; its parts are listed in [gpulab](../gpulab/README.md).
 
-Not chosen yet and not in the parts list: the PDUs, the exterior louver hoods with backdraft dampers and screens, the intake filter, the right-angle C19 cord, and the fan wiring. See [Open items](docs/design.md#open-items).
+Not chosen yet and not in the parts list: the switch, the exterior louver hoods with backdraft dampers and screens, the intake filter, the right-angle C19 cord, and the fan wiring. See [Open items](docs/design.md#open-items).
 
 ## Docs
 

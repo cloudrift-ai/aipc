@@ -27,6 +27,7 @@ from __future__ import annotations
 import itertools
 import json
 import math
+import re
 import tomllib
 
 import cadquery as cq
@@ -46,6 +47,7 @@ SEAL = spec.get("labrack-rear-seal")
 BAFFLE = spec.get("labrack-rear-baffle")
 PLATE = spec.get("labrack-fan-plate")
 MAINS = spec.get("mains-power")
+UPS = spec.get("eaton-9px3000grt")
 
 U = 44.45  # EIA-310 rack unit
 INCH = 25.4
@@ -59,7 +61,7 @@ EDGE_MARGIN = 10.0  # fan plate to the foam ring, and plate to baffle
 FANS_PER_SIDE = 1  # a 600 mm wide back covers one 12 x 12 in opening per zone
 LOUVER_FREE_AREA = 0.5  # free fraction of a stamped louver face (allowance)
 LOUVER_VELOCITY_MAX = 600.0  # fpm: above this a louver whistles and pulls in rain
-DESIGN_TARGET_W = 10000.0  # owner's long-term goal: what the two 30 A circuits can feed
+DESIGN_TARGET_W = 10000.0  # owner's earlier long-term goal; this 600 mm cabinet's fans cool about half
 CFM_PER_W_C = 1 / 1.76  # sea-level air: W = CFM x dT(C) / 1.76
 
 # --- Site: the garage alcove the rack stands in (owner's measurements, 2026-12-12) ------------------
@@ -68,18 +70,19 @@ ALCOVE_WIDTH = 34.5 * INCH
 ALCOVE_HEIGHT = 60 * INCH
 ALCOVE_LEFT_CLEAR = 20.0  # cabinet's left side to the alcove's left side; the free width goes to the receptacles
 
-# --- Receptacles: one NEMA L6-30R per circuit on the wall beside the cabinet (allowances) ------------
+# --- Receptacles: one NEMA L6-20R per circuit on the wall beside the cabinet (allowances) ------------
 RECEPTACLE_PLATE = (2.75 * INCH, 4.5 * INCH)  # standard single-gang wall plate, width x height
 RECEPTACLE_PROUD = 6.0  # plate and receptacle face in front of the wall
-PLUG_DIAMETER = 60.0  # L6-30P plug body
+PLUG_DIAMETER = 60.0  # L6-20P plug body and cord
 PLUG_REACH = 120.0  # wall face to the cord's bend behind the plug
 RECEPTACLE_PITCH = 150.0  # centre to centre, one above the other
 GRIP_ROOM = 40.0  # free space on each side of a plug to grip it
 
 # --- Rack units under the GPU lab, top to bottom (owner's decision, 2026-12-12) ---------------------
 SWITCH_U = 1  # network switch, not chosen
-UPS_U = 3  # Eaton 9PX 6 kVA class (3U), not chosen; must fit between the rails (the G2 is listed 684 mm deep)
-# Everything below the UPS is reserved for another server.
+UPS_U = 2  # each Eaton 9PX3000GRT: UPS A for the GPU lab, UPS B under it for the future server
+# Everything below the UPSs is reserved for another server.
+PSU_EFFICIENCY_FULL = 0.92  # WS3000 at 3 kW out (its library load note); used for the capped wall draw
 
 
 def box(w, d, h, x, y, z):
@@ -243,8 +246,8 @@ assert y_wall - pt > deck_rear, "fan plates reach the shelf deck"
 
 # --- Receptacles beside the cabinet ---------------------------------------------------------------
 # On the wall to the cabinet's right, outside the foam ring: reachable without moving the cabinet and
-# clear of the air path. Centred on the UPS's units: circuit A feeds the UPS, whose cord leaves through a
-# brush grommet in the right side panel near the back; circuit B is for the server below.
+# clear of the air path. Centred on the two UPSs: circuit A feeds UPS A, circuit B UPS B; their cords leave
+# through a brush grommet in the right side panel near the back.
 x_rec = (CW + wall_x1) / 2
 assert x_rec - PLUG_DIAMETER / 2 - CW >= GRIP_ROOM, ("no room to grip the plugs beside the cabinet", x_rec)
 assert wall_x1 - (x_rec + PLUG_DIAMETER / 2) >= GRIP_ROOM, ("no room to grip the plugs at the alcove side", x_rec)
@@ -256,21 +259,31 @@ def u_z(first, count=1):
 
 
 bays = {"switch": (shelf_u - SWITCH_U, SWITCH_U)}
-bays["ups"] = (bays["switch"][0] - UPS_U, UPS_U)
-bays["future"] = (1, bays["ups"][0] - 1)
-assert bays["future"][1] >= 1, ("no rack units left under the UPS", bays)
-for bay, (first, count) in bays.items():
-    z0, z1 = u_z(first, count)
+bays["ups_a"] = (bays["switch"][0] - UPS_U, UPS_U)
+bays["ups_b"] = (bays["ups_a"][0] - UPS_U, UPS_U)
+bays["future"] = (1, bays["ups_b"][0] - 1)
+assert bays["future"][1] >= 1, ("no rack units left under the UPSs", bays)
+for bay in ("switch", "future"):
+    z0, z1 = u_z(*bays[bay])
     solids[f"reserve_{bay}"] = box(RAIL_OPEN, y_rear_rail - YF, z1 - z0, x_mid - RAIL_OPEN / 2, YF, z0)
     colors[f"reserve_{bay}"] = cq.Color(0.55, 0.75, 0.95, 0.25)
-z_rec_mid = sum(u_z(*bays["ups"])) / 2
+ups_w, ups_d, ups_h = UPS.dim("width"), UPS.dim("depth"), UPS.dim("height")
+assert ups_w <= RAIL_OPEN, ("UPS wider than the rail opening", ups_w)
+assert ups_h <= UPS_U * U, ("UPS taller than its rack units", ups_h)
+ups_rear_room = y_rear_rail - (YF + ups_d)  # UPS rear panel to the rear rails, for its input and output plugs
+assert ups_rear_room >= PLUG_ROOM, ("UPS rear plugs reach past the rear rails", ups_rear_room)
+for side in ("a", "b"):
+    z0, z1 = u_z(*bays[f"ups_{side}"])
+    solids[f"ups_{side}"] = box(ups_w, ups_d, ups_h, x_mid - ups_w / 2, YF, (z0 + z1 - ups_h) / 2)
+    colors[f"ups_{side}"] = cq.Color(0.18, 0.18, 0.20)
+z_rec_mid = (u_z(*bays["ups_b"])[0] + u_z(*bays["ups_a"])[1]) / 2
 # A second full-depth shelf would reach the wall too: its deck must clear the intake fan's plate and leave
 # room for a baffle, which puts it at U{lowest_full_shelf_u} or higher, above the future bay. So the future bay
 # takes a rack-mount chassis or a shelf that stops at the rear rails.
 lowest_full_shelf_u = math.ceil((min_deck - bracket_below - RAIL_Z0) / U) + 1
 rec_w, rec_h = RECEPTACLE_PLATE
 assert RECEPTACLE_PITCH >= rec_h, "receptacle plates overlap"
-receptacle_z = {"a": z_rec_mid - RECEPTACLE_PITCH / 2, "b": z_rec_mid + RECEPTACLE_PITCH / 2}
+receptacle_z = {"a": z_rec_mid + RECEPTACLE_PITCH / 2, "b": z_rec_mid - RECEPTACLE_PITCH / 2}  # A above, like UPS A
 for circuit, z in receptacle_z.items():
     solids[f"garage_receptacle_{circuit}"] = box(
         rec_w, RECEPTACLE_PROUD, rec_h, x_rec - rec_w / 2, y_wall - RECEPTACLE_PROUD, z - rec_h / 2
@@ -328,10 +341,12 @@ assert not bom["errors"], bom["errors"]
 # --- System load checks against the equipment specs ----------------------------------------------
 gpulab_psu = spec.load_library()["corsair-ws3000"]
 psu_w = next(r["load"] for r in gpulab_psu.requires if r["type"] == "ac-power")
+ups_heat = UPS.quantity * UPS.dim("heat_online")  # full-load figure for both: an upper bound
+heat_w = psu_w + ups_heat
 system = spec.system_spec()
-for typ in ("ac-power", "cabinet-heat-removal"):
+for typ, expect in (("ac-power", psu_w), ("cabinet-heat-removal", heat_w)):
     declared = next(r["load"] for r in system["requires"] if r["type"] == typ)
-    assert declared == psu_w, f"system.toml {typ} load {declared} != gpulab WS3000 {psu_w}; update system.toml"
+    assert abs(declared - expect) < 0.5, f"system.toml {typ} load {declared} != {expect:.1f} (WS3000 + UPS heat); update system.toml"
 gpulab_psu_use = tomllib.loads((GPULAB / "parts" / "corsair-ws3000.toml").read_text())
 assert gpulab_psu_use["part"] == "purchased/corsair-ws3000", "gpulab changed its PSU; update system.toml"
 
@@ -351,9 +366,22 @@ inner_w = CW - 2 * T
 path_mm2 = {"front_gap": inner_w * PLUG_ROOM, "side_gaps": (inner_w - hammond_shelf.OVERALL_WIDTH) * deck_d}
 path_ft2 = sum(path_mm2.values()) / FT2
 assert path_ft2 >= fan_hole_ft2, ("air path round the shelf smaller than the fan", round(path_ft2, 3), round(fan_hole_ft2, 3))
-load_cfm_15 = cfm_for(psu_w, 15)
+load_cfm_15 = cfm_for(heat_w, 15)
 fans_w = FAN.quantity * FAN.dim("power")
-mains = next(p for p in MAINS.provides if p["type"] == "ac-power")
+# UPS A: the GPU lab at its card power caps (gpulab's DC budget) and one wall fan. Uncapped it can't run on UPS A.
+gpulab_check = json.loads((GPULAB / "models" / "compatibility-report.json").read_text())
+dc = next(c for c in gpulab_check["checks"] if c["type"] == "dc-power" and "corsair-ws3000" in c["providers"])
+dc_load = float(re.match(r"load ([\d.]+) W", dc["detail"]).group(1))
+gpulab_capped_w = dc_load / PSU_EFFICIENCY_FULL
+ups_rating = UPS.dim("rated_power")
+ups_a_w = gpulab_capped_w + FAN.dim("power")
+assert ups_a_w <= ups_rating, ("UPS A overloaded with the GPU lab at its caps", round(ups_a_w), ups_rating)
+assert psu_w > ups_rating, "the WS3000 at full load now fits UPS A: revisit the cap note"
+circuit_w = MAINS.dim("circuit_voltage") * MAINS.dim("circuit_current")
+circuit_cont_w = 0.8 * circuit_w  # NEC continuous load
+ups_input_max = ups_rating / UPS.dim("efficiency")  # full UPS load, before battery charging
+circuit_a_w = ups_a_w / UPS.dim("efficiency")
+circuit_a_bypass_w = psu_w + FAN.dim("power")  # caps off: the UPS overloads to bypass and the circuit feeds it all
 
 report = {
     "status": "preliminary design; nothing bought, cut or measured. Door, frame, rail, caster and wall values are allowances",
@@ -430,11 +458,12 @@ report = {
         "estimated_cfm": est_cfm,
         "evidence": "allowance: free-air rating, intake and exhaust in series count once, derated for louvers, filter and the shelf",
         "heat_removal_w": {f"{dt}C_rise": round(est_cfm * dt * CFM_PER_W_C) for dt in (10, 15, 20)},
-        "current_load_w": psu_w,
-        "cfm_needed_current_load": {f"{dt}C_rise": round(cfm_for(psu_w, dt)) for dt in (10, 15, 20)},
+        "current_load_w": round(heat_w, 1),
+        "current_load_basis": "GPU lab WS3000 at full load plus both UPSs' full-load heat (upper bounds)",
+        "cfm_needed_current_load": {f"{dt}C_rise": round(cfm_for(heat_w, dt)) for dt in (10, 15, 20)},
         "cfm_needed_design_target": {f"{dt}C_rise": round(cfm_for(DESIGN_TARGET_W, dt)) for dt in (10, 15, 20)},
         "design_target_w": DESIGN_TARGET_W,
-        "headroom_w_15C_rise": round(est_cfm * 15 * CFM_PER_W_C - psu_w),
+        "headroom_w_15C_rise": round(est_cfm * 15 * CFM_PER_W_C - heat_w),
     },
     "louver_velocity_fpm": {
         "free_area_ft2_per_side": round(louver_free_ft2, 2),
@@ -448,29 +477,46 @@ report = {
     "electrical": {
         "fans_w": fans_w,
         "fans_a_at_240v": round(fans_w / 240, 2),
-        "gpulab_w": psu_w,
-        "circuit_capacity_w": mains["capacity"],
-        "circuit_continuous_w": mains["capacity"] * mains["derate"],
-        "circuit_a_w": psu_w + fans_w,
+        "gpulab_full_load_w": psu_w,
+        "gpulab_capped_w": round(gpulab_capped_w),
+        "gpulab_capped_basis": f"gpulab's capped DC budget {dc_load:.0f} W / {PSU_EFFICIENCY_FULL} WS3000 efficiency",
+        "ups": {
+            "model": UPS.name,
+            "rating_w": ups_rating,
+            "ups_a_load_w": round(ups_a_w),
+            "ups_a_fraction": round(ups_a_w / ups_rating, 3),
+            "ups_a_basis": "GPU lab at its card caps plus the intake fan; over the usual 80% margin, accepted by the owner",
+            "ups_b_load_w": FAN.dim("power"),
+            "ups_b_basis": "the exhaust fan until the future server is chosen",
+            "rear_plug_room_mm": round(ups_rear_room, 1),
+            "runtime_full_load_min": UPS.dim("runtime_full_load"),
+        },
+        "circuit_capacity_w": circuit_w,
+        "circuit_continuous_w": circuit_cont_w,
+        "circuit_a_w": round(circuit_a_w),
+        "circuit_a_bypass_w": circuit_a_bypass_w,
+        "ups_input_at_full_load_w": round(ups_input_max),
         "receptacles": {
-            "type": "NEMA L6-30R, one per circuit, single-gang",
+            "type": "NEMA L6-20R, one per circuit, single-gang",
             "centre_from_cabinet_left_mm": round(x_rec, 1),
             "centre_right_of_cabinet_mm": round(x_rec - CW, 1),
             "centres_above_floor_mm": {k: round(z, 1) for k, z in receptacle_z.items()},
-            "basis": "wall beside the cabinet, outside the foam ring, level with the free rack units for the PDUs; "
-            "PDU cords through a brush grommet in the right side panel near the back",
+            "basis": "wall beside the cabinet, outside the foam ring, level with the two UPSs (A above B); "
+            "UPS cords through a brush grommet in the right side panel near the back",
         },
     },
     "mass_kg": {
         "cabinet": CAB.dim("mass"),
         "gpulab_shelf_and_node": fit["shelf_mass_kg"],
-        "total": round(CAB.dim("mass") + fit["shelf_mass_kg"], 1),
+        "ups": round(UPS.quantity * UPS.dim("mass"), 1),
+        "total": round(CAB.dim("mass") + fit["shelf_mass_kg"] + UPS.quantity * UPS.dim("mass"), 1),
         "cabinet_rating": CAB.dim("load_rating"),
     },
     "gpulab_instances": len(node),
     "collision_pairs_checked": {"labrack": pairs, "against_gpulab": node_pairs},
 }
-assert report["electrical"]["circuit_a_w"] <= report["electrical"]["circuit_continuous_w"], "circuit A over its continuous rating"
+assert ups_input_max <= circuit_cont_w, ("a fully loaded UPS over its circuit's continuous rating", ups_input_max, circuit_cont_w)
+assert circuit_a_bypass_w <= circuit_cont_w, ("circuit A over its continuous rating with UPS A on bypass", circuit_a_bypass_w)
 (OUT / "labrack-report.json").write_text(json.dumps(report, indent=2) + "\n")
 print(
     f"cad: lab rack, {len(solids)} + {len(node)} gpulab instances; wall to front {y_wall:.0f} mm; shelf at U{shelf_u};",

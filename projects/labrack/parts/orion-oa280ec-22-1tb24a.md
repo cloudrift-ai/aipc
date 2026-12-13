@@ -29,10 +29,10 @@ backdraft damper and a screen, and the intake a filter; none is chosen yet.
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| provisional | budget | `ac-power` | load 3500.0 W of 14400.0 W x derate 0.8 = 11520.0 W (24% of rating) |
+| provisional | budget | `ac-power` | load 3500.0 W of 6000.0 W x derate 0.8 = 4800.0 W (58% of rating) |
 | provisional | value | `cabinet-fan-opening` | orion-oa280ec-22-1tb24a needs 280 mm square fan, 8 x M6 on a 296 mm circle; provided by labrack-fan-plate |
 | provisional | count | `cabinet-fan-opening` | need 2 x cabinet-fan-opening=280 mm square fan, 8 x m6 on a 296 mm circle, have 2 |
-| provisional | budget | `cabinet-heat-removal` | load 3260.0 W of 9673.2 W x derate 0.5 = 4836.6 W (34% of rating) |
+| provisional | budget | `cabinet-heat-removal` | load 3560.6 W of 9673.2 W x derate 0.5 = 4836.6 W (37% of rating) |
 | provisional | value | `ec-fan-control` | orion-oa280ec-22-1tb24a needs PWM 300 Hz-30 kHz open-collector pull-down (or 0-10 V), open-collector tach 3 PPR, signal ground; provided by system |
 | provisional | count | `ec-fan-control` | need 2 x ec-fan-control=pwm 300 hz-30 khz open-collector pull-down (or 0-10 v), open-collector tach 3 ppr, signal ground, have 2 |
 

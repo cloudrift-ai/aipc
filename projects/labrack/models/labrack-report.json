@@ -37,8 +37,9 @@
     "gpulab": "U14-U19 (shelf brackets U14-U15), the highest the exhaust fan allows",
     "free_above": "U20-U22, in the exhaust zone",
     "switch": "U13",
-    "ups": "U10-U12",
-    "future": "U1-U9",
+    "ups_a": "U11-U12",
+    "ups_b": "U9-U10",
+    "future": "U1-U8",
     "below_shelf": "intake zone: outside air runs forward from the intake fan through these units and up to the shelf",
     "deck_to_exhaust_plate_mm": 11.6,
     "future_limits": "a rack-mount chassis, or a shelf that stops at the rear rails: a deck reaching the wall below U8 would cover the intake fan (plate 161-546 mm above the floor)",
@@ -95,11 +96,12 @@
       "15C_rise": 4837,
       "20C_rise": 6449
     },
-    "current_load_w": 3260.0,
+    "current_load_w": 3560.6,
+    "current_load_basis": "GPU lab WS3000 at full load plus both UPSs' full-load heat (upper bounds)",
     "cfm_needed_current_load": {
-      "10C_rise": 574,
-      "15C_rise": 383,
-      "20C_rise": 287
+      "10C_rise": 627,
+      "15C_rise": 418,
+      "20C_rise": 313
     },
     "cfm_needed_design_target": {
       "10C_rise": 1760,
@@ -107,44 +109,60 @@
       "20C_rise": 880
     },
     "design_target_w": 10000.0,
-    "headroom_w_15C_rise": 1577
+    "headroom_w_15C_rise": 1276
   },
   "louver_velocity_fpm": {
     "free_area_ft2_per_side": 0.5,
     "at_estimated_cfm": 1135,
-    "at_current_load_15C": 765,
+    "at_current_load_15C": 836,
     "limit": 600.0,
-    "free_area_needed_ft2_current_load_15C": 0.64,
+    "free_area_needed_ft2_current_load_15C": 0.7,
     "free_area_needed_ft2_full_speed": 0.95,
     "basis": "a 12 x 12 in louver face with 50% free area (allowance)"
   },
   "electrical": {
     "fans_w": 240.0,
     "fans_a_at_240v": 1.0,
-    "gpulab_w": 3260.0,
-    "circuit_capacity_w": 7200.0,
-    "circuit_continuous_w": 5760.0,
-    "circuit_a_w": 3500.0,
+    "gpulab_full_load_w": 3260.0,
+    "gpulab_capped_w": 2391,
+    "gpulab_capped_basis": "gpulab's capped DC budget 2200 W / 0.92 WS3000 efficiency",
+    "ups": {
+      "model": "Eaton 9PX UPS 9PX3000GRT, 3000 VA / 3000 W, 208 V, 2U",
+      "rating_w": 3000.0,
+      "ups_a_load_w": 2511,
+      "ups_a_fraction": 0.837,
+      "ups_a_basis": "GPU lab at its card caps plus the intake fan; over the usual 80% margin, accepted by the owner",
+      "ups_b_load_w": 120.0,
+      "ups_b_basis": "the exhaust fan until the future server is chosen",
+      "rear_plug_room_mm": 83.5,
+      "runtime_full_load_min": 6.0
+    },
+    "circuit_capacity_w": 4800.0,
+    "circuit_continuous_w": 3840.0,
+    "circuit_a_w": 2700,
+    "circuit_a_bypass_w": 3380.0,
+    "ups_input_at_full_load_w": 3226,
     "receptacles": {
-      "type": "NEMA L6-30R, one per circuit, single-gang",
+      "type": "NEMA L6-20R, one per circuit, single-gang",
       "centre_from_cabinet_left_mm": 728.1,
       "centre_right_of_cabinet_mm": 128.1,
       "centres_above_floor_mm": {
-        "a": 641.7,
-        "b": 791.7
+        "a": 769.5,
+        "b": 619.5
       },
-      "basis": "wall beside the cabinet, outside the foam ring, level with the free rack units for the PDUs; PDU cords through a brush grommet in the right side panel near the back"
+      "basis": "wall beside the cabinet, outside the foam ring, level with the two UPSs (A above B); UPS cords through a brush grommet in the right side panel near the back"
     }
   },
   "mass_kg": {
     "cabinet": 80.0,
     "gpulab_shelf_and_node": 19.37,
-    "total": 99.4,
+    "ups": 54.8,
+    "total": 154.2,
     "cabinet_rating": 800.0
   },
   "gpulab_instances": 179,
   "collision_pairs_checked": {
-    "labrack": 903,
-    "against_gpulab": 7518
+    "labrack": 946,
+    "against_gpulab": 7697
   }
 }
