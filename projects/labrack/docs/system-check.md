@@ -17,7 +17,6 @@ Statuses: **FAIL** means declared data conflicts; **BLOCKED** means the data nee
 - leviton-2320: render.png missing or older than its model (run make render)
 - orion-oa280ec-22-1tb24a: render.png missing or older than its model (run make render)
 - sysracks-srf-22-6-8: render.png missing or older than its model (run make render)
-- models/renders/assembly.png missing or older than the assembly (run make render)
 
 ## Unspecified parts
 

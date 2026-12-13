@@ -26,12 +26,14 @@ The rack stands in an alcove the owner measured at 34.5 in wide, 31.5 in deep an
 
 | | mm |
 | --- | --- |
-| Cabinet's left side to the alcove's left side | 20 |
-| Free width right of the cabinet, for the receptacles | 256 |
+| Cabinet's left side to the alcove's left side | 78.5 |
+| Free width right of the cabinet, for the receptacles | 198 |
 | Headroom above the cabinet (on 100 mm casters, allowance) | 181 |
 | **Cabinet front past the alcove's front** | **75 (open)** |
 
 **Depth is short by 75 mm.** The cabinet needs 875 mm from the wall and the alcove is 800 mm deep, so the glass door stands 75 mm out of it. The owner will solve this later; the layout reports it (`alcove.front_past_alcove_mm`) and doesn't assert on it. Width and height are asserted.
+
+**Studs** (owner, 2026-12-13): 16 in on centre, the first one's centre 6.8–7 in from the alcove's left side, so the bay between the first two is 14.5 in clear. The cabinet stands where its fan openings are centred in that bay for either reading: 78.5 mm from the left side, openings 226–531 mm from it, 29 mm clear of each stud (room for a sleeve). The layout asserts no stud crosses an opening or a receptacle box. The 16 × 16 in louvers can't go in the wall here (their 15.7 in neck is wider than the bay without cutting a stud), so they stay on stand-off boxes, which reach over both studs to screw into.
 
 ## Cabinet
 
@@ -62,7 +64,7 @@ The [rear seal](../parts/labrack-rear-seal.md) is a ring of closed-cell foam (EP
 - Its eight M6 holes on a 296 mm circle fall inside the 304.8 mm opening, so they can't reach the framing. It bolts to a [fan plate](../parts/labrack-fan-plate.md) screwed over the opening on the room side.
 - Line each opening with a sealed sleeve so outside air doesn't leak into the wall cavity, and keep the cable hole sealed with a brush grommet.
 - Both plates lie inside the foam ring with 10 mm to spare. The openings are 737 mm apart vertically; point the exhaust's exterior hood up or sideways so its warm air isn't drawn back in.
-- One 12 × 12 in opening is in a single stud bay. Locate the studs and shift the cabinet sideways if a stud falls behind its centre.
+- Each 12 × 12 in opening is in the stud bay between the first two studs (see [Alcove](#alcove)); the cabinet stands where the openings are centred in it. Watch for blocking or wiring in the bay when cutting.
 - **One fan per side is all a 600 mm wide back takes.** Two side by side would span two stud bays, about 711 mm.
 
 ## Air path
@@ -153,7 +155,7 @@ The 9PX3000GRT is an online double-conversion UPS: 3,000 VA / 3,000 W, 2U, 604.5
 
 Garage receptacles need GFCI protection (NEC 210.8(A)(2)): check the UPSs' leakage against the 5 mA trip before buying the breakers.
 
-**Receptacles beside the cabinet.** Two [Leviton 2320](../parts/leviton-2320.md) L6-20R receptacles (Hubbell HBL2320 is the same device), each in a deep single-gang new-work box nailed to the stud nearest the cabinet's right side under a Leviton SL721 plate (1-gang, 1.6 in opening, stainless), go on the wall to the cabinet's right, one above the other in single-gang boxes, 150 mm apart, centred 128 mm right of the cabinet and 620 (B) and 770 mm (A) above the floor, level with the two UPSs. Each UPS's L6-20P cord leaves through a brush grommet in the right side panel near the back. Not between the fans behind the cabinet:
+**Receptacles beside the cabinet.** Two [Leviton 2320](../parts/leviton-2320.md) L6-20R receptacles (Hubbell HBL2320 is the same device), each in a single-gang old-work box (at least 18 cu in) under a Leviton SL721 plate (1-gang, 1.6 in opening, stainless), go on the wall to the cabinet's right, one above the other, 150 mm apart, centred 99 mm right of the cabinet (777 mm, 30.6 in, from the alcove's left side: mid-bay, about 7 in from the second stud, so no stud to nail a new-work box to) and 620 (B) and 770 mm (A) above the floor, level with the two UPSs. Each UPS's L6-20P cord leaves through a brush grommet in the right side panel near the back. Not between the fans behind the cabinet:
 
 - the wall between the fans is the strip the intake air flows up behind the rails, and from the baffle up it is behind the shelf deck, which runs to 12.6 mm from the wall;
 - inside the foam ring a plug can only be reached by rolling the 154 kg cabinet out, and the plug is how the rack is cut off in an emergency.
@@ -167,7 +169,7 @@ The cabinet (80 kg listed), the GPU lab (19.4 kg) and the two UPSs (2 × 27.4 kg
 ## Open items
 
 1. **Measure the cabinet** once assembled: the front door's depth, the rear frame's flat width, rail positions and bottom height, the underside height on casters. Then rebuild the layout before cutting the wall.
-2. **Open the garage wall:** stud positions, wall thickness, and a curb, sill or baseboard at the seal's bottom edge.
+2. **Open the garage wall:** wall thickness, blocking or wiring in the fan bay, and a curb, sill or baseboard at the seal's bottom edge.
 3. **Exterior louvers:** Byson MaxShield 16 × 16 in on stand-off boxes, no dampers (chosen). Confirm the net free area (estimated 107 sq in, 101 needed), measure the flange, and choose the intake's fine screen or filter.
 4. **Circuits:** two 20 A 240 V circuits with L6-20R receptacles. `mains-power` is BLOCKED in the check until they're installed and recorded.
 5. **Right-angle C19 cord and slim Ethernet** for the 50 mm in front of the deck.
@@ -177,5 +179,5 @@ The cabinet (80 kg listed), the GPU lab (19.4 kg) and the two UPSs (2 × 27.4 kg
 9. **Growth:** a second GPU server in U1–U8 brings the rack to about 6.8 kW with the UPSs, past the one-fan-per-side estimate (4.8 kW at a 15 °C rise). Beyond about 5–6 kW, two fans per side need an 800 mm wide cabinet.
 10. **Condensation and dust:** cold, damp intake air in winter.
 11. **Alcove depth:** the cabinet stands 75 mm out of the 31.5 in alcove. Owner to solve later.
-12. **Receptacles:** confirm the stud bay beside the cabinet for two single-gang boxes, and the grommet hole in the right side panel.
+12. **Receptacles:** two old-work boxes at 30.6 in from the alcove's left side (studs measured 2026-12-13), and the grommet hole in the right side panel.
 13. **Switch:** choose it (1U at U13, C13 from UPS A). Confirm the 9PX rail kit fits the rails' 686 mm spacing.

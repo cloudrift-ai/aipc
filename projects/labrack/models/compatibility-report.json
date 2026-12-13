@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "summary": {
     "PROVISIONAL": 12,
     "PASS": 3,
@@ -302,8 +302,7 @@
     "labrack-rear-seal: render.png missing or older than its model (run make render)",
     "leviton-2320: render.png missing or older than its model (run make render)",
     "orion-oa280ec-22-1tb24a: render.png missing or older than its model (run make render)",
-    "sysracks-srf-22-6-8: render.png missing or older than its model (run make render)",
-    "models/renders/assembly.png missing or older than the assembly (run make render)"
+    "sysracks-srf-22-6-8: render.png missing or older than its model (run make render)"
   ],
   "datasheets": [
     {

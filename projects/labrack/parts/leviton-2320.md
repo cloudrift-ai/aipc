@@ -11,9 +11,10 @@ Library spec: [parts/purchased/leviton-2320](../../../parts/purchased/leviton-23
 | Quantity | 2 |
 | Systems | rack |
 
-Chosen 2026-12-12 (owner); Hubbell HBL2320 is the same device. Each in its own deep
-single-gang new-work box nailed to the stud nearest the cabinet's right side, one
-above the other, 150 mm apart, under a Leviton SL721 plate (1-gang, 1.6 in opening,
+Chosen 2026-12-12 (owner); Hubbell HBL2320 is the same device. Each in its own
+single-gang old-work box (at least 18 cu in) mid-bay right of the cabinet, 30.6 in
+from the alcove's left side (no stud there to nail a new-work box to), one above the
+other, 150 mm apart, under a Leviton SL721 plate (1-gang, 1.6 in opening,
 430 stainless). Two single-gang boxes instead of one 2-gang: two-gang plates with
 two 1.60 in openings are hard to find, and the UPS plugs would sit 46 mm apart.
 Box fill per box with 12/2 cable: about 13.5 cu in. Label each A or B.

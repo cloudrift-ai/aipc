@@ -15,8 +15,25 @@
       1524.0
     ],
     "size_basis": "owner's measurement 2026-12-12: 34.5 in wide, 31.5 in deep, 60 in tall",
-    "cabinet_from_left_side_mm": 20.0,
-    "free_width_right_of_cabinet_mm": 256.3,
+    "cabinet_from_left_side_mm": 78.5,
+    "studs": {
+      "spacing_mm": 406.4,
+      "first_centre_from_left_side_mm": [
+        172.7,
+        177.8
+      ],
+      "basis": "owner, 2026-12-13: 16 in on centre, first stud 6.8-7 in from the left side",
+      "fan_bay_mm": [
+        196.8,
+        560.1
+      ],
+      "openings_from_left_side_mm": [
+        226.1,
+        530.9
+      ],
+      "opening_to_nearest_stud_mm": 29.2
+    },
+    "free_width_right_of_cabinet_mm": 197.8,
     "headroom_above_cabinet_mm": 181.0,
     "front_past_alcove_mm": 74.9,
     "depth_status": "OPEN: the cabinet stands out of the alcove by this much; owner will solve later"
@@ -76,7 +93,7 @@
     "intake_centre_above_floor_mm": 353.2,
     "exhaust_centre_above_floor_mm": 1089.8,
     "vertical_separation_mm": 736.6,
-    "basis": "centred behind the cabinet, inside the foam ring; one stud bay each (studs not located yet)"
+    "basis": "centred behind the cabinet, inside the foam ring; the cabinet stands where they are centred in the stud bay"
   },
   "air_path_round_shelf": {
     "front_gap_ft2": 0.321,
@@ -148,8 +165,9 @@
     "ups_input_at_full_load_w": 3226,
     "receptacles": {
       "type": "NEMA L6-20R, one per circuit, single-gang",
-      "centre_from_cabinet_left_mm": 728.1,
-      "centre_right_of_cabinet_mm": 128.1,
+      "centre_from_cabinet_left_mm": 698.9,
+      "centre_right_of_cabinet_mm": 98.9,
+      "centre_from_alcove_left_mm": 777.4,
       "centres_above_floor_mm": {
         "a": 769.5,
         "b": 619.5

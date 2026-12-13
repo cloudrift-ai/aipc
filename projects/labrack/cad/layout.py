@@ -71,7 +71,12 @@ CFM_PER_W_C = 1 / 1.76  # sea-level air: W = CFM x dT(C) / 1.76
 ALCOVE_DEPTH = 31.5 * INCH  # wall to the alcove's open front
 ALCOVE_WIDTH = 34.5 * INCH
 ALCOVE_HEIGHT = 60 * INCH
-ALCOVE_LEFT_CLEAR = 20.0  # cabinet's left side to the alcove's left side; the free width goes to the receptacles
+# Studs in the back wall (owner, 2026-12-13): 16 in on centre, the first one's centre 6.8-7 in from the
+# alcove's left side. The cabinet goes where its fan openings sit centred in a stud bay for either value.
+STUD_SPACING = 16 * INCH
+STUD_WIDTH = 1.5 * INCH  # a 2x4 on edge (standard)
+FIRST_STUD_FROM_LEFT = (6.8 * INCH, 7.0 * INCH)  # owner's measurement, as a range
+RECEPTACLE_BOX_WIDTH = 2.3 * INCH  # single-gang old-work box, outside width (allowance)
 
 # --- Receptacles: one NEMA L6-20R per circuit on the wall beside the cabinet (allowances) ------------
 RECEPTACLE_PROUD = 6.0  # plate and receptacle face in front of the wall
@@ -193,6 +198,28 @@ solids["baffle"] = box(CW - 2 * T, body_d - baffle_front, baffle_t, T, baffle_fr
 )
 colors["baffle"] = cq.Color(0.85, 0.80, 0.55)
 
+
+# Cabinet across the alcove: the fan openings (centred behind the cabinet) centred in the stud bay that
+# holds them for either measured first-stud position; the free width right of the cabinet takes the receptacles.
+def studs(first):
+    """(left, right) edges of each stud across the alcove, in alcove coordinates (0 = its left side)."""
+    n = math.ceil((ALCOVE_WIDTH - first) / STUD_SPACING) + 1
+    return [(c - STUD_WIDTH / 2, c + STUD_WIDTH / 2) for c in (first + k * STUD_SPACING for k in range(-1, n))]
+
+
+bay_lo = max(FIRST_STUD_FROM_LEFT) + STUD_WIDTH / 2  # the bay right of the first stud, narrowed to both readings
+bay_hi = min(FIRST_STUD_FROM_LEFT) + STUD_SPACING - STUD_WIDTH / 2
+assert bay_hi - bay_lo >= WALL_OPENING, ("wall opening wider than the stud bay", bay_hi - bay_lo, WALL_OPENING)
+ALCOVE_LEFT_CLEAR = (bay_lo + bay_hi) / 2 - x_mid  # cabinet's left side to the alcove's left side
+assert ALCOVE_LEFT_CLEAR >= 0, ("cabinet would stand past the alcove's left side", ALCOVE_LEFT_CLEAR)
+opening_x0, opening_x1 = ALCOVE_LEFT_CLEAR + x_mid - WALL_OPENING / 2, ALCOVE_LEFT_CLEAR + x_mid + WALL_OPENING / 2
+stud_clear = min(
+    min(opening_x0 - b if b <= opening_x0 else a - opening_x1 for a, b in studs(first) if b <= opening_x0 or a >= opening_x1)
+    for first in FIRST_STUD_FROM_LEFT
+)
+for first in FIRST_STUD_FROM_LEFT:
+    for a, b in studs(first):
+        assert b <= opening_x0 or a >= opening_x1, ("a stud crosses the fan openings", first / INCH, (a, b))
 wall_x0, wall_x1 = -ALCOVE_LEFT_CLEAR, ALCOVE_WIDTH - ALCOVE_LEFT_CLEAR  # the alcove's sides
 y_alcove_front = y_wall - ALCOVE_DEPTH
 wall = box(wall_x1 - wall_x0, WALL_THICKNESS, ALCOVE_HEIGHT, wall_x0, y_wall, 0)
@@ -271,6 +298,10 @@ assert y_wall - pt > deck_rear, "fan plates reach the shelf deck"
 x_rec = (CW + wall_x1) / 2
 assert x_rec - PLUG_DIAMETER / 2 - CW >= GRIP_ROOM, ("no room to grip the plugs beside the cabinet", x_rec)
 assert wall_x1 - (x_rec + PLUG_DIAMETER / 2) >= GRIP_ROOM, ("no room to grip the plugs at the alcove side", x_rec)
+rec_box = (ALCOVE_LEFT_CLEAR + x_rec - RECEPTACLE_BOX_WIDTH / 2, ALCOVE_LEFT_CLEAR + x_rec + RECEPTACLE_BOX_WIDTH / 2)
+for first in FIRST_STUD_FROM_LEFT:
+    for a, b in studs(first):
+        assert b <= rec_box[0] or a >= rec_box[1], ("a stud behind the receptacle boxes", first / INCH, (a, b))
 
 
 def u_z(first, count=1):
@@ -414,7 +445,15 @@ report = {
     "alcove": {
         "size_mm": [round(ALCOVE_WIDTH, 1), round(ALCOVE_DEPTH, 1), round(ALCOVE_HEIGHT, 1)],
         "size_basis": "owner's measurement 2026-12-12: 34.5 in wide, 31.5 in deep, 60 in tall",
-        "cabinet_from_left_side_mm": ALCOVE_LEFT_CLEAR,
+        "cabinet_from_left_side_mm": round(ALCOVE_LEFT_CLEAR, 1),
+        "studs": {
+            "spacing_mm": round(STUD_SPACING, 1),
+            "first_centre_from_left_side_mm": [round(v, 1) for v in FIRST_STUD_FROM_LEFT],
+            "basis": "owner, 2026-12-13: 16 in on centre, first stud 6.8-7 in from the left side",
+            "fan_bay_mm": [round(bay_lo, 1), round(bay_hi, 1)],
+            "openings_from_left_side_mm": [round(opening_x0, 1), round(opening_x1, 1)],
+            "opening_to_nearest_stud_mm": round(stud_clear, 1),
+        },
         "free_width_right_of_cabinet_mm": round(wall_x1 - CW, 1),
         "headroom_above_cabinet_mm": round(ALCOVE_HEIGHT - placed.zmax, 1),
         "front_past_alcove_mm": round(depth_over, 1),
@@ -460,7 +499,7 @@ report = {
         "intake_centre_above_floor_mm": round(z_intake, 1),
         "exhaust_centre_above_floor_mm": round(z_exhaust, 1),
         "vertical_separation_mm": round(z_exhaust - z_intake, 1),
-        "basis": "centred behind the cabinet, inside the foam ring; one stud bay each (studs not located yet)",
+        "basis": "centred behind the cabinet, inside the foam ring; the cabinet stands where they are centred in the stud bay",
     },
     "air_path_round_shelf": {
         "front_gap_ft2": round(path_mm2["front_gap"] / FT2, 3),
@@ -519,6 +558,7 @@ report = {
             "type": "NEMA L6-20R, one per circuit, single-gang",
             "centre_from_cabinet_left_mm": round(x_rec, 1),
             "centre_right_of_cabinet_mm": round(x_rec - CW, 1),
+            "centre_from_alcove_left_mm": round(ALCOVE_LEFT_CLEAR + x_rec, 1),
             "centres_above_floor_mm": {k: round(z, 1) for k, z in receptacle_z.items()},
             "basis": "wall beside the cabinet, outside the foam ring, level with the two UPSs (A above B); "
             "UPS cords through a brush grommet in the right side panel near the back",
