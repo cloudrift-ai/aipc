@@ -21,7 +21,7 @@ Library spec: [parts/purchased/rack-cabinet](../../../parts/purchased/rack-cabin
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | value | `cabinet-front-clearance` | system needs 20.0; provider value unknown |
+| BLOCKED | value | `cabinet-front-clearance` | system needs 26.0; provider value unknown |
 | BLOCKED | value | `cabinet-height-above-shelf` | system needs 400.0; provider value unknown |
 | BLOCKED | value | `cabinet-rear-clearance` | system needs 135.7; provider value unknown |
 | BLOCKED | value | `rack-post-depth` | hammond-rsus1931bk1 needs 457.2..711.2; provider value unknown |

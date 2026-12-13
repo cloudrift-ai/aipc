@@ -11,8 +11,10 @@ below through the steel deck; the R9700 stands straight in its slot 3, the
 other three slots hold MCIO host adapters. The PSU lies on its side at the
 front right, held by AIPC's printed PSU bracket
 (hwkit.components.atx_psu_bracket) on its AC face; its modular face points to
-the rear, so the power leads run straight back along the right edge past the
-card tails. The bracket is an AIPC library part: this script builds the same
+the rear. The GPU and riser leads drop through a slot in the deck behind it,
+run back under the deck (the shelf is an upside-down tray, open below) and come
+up through one hole beside each card's tail; the board's and the R9700's leads
+stay on top (hwkit.components.deck_openings). The bracket is an AIPC library part: this script builds the same
 geometry, asserts it matches the library model and never exports it.
 
 Behind the board, 26 card positions on one 20.32 mm pitch are drilled into the
@@ -38,6 +40,7 @@ import cadquery as cq
 from hwkit import paths, spec
 from hwkit.components import atx_mobo_mount as mobo_mount
 from hwkit.components import atx_psu_bracket as psu_bracket
+from hwkit.components import deck_openings
 from hwkit.components import hammond_shelf
 from hwkit.components import pcie_post as post_hw
 from hwkit.registry import classify_assembly
@@ -78,7 +81,12 @@ RISER_LEAD_LIFT = 5.7  # riser leads run under the coolers at the 6-pin header's
 RISER_PLUG_LENGTH = 20.0  # 6-pin plug body in front of the riser's header before the lead (allowance)
 CROSSING_DEPTH = 18.0  # strip behind the R9700's tail where the leads cross to the right and the MCIO cables come down
 CABLE_D = {"12v-2x6": 10.0, "pcie-8pin": 9.0, "riser": 8.0, "atx-24pin": 15.0, "eps-8pin-cpu": 9.0}  # bundle diameters (allowance)
-LEAD_LANE_EDGE, LEAD_LANE_STEP = 14.0, 7.0  # lead lanes along the right edge, past the card tails
+# Under-deck leads (allowances): bundle centres in the pan, the riser holes beside the card tails and the feed slot behind
+# the PSU. Holes are 1-1/8 in (step drill); the slot is two such holes joined by straight cuts.
+FEED_HOLE_D = 1.125 * 25.4
+PAN_Z = -20.0  # bundle centre below the deck top: clear of the screw heads and washers under it
+RISE_X = 382.0  # X of the riser holes and the run under the deck: past every card tail, 6 mm of steel to the right edge
+DROP_Z = 15.0  # leads come down to this height above the slot before they go through it
 HOST_BAND_OFFSET = 15.0  # MCIO ribbon centre beside its host adapter's component side once it runs back over the board
 HOST_RUN_Z = 82.0  # MCIO ribbons run back over the board at this height (the plug exits at about 72 mm)
 DROP_SETBACK = 9.0  # MCIO ribbons come down to the deck this far behind the board's far edge (clear of its standoffs)
@@ -424,25 +432,8 @@ for n, card_id in enumerate(CARDS, 1):
 
 
 # --- Power cables (approximate) --------------------------------------------------------------------
-def tube(points, d):
-    """Round bundle along a polyline: cylinders between points, spheres at the joints.
-
-    All pieces are fused in one fuzzy boolean. Fusing them one at a time with an exact boolean
-    dropped whole segments where a short leg runs between two overlapping joint spheres (the B70
-    and 3090 leads), sometimes with a shape that still passed isValid().
-    """
-    pieces = []
-    for (a, b) in zip(points, points[1:], strict=False):
-        va, vb = cq.Vector(*a), cq.Vector(*b)
-        length = (vb - va).Length
-        if length < 1e-6:
-            continue
-        pieces.append(cq.Solid.makeCylinder(d / 2, length, va, (vb - va).normalized()))
-    for pt in points[1:-1]:
-        pieces.append(cq.Solid.makeSphere(d / 2, cq.Vector(*pt), angleDegrees1=-90, angleDegrees2=90))
-    shape = (pieces[0].fuse(*pieces[1:], tol=1e-4) if len(pieces) > 1 else pieces[0]).clean()
-    assert shape.isValid() and len(shape.Solids()) == 1, ("cable bundle is not one valid solid", points[0])
-    return cq.Workplane("XY").add(shape)
+tube = deck_openings.tube
+path_length = deck_openings.path_length
 
 
 face_slots = [(PSU_X + 12 + 18 * c, z) for z in (25.0, 55.0, 85.0, 115.0, 140.0) for c in range(4)]
@@ -453,8 +444,8 @@ STOCK_REACH = {"12v-2x6": PSU.dim("cable_12v_2x6_length"), "pcie-8pin": PSU.dim(
                "eps-8pin-cpu": PSU.dim("cable_eps_length")}
 
 
-def path_length(points):
-    return sum((cq.Vector(*b) - cq.Vector(*a)).Length for a, b in zip(points, points[1:], strict=False))
+def cables_names():
+    return [c["cable"] for c in cables]
 
 
 def add_cable(name, points, kind, target):
@@ -472,39 +463,93 @@ def from_psu(k):
     return (x, PSU_FACE_Y, z), (x, PSU_FACE_Y + 12, z)
 
 
-# The GPU and riser leads leave the PSU's rear face and run straight back along lanes on the right edge, beyond the card
-# tails. The R9700's and the board's leads cross the strip in front of the first card, behind the R9700's tail.
+# The GPU and riser leads leave the PSU's rear face, come down over the feed slot behind it, go under the deck and run
+# back at RISE_X to a hole beside each card's tail, where they come up. The R9700's and the board's leads stay on top
+# and cross the strip in front of the first card, behind the R9700's tail.
 cross_y = slot_card_tail_y + (front_zone_end - slot_card_tail_y) / 2
 assert cross_y - max(CABLE_D.values()) / 2 >= slot_card_tail_y and cross_y + max(CABLE_D.values()) / 2 <= front_zone_end
+LEADS = spec.get("psu-modular-cables")
+PLUG = {kind: (LEADS.dim(f"plug_{key}_width"), LEADS.dim(f"plug_{key}_thickness"))
+        for kind, key in (("12v-2x6", "12v_2x6"), ("pcie-8pin", "pcie_8pin"), ("riser", "pcie_6pin"))}
+FOLD_H = hammond_shelf.SIDE_HEIGHT
 
 
-def lane_x(m):
-    x = W - LEAD_LANE_EDGE - LEAD_LANE_STEP * m
-    assert x - max(CABLE_D.values()) / 2 > max(p["tail_x"] for p in placements), "lead lane runs into a card tail"
-    return x
+def biggest_plug(kinds):
+    return max((PLUG[k] for k in kinds), key=lambda wt: math.hypot(*wt))
 
 
-k = 0
-lane = 0
-for place in placements:  # GPU leads: back along a right-hand lane, then to the tail end or over the top
-    target = f"GPU_{place['card'].replace('-', '_')}"
+def spread(n, radius):
+    """Bundle centres inside a round hole: one in the middle, or n on a circle."""
+    if n == 1:
+        return [(0.0, 0.0)]
+    return [(radius * math.cos(2 * math.pi * i / n), radius * math.sin(2 * math.pi * i / n)) for i in range(n)]
+
+
+card_leads = []  # per card: [(kind, j, count)] with the riser lead last
+for place in placements:
     leads = [kind for kind, count in place["power"] for _ in range(count)]
-    for j, kind in enumerate(leads):
-        start, out = from_psu(k)
-        k += 1
-        lx, lz = lane_x(lane), 60.0 + 9.0 * lane
-        lane += 1
-        y = place["body_center_y"] + (j - (len(leads) - 1) / 2) * 12.0
-        ztop = place["card_top_z"]
-        head = [start, out, (out[0], out[1], lz), (lx, out[1], lz), (lx, y, lz)]
+    card_leads.append([(kind, j, len(leads)) for j, kind in enumerate(leads)] + [("riser", None, None)])
+riser_openings = []
+for place, leads in zip(placements, card_leads, strict=True):
+    kinds = [kind for kind, _, _ in leads]
+    riser_openings.append(deck_openings.Opening(
+        f"riser hole {place['riser']} ({place['card']})", "deck", RISE_X, place["body_center_y"], FEED_HOLE_D, FEED_HOLE_D,
+        cables=tuple(CABLE_D[k] for k in kinds), plug=biggest_plug(kinds), tool="1-1/8 in step drill"))
+under_kinds = [kind for leads in card_leads for kind, _, _ in leads]
+# Feed slot: as long as the 40 % fill rule needs, starting just behind the leads' exit from the modular face.
+fw = FEED_HOLE_D - 2 * deck_openings.EDGE_TRIM
+need = sum(math.pi * CABLE_D[k] ** 2 / 4 for k in under_kinds) / deck_openings.FILL_MAX
+slot_len = math.ceil(((need - math.pi * fw**2 / 4) / fw + fw + 2 * deck_openings.EDGE_TRIM) / 5.0) * 5.0
+slot_y0 = PSU_FACE_Y + 14.0
+feed_slot = deck_openings.Opening(
+    "feed slot behind the PSU", "deck", RISE_X, slot_y0 + slot_len / 2, slot_len, FEED_HOLE_D, axis="y",
+    cables=tuple(CABLE_D[k] for k in under_kinds), plug=biggest_plug(under_kinds),
+    tool="two 1-1/8 in step-drill holes, joined by two straight cuts (jigsaw or cut-off wheel), filed smooth")
+cable_openings = [feed_slot, *riser_openings]
+# Bundles through the slot: two columns along its straight part.
+slot_pts = []
+straight = slot_len - FEED_HOLE_D
+rows = math.ceil(len(under_kinds) / 2)
+for i in range(len(under_kinds)):
+    col, row = i % 2, i // 2
+    slot_pts.append((RISE_X + (-6.0 if col == 0 else 6.0), slot_y0 + FEED_HOLE_D / 2 + (straight * row / max(rows - 1, 1))))
+
+# The lowest face sockets go to the rearmost cards' leads: every under-deck lead drops to the deck first, and theirs
+# are the longest runs.
+face_k = {}
+for n in reversed(range(len(placements))):
+    for i in range(len(card_leads[n])):
+        face_k[(n, i)] = len(face_k)
+k = len(face_k)
+under_i = 0
+for n, (place, leads, hole) in enumerate(zip(placements, card_leads, riser_openings, strict=True)):
+    tag = place["card"].replace("-", "_")
+    ztop = place["card_top_z"]
+    for i, ((kind, j, count), (dx, dy)) in enumerate(zip(leads, spread(len(leads), 6.0), strict=True)):
+        assert math.hypot(dx, dy) + CABLE_D[kind] / 2 <= hole.free()[1] / 2, (hole.name, "bundle outside the hole")
+        start, out = from_psu(face_k[(n, i)])
+        sx, sy = slot_pts[under_i]
+        under_i += 1
+        hx_i, hy_i = RISE_X + dx, place["body_center_y"] + dy
+        head = [start, out, (sx, sy, DROP_Z), (sx, sy, PAN_Z), (hx_i, hy_i, PAN_Z)]
+        if kind == "riser":
+            hx, hy, hz = place["riser_power_face"]
+            low = RISER_TOP + RISER_LEAD_LIFT  # under the coolers, over the riser PCBs
+            assert low + CABLE_D["riser"] / 2 <= RISER_TOP + COOLER_ABOVE_RISER, "riser lead does not fit under the coolers"
+            pts = [*head, (hx_i, hy_i, low), (hx_i, hy, low), (hx + RISER_PLUG_LENGTH, hy, low),
+                   (hx + RISER_PLUG_LENGTH, hy, hz), (hx, hy, hz)]
+            add_cable(f"cable_riser_{place['riser']}_pcie_6pin", pts, "riser", f"riser_{place['riser']}_CP0231")
+            continue
+        y = place["body_center_y"] + (j - (count - 1) / 2) * 12.0
         if place["connector_from_tail"] == 0:
             zc = ztop - 20.0
-            pts = [*head, (lx, y, zc), (place["tail_x"], y, zc)]
+            pts = [*head, (hx_i, hy_i, zc), (hx_i, y, zc), (place["tail_x"], y, zc)]
         else:
             xc = place["tail_x"] - place["connector_from_tail"] - 25.0 * j
-            pts = [*head, (lx, y, ztop + TOP_BEND), (xc, y, ztop + TOP_BEND), (xc, y, ztop)]
-        add_cable(f"cable_{place['card'].replace('-', '_')}_{kind.replace('-', '_')}_{j + 1}", pts, kind, target)
+            pts = [*head, (hx_i, hy_i, ztop + TOP_BEND), (xc, y, ztop + TOP_BEND), (xc, y, ztop)]
+        add_cable(f"cable_{tag}_{kind.replace('-', '_')}_{j + 1}", pts, kind, f"GPU_{tag}")
 # The slot card's lead: across the strip to its tail-end connector, which faces the rear.
+lane = 0
 for j, kind in enumerate(kind for r in slot_part.requires if r["type"] in ("12v-2x6", "pcie-8pin") for kind in [r["type"]] * r["count"]):
     assert slot_part.dim("power_connector_from_tail") == 0, "slot card lead routed to a tail-end connector only"
     start, out = from_psu(k)
@@ -515,16 +560,6 @@ for j, kind in enumerate(kind for r in slot_part.requires if r["type"] in ("12v-
     xc = slot_card_x - BACK_SIDE + slot_part.dim("thickness") / 2 + 12.0 * j
     pts = [start, out, (out[0], out[1], lz), (out[0], cross_y, lz), (xc, cross_y, lz), (xc, cross_y, zc), (xc, slot_card_tail_y, zc)]
     add_cable(f"cable_{SLOT_CARD.replace('-', '_')}_{kind.replace('-', '_')}_{j + 1}", pts, kind, f"GPU_{SLOT_CARD.replace('-', '_')}")
-for n, place in enumerate(placements, 1):  # riser leads: low back along a lane, then under the card to the header
-    start, out = from_psu(k)
-    k += 1
-    lx = lane_x(n - 1)
-    hx, hy, hz = place["riser_power_face"]
-    low = RISER_TOP + RISER_LEAD_LIFT  # under the coolers, over the riser PCBs
-    assert low + CABLE_D["riser"] / 2 <= RISER_TOP + COOLER_ABOVE_RISER, "riser lead does not fit under the coolers"
-    pts = [start, out, (out[0], out[1], low), (lx, out[1], low), (lx, hy, low),
-           (hx + RISER_PLUG_LENGTH, hy, low), (hx + RISER_PLUG_LENGTH, hy, hz), (hx, hy, hz)]
-    add_cable(f"cable_riser_{n}_pcie_6pin", pts, "riser", f"riser_{n}_CP0231")
 for kind, xl, idx in (("atx-24pin", BOARD.dim("atx24_x"), 1), ("eps-8pin-cpu", BOARD.dim("eps_x"), 1), ("eps-8pin-cpu", BOARD.dim("eps_x") - 30.0, 2)):
     start, out = from_psu(k)
     k += 1
@@ -693,9 +728,18 @@ for a_i, a in enumerate(drill):  # holes stay apart so the steel between them is
     for b in drill[a_i + 1 :]:
         web = math.dist(a["xy_mm"], b["xy_mm"]) - (a["diameter_mm"] + b["diameter_mm"]) / 2
         assert web >= 3.0, ("deck holes too close", a["part"], b["part"], round(web, 2))
+opening_report = deck_openings.check_openings(
+    cable_openings, W, D, T, FOLD_H, holes=[(h["part"], *h["xy_mm"], h["diameter_mm"]) for h in drill], edge_min=HOLE_EDGE_MIN)
 deck = box(0, 0, -T, W, D, T)
 for hole in drill:
     deck = deck.cut(cq.Workplane("XY").center(*hole["xy_mm"]).circle(hole["diameter_mm"] / 2).extrude(T).translate((0, 0, -T)))
+deck = deck.cut(deck_openings.deck_cutter(cable_openings, D, T, FOLD_H))
+assert len(deck.solids().vals()) == 1 and deck.val().isValid()
+# Leads pass the steel only through the openings, and stay in the tray under it.
+for name in cables_names():
+    vol = solids[name].val().intersect(deck.val()).Volume()
+    assert vol < 0.01, ("lead through the steel deck", name, round(vol, 3))
+    deck_openings.check_under_deck(name, solids[name].val(), W, D, FOLD_H)
 
 assembly = cq.Assembly(name="gpulab")
 assembly.add(deck, name="RSUS1931BK1_drill_plan_deck_gpulab", color=cq.Color(0.5, 0.54, 0.58))
@@ -737,6 +781,15 @@ report = {
     "max_component_z_mm": round(top, 1),
     "power_cables": cables, "power_cable_basis": "approximate orthogonal routes; connector positions and bundle diameters are allowances; "
     "stock_mm is the PSU's published cable length (8-pin GPU inputs to the first connector of a dual cable, 600 mm)",
+    "under_deck": {"leads": [c["cable"] for c in cables if c["kind"] in ("12v-2x6", "pcie-8pin", "riser")
+                             and not c["cable"].startswith(f"cable_{SLOT_CARD.replace('-', '_')}")],
+                   "on_top": [c["cable"] for c in cables if c["kind"] in ("atx-24pin", "eps-8pin-cpu")
+                              or c["cable"].startswith(f"cable_{SLOT_CARD.replace('-', '_')}")],
+                   "on_top_reason": "the board's 24-pin and EPS leads and the R9700's lead are short runs from the PSU beside "
+                                    "the board; under the deck they would come up in the strip behind the board, where the "
+                                    "MCIO ribbons lie on the deck",
+                   "pan_z_mm": PAN_Z, "rise_x_mm": RISE_X, "openings": opening_report,
+                   "edge_protection": "edge trim or grommet in every opening; not chosen (EDGE_TRIM allowance)"},
     "shelf_mass_kg": round(sum(masses.values()), 2), "shelf_rating_kg": SHELF.dim("load_rating"),
     "drill_plan": drill, "collision_pairs_checked": collision_pairs,
     "hammond": {k: shelf_report[k] for k in ("static_boolean_pairs_checked", "continuous_travel_envelope_pairs_checked")},

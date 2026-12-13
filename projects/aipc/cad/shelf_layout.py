@@ -8,6 +8,7 @@ the rack, shelf, board holes and cards must be surveyed before drilling.
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 from itertools import combinations
@@ -31,6 +32,7 @@ import atx_shelf_mounts as atx_mount
 from hwkit.components import atx_psu_bracket as psu_bracket
 from hwkit.components import pcie_post as post_hw
 from hwkit.components import hammond_shelf as rail_assembly
+from hwkit.components import deck_openings
 from pcie_post_mount_preview import render as render_pcie_post_preview
 from hwkit import spec
 from hwkit.export import export_print
@@ -251,6 +253,8 @@ parts = [
           "Owned Performance fan; pull through radiator toward rear. All fans coplanar on 6mm frames/spacer for factory side bridges. 2mm side connector allowance is provisional.")
       for i in range(3)),
 ]
+# Kenshin's I/O faces +X at the right deck edge; its LAN plug is an allowance at the I/O's front end.
+KENSHIN_ETH_X0, KENSHIN_ETH_Y = 398.0, 425.0
 connectors = [
     *(Box(f"MI50 {slot} angled PCIe plug target {n}", x + 25, GPU_FRONT_Y - bp.PLUG_PROJECTION,
           z, 15, bp.PLUG_PROJECTION, 22,
@@ -261,7 +265,11 @@ connectors = [
     Box("Kenshin low-profile C13 plug + bend", K_PSU_FACE_X - 60, K_PSU_Y + 12.5, 97, 60, 54, 41,
         "side/upward-exit cord survey inside the bracket window, behind the -X rear face; verify inlet and bend radius"),
     Box("Berserk Ethernet RJ45 boot + bend", 305+BERSERK_DX, GPU_BRACKET_Y, 25, 28, 27, 50,
-        "H12D dual2.5GbE position estimated from manufacturer photo; BMC management port/cable within I/O service reserve still needs survey"),
+        "H12D dual2.5GbE position estimated from manufacturer photo"),
+    Box("Berserk Ethernet BMC RJ45 boot + bend", 337+BERSERK_DX, GPU_BRACKET_Y, 25, 28, 27, 50,
+        "allowance: H12D BMC management port beside the LAN ports, position not surveyed"),
+    Box("Kenshin Ethernet RJ45 down-angle plug", KENSHIN_ETH_X0, KENSHIN_ETH_Y, 25, SHELF_W - KENSHIN_ETH_X0,
+        15, 30, "allowance: X870E Aorus Pro LAN port near the front end of Kenshin's +X-facing I/O, position not surveyed; down-angled plug"),
     Box("Kenshin 24-pin survey", 278 - K_LEFT_SHIFT, REAR_Y, 14, 50, 74, 58,
         "conservative reserve starts at PCB front edge; official board diagram shows header close to edge; survey latch and cable projection"),
     # Owner's 2026-11-16 mock-up: the ConnectX card sits in the next slot behind
@@ -1098,6 +1106,59 @@ kx0,kx1=ki["x_range_mm"]; ky0,ky1=ki["y_range_mm"]; kz0,kz1=ki["z_range_mm"]
 k_io_reserve=Box("Kenshin rear I/O service reserve",kx0,ky0,kz0,kx1-kx0,ky1-ky0,kz1-kz0,"40mm port approach; exact ports unmeasured")
 assert v100_plenum.val().intersect(k_io_reserve.shape().val()).Volume()<.01,"Kenshin ports need clear approach past V100 hood"
 
+# --- Cables under the deck (hwkit.components.deck_openings) ---------------------------------------
+# The deck is an upside-down tray, open below. The three Ethernet cords go down through ETH_HOLE behind Berserk's
+# I/O, run forward under the deck and end at keystone couplers in Delock D-type holders behind the front lip; the
+# switch cords plug into the couplers' faces through the lip with down-angled plugs. Berserk's AC cord goes down
+# through AC_SLOT behind its PSU, runs back along the left edge under the deck and leaves through a notch in the rear
+# lip. The power leads stay on top: Berserk's PSU face is at the deck front, under the H115i, with a 20 mm budget,
+# and Kenshin's leads are short runs inside its own footprint.
+HOLDER, COUPLER, CORDS = (spec.get(i) for i in ("delock-86275", "generic-cat6a-keystone-coupler", "generic-cat6a-patch-cords"))
+AC_CORDS = spec.get("ac-power-cords")
+FOLD_H = rail_assembly.SIDE_HEIGHT
+FEED_HOLE_D = 1.125 * 25.4  # 1-1/8 in step drill
+ETH_OD = CORDS.dim("cord_od")
+KEY_X = (298.0, 330.0, 362.0)  # keystone holders behind the front lip, in the free strip between the H115i anchors
+KEY_Z = -(SHELF_T + FOLD_H) / 2  # middle of the lip's flat
+ETH_HOLE_XY = (350.0, 400.0)  # behind Berserk's I/O, in front of Kenshin's rail
+ETH_DROPS = [(344.0, 396.0), (350.0, 406.0), (356.0, 396.0)]  # cord centres in the hole: LAN, BMC, Kenshin
+AC_SLOT_XY, AC_SLOT_LEN = (22.0, 335.0), 55.0  # behind the Hercules bracket, left of the GPU rest
+AC_PAN_Z = -27.0  # AC cord under the deck, at the rear notch's centre
+REAR_PLUG_Y = SHELF_T + COUPLER.dim("length") + CORDS.dim("plug_boot_length")  # cord end of the rear patch plug
+eth_plug = (CORDS.dim("plug_boot_width"), CORDS.dim("plug_boot_height"))
+cable_openings = [
+    deck_openings.Opening("Ethernet hole behind Berserk's I/O", "deck", *ETH_HOLE_XY, FEED_HOLE_D, FEED_HOLE_D,
+                          cables=(ETH_OD,) * 3, plug=eth_plug, tool="1-1/8 in step drill"),
+    deck_openings.Opening("AC slot behind Berserk's PSU", "deck", *AC_SLOT_XY, AC_SLOT_LEN, FEED_HOLE_D, axis="y",
+                          cables=(AC_CORDS.dim("cord_od"),),
+                          plug=(AC_CORDS.dim("c13_plug_width"), AC_CORDS.dim("c13_plug_thickness")),
+                          tool="two 1-1/8 in step-drill holes joined by two straight cuts, filed smooth; C13 end fed through"),
+    deck_openings.Opening("AC notch in the rear lip", "rear_fold", AC_SLOT_XY[0], AC_PAN_Z, 25.4, 25.4, notch=True,
+                          cables=(AC_CORDS.dim("cord_od"),), tool="1 in step drill, then two saw cuts to the lip's bottom edge"),
+]
+for i, x in enumerate(KEY_X, 1):
+    cable_openings.append(deck_openings.Opening(
+        f"keystone hole {i} in the front lip", "front_fold", x, KEY_Z, HOLDER.dim("panel_cutout"), HOLDER.dim("panel_cutout"),
+        tool="24 mm (15/16 in) step drill", group=f"keystone holder {i} (D-type cut-out)"))
+    for sx, sz in ((1, 1), (-1, -1)):  # the holder's two M3 screws, on a diagonal
+        cable_openings.append(deck_openings.Opening(
+            f"keystone hole {i} M3 {'right' if sx > 0 else 'left'}", "front_fold",
+            x + sx * HOLDER.dim("screw_pitch_long") / 2, KEY_Z + sz * HOLDER.dim("screw_pitch_short") / 2,
+            HOLDER.dim("screw_hole"), HOLDER.dim("screw_hole"), tool="3.4 mm drill", group=f"keystone holder {i} (D-type cut-out)"))
+UNDER_DECK_ROUTES = ("Berserk AC", "Berserk Ethernet", "Berserk Ethernet BMC", "Kenshin Ethernet")
+
+
+def ethernet_route(start, rise_y, rise_z, n):
+    """Board port to the n-th keystone coupler's rear plug: to the drop in the hole, down, forward under the deck."""
+    hx, hy = ETH_DROPS[n]
+    pts = [start, (start[0], rise_y, rise_z), (hx, rise_y, rise_z), (hx, hy, rise_z), (hx, hy, KEY_Z),
+           (KEY_X[n], hy, KEY_Z), (KEY_X[n], REAR_PLUG_Y, KEY_Z)]
+    return [pt for i, pt in enumerate(pts) if i == 0 or math.dist(pt, pts[i - 1]) > 1e-6]
+
+
+_bmc = next(b for b in connectors if b.name == "Berserk Ethernet BMC RJ45 boot + bend")
+_lan = next(b for b in connectors if b.name == "Berserk Ethernet RJ45 boot + bend")
+_keth = next(b for b in connectors if b.name == "Kenshin Ethernet RJ45 down-angle plug")
 cable_routes = {
     **{f"Kenshin AIO hose {i+1}": {"od_mm": 14,
         "available_length_mm": 400,
@@ -1105,14 +1166,19 @@ cable_routes = {
                       (105, 455+i*8, 95+i*15), (270+i*16, 480, 95+i*15)],
         "note": "Provisional 400 mm hose route from the front radiator tank, past the radiator's inner face in front of Berserk's NIC holder, behind the low V100 fan, over Kenshin's RAM and down into the pump top (owner photos 2026-12-04 show the hoses rising from the pump); dry-fit ports, broad arcs and minimum bend radius. Polyline length is a lower bound."}
        for i in range(2)},
-    "Berserk AC": {"od_mm": 9.14, "points_mm": [(PSU_BERSERK_X+43,B_PSU_REAR_Y+60,123.5),(75,320,205),
-                                                   (75,SHELF_D+80,205)],
-        "note":"Rises over the side-AIO hose end and runs rearward above the radiator's inner side and the 5090 tail; provisional lane. Disconnect external cord before sliding shelf."},
+    "Berserk AC": {"od_mm": AC_CORDS.dim("cord_od"), "points_mm": [(PSU_BERSERK_X+43,B_PSU_REAR_Y+60,123.5),
+            (PSU_BERSERK_X+43,AC_SLOT_XY[1],123.5),(AC_SLOT_XY[0],AC_SLOT_XY[1],123.5),
+            (AC_SLOT_XY[0],AC_SLOT_XY[1],AC_PAN_Z),(AC_SLOT_XY[0],SHELF_D+80,AC_PAN_Z)],
+        "note":"Behind the PSU, down through the AC slot, back under the deck along the left edge and out of the rear lip's notch. Disconnect the external cord before sliding the shelf."},
     "Kenshin AC": {"od_mm": 9.14, "points_mm": [(K_PSU_FACE_X-30,K_PSU_Y+39.5,118),(K_PSU_FACE_X-30,SHELF_D+80,118)],
         "note":"Left-facing PSU inlet beside the radiator's rear frame; the cord leaves straight out of the rack rear. Disconnect external cord before sliding shelf."},
-    "Berserk Ethernet": {"od_mm": 6, "points_mm": [(295,GPU_BRACKET_Y+27,50),(295,GPU_BRACKET_Y+27,160),
-                                                     (SHELF_W+12,GPU_BRACKET_Y+27,160),(SHELF_W+12,SHELF_D+80,160)],
-        "note":"Rises at the RJ45 boot above Kenshin's side-facing I/O and card brackets, then runs rearward in the right-edge lane."},
+    "Berserk Ethernet": {"od_mm": ETH_OD, "points_mm": ethernet_route((_lan.x+_lan.w/2, _lan.y1, 50), ETH_DROPS[0][1], 50, 0),
+        "note":"From the LAN port's boot, rearward and down through the Ethernet hole, forward under the deck to keystone 1."},
+    "Berserk Ethernet BMC": {"od_mm": ETH_OD, "points_mm": ethernet_route((_bmc.x+_bmc.w/2, _bmc.y1, 50), ETH_DROPS[1][1], 50, 1),
+        "note":"From the BMC port's boot (position an allowance), down through the Ethernet hole, forward under the deck to keystone 2."},
+    "Kenshin Ethernet": {"od_mm": ETH_OD, "points_mm": [(_keth.x+12, _keth.y+_keth.d/2, _keth.z),
+            *ethernet_route((_keth.x+12, _keth.y+_keth.d/2, ETH_OD/2+1), ETH_DROPS[2][1], ETH_OD/2+1, 2)[1:]],
+        "note":"From the down-angled plug at Kenshin's I/O (an allowance), down to the deck, forward and left to the Ethernet hole, forward under the deck to keystone 3."},
     **{f"MI50 {slot} power": {"od_mm": 10,
         "points_mm": [(x+32,GPU_FRONT_Y-12,105),(x+32,GPU_FRONT_Y-12,210),
                       (111-index*12,GPU_FRONT_Y-12,210),(70-index*12,5,210),(70-index*12,5,110)],
@@ -1143,6 +1209,8 @@ for label, route in cable_routes.items():
             "Berserk AC": {"Berserk AC plug + tail", "Berserk owned Hercules 1600W PSU"},
             "Kenshin AC": {"Kenshin low-profile C13 plug + bend", "Kenshin owned HX1200i PSU"},
             "Berserk Ethernet": {"Berserk Ethernet RJ45 boot + bend"},
+            "Berserk Ethernet BMC": {"Berserk Ethernet BMC RJ45 boot + bend"},
+            "Kenshin Ethernet": {"Kenshin Ethernet RJ45 down-angle plug"},
             "QSFP28 DAC": {"QSFP28 DAC Berserk plug"},
             "Berserk SFF-8643 cable": {"Berserk SFF-8643 riser plug", "Berserk SFF-8643 H12D plug"},
         }.get(label, set())
@@ -1545,6 +1613,64 @@ for site in gpu_post_holes:
     assert abs(sx-x)<.001 and abs(sy-y)<.001,(site,"hex opening must match post axis")
     site["fixed_hex_center_xy_mm"] = [sx,sy]
     site["fit_note"] = "Regular hex with 0.25 mm face clearance (snug fit on the real SW5.5 base confirmed by test print 2026-11-14) and no elongated adjustment. Point one corner toward PCB. Verify post axis against seated cards and full foot on real steel before drilling."
+opening_report = deck_openings.check_openings(
+    cable_openings, SHELF_W, SHELF_D, SHELF_T, FOLD_H,
+    holes=[(site["part"], *site["center_xy_mm"], site["diameter_mm"]) for site in all_shelf_holes])
+shelf_deck = shelf_deck.cut(deck_openings.deck_cutter(cable_openings, SHELF_D, SHELF_T, FOLD_H))
+assert len(shelf_deck.solids().vals()) == 1 and shelf_deck.val().isValid()
+lip_cuts = deck_openings.fold_cuts(cable_openings, SHELF_D, SHELF_T, FOLD_H)
+# Keystone holders behind the front lip, couplers behind them, the rear patch plugs and the front down-angled plugs.
+under_parts = {}
+for i, x in enumerate(KEY_X, 1):
+    hl, hw = HOLDER.dim("plate_length"), HOLDER.dim("plate_width")
+    under_parts[f"Front_lip_keystone_holder_{i}"] = Box("", x-hl/2, SHELF_T, KEY_Z-hw/2, hl, HOLDER.dim("depth"), hw, "").shape()
+    cw, ch = COUPLER.dim("width"), COUPLER.dim("height")
+    behind = SHELF_T + HOLDER.dim("depth")
+    under_parts[f"Front_lip_keystone_coupler_{i}"] = Box("", x-cw/2, behind, KEY_Z-ch/2, cw,
+                                                          SHELF_T+COUPLER.dim("length")-behind, ch, "").shape()
+    pw, ph = eth_plug
+    under_parts[f"Front_lip_rear_patch_plug_{i}"] = Box("", x-pw/2, SHELF_T+COUPLER.dim("length"), KEY_Z-ph/2, pw,
+                                                         CORDS.dim("plug_boot_length"), ph, "").shape()
+    proj = CORDS.dim("down_angle_projection")
+    under_parts[f"Front_lip_front_patch_plug_{i}"] = Box("", x-pw/2, -proj, KEY_Z-ph/2, pw, proj, ph, "").shape()
+for name, shape in under_parts.items():
+    deck_openings.check_under_deck(name, shape.val(), SHELF_W, SHELF_D, FOLD_H)
+    assert shape.val().intersect(shelf_deck.val()).Volume() < .01, (name, "deck")
+under_routes = {label: deck_openings.tube(cable_routes[label]["points_mm"], cable_routes[label]["od_mm"])
+                for label in UNDER_DECK_ROUTES}
+for label, bundle in under_routes.items():
+    assert bundle.val().intersect(shelf_deck.val()).Volume() < .01, (label, "cable through the steel deck")
+    deck_openings.check_under_deck(label, bundle.val(), SHELF_W, SHELF_D, FOLD_H)
+# Everything under the deck clears the hardware already there (screws, nuts, washers, backers).
+_below = []
+for name, child in assembly.traverse():
+    if child.obj is None or "_survey_segment_" in name:
+        continue
+    vals = child.obj.vals() if isinstance(child.obj, cq.Workplane) else [child.obj]
+    for v in vals:
+        if hasattr(v, "BoundingBox") and v.BoundingBox().zmin < 0:
+            _below.append((name, v))
+for label, shape in [*under_routes.items(), *under_parts.items()]:
+    for name, v in _below:
+        assert shape.val().intersect(v).Volume() < .01, (label, "under-deck clash", name)
+for name, shape in under_parts.items():
+    for other, bundle in under_routes.items():
+        if name.startswith("Front_lip_rear_patch_plug") or name.startswith("Front_lip_front"):
+            continue
+        assert shape.val().intersect(bundle.val()).Volume() < .01, (name, other)
+    assembly.add(shape, name=name, color=cq.Color(.12, .12, .12) if "holder" in name else cq.Color(.85, .85, .8))
+under_deck_report = {
+    "openings": opening_report,
+    "routes": {label: round(deck_openings.path_length(cable_routes[label]["points_mm"]), 1) for label in UNDER_DECK_ROUTES},
+    "on_top": {"Berserk PSU leads (MI50, 24-pin, EPS)": "the Hercules' modular face is at the deck front under the H115i",
+               "Kenshin PSU leads": "short runs from the HX1200i beside its own board",
+               "Kenshin AC": "already leaves straight out of the rack rear",
+               "QSFP28 DAC, SFF-8643": "board to board over the top; under the deck they would need two more holes and longer cables"},
+    "front_patch_plug_projection_mm": CORDS.dim("down_angle_projection"),
+    "edge_protection": "edge trim or grommet in every opening; not chosen (EDGE_TRIM allowance)",
+    "basis": "BMC and Kenshin LAN port positions, holder side, coupler, plug and cord sizes are allowances; survey before cutting",
+}
+(OUT / "under-deck-report.json").write_text(json.dumps(under_deck_report, indent=2) + "\n")
 cq.exporters.export(shelf_deck, str(OUT / "rsus1931bk1-drill-plan-deck.step"))
 assembly.add(shelf_deck, name="RSUS1931BK1_drill_plan_deck_not_manufacturer_CAD",
              color=cq.Color(.38, .42, .47))
@@ -1576,7 +1702,7 @@ for h in side_aio_holes:
 for stale in ("rear-aio-steel-extension-drill-plan.step","rear-aio-steel-extension-report.json"):
     (OUT/stale).unlink(missing_ok=True)
 rail_assembly_report = rail_assembly.add_to_assembly(
-    assembly, SHELF_W, SHELF_D, SHELF_T, OUT)
+    assembly, SHELF_W, SHELF_D, SHELF_T, OUT, fold_cuts=lip_cuts)
 assembly.save(str(OUT / "dual-pc-hammond-assembly.step"))
 # Every instance must belong to a part folder; exports each component model into its folder.
 assembly_bom = classify_assembly(assembly)
@@ -1856,7 +1982,7 @@ clearances = {
     "Kenshin_AIO_radiator_to_Berserk_AC_plug_y_gap_mm": round(installed["Kenshin GA II Lite radiator"].y-installed["Berserk AC plug + tail"].y1,3),
     "planning_band_to_Kenshin_AIO_top_mm": round(COMPONENT_Z_LIMIT - (K_AIO_FRAME_H+k_aio.SUPPORT_T),3),
     "planning_band_to_Kenshin_AIO_frame_top_mm": round(COMPONENT_Z_LIMIT-K_AIO_FRAME_H-k_aio.SUPPORT_T,3),
-    "Berserk_Ethernet_right_cabinet_lane_reach_mm": 12,
+    "front_patch_plug_projection_mm": CORDS.dim("down_angle_projection"),
 }
 assert clearances["Berserk_GPU_tail_to_Kenshin_board_gap_mm"] >= 20
 assert clearances["Berserk_GPU_to_GPU_x_gap_mm"] >= .6
@@ -2194,7 +2320,7 @@ assert hole_alignment["PSU_rear_thread_marks"] == 4
         "ten selected GPU posts need ten14mm Wurth970140324 M3 female bases and M3x8 lower screws (3.48mm nominal engagement,1.52mm nominal gap to owner-reported9mm stud); plastic does not carry their clamp load. Eight selectable slots per board do not require populating all16. Verify fixed OBT nut height with seated card; PCIE1 high-X positions are unverified envelope-derived points near I/O, not manufacturer holes. Ten replacement14mm bases are required; ten rods total (six previously ordered, four additional). Both add-in NICs and risers are deferred",
         "ground each motherboard with a metal lead from a standoff to the steel shelf; printed adapters are insulating",
         "Kenshin's AC plug survey volume assumes a side/upward exit inside the bracket window at the HX1200i's -X face; verify the actual inlet and bend",
-        "Berserk AC rises over the side-AIO hose end and runs rearward at Z205 beside the radiator; Kenshin AC leaves straight out the rear; Ethernet routes outside the right edge (about 12 mm); verify cabinet lanes and smooth cable bends",
+        "Berserk AC goes down through a slot behind its PSU and leaves under the deck through a notch in the rear lip; Kenshin AC leaves straight out the rear; the three Ethernet cords go down through one hole behind Berserk's I/O to keystone couplers behind the front lip. The BMC and Kenshin LAN port positions, the holder's mounting side and the coupler and plug sizes are allowances: survey them before cutting, and fit edge trim in every opening",
         "PETG parts, drilled nominal1.52mm shelf joints, cooling and power have not had a sustained loaded test; generated G-code remains a fit prototype",
     ],
     "clearances_mm": clearances,

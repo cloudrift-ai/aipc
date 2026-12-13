@@ -1,0 +1,8 @@
+part = "purchased/delock-86275"
+role = "keystone holders behind the shelf's front lip, one per Ethernet coupler"
+status = "candidate"
+quantity = 3
+systems = ["berserk", "kenshin"]
+
+[assembly]
+match = ["^Front_lip_keystone_holder_\\d$"]

@@ -1443,7 +1443,7 @@
     "ten selected GPU posts need ten14mm Wurth970140324 M3 female bases and M3x8 lower screws (3.48mm nominal engagement,1.52mm nominal gap to owner-reported9mm stud); plastic does not carry their clamp load. Eight selectable slots per board do not require populating all16. Verify fixed OBT nut height with seated card; PCIE1 high-X positions are unverified envelope-derived points near I/O, not manufacturer holes. Ten replacement14mm bases are required; ten rods total (six previously ordered, four additional). Both add-in NICs and risers are deferred",
     "ground each motherboard with a metal lead from a standoff to the steel shelf; printed adapters are insulating",
     "Kenshin's AC plug survey volume assumes a side/upward exit inside the bracket window at the HX1200i's -X face; verify the actual inlet and bend",
-    "Berserk AC rises over the side-AIO hose end and runs rearward at Z205 beside the radiator; Kenshin AC leaves straight out the rear; Ethernet routes outside the right edge (about 12 mm); verify cabinet lanes and smooth cable bends",
+    "Berserk AC goes down through a slot behind its PSU and leaves under the deck through a notch in the rear lip; Kenshin AC leaves straight out the rear; the three Ethernet cords go down through one hole behind Berserk's I/O to keystone couplers behind the front lip. The BMC and Kenshin LAN port positions, the holder's mounting side and the coupler and plug sizes are allowances: survey them before cutting, and fit edge trim in every opening",
     "PETG parts, drilled nominal1.52mm shelf joints, cooling and power have not had a sustained loaded test; generated G-code remains a fit prototype"
   ],
   "clearances_mm": {
@@ -1485,7 +1485,7 @@
     "Kenshin_AIO_radiator_to_Berserk_AC_plug_y_gap_mm": 103.4,
     "planning_band_to_Kenshin_AIO_top_mm": 82.25,
     "planning_band_to_Kenshin_AIO_frame_top_mm": 82.25,
-    "Berserk_Ethernet_right_cabinet_lane_reach_mm": 12,
+    "front_patch_plug_projection_mm": 26.0,
     "V100_fan_top_above_shelf_mm": 209.754,
     "V100_fan_above_component_band_mm": -12.496
   },
@@ -1644,10 +1644,10 @@
       "name": "V100 pressure fan",
       "x": 108.57999999999998,
       "y": 329.9049931654494,
-      "z": 73.27660817715596,
+      "z": 73.27660817715595,
       "w": 140.0,
       "d": 111.42847877212813,
-      "h": 136.4771907817986,
+      "h": 136.47719078179864,
       "note": "Sanyo 9GV1412P1G001, tilted upward exhaust (t_cool.ANGLE); bounding box only, shape is rotated; occupies reserved upper duct volume"
     },
     {
@@ -1960,7 +1960,27 @@
       "w": 28,
       "d": 27,
       "h": 50,
-      "note": "H12D dual2.5GbE position estimated from manufacturer photo; BMC management port/cable within I/O service reserve still needs survey"
+      "note": "H12D dual2.5GbE position estimated from manufacturer photo"
+    },
+    {
+      "name": "Berserk Ethernet BMC RJ45 boot + bend",
+      "x": 313.0,
+      "y": 342.2,
+      "z": 25,
+      "w": 28,
+      "d": 27,
+      "h": 50,
+      "note": "allowance: H12D BMC management port beside the LAN ports, position not surveyed"
+    },
+    {
+      "name": "Kenshin Ethernet RJ45 down-angle plug",
+      "x": 398.0,
+      "y": 425.0,
+      "z": 25,
+      "w": 24.656000000000006,
+      "d": 15,
+      "h": 30,
+      "note": "allowance: X870E Aorus Pro LAN port near the front end of Kenshin's +X-facing I/O, position not surveyed; down-angled plug"
     },
     {
       "name": "Kenshin 24-pin survey",
@@ -2181,7 +2201,7 @@
     "status": "selected by owner; not purchased or physically fitted",
     "factory_slide_internal_geometry_verified": false,
     "physical_fit_verified": false,
-    "static_boolean_pairs_checked": 0,
+    "static_boolean_pairs_checked": 1,
     "continuous_travel_envelope_pairs_checked": 0,
     "travel_check_scope": "Illustrative outer rails and brackets only; actual bearings, stops, rack posts, doors and moving-load capacity unmeasured. Disconnect fixed-rack duct, power and data before extension.",
     "custom_rail_shims": "none; factory matched slides replace the King Slide adaptation",
@@ -3200,18 +3220,28 @@
           123.5
         ],
         [
-          75,
-          320,
-          205
+          33.0,
+          335.0,
+          123.5
         ],
         [
-          75,
+          22.0,
+          335.0,
+          123.5
+        ],
+        [
+          22.0,
+          335.0,
+          -27.0
+        ],
+        [
+          22.0,
           867.4,
-          205
+          -27.0
         ]
       ],
-      "note": "Rises over the side-AIO hose end and runs rearward above the radiator's inner side and the 5090 tail; provisional lane. Disconnect external cord before sliding shelf.",
-      "polyline_length_mm": 640.3
+      "note": "Behind the PSU, down through the AC slot, back under the deck along the left edge and out of the rear lip's notch. Disconnect the external cord before sliding the shelf.",
+      "polyline_length_mm": 723.9
     },
     "Kenshin AC": {
       "od_mm": 9.14,
@@ -3231,31 +3261,115 @@
       "polyline_length_mm": 102.02
     },
     "Berserk Ethernet": {
-      "od_mm": 6,
+      "od_mm": 6.0,
       "points_mm": [
         [
-          295,
+          295.0,
           369.2,
           50
         ],
         [
-          295,
-          369.2,
-          160
+          295.0,
+          396.0,
+          50
         ],
         [
-          434.656,
-          369.2,
-          160
+          344.0,
+          396.0,
+          50
         ],
         [
-          434.656,
-          867.4,
-          160
+          344.0,
+          396.0,
+          -19.810000000000002
+        ],
+        [
+          298.0,
+          396.0,
+          -19.810000000000002
+        ],
+        [
+          298.0,
+          73.52000000000001,
+          -19.810000000000002
         ]
       ],
-      "note": "Rises at the RJ45 boot above Kenshin's side-facing I/O and card brackets, then runs rearward in the right-edge lane.",
-      "polyline_length_mm": 747.86
+      "note": "From the LAN port's boot, rearward and down through the Ethernet hole, forward under the deck to keystone 1.",
+      "polyline_length_mm": 514.09
+    },
+    "Berserk Ethernet BMC": {
+      "od_mm": 6.0,
+      "points_mm": [
+        [
+          327.0,
+          369.2,
+          50
+        ],
+        [
+          327.0,
+          406.0,
+          50
+        ],
+        [
+          350.0,
+          406.0,
+          50
+        ],
+        [
+          350.0,
+          406.0,
+          -19.810000000000002
+        ],
+        [
+          330.0,
+          406.0,
+          -19.810000000000002
+        ],
+        [
+          330.0,
+          73.52000000000001,
+          -19.810000000000002
+        ]
+      ],
+      "note": "From the BMC port's boot (position an allowance), down through the Ethernet hole, forward under the deck to keystone 2.",
+      "polyline_length_mm": 482.09
+    },
+    "Kenshin Ethernet": {
+      "od_mm": 6.0,
+      "points_mm": [
+        [
+          410.0,
+          432.5,
+          25
+        ],
+        [
+          410.0,
+          396.0,
+          4.0
+        ],
+        [
+          356.0,
+          396.0,
+          4.0
+        ],
+        [
+          356.0,
+          396.0,
+          -19.810000000000002
+        ],
+        [
+          362.0,
+          396.0,
+          -19.810000000000002
+        ],
+        [
+          362.0,
+          73.52000000000001,
+          -19.810000000000002
+        ]
+      ],
+      "note": "From the down-angled plug at Kenshin's I/O (an allowance), down to the deck, forward and left to the Ethernet hole, forward under the deck to keystone 3.",
+      "polyline_length_mm": 448.4
     },
     "MI50 PCIE1 power": {
       "od_mm": 10,

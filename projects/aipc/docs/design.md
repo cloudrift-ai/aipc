@@ -209,7 +209,7 @@ A plain 119 × 119 × 6 mm center spacer keeps all fans coplanar for their side 
 - **Fan power and control (revised 2026-12-02 and 2026-12-10, owner):** the 55.2 W motor runs from a spare Hercules PCIe cable through a fused harness; only tach, PWM and ground go to an H12D fan header, whose +12 V pin stays unconnected. This replaces the Aquacomputer QUADRO: the BMC already reads the tach, there is no USB header to find, and the fan is off whenever Berserk is (the 12 V rail is off in standby; the MI50s make no heat then). Linux runs the fan only under GPU load and stops it otherwise; see the 2026-12-10 entry under [GPU cooling](#gpu-cooling-power-and-cables). The SYS FAN headers' PWM support, the BMC's minimum duty and how Linux sets the duty are not confirmed: check them on the board.
 - **BMC/GPU underside:** PCIE2 and PCIE3 overlap the photo-estimated BMC envelope (0.1 mm in Z). The H12D slot pitch check passes only against photo-estimated slot positions; get the H12D user manual.
 - **Kenshin AIO fans** are modeled 124 mm wide on a 120 mm pitch, so neighbours overlap by 4 mm (an allowed pair in the layout). Measure the owned fans.
-- **Cables along the shelf edges:** the AC and Ethernet survey routes run at X−12.6 and X431.7–437.7, at the edge of a 450 mm rack opening. Check them against the real posts. Kenshin's display, USB and network cables are not modeled; its rear I/O faces the 64 mm corridor under the V100 duct.
+- **Cables along the shelf edges (superseded 2026-12-12):** the AC and Ethernet routes that ran at the edges of the 450 mm rack opening now go under the deck; see [Cables under the deck](#cables-under-the-deck). Kenshin's display and USB cables are not modeled; its rear I/O faces the 64 mm corridor under the V100 duct.
 - **Not modeled:** Kenshin DIMMs and NVMe drives (X870E positions not surveyed).
 - **Evidence corrected:** San Ace mass 630 g (datasheet); H12D PCB size, slot counts and 24+8+8 power headers (manufacturer page). The shelf load is BLOCKED: AMD publishes no MI50 mass, so weigh one card; the known masses total 18.2 kg of 39 kg, mostly assumed, excluding cables and the duct.
 - **Airflow:** the MI50 tails sit about 35 mm downstream of the front H115i exhaust, about 1.3 kW goes into a cabinet whose ventilation is unknown, and the PSU intake lanes (11.6 mm and 7.7 mm) remain open.
@@ -250,7 +250,24 @@ The fan flange and roof flange use M4 hammer T-nut pockets; test the coupon agai
 - Four MI50s can total 1,200 W, and the Berserk budget (1,600 W × 0.8) only passes with the 180 W per-card cap: `rocm-smi --setpoweroverdrive 180` at boot. Qualify cooling (fan held at 100%, then on the service's curve) and PSU/cable/UPS capacity under combined load before raising the cap; the UPS budget also relies on it.
 - Software: the MI50 (gfx906) is out of official support in current ROCm releases. Validate the planned ROCm, llama.cpp or vLLM build on one card before buying four.
 - Treat 50 °C on a loaded printed part as an inspection trigger. Stop for creep, softening, loose joints or fan failure. HT-PLA-GF parts require a hardened nozzle and annealing per [printing.md](../../../docs/printing.md), except the GPU hood, which the owner uses as printed (2026-12-02); unloaded heat stability is not a load rating.
-- AC routes use the left cabinet lane; Ethernet uses the right. Board-power bundles, actual I/O plugs, hose bends and movement restraint remain physical checks. Disconnect rack cables and duct for sliding service.
+- Berserk's AC cord and the three Ethernet cords run under the deck ([Cables under the deck](#cables-under-the-deck)); Kenshin's AC cord leaves straight out of the rear. Board-power bundles, actual I/O plugs, hose bends and movement restraint remain physical checks. Disconnect rack cables and duct for sliding service.
+
+## Cables under the deck
+
+Added 2026-12-12. The Hammond deck is an upside-down tray: its four folds hang 38.1 mm below the steel and the space between them is open underneath. Cables that would otherwise cross the top of the shelf run there. `cad/shelf_layout.py` places the openings (shared code in `hwkit/components/deck_openings.py`) and writes `models/under-deck-report.json`.
+
+| Opening | Where (X, Y or Z) | Size | Carries | Tool |
+| --- | --- | --- | --- | --- |
+| Ethernet hole | X350, Y400: behind Berserk's I/O, in front of Kenshin's rail | 1-1/8 in round | Berserk LAN, Berserk BMC, Kenshin LAN (17 % fill) | step drill |
+| AC slot | X22, Y307.5–362.5: behind the Hercules bracket, left of the GPU rest | 1-1/8 × 55 mm obround | Berserk's AC cord; the C13 end is fed through | two 1-1/8 in holes joined by straight cuts |
+| AC notch, rear lip | X22, centre Z−27 | 1 in, cut through to the lip's bottom edge | Berserk's AC cord, laid in from below | step drill, two saw cuts |
+| Keystone holes, front lip | X298, 330, 362 at Z−19.8 | 24 mm plus two M3 on a 24 × 19 mm diagonal | one Cat6A coupler each | 15/16 in step drill, 3.4 mm drill |
+
+- **Ethernet.** Each board port's cord goes rearward, down through the Ethernet hole, forward under the deck at Z−19.8 and into the rear of a keystone coupler. The coupler sits in a [Delock 86275](../parts/delock-86275.md) D-type holder behind the front lip. The modeled cords are 514 mm (Berserk LAN), 482 mm (BMC) and 448 mm (Kenshin), so three 0.6 m (2 ft) slim Cat6A cords reach with 10 % to spare. From the front, a cord with a down-angled plug goes from each coupler down to the switch. That plug reaches 26 mm in front of the deck, more than the H115i screws' 20 mm, so the cabinet front clearance requirement rises to 26 mm.
+- **Berserk AC.** The cord leaves the Hercules inlet rearward, drops through the AC slot, runs back under the deck along the left edge at Z−27 and leaves through the rear-lip notch. 724 mm of cord to 80 mm behind the deck.
+- **Kept on top.** Berserk's PSU leads (MI50 power, 24-pin, EPS): the Hercules' modular face is at the deck front under the H115i, with 20 mm in front of it. Kenshin's PSU leads are short runs beside its own board. Kenshin's AC cord already leaves straight out of the rear. The QSFP28 DAC and the SFF-8643 cable run board to board; under the deck they would need two more holes and longer cables.
+- **Checks.** Every opening keeps 6 mm of steel to the deck edges and 3 mm to every other hole. Fold holes stay clear of the bend and the bottom edge, or are notches. Bundles fill at most 40 % of an opening's free area (1.5 mm edge trim per side), and each plug that is fed through fits. Each cord and part under the deck is checked against the cut deck, the cut folds, the slide envelopes and the 70 solids of hardware under the deck (screws, nuts, washers, backers), and must stay 2 mm above the folds' bottom edge. Inside each D-type pattern, Delock's 24 mm cut-out and 24 × 19 mm screw diagonal leave 1.6 mm of steel between each M3 hole and the big hole. That is the D-size standard's own web, below the 3 mm rule that applies between separate holes.
+- **Allowances to survey before cutting.** The BMC port's position (modeled beside the LAN ports). Kenshin's LAN port position on its +X-facing I/O (modeled at its front end, with a down-angled plug). Which side of the lip the Delock plate mounts on (modeled behind it). The coupler's length (32 mm), the plug, boot and cord sizes, and the C13 plug body (33 × 23 mm). Fit edge trim or a grommet in every opening; none is chosen. Deburr and coat the cut steel.
 
 ## Shelf drill plan
 
@@ -265,7 +282,7 @@ The solid deck has **47 proposed component holes: 27 M4 and 20 M3**, separate fr
 
 Slot travel remains ±2.5 mm for ordinary feet, ±2 mm for adapter anchors, ±1.25 mm for the hood and ±1.5 mm for braces. The snug GPU base hexes have no adjustment. Optional adapter anchors are excluded from the 45-hole plan.
 
-Survey the actual folds, factory slide attachments and underside access before locating holes. Clamp and transfer through bare printed mounts; remove electronics before drilling, protect slides from chips, deburr and coat exposed steel. Back concentrated loads with steel washers. Ground a metal standoff on each board to the shelf. Do not drill component bodies or factory slide races.
+The cable openings in [Cables under the deck](#cables-under-the-deck) come on top of these holes. Survey the actual folds, factory slide attachments and underside access before locating holes. Clamp and transfer through bare printed mounts; remove electronics before drilling, protect slides from chips, deburr and coat exposed steel. Back concentrated loads with steel washers. Ground a metal standoff on each board to the shelf. Do not drill component bodies or factory slide races.
 
 ## Physical release checks
 

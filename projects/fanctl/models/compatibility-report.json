@@ -254,6 +254,76 @@
   "renders": [],
   "datasheets": [
     {
+      "part": "adafruit-381-ds18b20-probe",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf (run make datasheets)"
+    },
+    {
+      "part": "adafruit-381-ds18b20-probe",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf (run make datasheets)"
+    },
+    {
+      "part": "analog-devices-ds18b20",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf (run make datasheets)"
+    },
+    {
+      "part": "analog-devices-ds18b20",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20261208075509id_/https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf (run make datasheets)"
+    },
+    {
+      "part": "analog-devices-ds18b20",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn-shop.adafruit.com/datasheets/DS18B20.pdf (run make datasheets)"
+    },
+    {
+      "part": "analog-devices-ds18b20",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn.sparkfun.com/datasheets/Sensors/Temp/DS18B20.pdf (run make datasheets)"
+    },
+    {
+      "part": "analog-devices-ds18b20",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://mds.analog.com/api/public/content/21-0248.pdf (run make datasheets)"
+    },
+    {
+      "part": "analog-devices-ds18b20",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://mds.analog.com/api/public/content/21-0250.pdf (run make datasheets)"
+    },
+    {
+      "part": "espressif-esp32-c6-devkitc-1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html (run make datasheets)"
+    },
+    {
+      "part": "espressif-esp32-c6-devkitc-1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-dimensions_v1.2.pdf (run make datasheets)"
+    },
+    {
+      "part": "espressif-esp32-c6-devkitc-1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-pcb-layout_v1.2.pdf (run make datasheets)"
+    },
+    {
+      "part": "espressif-esp32-c6-devkitc-1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-schematics_v1.4.pdf (run make datasheets)"
+    },
+    {
+      "part": "espressif-esp32-c6-devkitc-1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.espressif.com/sites/default/files/documentation/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf (run make datasheets)"
+    },
+    {
+      "part": "espressif-esp32-c6-devkitc-1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf (run make datasheets)"
+    },
+    {
       "part": "fasteners",
       "status": "BLOCKED",
       "detail": "Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks."
@@ -269,14 +339,179 @@
       "detail": "not fetched locally: https://www.meanwell.com/upload/pdf/DC_plug.pdf (run make datasheets)"
     },
     {
+      "part": "molex-22-01-3037",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/269/2695/022013037_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3037",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20240405021304id_/https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/269/2695/022013037_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3037",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20210606172348id_/https://www.molex.com/pdm_docs/ps/PS-10-07-001.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3037",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20221127032304id_/https://www.molex.com/pdm_docs/ps/PS-99020-0088.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3037",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20220519094427id_/https://www.molex.com/molex/products/part-detail/crimp_housings/0022013037 (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/269/2695/022013047_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20240404235340id_/https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/269/2695/022013047_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20210606172348id_/https://www.molex.com/pdm_docs/ps/PS-10-07-001.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20221127032304id_/https://www.molex.com/pdm_docs/ps/PS-99020-0088.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20220519094456id_/https://www.molex.com/molex/products/part-detail/crimp_housings/0022013047 (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20221025234730id_/https://www.molex.com/molex/products/part-detail/crimp_terminals/0008500113 (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20230406002612id_/https://www.molex.com/molex/products/part-detail/crimp_terminals/0008500114 (run make datasheets)"
+    },
+    {
+      "part": "molex-22-01-3047",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://static.rapidonline.com/pdf/05-3254_v1.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7038",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/739/7395/022057038_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7038",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20240808151510id_/https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/739/7395/022057038_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7038",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20221127032304id_/https://www.molex.com/pdm_docs/ps/PS-99020-0088.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7038",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20260515080432id_/https://www.molex.com/en-us/products/part-detail/22057038 (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7048",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/739/7395/022057048_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7048",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20240401105557id_/https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/739/7395/022057048_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7048",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://web.archive.org/web/20221127032304id_/https://www.molex.com/pdm_docs/ps/PS-99020-0088.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-22-05-7048",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://static.rapidonline.com/pdf/05-3254_v1.pdf (run make datasheets)"
+    },
+    {
+      "part": "onsemi-1n5817",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf (run make datasheets)"
+    },
+    {
+      "part": "onsemi-2n3904",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.onsemi.com/pdf/datasheet/2n3904-d.pdf (run make datasheets)"
+    },
+    {
+      "part": "onsemi-2n3904",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf (run make datasheets)"
+    },
+    {
+      "part": "panasonic-eeu-fr1e471",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://mediap.industry.panasonic.eu/assets/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/RDF0000C1266.pdf (run make datasheets)"
+    },
+    {
+      "part": "panasonic-eeu-fr1e471",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://na.industrial.panasonic.com/products/capacitors/aluminum-electrolytic-capacitors/series/83367/model/83716 (run make datasheets)"
+    },
+    {
+      "part": "recom-r-78e5-0-1-0",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://recom-power.com/pdf/Innoline/R-78E-1.0.pdf (run make datasheets)"
+    },
+    {
+      "part": "recom-r-78e5-0-1-0",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://recom-power.com/pdf/Innoline/R-78E-0.5.pdf (run make datasheets)"
+    },
+    {
       "part": "same-sky-pj-102ah",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.sameskydevices.com/product/resource/pj-102ah.pdf (run make datasheets)"
     },
     {
+      "part": "sullins-pptc161lfbn-rc",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://drawings-pdf.s3.amazonaws.com/10492.pdf (run make datasheets)"
+    },
+    {
+      "part": "sullins-pptc161lfbn-rc",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://sullinscorp.com/catalogs/78_PAGE114-115_.100_FEMALE_HDR.pdf (run make datasheets)"
+    },
+    {
       "part": "vishay-sb540",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.vishay.com/docs/88721/sb520.pdf (run make datasheets)"
+    },
+    {
+      "part": "yageo-cfr-25jb-52-10k",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn.sparkfun.com/assets/a/9/3/0/e/yageo-cfr_datasheet.pdf (run make datasheets)"
+    },
+    {
+      "part": "yageo-cfr-25jb-52-1k",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn.sparkfun.com/assets/a/9/3/0/e/yageo-cfr_datasheet.pdf (run make datasheets)"
+    },
+    {
+      "part": "yageo-cfr-25jb-52-4k7",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn.sparkfun.com/assets/a/9/3/0/e/yageo-cfr_datasheet.pdf (run make datasheets)"
     }
   ],
   "weak_evidence_dims": {

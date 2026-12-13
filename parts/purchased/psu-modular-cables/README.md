@@ -7,12 +7,15 @@
 | ID | `psu-modular-cables` |
 | Category | purchased |
 
-Modeled as round bundles along simple orthogonal routes: from the PSU's modular
-face, back along the left edge of the deck past the card tails, then to each
-connector. Riser leads run low (under the card bodies) through the gaps between
-cards; leads to top-edge GPU connectors rise 40 mm above the card for the bend.
-Bundle diameters are allowances. The splitters are modeled as separate riser
-leads. Cables may touch each other; they are checked only against rigid parts.
+Modeled as round bundles along simple orthogonal routes from the PSU's modular
+face to each connector; the build's layout decides the routes. Bundle diameters
+and plug outlines are allowances. The splitters are modeled as separate riser
+leads. Cables may touch each other; they are checked only against rigid parts
+and the deck steel.
+
+Plug outlines are the GPU- or riser-end plug's face with its latch, rounded up
+from the Mini-Fit Jr (4.2 mm pitch) and 12V-2x6 housings: they decide what passes
+through a cable hole. Measure the real plugs before cutting holes.
 
 ![Part views](render.png)
 
@@ -37,4 +40,10 @@ leads. Cables may touch each other; they are checked only against rigid parts.
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
 | mass | 1.2 kg | assumed |  |
+| plug_12v_2x6_width | 21 mm | allowance | 2 x 6 housing at 3.0 mm pitch plus sense pins and walls, rounded up |
+| plug_12v_2x6_thickness | 12 mm | allowance | housing with its latch |
+| plug_pcie_8pin_width | 21 mm | allowance | 2 x 4 Mini-Fit Jr housing (6+2 split) plus walls, rounded up |
+| plug_pcie_8pin_thickness | 13 mm | allowance | housing with its latch |
+| plug_pcie_6pin_width | 16 mm | allowance | 2 x 3 Mini-Fit Jr housing plus walls, rounded up |
+| plug_pcie_6pin_thickness | 13 mm | allowance | housing with its latch |
 

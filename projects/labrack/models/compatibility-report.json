@@ -221,35 +221,12 @@
       "detail": "not in the assembly: building wiring; the two L6-20R receptacles and the UPS plugs are modeled as building wiring (system.toml keepout garage-receptacles)"
     }
   ],
-  "renders": [
-    "eaton-9px3000grt: render.png missing or older than its model (run make render)",
-    "labrack-fan-plate: render.png missing or older than its model (run make render)",
-    "labrack-rear-baffle: render.png missing or older than its model (run make render)",
-    "labrack-rear-seal: render.png missing or older than its model (run make render)",
-    "orion-oa280ec-22-1tb24a: render.png missing or older than its model (run make render)",
-    "sysracks-srf-22-6-8: render.png missing or older than its model (run make render)",
-    "models/renders/assembly.png missing or older than the assembly (run make render)"
-  ],
+  "renders": [],
   "datasheets": [
     {
       "part": "eaton-9px3000grt",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.eaton.com/us/en-us/skuPage.9PX3000GRT.html (run make datasheets)"
-    },
-    {
-      "part": "hammond-rsus1931bk1",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.hammfg.com/dci/products/accessories/rsus (run make datasheets)"
-    },
-    {
-      "part": "hammond-rsus1931bk1",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.hammfg.com/files/parts/pdf/RSUS1931BK1.pdf (run make datasheets)"
-    },
-    {
-      "part": "hammond-rsus1931bk1",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.hammfg.com/files/parts/bulletins/BUL87361.pdf (run make datasheets)"
     },
     {
       "part": "orion-oa280ec-22-1tb24a",

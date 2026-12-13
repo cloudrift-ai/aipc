@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "summary": {
     "BLOCKED": 7,
     "PROVISIONAL": 12,
@@ -695,6 +695,16 @@
       "detail": "not fetched locally: https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html (run make datasheets)"
     },
     {
+      "part": "corsair-ws3000",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-ws3000-everything-you-need-to-know/ (run make datasheets)"
+    },
+    {
+      "part": "corsair-ws3000",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.corsair.com/us/en/p/psu/cp-9020312-na/ws3000-3000w-atx-3-1-fully-modular-workstation-power-supply-cp-9020312-na (run make datasheets)"
+    },
+    {
       "part": "fasteners",
       "status": "BLOCKED",
       "detail": "Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks."
@@ -828,7 +838,8 @@
       "assumed": 1
     },
     "psu-modular-cables": {
-      "assumed": 1
+      "assumed": 1,
+      "allowance": 6
     },
     "psu_bracket": {
       "allowance": 1

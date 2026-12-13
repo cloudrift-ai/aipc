@@ -74,7 +74,7 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 - **ubiquiti-uacc-pro-max-16-rm**: no datasheet recorded. Ubiquiti publishes only a store listing for the kit; no drawing or tech specs page was found (2026-11-27).
 - **woanger-pvc-dust-mesh-sheet**: no datasheet recorded. generic mesh sold with retailer listings only
 
-Not fetched locally (run `make datasheets`): aquacomputer-temperature-sensor-70cm, noctua-na-fg1-20, noctua-na-sec3, thermaltake-ct200-pwm, ubiquiti-usw-pro-max-16.
+Not fetched locally (run `make datasheets`): eaton-5px3000irt2ug2, noctua-na-fg1-20, noctua-na-sec3, thermaltake-ct200-pwm.
 
 ## Weak-evidence dimensions
 

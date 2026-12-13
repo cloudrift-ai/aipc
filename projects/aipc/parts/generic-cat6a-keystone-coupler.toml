@@ -1,0 +1,8 @@
+part = "purchased/generic-cat6a-keystone-coupler"
+role = "Ethernet feed-throughs in the front lip: Berserk LAN, Berserk BMC, Kenshin LAN"
+status = "candidate"
+quantity = 3
+systems = ["berserk", "kenshin"]
+
+[assembly]
+match = ["^Front_lip_keystone_coupler_\\d$"]

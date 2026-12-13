@@ -15,5 +15,5 @@ Library spec: [parts/purchased/ac-power-cords](../../../parts/purchased/ac-power
 
 ## Assembly
 
-- 5 instances in the assembly
+- 7 instances in the assembly
 

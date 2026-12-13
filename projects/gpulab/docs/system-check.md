@@ -67,7 +67,7 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 - **pcie-8pin-splitter**: no datasheet recorded. Generic cable; choose 16 AWG and check the PSU lead is rated for both loads (2 x 75 W).
 - **psu-modular-cables**: no datasheet recorded. Ships with the PSU; lead lengths are not published. Measure them against models/gpulab-fit-report.json.
 
-Not fetched locally (run `make datasheets`): amd-epyc-7702p, amd-rx-7900-xtx-reference, wurth-970140324, wurth-970160321, zotac-rtx-5090-solid.
+Not fetched locally (run `make datasheets`): amd-epyc-7702p, amd-rx-7900-xtx-reference, corsair-ws3000, wurth-970140324, wurth-970160321, zotac-rtx-5090-solid.
 
 ## Weak-evidence dimensions
 
@@ -91,7 +91,7 @@ Dimensions not backed by a datasheet, standard or measurement, by part:
 - nvidia-rtx-4090-fe: 1 allowance, 4 datasheet, 1 review
 - obt-pcie-support: 1 allowance, 1 assumed, 1 measured
 - pcie-8pin-splitter: 1 assumed
-- psu-modular-cables: 1 assumed
+- psu-modular-cables: 6 allowance, 1 assumed
 - psu_bracket: 1 allowance
 - rack-cabinet: 1 assumed, 10 datasheet, 3 listing, 1 photo-estimate, 5 unknown
 - wurth-970140324: 1 assumed, 3 datasheet

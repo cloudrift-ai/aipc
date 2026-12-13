@@ -1,0 +1,28 @@
+id = "generic-cat6a-keystone-coupler"
+name = "Cat6A shielded keystone coupler, RJ45 female to female, straight"
+category = "purchased"
+evidence = "allowance"
+no_datasheet_reason = "Not chosen yet: any shielded Cat6A F/F keystone coupler fits the 19.2 x 14.9 mm keystone port. Measure the one bought."
+notes = """
+Snaps into a keystone holder and joins the front patch cord to the cord under
+the deck. Its length behind the holder decides where the rear plugs sit under
+the deck; the length is an allowance.
+"""
+
+[model]
+source = "constructed"
+
+[dims]
+width = { value = 14.9, evidence = "allowance", note = "keystone body to the holder's port" }
+height = { value = 19.2, evidence = "allowance", note = "keystone body to the holder's port" }
+length = { value = 32.0, evidence = "allowance", note = "front face to the rear jack face, typical listings 30 to 35 mm" }
+mass = { value = 0.01, unit = "kg", evidence = "assumed" }
+
+[[requires]]
+type = "keystone-port"
+value = "19.2 x 14.9 mm"
+count = 1
+
+[[provides]]
+type = "rj45-jack"
+count = 2

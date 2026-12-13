@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "summary": {
     "BLOCKED": 19,
-    "PROVISIONAL": 58,
+    "PROVISIONAL": 60,
     "PASS": 15
   },
   "lint": [],
@@ -61,8 +61,8 @@
       ],
       "rule": "value",
       "status": "BLOCKED",
-      "detail": "system needs 20.0; provider value unknown",
-      "note": "H115i fan screws reach Y-20, in front of the front rail plane at the deck front (Y0); door must clear",
+      "detail": "system needs 26.0; provider value unknown",
+      "note": "down-angled Ethernet plugs in the front-lip keystone couplers reach Y-26 (allowance); the H115i fan screws reach Y-20; the front rail plane is at the deck front (Y0); the door must clear",
       "weak_evidence": [
         "system:cabinet-front-clearance(allowance)"
       ]
@@ -149,7 +149,7 @@
       ],
       "rule": "budget",
       "status": "BLOCKED",
-      "detail": "load 17.9 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb']",
+      "detail": "load 18.3 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb']",
       "contributors": [
         "amd-epyc-7702p",
         "amd-instinct-mi50-32gb",
@@ -161,12 +161,15 @@
         "corsair-cmp64gx5m4b6400c32",
         "corsair-h115i",
         "corsair-hx1200i",
+        "delock-86275",
         "fan-power-harness",
         "fan120_aio_center_spacer",
         "fan120_aio_frame",
         "fan140_aio_frame",
         "fan140_aio_hose_brace",
         "fasteners",
+        "generic-cat6a-keystone-coupler",
+        "generic-cat6a-patch-cords",
         "gigabyte-x870e-aorus-pro",
         "gpu_exhaust_fan_flange",
         "gpu_rest",
@@ -205,12 +208,15 @@
         "corsair-cmp64gx5m4b6400c32:shelf-load(assumed)",
         "corsair-h115i:shelf-load(assumed)",
         "corsair-hx1200i:shelf-load(assumed)",
+        "delock-86275:shelf-load(assumed)",
         "fan-power-harness:shelf-load(assumed)",
         "fan120_aio_center_spacer:shelf-load(allowance)",
         "fan120_aio_frame:shelf-load(allowance)",
         "fan140_aio_frame:shelf-load(allowance)",
         "fan140_aio_hose_brace:shelf-load(allowance)",
         "fasteners:shelf-load(assumed)",
+        "generic-cat6a-keystone-coupler:shelf-load(assumed)",
+        "generic-cat6a-patch-cords:shelf-load(assumed)",
         "gigabyte-x870e-aorus-pro:shelf-load(assumed)",
         "gpu_exhaust_fan_flange:shelf-load(allowance)",
         "gpu_rest:shelf-load(allowance)",
@@ -726,6 +732,45 @@
       "weak_evidence": [
         "heat-set-insert-m4x8-1:heat-set-insert-hole(listing)",
         "v100_gpu_shroud:heat-set-insert-hole(listing)"
+      ]
+    },
+    {
+      "type": "keystone-port",
+      "systems": [
+        "berserk",
+        "kenshin"
+      ],
+      "requirers": [
+        "generic-cat6a-keystone-coupler"
+      ],
+      "providers": [
+        "delock-86275"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "generic-cat6a-keystone-coupler needs 19.2 x 14.9 mm; provided by delock-86275",
+      "note": "",
+      "weak_evidence": [
+        "generic-cat6a-keystone-coupler:keystone-port(allowance)"
+      ]
+    },
+    {
+      "type": "keystone-port",
+      "systems": [
+        "berserk",
+        "kenshin"
+      ],
+      "requirers": [
+        "generic-cat6a-keystone-coupler"
+      ],
+      "providers": [
+        "delock-86275"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 3 x keystone-port=19.2 x 14.9 mm, have 3",
+      "weak_evidence": [
+        "generic-cat6a-keystone-coupler:keystone-port(allowance)"
       ]
     },
     {
@@ -1752,6 +1797,21 @@
       "detail": "Revision not recorded: the 2017 HX1200i (CP-9020070, 200 mm) has no 12V-2x6 cable; the 2023 ATX 3.x unit (CP-9020281) has one. Record the label and add its spec sheet."
     },
     {
+      "part": "delock-86275",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.delock.com/produkt/86275/pdf.html?sprache=en (run make datasheets)"
+    },
+    {
+      "part": "eaton-5px3000irt2ug2",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/d7994f4a55864a9d9bbd06a5abd5a3fb/eaton-5px-3000-rt2u-g2-ups-230v-data-sheet-1 (run make datasheets)"
+    },
+    {
+      "part": "eaton-5px3000irt2ug2",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-5px-g2-ups/5px-g2-resources--na/eaton-5px-g2-guide-specification.pdf (run make datasheets)"
+    },
+    {
       "part": "fasteners",
       "status": "BLOCKED",
       "detail": "Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks."
@@ -1762,6 +1822,31 @@
       "detail": "Not selected; any 152 mm ID wire-supported duct."
     },
     {
+      "part": "generic-cat6a-keystone-coupler",
+      "status": "BLOCKED",
+      "detail": "Not chosen yet: any shielded Cat6A F/F keystone coupler fits the 19.2 x 14.9 mm keystone port. Measure the one bought."
+    },
+    {
+      "part": "generic-cat6a-patch-cords",
+      "status": "BLOCKED",
+      "detail": "Generic cords, not chosen yet; lengths come from the build's fit report."
+    },
+    {
+      "part": "gigabyte-x870e-aorus-pro",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.gigabyte.com/Motherboard/X870E-AORUS-PRO-rev-10/sp (run make datasheets)"
+    },
+    {
+      "part": "gigabyte-x870e-aorus-pro",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-aorus-pro-ice_1004_e.pdf (run make datasheets)"
+    },
+    {
+      "part": "gigabyte-x870e-aorus-pro",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://download.gigabyte.com/FileList/Manual/mb_manual_amd800-bios_e_20260512.pdf (run make datasheets)"
+    },
+    {
       "part": "heat-set-insert-m4x8-1",
       "status": "BLOCKED",
       "detail": "Both makers publish the dimension table only on shop pages (3DJake); no manufacturer drawing found. The two tables agree."
@@ -1770,6 +1855,11 @@
       "part": "keystone-1451b",
       "status": "BLOCKED",
       "detail": "Keystone's 1451 drawing was not reachable; the values come from Keystone's data as listed on GlobalSpec and DigiKey."
+    },
+    {
+      "part": "micron-3400-2tb",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.mouser.com/datasheet/2/671/Micron_Technology_micron_3400_ssd_product_brief-2499062.pdf (run make datasheets)"
     },
     {
       "part": "micron-3500-2tb",
@@ -1792,6 +1882,16 @@
       "detail": "No cable chosen yet. The plug and cable dimensions are generic QSFP28 allowances; replace them with the chosen cable's drawing (for example an NVIDIA MCP1600 100GbE passive DAC, which the ConnectX-4 Lx runs at 50GbE)."
     },
     {
+      "part": "rosewill-hercules-1600",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.techpowerup.com/review/rosewill-hercules-1600/ (run make datasheets)"
+    },
+    {
+      "part": "sanyo-denki-9gv1412p1g001",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://publish.sanyodenki.com/San_Ace_E/book/data/San_Ace_E.pdf (run make datasheets)"
+    },
+    {
       "part": "sff-8643-pcie-cable",
       "status": "BLOCKED",
       "detail": "Marketplace cable; 10Gtek publishes no drawing or PCIe rating for it. Listings give 12G SAS, 100 ohm, 30 AWG, sideband."
@@ -1812,12 +1912,20 @@
       "detail": "not fetched locally: https://www.we-online.com/components/products/datasheet/970140324.pdf (run make datasheets)"
     },
     {
+      "part": "xspc-wire-sensor-10k",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.xs-pc.com/temperature-sensors/flat-sensor-10k (run make datasheets)"
+    },
+    {
       "part": "zotac-rtx-5090-solid",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.zotac.com/us/product/graphics_card/zotac-gaming-geforce-rtx-5090-solid (run make datasheets)"
     }
   ],
   "weak_evidence_dims": {
+    "ac-power-cords": {
+      "allowance": 4
+    },
     "amd-epyc-7702p": {
       "datasheet": 1,
       "assumed": 1
@@ -1856,6 +1964,11 @@
       "standard": 2,
       "assumed": 2
     },
+    "delock-86275": {
+      "datasheet": 8,
+      "allowance": 1,
+      "assumed": 1
+    },
     "fan-power-harness": {
       "allowance": 1,
       "assumed": 1
@@ -1873,6 +1986,14 @@
       "allowance": 1
     },
     "fasteners": {
+      "assumed": 1
+    },
+    "generic-cat6a-keystone-coupler": {
+      "allowance": 3,
+      "assumed": 1
+    },
+    "generic-cat6a-patch-cords": {
+      "allowance": 5,
       "assumed": 1
     },
     "gigabyte-x870e-aorus-pro": {

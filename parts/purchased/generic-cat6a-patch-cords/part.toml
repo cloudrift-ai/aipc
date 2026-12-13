@@ -1,0 +1,23 @@
+id = "generic-cat6a-patch-cords"
+name = "Cat6A slim patch cords: straight under the deck, down-angled at the front"
+category = "purchased"
+evidence = "allowance"
+no_datasheet_reason = "Generic cords, not chosen yet; lengths come from the build's fit report."
+notes = """
+Two kinds: short straight slim cords from each board's port, down through the
+deck and forward under it to the rear of a keystone coupler; and front cords
+with a 90-degree down-angled plug from the coupler's face down to the switch,
+so the plug stays close to the shelf's front lip. Plug, boot and cord sizes are
+allowances; the RJ45 plug body is the IEC 60603-7 size.
+"""
+
+[model]
+source = "constructed"
+
+[dims]
+cord_od = { value = 6.0, evidence = "allowance", note = "slim Cat6A, typical 3.8 to 6 mm" }
+plug_boot_width = { value = 14.0, evidence = "allowance", note = "plug with its strain-relief boot, the face fed through a hole" }
+plug_boot_height = { value = 12.0, evidence = "allowance" }
+plug_boot_length = { value = 40.0, evidence = "allowance", note = "jack face to where the straight cord can bend" }
+down_angle_projection = { value = 26.0, evidence = "allowance", note = "jack face to the front of a down-angled plug" }
+mass = { value = 0.05, unit = "kg", evidence = "assumed" }

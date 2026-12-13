@@ -1680,6 +1680,18 @@
       "unresolved_conflicts": []
     },
     {
+      "route": "Berserk AC",
+      "segment": 3,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Berserk AC",
+      "segment": 4,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
       "route": "Kenshin AC",
       "segment": 1,
       "nominal_component_collision": false,
@@ -1700,6 +1712,78 @@
     {
       "route": "Berserk Ethernet",
       "segment": 3,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Berserk Ethernet",
+      "segment": 4,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Berserk Ethernet",
+      "segment": 5,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Berserk Ethernet BMC",
+      "segment": 1,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Berserk Ethernet BMC",
+      "segment": 2,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Berserk Ethernet BMC",
+      "segment": 3,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Berserk Ethernet BMC",
+      "segment": 4,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Berserk Ethernet BMC",
+      "segment": 5,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Kenshin Ethernet",
+      "segment": 1,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Kenshin Ethernet",
+      "segment": 2,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Kenshin Ethernet",
+      "segment": 3,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Kenshin Ethernet",
+      "segment": 4,
+      "nominal_component_collision": false,
+      "unresolved_conflicts": []
+    },
+    {
+      "route": "Kenshin Ethernet",
+      "segment": 5,
       "nominal_component_collision": false,
       "unresolved_conflicts": []
     },

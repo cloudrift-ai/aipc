@@ -6,16 +6,6 @@ Statuses: **FAIL** means declared data conflicts; **BLOCKED** means the data nee
 
 **Summary:** 1 BLOCKED, 10 provisional, 1 pass
 
-## Process errors
-
-- eaton-9px3000grt: render.png missing or older than its model (run make render)
-- labrack-fan-plate: render.png missing or older than its model (run make render)
-- labrack-rear-baffle: render.png missing or older than its model (run make render)
-- labrack-rear-seal: render.png missing or older than its model (run make render)
-- orion-oa280ec-22-1tb24a: render.png missing or older than its model (run make render)
-- sysracks-srf-22-6-8: render.png missing or older than its model (run make render)
-- models/renders/assembly.png missing or older than the assembly (run make render)
-
 ## Unspecified parts
 
 These parts have not been chosen, so nothing that depends on them can be checked:
@@ -48,7 +38,7 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 
 - every purchased part lists a datasheet
 
-Not fetched locally (run `make datasheets`): eaton-9px3000grt, hammond-rsus1931bk1, orion-oa280ec-22-1tb24a, sysracks-srf-22-6-8.
+Not fetched locally (run `make datasheets`): eaton-9px3000grt, orion-oa280ec-22-1tb24a, sysracks-srf-22-6-8.
 
 ## Weak-evidence dimensions
 

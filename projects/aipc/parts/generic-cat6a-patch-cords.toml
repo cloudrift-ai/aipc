@@ -1,0 +1,9 @@
+part = "purchased/generic-cat6a-patch-cords"
+role = "Ethernet: board ports to the front-lip couplers under the deck (3), couplers to the switch (3, down-angled)"
+status = "candidate"
+quantity = 6
+systems = ["berserk", "kenshin"]
+
+[assembly]
+match = ["^(Berserk|Kenshin)_Ethernet(_BMC)?_survey_segment_\\d+$", "^Front_lip_.*_patch_plug_\\d$"]
+count_check = false

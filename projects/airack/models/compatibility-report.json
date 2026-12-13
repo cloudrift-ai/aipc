@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "summary": {
     "BLOCKED": 15,
     "PROVISIONAL": 12,
@@ -451,11 +451,6 @@
   "renders": [],
   "datasheets": [
     {
-      "part": "aquacomputer-temperature-sensor-70cm",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://aquacomputer.de/tl_files/aquacomputer/downloads/manuals/QUADRO_english.pdf (run make datasheets)"
-    },
-    {
       "part": "aquacomputer-usb-cable-53213",
       "status": "BLOCKED",
       "detail": "cable sold only with a shop listing"
@@ -469,6 +464,16 @@
       "part": "coolerguys-12v-5v-2a-molex",
       "status": "BLOCKED",
       "detail": "the seller publishes only a listing; no manufacturer datasheet or UL file number found"
+    },
+    {
+      "part": "eaton-5px3000irt2ug2",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/d7994f4a55864a9d9bbd06a5abd5a3fb/eaton-5px-3000-rt2u-g2-ups-230v-data-sheet-1 (run make datasheets)"
+    },
+    {
+      "part": "eaton-5px3000irt2ug2",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-5px-g2-ups/5px-g2-resources--na/eaton-5px-g2-guide-specification.pdf (run make datasheets)"
     },
     {
       "part": "fasteners",
@@ -519,11 +524,6 @@
       "part": "ubiquiti-uacc-pro-max-16-rm",
       "status": "BLOCKED",
       "detail": "Ubiquiti publishes only a store listing for the kit; no drawing or tech specs page was found (2026-11-27)."
-    },
-    {
-      "part": "ubiquiti-usw-pro-max-16",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://techspecs.ui.com/unifi/switching/usw-pro-max-16 (run make datasheets)"
     },
     {
       "part": "woanger-pvc-dust-mesh-sheet",

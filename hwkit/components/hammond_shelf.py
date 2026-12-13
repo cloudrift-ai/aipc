@@ -26,11 +26,13 @@ def box(w, d, h, x, y, z):
     return cq.Workplane("XY").box(w, d, h, centered=(False, False, False)).translate((x, y, z))
 
 
-def envelope_parts(width, depth, thickness, rail_spacing=None):
+def envelope_parts(width, depth, thickness, rail_spacing=None, fold_cuts=None):
     """Shelf envelope in deck coordinates: X across the deck, Y back from its front edge, Z up from its top.
 
     ``rail_spacing`` is the front-to-rear rack-rail distance the shelf is mounted at
     (default: the longest the slides accept); it places the rear rack brackets.
+    ``fold_cuts`` maps "front" or "rear" to a solid cut out of that fold: cable holes
+    and notches (hwkit.components.deck_openings.fold_cuts).
     """
     rear = MOUNT_DEPTH_RANGE[1] if rail_spacing is None else rail_spacing
     assert MOUNT_DEPTH_RANGE[0] <= rear <= MOUNT_DEPTH_RANGE[1], ("rail spacing outside the shelf's range", rear)
@@ -45,6 +47,10 @@ def envelope_parts(width, depth, thickness, rail_spacing=None):
             width - 2 * thickness, thickness, SIDE_HEIGHT - thickness, thickness, depth - thickness, -SIDE_HEIGHT
         ),
     }
+    for key, cutter in (fold_cuts or {}).items():
+        name = f"Hammond_{key}_downward_fold"
+        shapes[name] = shapes[name].cut(cutter)
+        assert len(shapes[name].solids().vals()) == 1, (name, "a cut splits the fold")
     # Outer slide bars are illustrative keepouts outside the deck width.
     # TRAVEL is sourced; closed bar length and cross-section are not.
     # Drawing top view (scale reading): front bracket flange flush with the deck
@@ -61,8 +67,8 @@ def envelope_parts(width, depth, thickness, rail_spacing=None):
     return shapes
 
 
-def add_to_assembly(assembly, width, depth, thickness, out):
-    shapes = envelope_parts(width, depth, thickness)
+def add_to_assembly(assembly, width, depth, thickness, out, fold_cuts=None):
+    shapes = envelope_parts(width, depth, thickness, fold_cuts=fold_cuts)
     existing = [(name, shape.moved(loc)) for shape, name, loc, _ in assembly]
     checks = 0
 

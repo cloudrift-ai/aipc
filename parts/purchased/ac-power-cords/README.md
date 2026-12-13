@@ -27,10 +27,19 @@ a UPS C19 outlet later. Check both PSU labels say 100-240 V before the 240 V sta
 ## Model
 
 - [ac-power-cords.step](ac-power-cords.step)
-- Source: constructed. Plug bodies and route segments are survey envelopes.
+- Source: constructed
 - Written by the `aipc` build's generator
 
 ## Datasheets
 
 - None recorded. Generic IEC cords; the low-profile C13 cords for Kenshin are not chosen.
+
+## Dimensions
+
+| Key | Value | Evidence | Source / note |
+| --- | --- | --- | --- |
+| cord_od | 9.14 mm | allowance | SJT 14 AWG cord |
+| c13_plug_width | 33 mm | allowance | moulded straight C13 body across its face; measure the cord bought |
+| c13_plug_thickness | 23 mm | allowance | moulded straight C13 body |
+| notes | Plug bodies and route segments are survey envelopes. mm | allowance |  |
 

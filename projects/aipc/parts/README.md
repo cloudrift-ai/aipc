@@ -16,9 +16,12 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [corsair-cmp64gx5m4b6400c32](corsair-cmp64gx5m4b6400c32.md) | 1 | owned | kenshin | provisional | Kenshin memory |
 | [corsair-h115i](corsair-h115i.md) | 1 | owned | berserk | provisional | Berserk CPU cooler, front of shelf |
 | [corsair-hx1200i](corsair-hx1200i.md) | 1 | owned | kenshin | BLOCKED | Kenshin PSU |
+| [delock-86275](delock-86275.md) | 3 | candidate | berserk, kenshin | provisional | keystone holders behind the shelf's front lip, one per Ethernet coupler |
 | [eaton-5px3000irt2ug2](eaton-5px3000irt2ug2.md) | 1 | planned | rack | - | 240 V stage: UPS for both PSUs, shared with the rack (see projects/airack/parts/eaton-5px3000irt2ug2.toml) |
 | [fasteners](fasteners.md) | 1 | candidate | berserk, kenshin, shelf | - | 45 shelf joints plus radiator, fan, flange and roof screws |
 | [flex-duct-6in](flex-duct-6in.md) | 1 | candidate | berserk | provisional | GPU exhaust to cabinet ceiling |
+| [generic-cat6a-keystone-coupler](generic-cat6a-keystone-coupler.md) | 3 | candidate | berserk, kenshin | provisional | Ethernet feed-throughs in the front lip: Berserk LAN, Berserk BMC, Kenshin LAN |
+| [generic-cat6a-patch-cords](generic-cat6a-patch-cords.md) | 6 | candidate | berserk, kenshin | - | Ethernet: board ports to the front-lip couplers under the deck (3), couplers to the switch (3, down-angled) |
 | [gigabyte-x870e-aorus-pro](gigabyte-x870e-aorus-pro.md) | 1 | owned | kenshin | provisional | Kenshin motherboard |
 | [hammond-rsus1931bk1](hammond-rsus1931bk1.md) | 1 | selected | shelf, rack | BLOCKED | sliding shelf carrying both PCs |
 | [heat-set-insert-m4x8-1](heat-set-insert-m4x8-1.md) | 4 | selected | berserk | provisional | four fan-screw threads in the GPU hood's fan panel |

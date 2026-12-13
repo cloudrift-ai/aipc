@@ -11,13 +11,13 @@ A test node for mixed GPUs. One HUANANZHI H12D-8D feeds seven cards: the R9700 s
 | Item | Where |
 | --- | --- |
 | [Hammond RSUS1931BK1](parts/hammond-rsus1931bk1.md) | 422.7 × 787.4 mm sliding shelf, 39 kg rating |
-| [Corsair WS3000](parts/corsair-ws3000.md) | Front right, on its side, modular face toward the rear so the leads run straight back along the right edge past the card tails. Held at its AC face by AIPC's [PSU bracket](parts/psu_bracket.md), turned 180 degrees, with two M4 bolts through the deck |
+| [Corsair WS3000](parts/corsair-ws3000.md) | Front right, on its side, modular face toward the rear, over the feed slot in the deck behind it. Held at its AC face by AIPC's [PSU bracket](parts/psu_bracket.md), turned 180 degrees, with two M4 bolts through the deck |
 | [H12D-8D](parts/huananzhi-h12d-8d.md) | Front left, I/O edge facing the rack front, 14 mm behind the deck front to leave room for the R9700's bracket posts. On eight 5/8 in [Keystone 1451D](parts/keystone-1451d.md) #6-32 standoffs (sites A/C/F/G/H/K/L/M), each screwed from under the deck; the board top sits 17.5 mm above the steel, level with the risers |
 | [Radeon AI PRO R9700](parts/amd-radeon-ai-pro-r9700.md) | Straight in slot 3 at PCIe 4.0 x16, bracket toward the rack front on two posts 8 mm behind the deck front. A two-slot blower, so slot 4 beside it stays usable; its tail reaches 20 mm past the board's far edge |
 | [C-Payne CP-0120](parts/cpayne-cp0120-mcio-host-adapter.md) × 3 | In slots 1, 2 and 4, two MCIO 8i sockets each (x8x8). Low-profile, 145 × 69 mm from the product photo; the sockets open toward the card's top edge, so each cable plugs in from above and leaves upward (from C-Payne's STEP of its retimer adapter, which uses the same Amphenol G97R22312HR socket) |
 | [C-Payne CP-0231](parts/cpayne-cp0231-mcio-device-adapter.md) × 6 | Riser boards from C-Payne's 3D model (125 × 40 mm), each under its own card on four 16 mm [Würth 970160321](parts/wurth-970160321.md) M3 standoffs screwed from under the deck. The input used at x8 (the one nearest the 6-pin header) sits under the board and opens toward the front |
 | MCIO 8i cables × 6 | Four [C-Payne 0.75 m](parts/cpayne-mcio-8i-cable-0p75m.md) and two [1 m](parts/generic-mcio-8i-cable-1m.md) for the B60's and the 3090's risers. Flat ribbons, modeled whole: up beside the host adapter, back over the board at 82–86 mm, down to the deck behind it, diagonally across the deck under the cards, into the riser area through a gap between standoffs, and up into the riser plug from the front |
-| [Power leads](parts/psu-modular-cables.md) | Straight back from the PSU along lanes on the right edge, past the card tails; GPU leads to each card's tail end or over its top edge, riser leads low under each card's cooler to the riser's 6-pin header; the R9700's and the board's leads across the strip behind the board |
+| [Power leads](parts/psu-modular-cables.md) | GPU and riser leads under the deck: down through a slot behind the PSU, back under the steel, and up through one hole beside each card's tail; then to the card's tail end or over its top edge, and low under the cooler to the riser's 6-pin header. The R9700's and the board's leads stay on top, across the strip behind the board |
 | Posts × 14 | [Würth 970140324](parts/wurth-970140324.md) hex bases straight on the steel, Open Benchtable rods on top: two per card under the bracket tabs, as in AIPC. The riser cards' stand along the left edge; the R9700's two stand in front of the board's I/O edge, like Berserk's |
 
 The riser cards are turned round compared with a motherboard slot: they stand across the shelf width with the bracket on the left, the tail to the right and the cooler side toward the front. C-Payne's model shows why. The CP-0231's slot sits 6 mm from one long edge, and by the PCIe pin-out the card's cooler side faces the rest of the board, so the riser lies under its own card. Its MCIO inputs open toward the edge away from the slot, under the cooler, so with the cooler toward the front they face the host. Each card takes enough positions for its thickness plus an air gap in front of its cooler (18 mm for open-air and flow-through coolers, 3 mm for blowers). Cards run from the most to the least powerful (capped) away from the board, with the RTX 3090 FE last as in the first layout.
@@ -62,6 +62,19 @@ Every standoff is female/female and held by a pan-head screw from under the deck
 
 The deck takes 48 holes: these 46 and the PSU bracket's two 5 mm M4 holes. Their coordinates are in the fit report's `drill_plan`. The 24 riser holes come from C-Payne's 3D model (3.75 mm holes at 5 and 105 mm along the board, 5.5 and 25.82 mm across); check them against one real board, or mark the deck through a riser held under its card with the card on its posts, before drilling.
 
+### Cables under the deck
+
+The Hammond deck is an upside-down tray: its folds hang 38.1 mm below the steel and the space between them is open underneath. The thirteen GPU and riser leads use it (added 2026-12-12), so nothing crosses the deck along the right edge:
+
+| Opening | Where | Size | Leads | Fill |
+| --- | --- | --- | --- | ---: |
+| Feed slot | X382, Y220–310, right behind the PSU's modular face | 1-1/8 in × 90 mm obround (two 1-1/8 in holes joined by straight cuts) | all 13 | 38 % |
+| Riser holes × 6 | X382, at each card's middle (Y355, 440, 526, 593, 654, 728) | 1-1/8 in round (step drill) | that card's GPU leads and its riser lead | 22–35 % |
+
+The leads drop from the PSU's face through the slot, run back in the tray at Z−20 under X382 (past every card tail, 6 mm of steel to the right edge) and come up beside their card. Fill is the bundles' area over the free area after 1.5 mm of edge trim per side; the rule is 40 %. Each hole passes its biggest plug face (a 21 × 13 mm 8-pin with its latch, an allowance), so the GPU end goes through first. The holes are in the fit report's `under_deck` section and are checked with the drill plan: 6 mm to the deck edge, 3 mm of steel to every other hole. Each lead is checked against the cut deck and must stay 2 mm above the folds' bottom edge. Fit edge trim or a grommet in every opening (not chosen yet), and deburr and coat the cut steel.
+
+The R9700's 12V-2x6 and the board's 24-pin and EPS leads stay on top. They are short runs from the PSU beside the board, and under the deck they would come up in the strip behind the board, where the MCIO ribbons lie on the deck.
+
 ### Power leads
 
 The leads are modeled approximately: round bundles (8–15 mm) on orthogonal routes, with 40 mm of straight lead above each top-edge connector before the bend. They are checked against every rigid part but not against each other. Where each card's power connector sits (tail end or a distance along the top edge) and where the board's 24-pin and EPS sit are allowances from product photos and ATX convention, recorded in the library specs (`part.toml`). The riser leads run under each card's cooler at the 6-pin header's mid height and go into the right-angle header from the tail side, with 20 mm allowed for the plug body.
@@ -70,18 +83,18 @@ Stock lengths are Corsair's published WS3000 cable lengths. A GPU's 8-pin input 
 
 | Lead | Modeled route | Buy at least (+10%) | Stock | Extension |
 | --- | ---: | ---: | ---: | --- |
-| 5090 12V-2x6 | 638 mm | 702 mm | 675 mm | yes, marginal: the route fits with 6% slack |
-| 4090 FE 12V-2x6 | 701 mm | 771 mm | 675 mm | yes |
-| 7900 XTX 8-pin × 2 | 667 / 682 mm | 733 / 750 mm | 600 mm | yes |
-| R9700 12V-2x6 | 292 mm | 321 mm | 675 mm | no |
-| B70 8-pin | 585 mm | 644 mm | 600 mm | yes, marginal: the route fits with 3% slack |
-| B60 8-pin | 612 mm | 673 mm | 600 mm | yes |
-| 3090 FE 12V-2x6 | 904 mm | 994 mm | 675 mm | yes |
-| Riser 6-pin leads 1–2 | 615 / 664 mm | 676 / 730 mm | 750 mm | no |
-| Riser 6-pin leads 3–6 | 713–922 mm | 785–1,015 mm | 750 mm | yes |
+| 5090 12V-2x6 | 686 mm | 754 mm | 675 mm | yes |
+| 4090 FE 12V-2x6 | 773 mm | 851 mm | 675 mm | yes |
+| 7900 XTX 8-pin × 2 | 744 / 765 mm | 819 / 842 mm | 600 mm | yes |
+| R9700 12V-2x6 | 285 mm | 314 mm | 675 mm | no |
+| B70 8-pin | 692 mm | 762 mm | 600 mm | yes |
+| B60 8-pin | 722 mm | 794 mm | 600 mm | yes |
+| 3090 FE 12V-2x6 | 1,044 mm | 1,148 mm | 675 mm | yes |
+| Riser 6-pin leads 1–2 | 626 / 660 mm | 688 / 726 mm | 750 mm | no |
+| Riser 6-pin leads 3–6 | 739–901 mm | 813–991 mm | 750 mm | yes |
 | Board 24-pin / EPS × 2 | 556 / 445–504 mm | 611 / 489–554 mm | 610 / 650 mm | 24-pin yes, marginal: the route fits with 10% slack; EPS no |
 
-The modeled routes are deliberately roundabout (they follow lanes along the right edge and climb over each card), so a dry run with the real cables may avoid some of these extensions. Use 16 AWG extensions rated for the connector, and never extend a 12V-2x6 lead through an adapter.
+Going under the deck adds about 50–140 mm to each GPU lead (the drop and the climb back up); the lowest PSU sockets go to the rearmost cards. The modeled routes are orthogonal and climb over each card, so a dry run with the real cables may avoid some of these extensions. Use 16 AWG extensions rated for the connector, and never extend a 12V-2x6 lead through an adapter.
 
 ## Power
 
@@ -116,7 +129,7 @@ The full list is in [docs/system-check.md](docs/system-check.md). The ones that 
 3. **CP-0120 per-port REFCLK/PERST**: ask C-Payne.
 4. **Power caps** are enforced only by software (above). Also open: the **240 V circuit**, the **rack cabinet** and the **CPU cooler**, which is not chosen yet (100 mm envelope reserved).
 5. **Cooler clearance and bracket seating.** Each riser's right-angle 6-pin header (11.4 mm tall) and its plug sit under the card's own cooler; the model assumes every cooler and backplate starts 12 mm above the riser PCB. Measure each card from its slot top before buying it into this layout. On their standoffs the riser PCBs sit 0.445 mm and the H12D 0.35 mm higher than the H12D PCB the AIPC posts were surveyed for; check that brackets seat on the posts with each card fully inserted.
-6. **Lead lengths and connector positions**: check the extensions in the table above with the real cables, and measure each card's connector position.
+6. **Lead lengths and connector positions**: check the extensions in the table above with the real cables, and measure each card's connector position. Measure the plugs before cutting the deck: the holes assume an 8-pin plug face of at most 21 × 13 mm.
 7. **Card support and airflow.** Cards hang from bracket and slot only, with no tail rest yet. There is no forced airflow; the riser cards' coolers face the front, the open-air ones dump heat around themselves, and the R9700's blower exhausts through its bracket toward the rack front, the cabinet's intake side. The MCIO ribbons pass under the cards on the deck and come down in the strip in front of the 5090's fans.
 8. **Reused AIPC PSU bracket.** It assumes the WS3000's rear face carries the standard ATX screw holes and that the PSU lies on the same side as AIPC's PSUs; check both.
 9. **Standoff screw stacks.** The Keystone 1451D's thread depth is not published; each board screw needs 4.75 mm of thread at its end. Try one standoff with both screws before drilling.

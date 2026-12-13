@@ -16,4 +16,9 @@ no_datasheet_reason = "Generic IEC cords; the low-profile C13 cords for Kenshin 
 
 [model]
 source = "constructed"
+
+[dims]
+cord_od = { value = 9.14, evidence = "allowance", note = "SJT 14 AWG cord" }
+c13_plug_width = { value = 33.0, evidence = "allowance", note = "moulded straight C13 body across its face; measure the cord bought" }
+c13_plug_thickness = { value = 23.0, evidence = "allowance", note = "moulded straight C13 body" }
 notes = "Plug bodies and route segments are survey envelopes."

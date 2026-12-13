@@ -7,10 +7,10 @@
 
 [[requires]]
 type = "cabinet-front-clearance"
-value = 20.0
+value = 26.0
 systems = ["rack"]
 evidence = "allowance"
-note = "H115i fan screws reach Y-20, in front of the front rail plane at the deck front (Y0); door must clear"
+note = "down-angled Ethernet plugs in the front-lip keystone couplers reach Y-26 (allowance); the H115i fan screws reach Y-20; the front rail plane is at the deck front (Y0); the door must clear"
 
 [[requires]]
 type = "cabinet-rear-clearance"
@@ -55,9 +55,9 @@ match = ["^Kenshin_24-pin_survey$"]
 reason = "24-pin latch and cable projection"
 
 [[keepouts]]
-id = "berserk-ethernet"
-match = ["^Berserk_Ethernet_"]
-reason = "RJ45 boot and cable bend"
+id = "ethernet-plugs"
+match = ["^(Berserk|Kenshin)_Ethernet(_BMC)?_RJ45_"]
+reason = "RJ45 plug, boot and cable bend at each board port"
 
 [[keepouts]]
 id = "berserk-riser-sata-plug"

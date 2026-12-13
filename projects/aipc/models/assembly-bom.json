@@ -6,7 +6,7 @@
       "category": "purchased",
       "quantity": 2,
       "state": "modeled",
-      "instances": 5,
+      "instances": 7,
       "expected_instances": null,
       "covered_by": null,
       "not_modeled": null,
@@ -15,6 +15,8 @@
         "Kenshin_low-profile_C13_plug_+_bend",
         "Berserk_AC_survey_segment_1",
         "Berserk_AC_survey_segment_2",
+        "Berserk_AC_survey_segment_3",
+        "Berserk_AC_survey_segment_4",
         "Kenshin_AC_survey_segment_1"
       ]
     },
@@ -165,6 +167,21 @@
       "not_modeled": null,
       "instance_names": [
         "Kenshin_owned_HX1200i_PSU"
+      ]
+    },
+    "delock-86275": {
+      "name": "Delock 86275 keystone holder for a D-type cut-out",
+      "category": "purchased",
+      "quantity": 3,
+      "state": "modeled",
+      "instances": 3,
+      "expected_instances": 3,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "Front_lip_keystone_holder_1",
+        "Front_lip_keystone_holder_2",
+        "Front_lip_keystone_holder_3"
       ]
     },
     "eaton-5px3000irt2ug2": {
@@ -349,6 +366,54 @@
       "not_modeled": null,
       "instance_names": [
         "flex_duct_6in_ADJUSTABLE_ROUTE"
+      ]
+    },
+    "generic-cat6a-keystone-coupler": {
+      "name": "Cat6A shielded keystone coupler, RJ45 female to female, straight",
+      "category": "purchased",
+      "quantity": 3,
+      "state": "modeled",
+      "instances": 3,
+      "expected_instances": 3,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "Front_lip_keystone_coupler_1",
+        "Front_lip_keystone_coupler_2",
+        "Front_lip_keystone_coupler_3"
+      ]
+    },
+    "generic-cat6a-patch-cords": {
+      "name": "Cat6A slim patch cords: straight under the deck, down-angled at the front",
+      "category": "purchased",
+      "quantity": 6,
+      "state": "modeled",
+      "instances": 21,
+      "expected_instances": null,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "Berserk_Ethernet_survey_segment_1",
+        "Berserk_Ethernet_survey_segment_2",
+        "Berserk_Ethernet_survey_segment_3",
+        "Berserk_Ethernet_survey_segment_4",
+        "Berserk_Ethernet_survey_segment_5",
+        "Berserk_Ethernet_BMC_survey_segment_1",
+        "Berserk_Ethernet_BMC_survey_segment_2",
+        "Berserk_Ethernet_BMC_survey_segment_3",
+        "Berserk_Ethernet_BMC_survey_segment_4",
+        "Berserk_Ethernet_BMC_survey_segment_5",
+        "Kenshin_Ethernet_survey_segment_1",
+        "Kenshin_Ethernet_survey_segment_2",
+        "Kenshin_Ethernet_survey_segment_3",
+        "Kenshin_Ethernet_survey_segment_4",
+        "Kenshin_Ethernet_survey_segment_5",
+        "Front_lip_rear_patch_plug_1",
+        "Front_lip_front_patch_plug_1",
+        "Front_lip_rear_patch_plug_2",
+        "Front_lip_front_patch_plug_2",
+        "Front_lip_rear_patch_plug_3",
+        "Front_lip_front_patch_plug_3"
       ]
     },
     "gigabyte-x870e-aorus-pro": {
@@ -887,11 +952,10 @@
     "keepout:kenshin-ram": [
       "RAM_keepout_Kenshin_measured"
     ],
-    "keepout:berserk-ethernet": [
+    "keepout:ethernet-plugs": [
       "Berserk_Ethernet_RJ45_boot_+_bend",
-      "Berserk_Ethernet_survey_segment_1",
-      "Berserk_Ethernet_survey_segment_2",
-      "Berserk_Ethernet_survey_segment_3"
+      "Berserk_Ethernet_BMC_RJ45_boot_+_bend",
+      "Kenshin_Ethernet_RJ45_down-angle_plug"
     ],
     "keepout:kenshin-24pin-reserve": [
       "Kenshin_24-pin_survey"

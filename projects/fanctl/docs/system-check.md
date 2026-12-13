@@ -40,7 +40,7 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 
 - **fasteners**: no datasheet recorded. Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks.
 
-Not fetched locally (run `make datasheets`): meanwell-gst40a12-p1j, same-sky-pj-102ah, vishay-sb540.
+Not fetched locally (run `make datasheets`): adafruit-381-ds18b20-probe, analog-devices-ds18b20, espressif-esp32-c6-devkitc-1, meanwell-gst40a12-p1j, molex-22-01-3037, molex-22-01-3047, molex-22-05-7038, molex-22-05-7048, onsemi-1n5817, onsemi-2n3904, panasonic-eeu-fr1e471, recom-r-78e5-0-1-0, same-sky-pj-102ah, sullins-pptc161lfbn-rc, vishay-sb540, yageo-cfr-25jb-52-10k, yageo-cfr-25jb-52-1k, yageo-cfr-25jb-52-4k7.
 
 ## Weak-evidence dimensions
 

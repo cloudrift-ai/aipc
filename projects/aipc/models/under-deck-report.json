@@ -1,0 +1,271 @@
+{
+  "openings": [
+    {
+      "name": "Ethernet hole behind Berserk's I/O",
+      "face": "deck",
+      "centre_mm": [
+        350.0,
+        400.0
+      ],
+      "size_mm": [
+        28.57,
+        28.57
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 3,
+      "fill": 0.165,
+      "plug_fed_through_mm": [
+        14.0,
+        12.0
+      ],
+      "tool": "1-1/8 in step drill",
+      "verified": false
+    },
+    {
+      "name": "AC slot behind Berserk's PSU",
+      "face": "deck",
+      "centre_mm": [
+        22.0,
+        335.0
+      ],
+      "size_mm": [
+        55.0,
+        28.57
+      ],
+      "slot_axis": "y",
+      "notch_to_bottom_edge": false,
+      "cables": 1,
+      "fill": 0.055,
+      "plug_fed_through_mm": [
+        33.0,
+        23.0
+      ],
+      "tool": "two 1-1/8 in step-drill holes joined by two straight cuts, filed smooth; C13 end fed through",
+      "verified": false
+    },
+    {
+      "name": "AC notch in the rear lip",
+      "face": "rear_fold",
+      "centre_mm": [
+        22.0,
+        -27.0
+      ],
+      "size_mm": [
+        25.4,
+        25.4
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": true,
+      "cables": 1,
+      "fill": 0.166,
+      "plug_fed_through_mm": null,
+      "tool": "1 in step drill, then two saw cuts to the lip's bottom edge",
+      "verified": false
+    },
+    {
+      "name": "keystone hole 1 in the front lip",
+      "face": "front_fold",
+      "centre_mm": [
+        298.0,
+        -19.81
+      ],
+      "size_mm": [
+        24.0,
+        24.0
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 0,
+      "fill": 0.0,
+      "plug_fed_through_mm": null,
+      "tool": "24 mm (15/16 in) step drill",
+      "verified": false,
+      "pattern": "keystone holder 1 (D-type cut-out)",
+      "pattern_least_web_mm": 1.61
+    },
+    {
+      "name": "keystone hole 1 M3 right",
+      "face": "front_fold",
+      "centre_mm": [
+        310.0,
+        -10.31
+      ],
+      "size_mm": [
+        3.4,
+        3.4
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 0,
+      "fill": 0.0,
+      "plug_fed_through_mm": null,
+      "tool": "3.4 mm drill",
+      "verified": false,
+      "pattern": "keystone holder 1 (D-type cut-out)",
+      "pattern_least_web_mm": 1.61
+    },
+    {
+      "name": "keystone hole 1 M3 left",
+      "face": "front_fold",
+      "centre_mm": [
+        286.0,
+        -29.31
+      ],
+      "size_mm": [
+        3.4,
+        3.4
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 0,
+      "fill": 0.0,
+      "plug_fed_through_mm": null,
+      "tool": "3.4 mm drill",
+      "verified": false,
+      "pattern": "keystone holder 1 (D-type cut-out)",
+      "pattern_least_web_mm": 1.61
+    },
+    {
+      "name": "keystone hole 2 in the front lip",
+      "face": "front_fold",
+      "centre_mm": [
+        330.0,
+        -19.81
+      ],
+      "size_mm": [
+        24.0,
+        24.0
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 0,
+      "fill": 0.0,
+      "plug_fed_through_mm": null,
+      "tool": "24 mm (15/16 in) step drill",
+      "verified": false,
+      "pattern": "keystone holder 2 (D-type cut-out)",
+      "pattern_least_web_mm": 1.61
+    },
+    {
+      "name": "keystone hole 2 M3 right",
+      "face": "front_fold",
+      "centre_mm": [
+        342.0,
+        -10.31
+      ],
+      "size_mm": [
+        3.4,
+        3.4
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 0,
+      "fill": 0.0,
+      "plug_fed_through_mm": null,
+      "tool": "3.4 mm drill",
+      "verified": false,
+      "pattern": "keystone holder 2 (D-type cut-out)",
+      "pattern_least_web_mm": 1.61
+    },
+    {
+      "name": "keystone hole 2 M3 left",
+      "face": "front_fold",
+      "centre_mm": [
+        318.0,
+        -29.31
+      ],
+      "size_mm": [
+        3.4,
+        3.4
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 0,
+      "fill": 0.0,
+      "plug_fed_through_mm": null,
+      "tool": "3.4 mm drill",
+      "verified": false,
+      "pattern": "keystone holder 2 (D-type cut-out)",
+      "pattern_least_web_mm": 1.61
+    },
+    {
+      "name": "keystone hole 3 in the front lip",
+      "face": "front_fold",
+      "centre_mm": [
+        362.0,
+        -19.81
+      ],
+      "size_mm": [
+        24.0,
+        24.0
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 0,
+      "fill": 0.0,
+      "plug_fed_through_mm": null,
+      "tool": "24 mm (15/16 in) step drill",
+      "verified": false,
+      "pattern": "keystone holder 3 (D-type cut-out)",
+      "pattern_least_web_mm": 1.61
+    },
+    {
+      "name": "keystone hole 3 M3 right",
+      "face": "front_fold",
+      "centre_mm": [
+        374.0,
+        -10.31
+      ],
+      "size_mm": [
+        3.4,
+        3.4
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 0,
+      "fill": 0.0,
+      "plug_fed_through_mm": null,
+      "tool": "3.4 mm drill",
+      "verified": false,
+      "pattern": "keystone holder 3 (D-type cut-out)",
+      "pattern_least_web_mm": 1.61
+    },
+    {
+      "name": "keystone hole 3 M3 left",
+      "face": "front_fold",
+      "centre_mm": [
+        350.0,
+        -29.31
+      ],
+      "size_mm": [
+        3.4,
+        3.4
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 0,
+      "fill": 0.0,
+      "plug_fed_through_mm": null,
+      "tool": "3.4 mm drill",
+      "verified": false,
+      "pattern": "keystone holder 3 (D-type cut-out)",
+      "pattern_least_web_mm": 1.61
+    }
+  ],
+  "routes": {
+    "Berserk AC": 723.9,
+    "Berserk Ethernet": 514.1,
+    "Berserk Ethernet BMC": 482.1,
+    "Kenshin Ethernet": 448.4
+  },
+  "on_top": {
+    "Berserk PSU leads (MI50, 24-pin, EPS)": "the Hercules' modular face is at the deck front under the H115i",
+    "Kenshin PSU leads": "short runs from the HX1200i beside its own board",
+    "Kenshin AC": "already leaves straight out of the rack rear",
+    "QSFP28 DAC, SFF-8643": "board to board over the top; under the deck they would need two more holes and longer cables"
+  },
+  "front_patch_plug_projection_mm": 26.0,
+  "edge_protection": "edge trim or grommet in every opening; not chosen (EDGE_TRIM allowance)",
+  "basis": "BMC and Kenshin LAN port positions, holder side, coupler, plug and cord sizes are allowances; survey before cutting"
+}

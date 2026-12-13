@@ -1,0 +1,39 @@
+id = "delock-86275"
+name = "Delock 86275 keystone holder for a D-type cut-out"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+A black plastic plate with one keystone port that mounts in a D-size (Neutrik D
+series) panel cut-out: a round hole of about 24 mm and two M3 screws. AIPC
+mounts three behind the shelf's front lip, each holding a Cat6A keystone coupler.
+The datasheet gives the outline (31 x 26 x 9.8 mm) and the 24 x 19 mm D-type
+screw pattern but not which side the plate goes on; the layout assumes it sits
+behind the lip with the coupler's face at the hole. Check on the part.
+"""
+
+[links]
+product = "https://www.delock.com/produkt/86275/merkmale.html?setLanguage=en"
+
+[[datasheets]]
+title = "Delock 86275 datasheet"
+url = "https://www.delock.com/produkt/86275/pdf.html?sprache=en"
+
+[model]
+source = "constructed"
+
+[dims]
+panel_cutout = { value = 24.0, evidence = "datasheet", source = "Delock 86275 datasheet: panel cut-out (diameter) ca. 24 mm" }
+plate_length = { value = 31.0, evidence = "datasheet", source = "Delock 86275 datasheet: dimensions (L x W x H) ca. 31 x 26 x 9.8 mm" }
+plate_width = { value = 26.0, evidence = "datasheet", source = "Delock 86275 datasheet: dimensions (L x W x H) ca. 31 x 26 x 9.8 mm" }
+depth = { value = 9.8, evidence = "datasheet", source = "Delock 86275 datasheet: dimensions (L x W x H) ca. 31 x 26 x 9.8 mm" }
+screw_pitch_long = { value = 24.0, evidence = "datasheet", source = "Delock 86275 datasheet: for D-type ports with 24 x 19 mm", note = "the two M3 holes on a diagonal, as on Neutrik D-size parts (assumed)" }
+screw_pitch_short = { value = 19.0, evidence = "datasheet", source = "Delock 86275 datasheet: for D-type ports with 24 x 19 mm", note = "the two M3 holes on a diagonal, as on Neutrik D-size parts (assumed)" }
+screw_hole = { value = 3.4, evidence = "allowance", note = "M3 clearance hole in the lip" }
+keystone_port_width = { value = 19.2, evidence = "datasheet", source = "Delock 86275 datasheet: keystone port 19.2 x 14.9 mm" }
+keystone_port_height = { value = 14.9, evidence = "datasheet", source = "Delock 86275 datasheet: keystone port 19.2 x 14.9 mm" }
+mass = { value = 0.005, unit = "kg", evidence = "assumed" }
+
+[[provides]]
+type = "keystone-port"
+value = "19.2 x 14.9 mm"
+count = 1
