@@ -76,6 +76,11 @@ PLUG_REACH = 120.0  # wall face to the cord's bend behind the plug
 RECEPTACLE_PITCH = 150.0  # centre to centre, one above the other
 GRIP_ROOM = 40.0  # free space on each side of a plug to grip it
 
+# --- Rack units under the GPU lab, top to bottom (owner's decision, 2026-12-12) ---------------------
+SWITCH_U = 1  # network switch, not chosen
+UPS_U = 3  # Eaton 9PX 6 kVA class (3U), not chosen; must fit between the rails (the G2 is listed 684 mm deep)
+# Everything below the UPS is reserved for another server.
+
 
 def box(w, d, h, x, y, z):
     return cq.Workplane("XY").box(w, d, h, centered=(False, False, False)).translate((x, y, z))
@@ -144,14 +149,18 @@ deck_t = SHELF.dim("sheet_thickness")
 deck_w, deck_d = SHELF.dim("deck_width"), SHELF.dim("deck_depth")
 shelf_local = hammond_shelf.envelope_parts(deck_w, deck_d, deck_t, rail_spacing=POST)
 bracket_below = -min(s.val().BoundingBox().zmin for s in shelf_local.values())  # bracket bottom below the deck top
-shelf_u = math.ceil((min_deck - bracket_below - RAIL_Z0) / U) + 1
-z_deck = RAIL_Z0 + (shelf_u - 1) * U + bracket_below
-baffle_z0 = z_deck - fold - baffle_gap - baffle_t
-assert baffle_z0 >= intake_plate_z0 + plate_side + EDGE_MARGIN - 1e-6, "baffle below the intake fan plate"
-
 exhaust_plate_z1 = ring_hi - EDGE_MARGIN
 z_exhaust = exhaust_plate_z1 - plate_side / 2
-assert exhaust_plate_z1 - plate_side >= z_deck + EDGE_MARGIN, ("exhaust fan plate reaches down to the shelf deck", z_exhaust)
+# Owner's decision (2026-12-12): the GPU lab goes at the top, the switch, UPS and room for another server
+# below it, in the intake zone's outside air. The deck runs to the wall, so the exhaust fan's plate must
+# stay above it: the shelf goes at the highest unit that allows.
+max_deck = exhaust_plate_z1 - plate_side - EDGE_MARGIN
+shelf_u = math.floor((max_deck - bracket_below - RAIL_Z0) / U) + 1
+z_deck = RAIL_Z0 + (shelf_u - 1) * U + bracket_below
+assert z_deck >= min_deck - 1e-6, ("no room for the intake fan plate and baffle under the shelf", z_deck, min_deck)
+assert exhaust_plate_z1 - plate_side >= z_deck + EDGE_MARGIN - 1e-6, ("exhaust fan plate reaches down to the shelf deck", z_exhaust)
+baffle_z0 = z_deck - fold - baffle_gap - baffle_t
+assert baffle_z0 >= intake_plate_z0 + plate_side + EDGE_MARGIN - 1e-6, "baffle below the intake fan plate"
 
 # --- Seal and wall --------------------------------------------------------------------------------
 deck_rear = YF + deck_d
@@ -234,13 +243,31 @@ assert y_wall - pt > deck_rear, "fan plates reach the shelf deck"
 
 # --- Receptacles beside the cabinet ---------------------------------------------------------------
 # On the wall to the cabinet's right, outside the foam ring: reachable without moving the cabinet and
-# clear of the air path. Centred on the free rack units, where the PDUs go; each PDU's cord leaves
-# through a brush grommet in the right side panel near the back.
+# clear of the air path. Centred on the UPS's units: circuit A feeds the UPS, whose cord leaves through a
+# brush grommet in the right side panel near the back; circuit B is for the server below.
 x_rec = (CW + wall_x1) / 2
 assert x_rec - PLUG_DIAMETER / 2 - CW >= GRIP_ROOM, ("no room to grip the plugs beside the cabinet", x_rec)
 assert wall_x1 - (x_rec + PLUG_DIAMETER / 2) >= GRIP_ROOM, ("no room to grip the plugs at the alcove side", x_rec)
-z_free0, z_free1 = RAIL_Z0 + top_u * U, RAIL_Z0 + U_COUNT * U
-z_rec_mid = (z_free0 + z_free1) / 2
+
+
+def u_z(first, count=1):
+    """Bottom and top above the floor of rack units first .. first + count - 1."""
+    return RAIL_Z0 + (first - 1) * U, RAIL_Z0 + (first - 1 + count) * U
+
+
+bays = {"switch": (shelf_u - SWITCH_U, SWITCH_U)}
+bays["ups"] = (bays["switch"][0] - UPS_U, UPS_U)
+bays["future"] = (1, bays["ups"][0] - 1)
+assert bays["future"][1] >= 1, ("no rack units left under the UPS", bays)
+for bay, (first, count) in bays.items():
+    z0, z1 = u_z(first, count)
+    solids[f"reserve_{bay}"] = box(RAIL_OPEN, y_rear_rail - YF, z1 - z0, x_mid - RAIL_OPEN / 2, YF, z0)
+    colors[f"reserve_{bay}"] = cq.Color(0.55, 0.75, 0.95, 0.25)
+z_rec_mid = sum(u_z(*bays["ups"])) / 2
+# A second full-depth shelf would reach the wall too: its deck must clear the intake fan's plate and leave
+# room for a baffle, which puts it at U{lowest_full_shelf_u} or higher, above the future bay. So the future bay
+# takes a rack-mount chassis or a shelf that stops at the rear rails.
+lowest_full_shelf_u = math.ceil((min_deck - bracket_below - RAIL_Z0) / U) + 1
 rec_w, rec_h = RECEPTACLE_PLATE
 assert RECEPTACLE_PITCH >= rec_h, "receptacle plates overlap"
 receptacle_z = {"a": z_rec_mid - RECEPTACLE_PITCH / 2, "b": z_rec_mid + RECEPTACLE_PITCH / 2}
@@ -356,9 +383,15 @@ report = {
         "rear_door": "removed; the wall is the back",
     },
     "rack_units": {
-        "intake_zone": f"U1-U{shelf_u - 1}: keep empty; intake air runs forward under the shelf",
-        "gpulab": f"U{shelf_u}-U{top_u} (shelf brackets U{shelf_u}-U{shelf_u + 1})",
-        "free": f"U{top_u + 1}-U{U_COUNT}, in the exhaust zone" if top_u < U_COUNT else "none",
+        "gpulab": f"U{shelf_u}-U{top_u} (shelf brackets U{shelf_u}-U{shelf_u + 1}), the highest the exhaust fan allows",
+        "free_above": f"U{top_u + 1}-U{U_COUNT}, in the exhaust zone" if top_u < U_COUNT else "none",
+        **{bay: f"U{first}-U{first + count - 1}" if count > 1 else f"U{first}" for bay, (first, count) in bays.items()},
+        "below_shelf": "intake zone: outside air runs forward from the intake fan through these units and up to the shelf",
+        "deck_to_exhaust_plate_mm": round(exhaust_plate_z1 - plate_side - z_deck, 1),
+        "future_limits": (
+            f"a rack-mount chassis, or a shelf that stops at the rear rails: a deck reaching the wall below U{lowest_full_shelf_u} "
+            f"would cover the intake fan (plate {intake_plate_z0:.0f}-{intake_plate_z0 + plate_side:.0f} mm above the floor)"
+        ),
         "deck_top_above_floor_mm": round(z_deck, 1),
         "node_top_above_floor_mm": round(node_top, 1),
     },
@@ -401,6 +434,7 @@ report = {
         "cfm_needed_current_load": {f"{dt}C_rise": round(cfm_for(psu_w, dt)) for dt in (10, 15, 20)},
         "cfm_needed_design_target": {f"{dt}C_rise": round(cfm_for(DESIGN_TARGET_W, dt)) for dt in (10, 15, 20)},
         "design_target_w": DESIGN_TARGET_W,
+        "headroom_w_15C_rise": round(est_cfm * 15 * CFM_PER_W_C - psu_w),
     },
     "louver_velocity_fpm": {
         "free_area_ft2_per_side": round(louver_free_ft2, 2),

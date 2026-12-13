@@ -68,7 +68,7 @@ The [rear seal](../parts/labrack-rear-seal.md) is a ring of closed-cell foam (EP
 ## Air path
 
 1. The intake fan blows into the space behind the rear rails, below the [baffle](../parts/labrack-rear-baffle.md). That space spans the full inside width, from the rear rails to the wall.
-2. The baffle is 597 × 110 × 12 mm, with its top 576 mm above the floor and 5 mm under the deck's folds. A brush strip closes that 5 mm. The air can't go straight up to the exhaust, so it runs forward under the shelf through U1–U7.
+2. The baffle is 597 × 110 × 12 mm, with its top 843 mm above the floor and 5 mm under the deck's folds. A brush strip closes that 5 mm. The air can't go straight up to the exhaust, so it runs forward under the shelf through U1–U13, past the switch, the UPS and the server bay, which all breathe outside air. Their heat warms the GPU lab's inlet: a UPS losing about 200 W adds under 1 °C at the estimated flow; a second GPU server would add about 10 °C.
 3. It rises past the shelf through the gaps round the deck:
 
    | Gap | Area |
@@ -85,11 +85,17 @@ Most of the air will take the side gaps, past the cards' brackets and tails rath
 
 | Units | Use |
 | --- | --- |
-| U1–U7 | Intake zone: keep empty |
-| U8–U13 | GPU lab: shelf brackets in U8–U9; deck top 619 mm and node top 824 mm above the floor |
-| U14–U22 | Free, 9U, in the exhaust zone |
+| U20–U22 | Free, 3U, in the exhaust zone |
+| U14–U19 | GPU lab: shelf brackets in U14–U15; deck top 886 mm and node top 1,090 mm above the floor |
+| U13 | Network switch (not chosen) |
+| U10–U12 | UPS: Eaton 9PX 6 kVA class, 3U (not chosen) |
+| U1–U9 | Reserved for another server |
 
-The layout puts the shelf at the lowest unit that leaves room for the intake fan plate and the baffle below it. The rail's bottom height (150 mm above the cabinet's underside) is an allowance.
+The owner's order (2026-12-12), top to bottom: GPU lab, switch, UPS, then room for another server. Everything under the shelf is in the intake zone and breathes outside air. The layout puts the shelf at the highest unit the exhaust fan allows: the deck runs to 12.6 mm from the wall, so the fan's plate must stay above it. At U14 the deck is 11.6 mm under the plate, with the cabinet's rail and caster heights still allowances: measure before cutting the wall, and drop the shelf one unit if the margin goes. The rail's bottom height (150 mm above the cabinet's underside) is an allowance.
+
+**The exhaust fan behind the cards.** At U14 the RTX 3090, the card nearest the wall, stands 45 mm in front of the bottom 108 mm of the exhaust opening (35 % of its height). Air reaches the fan over and around the card; the owner accepts the lost flow. A shelf at U11 would clear the opening, at the cost of three units under it.
+
+**The server bay (U1–U9)** takes a rack-mount chassis, or a shelf that stops at the rear rails. A full-depth shelf like the Hammond reaches the wall: below U8 its deck would cover the intake fan, and from U8 up it runs into the UPS. A front-to-back server there blows its exhaust into the intake air behind the rails, so its heat goes round to the GPU lab. Heat is the bigger limit: the fans' estimate leaves about 1.6 kW at a 15 °C rise over the GPU lab's 3.26 kW, not enough for a second 3 kW server (open item 9).
 
 ## Heat and airflow
 
@@ -126,11 +132,11 @@ Two 30 A 240 V circuits are planned, each to one NEMA L6-30R and a 30 A 240 V ra
 | A | GPU lab (Corsair WS3000, 3,260 W, 13.6 A) and the two wall fans (240 W, 1 A) | 3,500 W of 5,760 W |
 | B | Free: the AIPC workstations later (Berserk and Kenshin together about 11.6 A) | — |
 
-The WS3000 needs 220–240 V with a C19 inlet. Garage receptacles need GFCI protection (NEC 210.8(A)(2)): check the PSUs' leakage against the 5 mA trip before buying the breakers. Horizontal 1U PDUs fit in the free units above the GPU lab.
+The WS3000 needs 220–240 V with a C19 inlet. Garage receptacles need GFCI protection (NEC 210.8(A)(2)): check the PSUs' leakage against the 5 mA trip before buying the breakers. Circuit A feeds the UPS, which feeds the GPU lab; the wall fans must be on the UPS's output too, or the GPU lab runs on battery with no cooling. Circuit B is for the server below. PDUs, if needed, go in the server bay or above the GPU lab.
 
-**Receptacles beside the cabinet.** The two L6-30R receptacles go on the wall to the cabinet's right, one above the other in single-gang boxes, 150 mm apart, centred 128 mm right of the cabinet and 953 and 1,103 mm above the floor, level with the free rack units where the PDUs go. Each PDU's L6-30P cord leaves through a brush grommet in the right side panel near the back. Not between the fans behind the cabinet:
+**Receptacles beside the cabinet.** The two L6-30R receptacles go on the wall to the cabinet's right, one above the other in single-gang boxes, 150 mm apart, centred 128 mm right of the cabinet and 642 and 792 mm above the floor, level with the UPS. The UPS's L6-30P cord leaves through a brush grommet in the right side panel near the back, and so does the server's. Not between the fans behind the cabinet:
 
-- the shelf deck runs to 12.6 mm from the wall, and the RTX 3090 and its power cable come to about 824 mm high within 45 mm of it; the exhaust fan's plate starts at 897 mm. That leaves about 73 mm, under a 114 mm wall plate, with no room for a plug;
+- the wall between the fans is the strip the intake air flows up behind the rails, and from the baffle up it is behind the shelf deck, which runs to 12.6 mm from the wall;
 - inside the foam ring a plug can only be reached by rolling the 99 kg cabinet out, and the plug is how the rack is cut off in an emergency.
 
 The model has each plate and a 60 mm × 120 mm envelope for each plug (allowances), with at least 40 mm to grip a plug on each side.
@@ -149,7 +155,8 @@ The cabinet (80 kg listed) and the GPU lab (19.4 kg) total about 99 kg, well und
 6. **fanctl for the OA280EC:** fanctl's garage site is redesigned for these fans (e617864). Still open: the fans' signal isolation (ask Orion, then the diode test), the stall alarm and the shutdown, and a test on the real fans.
 7. **Foam:** choose a closed-cell strip and check its compression data at 75 mm from 102 mm.
 8. **Measure the real airflow** from the intake-to-exhaust temperature rise at a known load. Then replace the 0.5 derate in the fan spec.
-9. **Growth:** beyond about 5–6 kW, two fans per side need an 800 mm wide cabinet.
+9. **Growth:** a second GPU server in U1–U9 brings the rack to about 6.5 kW, past the one-fan-per-side estimate (4.8 kW at a 15 °C rise). Beyond about 5–6 kW, two fans per side need an 800 mm wide cabinet.
 10. **Condensation and dust:** cold, damp intake air in winter.
 11. **Alcove depth:** the cabinet stands 75 mm out of the 31.5 in alcove. Owner to solve later.
 12. **Receptacles:** confirm the stud bay beside the cabinet for two single-gang boxes, and the grommet hole in the right side panel.
+13. **UPS and switch:** choose them. The UPS must fit between the rails (the 9PX G2 is listed 684 mm deep, the 9PX6K 721 mm) and on the rails' 686 mm spacing; its rear outlets need right-angle plugs beside the exhaust strip's fan footprint. Put the wall fans on its output.

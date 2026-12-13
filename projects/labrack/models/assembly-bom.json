@@ -124,6 +124,11 @@
       "garage_wall",
       "garage_floor"
     ],
+    "keepout:rack-reservations": [
+      "reserve_switch",
+      "reserve_ups",
+      "reserve_future"
+    ],
     "keepout:garage-receptacles": [
       "garage_receptacle_a",
       "garage_receptacle_a_plug",

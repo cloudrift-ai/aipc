@@ -34,11 +34,16 @@
     "rear_door": "removed; the wall is the back"
   },
   "rack_units": {
-    "intake_zone": "U1-U7: keep empty; intake air runs forward under the shelf",
-    "gpulab": "U8-U13 (shelf brackets U8-U9)",
-    "free": "U14-U22, in the exhaust zone",
-    "deck_top_above_floor_mm": 619.2,
-    "node_top_above_floor_mm": 823.7
+    "gpulab": "U14-U19 (shelf brackets U14-U15), the highest the exhaust fan allows",
+    "free_above": "U20-U22, in the exhaust zone",
+    "switch": "U13",
+    "ups": "U10-U12",
+    "future": "U1-U9",
+    "below_shelf": "intake zone: outside air runs forward from the intake fan through these units and up to the shelf",
+    "deck_to_exhaust_plate_mm": 11.6,
+    "future_limits": "a rack-mount chassis, or a shelf that stops at the rear rails: a deck reaching the wall below U8 would cover the intake fan (plate 161-546 mm above the floor)",
+    "deck_top_above_floor_mm": 885.9,
+    "node_top_above_floor_mm": 1090.4
   },
   "seal": {
     "foam_mm": [
@@ -61,7 +66,7 @@
       110.0,
       12.0
     ],
-    "top_above_floor_mm": 576.1,
+    "top_above_floor_mm": 842.8,
     "below_deck_folds_mm": 5.0
   },
   "wall_openings": {
@@ -101,7 +106,8 @@
       "15C_rise": 1173,
       "20C_rise": 880
     },
-    "design_target_w": 10000.0
+    "design_target_w": 10000.0,
+    "headroom_w_15C_rise": 1577
   },
   "louver_velocity_fpm": {
     "free_area_ft2_per_side": 0.5,
@@ -124,8 +130,8 @@
       "centre_from_cabinet_left_mm": 728.1,
       "centre_right_of_cabinet_mm": 128.1,
       "centres_above_floor_mm": {
-        "a": 952.9,
-        "b": 1102.9
+        "a": 641.7,
+        "b": 791.7
       },
       "basis": "wall beside the cabinet, outside the foam ring, level with the free rack units for the PDUs; PDU cords through a brush grommet in the right side panel near the back"
     }
@@ -138,7 +144,7 @@
   },
   "gpulab_instances": 179,
   "collision_pairs_checked": {
-    "labrack": 780,
-    "against_gpulab": 6981
+    "labrack": 903,
+    "against_gpulab": 7518
   }
 }

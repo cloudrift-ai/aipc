@@ -15,7 +15,7 @@ A 22U Sysracks SRF 22.6.8 with its rear door off, pushed against the garage's ex
 | [Lab rack rear baffle](parts/labrack-rear-baffle.md) | 1 | Board at shelf height from the rear rails to the wall: intake zone below, exhaust zone above |
 | [Orion OA280EC-22-1TB24A](parts/orion-oa280ec-22-1tb24a.md) | 2 | 280 mm 230 V EC fans in 12 × 12 in wall openings: intake below the shelf, exhaust above |
 | [Lab rack fan plate](parts/labrack-fan-plate.md) | 2 | Mounting plate and opening sleeve for each fan, on the room side of the wall |
-| [Hammond RSUS1931BK1](parts/hammond-rsus1931bk1.md) | 1 | The GPU lab's sliding shelf, with the node on it, at U8 |
+| [Hammond RSUS1931BK1](parts/hammond-rsus1931bk1.md) | 1 | The GPU lab's sliding shelf, with the node on it, at U14, the top of the rack; a switch (U13), a UPS (U10–U12) and room for another server (U1–U9) below |
 | [Mains power](parts/mains-power.md) | 2 | Two 30 A 240 V circuits, each to an L6-30R on the wall beside the cabinet and a 30 A rack PDU (not chosen) |
 
 The GPU lab node itself (board, cards, risers, PSU, cables) is imported from the gpulab build's model; its parts are listed in [gpulab](../gpulab/README.md).
