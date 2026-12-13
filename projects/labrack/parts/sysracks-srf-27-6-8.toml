@@ -1,5 +1,5 @@
-part = "purchased/sysracks-srf-22-6-8"
-role = "22U cabinet with its rear door off, pushed against the garage wall on a foam seal; the wall is its back"
+part = "purchased/sysracks-srf-27-6-8"
+role = "27U cabinet with its rear door off, pushed against the garage wall on a foam seal; the wall is its back"
 status = "selected"
 quantity = 1
 systems = ["rack"]
@@ -17,8 +17,8 @@ is assembled and measured.
 panel_thickness = { value = 1.5, unit = "mm", evidence = "allowance", note = "side, roof and floor sheet; measure" }
 front_door_depth = { value = 25.0, unit = "mm", evidence = "allowance", note = "outer front face to the inside of the glass door and its frame; measure" }
 rear_frame_width = { value = 50.0, unit = "mm", evidence = "allowance", note = "flat rear face of the frame round the open back, for the foam; measure" }
-underside_height = { value = 100.0, unit = "mm", evidence = "allowance", note = "garage floor to the cabinet's underside on its 2 in casters or M10 feet; measure" }
-rail_bottom_height = { value = 150.0, unit = "mm", evidence = "allowance", note = "bottom of U1 above the cabinet's underside; measure" }
+underside_height = { value = 77.2, unit = "mm", evidence = "datasheet", source = "series drawing (37U): 1870.5 on casters less 1793.3 body", note = "on its 2 in casters; the layout asserts this plus the body equals the catalog height; measure" }
+rail_bottom_height = { value = 100.0, unit = "mm", evidence = "allowance", note = "bottom of U1 above the cabinet's underside; the body is 188 mm taller than its 27U of rail; measure" }
 rail_sheet_thickness = { value = 2.0, unit = "mm", evidence = "allowance", note = "rail steel; measure" }
 rail_flange_width = { value = 16.0, unit = "mm", evidence = "allowance", note = "EIA-310 mounting flange beside the 450 mm opening" }
 

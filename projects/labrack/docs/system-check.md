@@ -6,18 +6,6 @@ Statuses: **FAIL** means declared data conflicts; **BLOCKED** means the data nee
 
 **Summary:** 1 BLOCKED, 12 provisional, 3 pass
 
-## Process errors
-
-- byson-gable-vent-16x16: render.png missing or older than its model (run make render)
-- eaton-9px3000grt: render.png missing or older than its model (run make render)
-- labrack-fan-plate: render.png missing or older than its model (run make render)
-- labrack-rear-baffle: render.png missing or older than its model (run make render)
-- labrack-rear-seal: render.png missing or older than its model (run make render)
-- leviton-2320: render.png missing or older than its model (run make render)
-- orion-oa280ec-22-1tb24a: render.png missing or older than its model (run make render)
-- sysracks-srf-22-6-8: render.png missing or older than its model (run make render)
-- models/renders/assembly.png missing or older than the assembly (run make render)
-
 ## Unspecified parts
 
 These parts have not been chosen, so nothing that depends on them can be checked:
@@ -38,11 +26,11 @@ These parts have not been chosen, so nothing that depends on them can be checked
 | provisional | count | `ec-fan-control` | need 2 x ec-fan-control=pwm 300 hz-30 khz open-collector pull-down (or 0-10 v), open-collector tach 3 ppr, signal ground, have 2 |
 | provisional | value | `exterior-louver` | system needs 101..; provided by byson-gable-vent-16x16 (net free area per exterior louver, so the air at the current load (15 C rise) stays under 600 fpm; cad/layout.py asserts this matches its computed need) |
 | provisional | count | `exterior-louver` | need 2 x exterior-louver, have 2 |
-| provisional | value | `rack-post-depth` | hammond-rsus1931bk1 needs 457.2..711.2; provided by sysracks-srf-22-6-8 (front-to-rear rack-post spacing range accepted by the slides) |
-| provisional | count | `rack-units` | need 4 x rack-units, have 22 |
+| provisional | value | `rack-post-depth` | hammond-rsus1931bk1 needs 457.2..711.2; provided by sysracks-srf-27-6-8 (front-to-rear rack-post spacing range accepted by the slides) |
+| provisional | count | `rack-units` | need 4 x rack-units, have 27 |
 | pass | value | `mains-circuit` | eaton-9px3000grt needs NEMA L6-20R, 200-240 V, 20 A; provided by leviton-2320 (input cord C19 to L6-20P, 6 ft) |
 | pass | count | `mains-circuit` | need 2 x mains-circuit=nema l6-20r, 200-240 v, 20 a, have 2 |
-| pass | value | `rack-standard` | hammond-rsus1931bk1 needs EIA-310 19 in; provided by sysracks-srf-22-6-8 |
+| pass | value | `rack-standard` | hammond-rsus1931bk1 needs EIA-310 19 in; provided by sysracks-srf-27-6-8 |
 
 ## Assembly coverage
 
@@ -54,7 +42,7 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 
 - **byson-gable-vent-16x16**: no datasheet recorded. Sold on Amazon and Walmart with no manufacturer datasheet; sizes are from the Amazon listing's size table (owner, 2026-12-12 and 2026-12-13). Net free area is not published.
 
-Not fetched locally (run `make datasheets`): eaton-9px3000grt, hammond-rsus1931bk1, leviton-2320, orion-oa280ec-22-1tb24a, sysracks-srf-22-6-8.
+Not fetched locally (run `make datasheets`): eaton-9px3000grt, hammond-rsus1931bk1, leviton-2320, orion-oa280ec-22-1tb24a, sysracks-srf-27-6-8.
 
 ## Weak-evidence dimensions
 
@@ -69,4 +57,4 @@ Dimensions not backed by a datasheet, standard or measurement, by part:
 - leviton-2320: 2 allowance, 4 datasheet, 3 listing
 - mains-power: 2 allowance
 - orion-oa280ec-22-1tb24a: 1 assumed, 36 datasheet, 1 unknown
-- sysracks-srf-22-6-8: 7 allowance, 4 datasheet, 8 listing, 3 standard, 5 unknown
+- sysracks-srf-27-6-8: 6 allowance, 5 datasheet, 10 listing, 3 standard, 1 unknown

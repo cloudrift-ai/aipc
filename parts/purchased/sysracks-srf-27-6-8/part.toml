@@ -1,0 +1,97 @@
+id = "sysracks-srf-27-6-8"
+name = "Sysracks SRF 27.6.8 27U floor-standing cabinet (600 x 800)"
+category = "purchased"
+evidence = "listing"
+notes = """
+27U, 32 in deep, 19 in floor-standing IT cabinet from the SRF series, the glass-door
+model of the 27U size; the same series as the SRF 22.6.8, 5U (222 mm) taller.
+
+From Sysracks' series drawing (the 37U model's):
+- Front: glass door with hexagonal vented strips along the frame and a latch lock.
+- Rear: solid metal door. Sides: a removable side door over a side panel.
+- Roof: four fans, the air control panel and a brush cable entrance.
+- Floor: a size-adjustable cooling hole and brush cable entries.
+- 2 in casters and M10 x 70 adjustable feet.
+The product page adds three brush cable entries, an 8-way PDU and one fixed shelf.
+
+Height: the catalog's 600 x 800 x 1465 mm (24 x 32 x 58 in) includes the casters.
+The series drawing gives the 37U 1793.3 mm body and 1870.5 mm on casters, and the
+catalog lists the 37U at 1870 mm, so catalog heights are on casters; the body here
+is the catalog height less the drawing's 77.2 mm. The manual lists 1473 mm (8 mm
+more). The product page's "Height 47.3 in (120 cm)" is the 27U of rail. Rail depth:
+27 in / 686 mm on the product page, 760 mm in its feature list.
+
+Sysracks USA, West Sacramento CA: listed at 1,120 USD on sysracks.com (December
+2026).
+"""
+
+[links]
+product = "https://sysracks.com/product/27u-32-depth-it-telecom-cabinet-srf-27-6-8/"
+catalog = "https://sysracks.com/catalog/racks-by-size/27u/"
+series = "https://sysracks.com/catalog/floor-standing-rack-cabinets/sysracks-srf-800/"
+
+[[datasheets]]
+title = "Sysracks SRF series assembly manual (PDF, 85 MB)"
+url = "https://sracks-api.sysracks.com/storage/files/files/2180/sysracks-srf-manual-5.pdf"
+
+[[datasheets]]
+title = "Sysracks SRF series drawing (37U model)"
+url = "https://sracks-api.sysracks.com/storage/files/files/3223/design-drawing-37u-1-1-1024x725.png"
+
+[model]
+source = "constructed"
+notes = "Panel envelope from the outer dims, written by the labrack layout: side panels, roof, floor, front door, rails and the rear frame; no rear door."
+
+[dims]
+outer_width = { value = 600.0, unit = "mm", evidence = "listing", source = "sysracks.com 27U catalog: 600x800x1465 mm; product page: 24 in (61 cm)" }
+outer_depth = { value = 800.0, unit = "mm", evidence = "listing", source = "sysracks.com 27U catalog: 600x800x1465 mm; product page: 32 in (81.3 cm)" }
+height_on_casters = { value = 1465.0, unit = "mm", evidence = "listing", source = "sysracks.com 27U catalog: 600x800x1465 mm (58 in)", note = "manual (manuals.plus) says 1473 mm; catalog heights include the casters (37U: catalog 1870, drawing 1870.5 on casters)" }
+caster_height = { value = 77.2, unit = "mm", evidence = "datasheet", source = "series drawing (37U): 1870.5 on casters less 1793.3 body", note = "37U drawing; check the 27U uses the same casters" }
+outer_height = { value = 1387.8, unit = "mm", evidence = "listing", source = "catalog 1465 mm on casters less the drawing's 77.2 mm casters" }
+rack_units = { value = 27, unit = "U", evidence = "listing", source = "product page: 27U" }
+rail_height = { value = 1200.15, unit = "mm", evidence = "standard", source = "EIA-310: 27 x 44.45 mm; matches the product page's 120 cm 'height'" }
+rail_hole_spacing = { value = 465.0, unit = "mm", evidence = "standard", source = "EIA-310 19 in; series drawing shows 465" }
+rail_opening = { value = 450.0, unit = "mm", evidence = "standard", source = "EIA-310 19 in; series drawing shows 450" }
+rail_depth_max = { value = 686.0, unit = "mm", evidence = "listing", source = "product page: rail-to-rail max distance 27 in (68.6 cm)", note = "the page's feature list says 30 in (760 mm); minimum not stated" }
+front_glass_thickness = { value = 4.0, unit = "mm", evidence = "listing", source = "sysracks.com series page: 4 mm tempered glass door in a perforated frame" }
+roof_fan_count = { value = 4, unit = "count", evidence = "listing", source = "product page: 4 fans in the roof" }
+stock_fan_size = { value = "", evidence = "unknown", note = "not stated; measure" }
+caster_size = { value = 50.8, unit = "mm", evidence = "datasheet", source = "series drawing: 2 in casters", note = "37U drawing" }
+foot_thread_diameter = { value = 10.0, unit = "mm", evidence = "datasheet", source = "series drawing: M10x70 adjustable feet", note = "37U drawing" }
+foot_length = { value = 70.0, unit = "mm", evidence = "datasheet", source = "series drawing: M10x70 adjustable feet", note = "37U drawing" }
+load_rating = { value = 800.0, unit = "kg", evidence = "listing", source = "sysracks.com SRF 800 series page: loading capacity 800 kg (1763.7 lbs)" }
+mass = { value = 90.0, unit = "kg", evidence = "listing", source = "product page: 198.4 lbs" }
+
+[[provides]]
+type = "rack-standard"
+value = "EIA-310 19 in"
+evidence = "datasheet"
+note = "465 mm hole spacing on the series drawing"
+
+[[provides]]
+type = "rack-units"
+count = 27
+evidence = "listing"
+note = "product page: 27U; product page height 120 cm = 27U of rail"
+
+[[provides]]
+type = "rack-post-depth"
+evidence = "unknown"
+note = "adjustable, up to 686 mm per the product page (760 mm in its feature list); set it and measure once assembled"
+
+[[provides]]
+type = "cabinet-front-clearance"
+evidence = "unknown"
+note = "glass front door; measure from the front rail plane to the door"
+
+[[provides]]
+type = "cabinet-rear-clearance"
+evidence = "unknown"
+note = "solid steel rear door; measure from the rear rail plane to the door"
+
+[[requires]]
+type = "ac-power"
+load = ""
+unit = "W"
+evidence = "unknown"
+note = "four roof fans and the air controller; supply and draw not published. A build that removes the roof fans drops this."

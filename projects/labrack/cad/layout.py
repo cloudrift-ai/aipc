@@ -1,4 +1,4 @@
-"""Lab rack: a Sysracks SRF 22.6.8 with its rear door off, sealed to the garage wall and cooled by outside air.
+"""Lab rack: a Sysracks SRF 27.6.8 with its rear door off, sealed to the garage wall and cooled by outside air.
 
 Run with ``hwkit cad`` (``make cad BUILD=labrack``). Builds the assembly, exports the
 library models this build owns, and writes models/labrack-report.json: depth from the
@@ -40,7 +40,7 @@ OUT = paths.MODELS
 OUT.mkdir(parents=True, exist_ok=True)
 GPULAB = paths.PROJECTS / "gpulab"
 
-CAB = spec.get("sysracks-srf-22-6-8")
+CAB = spec.get("sysracks-srf-27-6-8")
 FAN = spec.get("orion-oa280ec-22-1tb24a")
 SHELF = spec.get("hammond-rsus1931bk1")
 SEAL = spec.get("labrack-rear-seal")
@@ -58,7 +58,7 @@ INCH = 25.4
 PLUG_ROOM = 50.0  # deck front to the inside of the glass door: right-angle C19 and slim Ethernet plugs
 DECK_WALL_CLEAR_MIN = 10.0  # shelf deck's rear edge to the wall
 WALL_OPENING = 12 * INCH  # 12 x 12 in fan openings
-WALL_THICKNESS = 140.0  # 2x4 stud, sheathing, siding and drywall (assumed; measure the wall)
+WALL_THICKNESS = 7.25 * INCH  # owner, 2026-12-13: at least 6.5 in from the drywall face to the stucco, plus its ~3/4 in
 EDGE_MARGIN = 10.0  # fan plate to the foam ring, and plate to baffle
 FANS_PER_SIDE = 1  # a 600 mm wide back covers one 12 x 12 in opening per zone
 LOUVER_VELOCITY_MAX = 600.0  # fpm: above this a louver whistles and pulls in rain
@@ -74,7 +74,7 @@ ALCOVE_HEIGHT = 60 * INCH
 STUD_SPACING = 16 * INCH
 STUD_WIDTH = 1.5 * INCH  # a 2x4 on edge (standard)
 FIRST_STUD_FROM_LEFT = (6.8 * INCH, 7.0 * INCH)  # owner's measurement, as a range
-STUD_DEPTH = 3.5 * INCH  # a 2x4 (standard)
+STUD_DEPTH = 5.5 * INCH  # a 2x6: inferred from the 6.5 in to the stucco (a 2x4 wall is about 4.5 in)
 STUD_NOTCH_MAX = 0.25  # IRC R602.6: notch in an exterior or bearing wall stud, fraction of its depth
 RECEPTACLE_BOX_WIDTH = 2.3 * INCH  # single-gang old-work box, outside width (allowance)
 
@@ -120,6 +120,7 @@ POST = next(p for p in CAB.provides if p["type"] == "rack-post-depth")["value"]
 U_COUNT = int(CAB.dim("rack_units"))
 assert abs(U_COUNT * U - RAIL_H) < 0.5, ("rail height is not the cabinet's rack units", U_COUNT, RAIL_H)
 assert POST <= CAB.dim("rail_depth_max"), ("rails set deeper than the cabinet allows", POST)
+assert abs(Z0 + CH - CAB.dim("height_on_casters")) < 0.5, ("underside height plus body differs from the catalog height", Z0 + CH)
 lo, hi = hammond_shelf.MOUNT_DEPTH_RANGE
 assert lo <= POST <= hi, ("rail spacing outside the shelf's range", POST, (lo, hi))
 
@@ -161,14 +162,17 @@ shelf_local = hammond_shelf.envelope_parts(deck_w, deck_d, deck_t, rail_spacing=
 bracket_below = -min(s.val().BoundingBox().zmin for s in shelf_local.values())  # bracket bottom below the deck top
 exhaust_plate_z1 = ring_hi - EDGE_MARGIN
 z_exhaust = exhaust_plate_z1 - plate_side / 2
-# Owner's decision (2026-12-12): the GPU lab goes at the top, the switch, UPS and room for another server
-# below it, in the intake zone's outside air. The deck runs to the wall, so the exhaust fan's plate must
-# stay above it: the shelf goes at the highest unit that allows.
-max_deck = exhaust_plate_z1 - plate_side - EDGE_MARGIN
+# Owner's decisions: the GPU lab goes above the switch, the UPSs and room for another server, which sit
+# in the intake zone's outside air (2026-12-12); the 27U cabinet lets the exhaust fan sit wholly above the
+# GPU lab (2026-12-13), so its hot air rises straight into the fan and no card shades the opening. The
+# shelf goes at the highest unit that keeps the node under the exhaust fan's plate.
+fit = json.loads((GPULAB / "models" / "gpulab-fit-report.json").read_text())
+node_h = fit["max_component_z_mm"]  # deck top to the node's highest point
+max_deck = exhaust_plate_z1 - plate_side - EDGE_MARGIN - node_h
 shelf_u = math.floor((max_deck - bracket_below - RAIL_Z0) / U) + 1
 z_deck = RAIL_Z0 + (shelf_u - 1) * U + bracket_below
 assert z_deck >= min_deck - 1e-6, ("no room for the intake fan plate and baffle under the shelf", z_deck, min_deck)
-assert exhaust_plate_z1 - plate_side >= z_deck + EDGE_MARGIN - 1e-6, ("exhaust fan plate reaches down to the shelf deck", z_exhaust)
+assert exhaust_plate_z1 - plate_side >= z_deck + node_h + EDGE_MARGIN - 1e-6, ("exhaust fan plate reaches down to the GPU lab", z_exhaust)
 baffle_z0 = z_deck - fold - baffle_gap - baffle_t
 assert baffle_z0 >= intake_plate_z0 + plate_side + EDGE_MARGIN - 1e-6, "baffle below the intake fan plate"
 
@@ -274,7 +278,6 @@ for name, s in shelf_local.items():
 
 step = GPULAB / "models" / "gpulab-assembly.step"
 assert step.is_file(), f"{step} missing: run make all BUILD=gpulab first"
-fit = json.loads((GPULAB / "models" / "gpulab-fit-report.json").read_text())
 assert [round(v, 3) for v in fit["deck_mm"]] == [round(deck_w, 3), round(deck_d, 3)], "gpulab deck differs from the shelf spec"
 node: dict[str, tuple[cq.Shape, cq.Color | None]] = {}
 for shape, name, loc, color in cq.Assembly.importStep(str(step)):
@@ -473,11 +476,12 @@ report = {
         "rear_door": "removed; the wall is the back",
     },
     "rack_units": {
-        "gpulab": f"U{shelf_u}-U{top_u} (shelf brackets U{shelf_u}-U{shelf_u + 1}), the highest the exhaust fan allows",
+        "gpulab": f"U{shelf_u}-U{top_u} (shelf brackets U{shelf_u}-U{shelf_u + 1}), the highest that keeps it under the exhaust fan",
         "free_above": f"U{top_u + 1}-U{U_COUNT}, in the exhaust zone" if top_u < U_COUNT else "none",
         **{bay: f"U{first}-U{first + count - 1}" if count > 1 else f"U{first}" for bay, (first, count) in bays.items()},
         "below_shelf": "intake zone: outside air runs forward from the intake fan through these units and up to the shelf",
         "deck_to_exhaust_plate_mm": round(exhaust_plate_z1 - plate_side - z_deck, 1),
+        "node_top_to_exhaust_plate_mm": round(exhaust_plate_z1 - plate_side - z_deck - node_h, 1),
         "future_limits": (
             f"a rack-mount chassis, or a shelf that stops at the rear rails: a deck reaching the wall below U{lowest_full_shelf_u} "
             f"would cover the intake fan (plate {intake_plate_z0:.0f}-{intake_plate_z0 + plate_side:.0f} mm above the floor)"

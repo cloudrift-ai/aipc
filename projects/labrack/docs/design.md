@@ -28,7 +28,7 @@ The rack stands in an alcove the owner measured at 34.5 in wide, 31.5 in deep an
 | --- | --- |
 | Cabinet's left side to the alcove's left side | 78.5 |
 | Free width right of the cabinet, for the receptacles | 198 |
-| Headroom above the cabinet (on 100 mm casters, allowance) | 181 |
+| Headroom above the cabinet (1,465 mm on its casters) | 59 |
 | **Cabinet front past the alcove's front** | **75 (open)** |
 
 **Depth is short by 75 mm.** The cabinet needs 875 mm from the wall and the alcove is 800 mm deep, so the glass door stands 75 mm out of it. The owner will solve this later; the layout reports it (`alcove.front_past_alcove_mm`) and doesn't assert on it. Width and height are asserted.
@@ -37,7 +37,7 @@ The rack stands in an alcove the owner measured at 34.5 in wide, 31.5 in deep an
 
 ## Cabinet
 
-The [Sysracks SRF 22.6.8](../parts/sysracks-srf-22-6-8.md) is 600 × 800 × 1243 mm with 22U of rail, about 1,050 USD at Sysracks USA. Its **rear door comes off**; everything else is sealed:
+The [Sysracks SRF 27.6.8](../parts/sysracks-srf-27-6-8.md) (owner, 2026-12-13, in place of the 22U SRF 22.6.8) is 600 × 800 × 1,465 mm on its casters with 27U of rail, about 1,120 USD at Sysracks USA. Sysracks' catalog heights include the 2 in casters: the series drawing puts the 37U at 1,870.5 mm on casters and 1,793.3 mm without (77 mm of casters), and the catalog lists it at 1,870 mm. So the body is about 1,388 mm and the cabinet fits the 60 in alcove with 59 mm to spare (51 mm by the manual's 1,473 mm). Measure it on its casters before cutting the wall. Its **rear door comes off**; everything else is sealed:
 
 - remove the four stock roof fans and their controller, and cover the openings with sheet steel;
 - tape or cover the front glass door's vented strips;
@@ -57,20 +57,20 @@ The [rear seal](../parts/labrack-rear-seal.md) is a ring of closed-cell foam (EP
 
 | | Intake | Exhaust |
 | --- | --- | --- |
-| Opening, 12 × 12 in, centre above the garage floor | 353 mm | 1,090 mm |
+| Opening, 12 × 12 in, centre above the garage floor | 330 mm | 1,212 mm |
 | Horizontal position | centred behind the cabinet | centred behind the cabinet |
 
-- Each [OA280EC](../parts/orion-oa280ec-22-1tb24a.md) (280 × 280 × 90 mm) sits in its opening with its body in the wall cavity (wall assumed 140 mm thick).
+- Each [OA280EC](../parts/orion-oa280ec-22-1tb24a.md) (280 × 280 × 90 mm) sits in its opening with its body in the wall cavity. The wall is at least 7.25 in (184 mm) thick: the owner drilled 6.5 in from the drywall face to the stucco (2026-12-13), plus about ¾ in of stucco. That depth means 2x6 studs (a 2x4 wall is about 4.5 in to the siding), an inference, not seen.
 - Its eight M6 holes on a 296 mm circle fall inside the 304.8 mm opening, so they can't reach the framing. It bolts to a [fan plate](../parts/labrack-fan-plate.md) screwed over the opening on the room side.
 - Line each opening with a sealed sleeve so outside air doesn't leak into the wall cavity, and keep the cable hole sealed with a brush grommet.
-- Both plates lie inside the foam ring with 10 mm to spare. The openings are 737 mm apart vertically; point the exhaust's exterior hood up or sideways so its warm air isn't drawn back in.
+- Both plates lie inside the foam ring with 10 mm to spare. The openings are 881 mm apart vertically; point the exhaust's exterior hood up or sideways so its warm air isn't drawn back in.
 - Each 12 × 12 in opening is in the stud bay between the first two studs (see [Alcove](#alcove)); the cabinet stands where the openings are centred in it. Watch for blocking or wiring in the bay when cutting.
 - **One fan per side is all a 600 mm wide back takes.** Two side by side would span two stud bays, about 711 mm.
 
 ## Air path
 
 1. The intake fan blows into the space behind the rear rails, below the [baffle](../parts/labrack-rear-baffle.md). That space spans the full inside width, from the rear rails to the wall.
-2. The baffle is 597 × 110 × 12 mm, with its top 843 mm above the floor and 5 mm under the deck's folds. A brush strip closes that 5 mm. The air can't go straight up to the exhaust, so it runs forward under the shelf through U1–U13, past the switch, the UPS and the server bay, which all breathe outside air. Their heat warms the GPU lab's inlet: a UPS losing about 200 W adds under 1 °C at the estimated flow; a second GPU server would add about 10 °C.
+2. The baffle is 597 × 110 × 12 mm, with its top 726 mm above the floor and 5 mm under the deck's folds. A brush strip closes that 5 mm. The air can't go straight up to the exhaust, so it runs forward under the shelf through U1–U12, past the switch, the UPS and the server bay, which all breathe outside air. Their heat warms the GPU lab's inlet: a UPS losing about 200 W adds under 1 °C at the estimated flow; a second GPU server would add about 10 °C.
 3. It rises past the shelf through the gaps round the deck:
 
    | Gap | Area |
@@ -87,18 +87,18 @@ Most of the air will take the side gaps, past the cards' brackets and tails rath
 
 | Units | Use |
 | --- | --- |
-| U20–U22 | Free, 3U, in the exhaust zone |
-| U14–U19 | GPU lab: shelf brackets in U14–U15; deck top 886 mm and node top 1,090 mm above the floor |
-| U13 | Network switch (not chosen) |
-| U11–U12 | UPS A: [Eaton 9PX3000GRT](../parts/eaton-9px3000grt.md), for the GPU lab and the intake fan |
-| U9–U10 | UPS B: Eaton 9PX3000GRT, for the future server and the exhaust fan |
-| U1–U8 | Reserved for another server |
+| U19–U27 | Free, 9U, in the exhaust zone, in front of the exhaust fan |
+| U13–U18 | GPU lab: shelf brackets in U13–U14; deck top 769 mm and node top 973 mm above the floor |
+| U12 | Network switch (not chosen) |
+| U10–U11 | UPS A: [Eaton 9PX3000GRT](../parts/eaton-9px3000grt.md), for the GPU lab and the intake fan |
+| U8–U9 | UPS B: Eaton 9PX3000GRT, for the future server and the exhaust fan |
+| U1–U7 | Reserved for another server |
 
-The owner's order (2026-12-12), top to bottom: GPU lab, switch, UPSs, then room for another server. Everything under the shelf is in the intake zone and breathes outside air. The layout puts the shelf at the highest unit the exhaust fan allows: the deck runs to 12.6 mm from the wall, so the fan's plate must stay above it. At U14 the deck is 11.6 mm under the plate, with the cabinet's rail and caster heights still allowances: measure before cutting the wall, and drop the shelf one unit if the margin goes. The rail's bottom height (150 mm above the cabinet's underside) is an allowance.
+The owner's order (2026-12-12), top to bottom: GPU lab, switch, UPSs, then room for another server. Everything under the shelf is in the intake zone and breathes outside air. The exhaust fan sits at the top of the foam ring, and the layout puts the shelf at the highest unit that keeps the whole GPU lab under the fan's plate (owner, 2026-12-13): the node's top is 46 mm under the plate and the deck 251 mm. The rail's bottom height (100 mm above the cabinet's underside) is an allowance: measure it before cutting the wall.
 
-**The exhaust fan behind the cards.** At U14 the RTX 3090, the card nearest the wall, stands 45 mm in front of the bottom 108 mm of the exhaust opening (35 % of its height). Air reaches the fan over and around the card; the owner accepts the lost flow. A shelf at U11 would clear the opening, at the cost of three units under it.
+**The exhaust fan above the cards.** The 27U cabinet's extra height lets the exhaust opening sit wholly above the GPU lab, so the cards' hot air rises straight into the fan and no card shades the opening (on the 22U the RTX 3090 covered 35 % of it). The nine free units above the node are in the exhaust air; anything put there runs hot and blocks the fan.
 
-**The server bay (U1–U8)** takes a rack-mount chassis, or a shelf that stops at the rear rails. A full-depth shelf like the Hammond reaches the wall: below U8 its deck would cover the intake fan, and from U8 up it runs into the UPSs. A front-to-back server there blows its exhaust into the intake air behind the rails, so its heat goes round to the GPU lab. Heat is the bigger limit: the fans' estimate leaves about 1.3 kW at a 15 °C rise, not enough for a second 3 kW server (open item 9).
+**The server bay (U1–U7)** takes a rack-mount chassis, or a shelf that stops at the rear rails. A full-depth shelf like the Hammond reaches the wall: below U9 its deck would cover the intake fan, and higher up it runs into the UPSs. A front-to-back server there blows its exhaust into the intake air behind the rails, so its heat goes round to the GPU lab. Heat is the bigger limit: the fans' estimate leaves about 1.3 kW at a 15 °C rise, not enough for a second 3 kW server (open item 9).
 
 ## Heat and airflow
 
@@ -121,9 +121,9 @@ The heat in the cabinet is the GPU lab at full load (3.26 kW) plus both UPSs' fu
 
 The layout asserts the current load stays under 600 fpm with the louver's free area. Full speed needs 137 sq in; the 18 × 18 in from the same line gives more margin. Ask the seller for the net free area, or measure the blade gaps, to firm up the estimate. Its steel mesh is probably coarse: fit a fine insect screen or the filter behind the intake louver.
 
-**Each louver sets into the wall from outside** (owner, 2026-12-13), as the seller's size table shows: cut a 16 × 16 in recess (the nominal wall opening) round the 12 × 12 in fan opening, 1.4 in deep from the outside face, push the 15.7 in neck into it and screw the 18 × 18 in flange to the siding, flashed at the top and sealed. The 12 × 12 in opening behind it, and its sleeve, stay as they are. The air spreads over the louver in the 50 mm between the fan's face and the louver's face (wall assumed 140 mm): the 280 mm fan feeds a 399 mm neck, so the louver's outer rim passes less air than its middle. Flare the sleeve's outer end to the bay's width so the air reaches the edges.
+**Each louver sets into the wall from outside** (owner, 2026-12-13), as the seller's size table shows: cut a 16 × 16 in recess (the nominal wall opening) round the 12 × 12 in fan opening, 1.4 in deep from the outside face, push the 15.7 in neck into it and screw the 18 × 18 in flange to the siding, flashed at the top and sealed. The 12 × 12 in opening behind it, and its sleeve, stay as they are. The air spreads over the louver in the 94 mm between the fan's face and the louver's face: the 280 mm fan feeds a 399 mm neck, enough depth to reach most of it. Flare the sleeve's outer end to the bay's width so the air reaches the edges.
 
-**The recess notches both studs.** The 16 in recess is wider than the 14.5 in bay, so it cuts into each stud beside it, up to 21.6 mm of the stud's 38 mm face, over the louver's height, and as deep as the neck reaches past the siding and sheathing. IRC R602.6 lets an exterior-wall stud be notched to 25 % of its depth, 22.2 mm for a 2x4, so the siding and sheathing together must be at least 13.4 mm (about ½ in) thick; otherwise frame the opening with a header. The layout reports this (`louver_velocity_fpm.stud_notch_mm`); the skin isn't measured yet (open item 2).
+**The recess notches both studs.** The 16 in recess is wider than the 14.5 in bay, so it cuts into each stud beside it, up to 21.6 mm of the stud's 38 mm face, over the louver's height, and as deep as the neck reaches past the siding and sheathing. IRC R602.6 lets an exterior-wall stud be notched to 25 % of its depth: 34.9 mm for a 2x6, more than the whole 35.6 mm neck less the stucco, so the notch (about ⅝ in deep behind ¾ in of stucco) is within it. Were the studs 2x4, the limit would be 22.2 mm and the skin would have to be at least 13.4 mm, which stucco is. The layout reports this (`louver_velocity_fpm.stud_notch_mm`).
 
 **No dampers** (owner, 2026-12-12). The fan fills most of the wall's depth, and the openings lead into the sealed cabinet, not the garage, so with the fans stopped outside air only reaches the cabinet. The louvers and screens keep out rain, insects and leaves. The cost: with the rack off, cold damp air and wind can move through the cabinet (open item 10). A gravity shutter would need a stand-off box outside if that turns out to matter.
 
@@ -147,8 +147,8 @@ The 9PX3000GRT is an online double-conversion UPS: 3,000 VA / 3,000 W, 2U, 604.5
 
 | Circuit | UPS | Loads | UPS load | Circuit, continuous |
 | --- | --- | --- | --- | --- |
-| A | A (U11–U12) | GPU lab at its card caps (2,200 W DC, about 2,390 W from the wall) and the intake fan (120 W) | 2,511 W, 84 % | about 2,700 W of 3,840 W |
-| B | B (U9–U10) | The exhaust fan (120 W); the future server later | 120 W | — |
+| A | A (U10–U11) | GPU lab at its card caps (2,200 W DC, about 2,390 W from the wall) and the intake fan (120 W) | 2,511 W, 84 % | about 2,700 W of 3,840 W |
+| B | B (U8–U9) | The exhaust fan (120 W); the future server later | 120 W | — |
 
 - **UPS A carries the GPU lab only with its card power caps on** (see the [gpulab README](../../gpulab/README.md#power)). At 84 % it is over the repo's usual 80 % margin; the owner accepted that. Uncapped, the WS3000's 3,260 W full load is over UPS A's 3,000 W: the UPS goes to bypass, and circuit A carries 3,380 W, still inside its 3,840 W. The layout asserts UPS A's capped load against its rating and circuit A's bypass load against the circuit.
 - **One wall fan on each UPS,** so an outage or one UPS's failure leaves at least one fan running. Each fan is wired from a C13 outlet of its UPS.
@@ -157,29 +157,29 @@ The 9PX3000GRT is an online double-conversion UPS: 3,000 VA / 3,000 W, 2U, 604.5
 
 Garage receptacles need GFCI protection (NEC 210.8(A)(2)): check the UPSs' leakage against the 5 mA trip before buying the breakers.
 
-**Receptacles beside the cabinet.** Two [Leviton 2320](../parts/leviton-2320.md) L6-20R receptacles (Hubbell HBL2320 is the same device), each in a single-gang old-work box (at least 18 cu in) under a Leviton SL721 plate (1-gang, 1.6 in opening, stainless), go on the wall to the cabinet's right, one above the other, 150 mm apart, centred 99 mm right of the cabinet (777 mm, 30.6 in, from the alcove's left side: mid-bay, about 7 in from the second stud, so no stud to nail a new-work box to) and 620 (B) and 770 mm (A) above the floor, level with the two UPSs. Each UPS's L6-20P cord leaves through a brush grommet in the right side panel near the back. Not between the fans behind the cabinet:
+**Receptacles beside the cabinet.** Two [Leviton 2320](../parts/leviton-2320.md) L6-20R receptacles (Hubbell HBL2320 is the same device), each in a single-gang old-work box (at least 18 cu in) under a Leviton SL721 plate (1-gang, 1.6 in opening, stainless), go on the wall to the cabinet's right, one above the other, 150 mm apart, centred 99 mm right of the cabinet (777 mm, 30.6 in, from the alcove's left side: mid-bay, about 7 in from the second stud, so no stud to nail a new-work box to) and 502 (B) and 652 mm (A) above the floor, level with the two UPSs. Each UPS's L6-20P cord leaves through a brush grommet in the right side panel near the back. Not between the fans behind the cabinet:
 
 - the wall between the fans is the strip the intake air flows up behind the rails, and from the baffle up it is behind the shelf deck, which runs to 12.6 mm from the wall;
-- inside the foam ring a plug can only be reached by rolling the 154 kg cabinet out, and the plug is how the rack is cut off in an emergency.
+- inside the foam ring a plug can only be reached by rolling the 164 kg cabinet out, and the plug is how the rack is cut off in an emergency.
 
 The model has each plate and a 60 mm × 120 mm envelope for each plug (allowances), with at least 40 mm to grip a plug on each side.
 
 ## Mass
 
-The cabinet (80 kg listed), the GPU lab (19.4 kg) and the two UPSs (2 × 27.4 kg) total about 154 kg, well under the 800 kg rating listed for the series. Lift the cabinet's levelling feet before rolling it out.
+The cabinet (90 kg listed), the GPU lab (19.4 kg) and the two UPSs (2 × 27.4 kg) total about 164 kg, well under the 800 kg rating listed for the series. Lift the cabinet's levelling feet before rolling it out.
 
 ## Open items
 
 1. **Measure the cabinet** once assembled: the front door's depth, the rear frame's flat width, rail positions and bottom height, the underside height on casters. Then rebuild the layout before cutting the wall.
-2. **Open the garage wall:** wall thickness, the siding and sheathing's thickness (at least 13.4 mm for the louver recess's stud notch), blocking or wiring in the fan bay, and a curb, sill or baseboard at the seal's bottom edge.
+2. **Open the garage wall:** the stud size (2x6 inferred from the 6.5 in depth) and the stucco's thickness, blocking or wiring in the fan bay, and a curb, sill or baseboard at the seal's bottom edge.
 3. **Exterior louvers:** Byson MaxShield 16 × 16 in set into the wall, no dampers (chosen). Confirm the net free area (estimated 107 sq in, 101 needed), measure the flange, and choose the intake's fine screen or filter.
 4. **Circuits:** two 20 A 240 V circuits with L6-20R receptacles. `mains-power` is BLOCKED in the check until they're installed and recorded.
 5. **Right-angle C19 cord and slim Ethernet** for the 50 mm in front of the deck.
 6. **fanctl for the OA280EC:** fanctl's garage site is redesigned for these fans (e617864). Still open: the fans' signal isolation (ask Orion, then the diode test), the stall alarm and the shutdown, and a test on the real fans.
 7. **Foam:** choose a closed-cell strip and check its compression data at 75 mm from 102 mm.
 8. **Measure the real airflow** from the intake-to-exhaust temperature rise at a known load. Then replace the 0.5 derate in the fan spec.
-9. **Growth:** a second GPU server in U1–U8 brings the rack to about 6.8 kW with the UPSs, past the one-fan-per-side estimate (4.8 kW at a 15 °C rise). Beyond about 5–6 kW, two fans per side need an 800 mm wide cabinet.
+9. **Growth:** a second GPU server in U1–U7 brings the rack to about 6.8 kW with the UPSs, past the one-fan-per-side estimate (4.8 kW at a 15 °C rise). Beyond about 5–6 kW, two fans per side need an 800 mm wide cabinet.
 10. **Condensation and dust:** cold, damp intake air in winter.
 11. **Alcove depth:** the cabinet stands 75 mm out of the 31.5 in alcove. Owner to solve later.
 12. **Receptacles:** two old-work boxes at 30.6 in from the alcove's left side (studs measured 2026-12-13), and the grommet hole in the right side panel.
-13. **Switch:** choose it (1U at U13, C13 from UPS A). Confirm the 9PX rail kit fits the rails' 686 mm spacing.
+13. **Switch:** choose it (1U at U12, C13 from UPS A). Confirm the 9PX rail kit fits the rails' 686 mm spacing.

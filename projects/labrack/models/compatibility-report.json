@@ -207,14 +207,14 @@
         "hammond-rsus1931bk1"
       ],
       "providers": [
-        "sysracks-srf-22-6-8"
+        "sysracks-srf-27-6-8"
       ],
       "rule": "value",
       "status": "PROVISIONAL",
-      "detail": "hammond-rsus1931bk1 needs 457.2..711.2; provided by sysracks-srf-22-6-8",
+      "detail": "hammond-rsus1931bk1 needs 457.2..711.2; provided by sysracks-srf-27-6-8",
       "note": "front-to-rear rack-post spacing range accepted by the slides",
       "weak_evidence": [
-        "sysracks-srf-22-6-8:rack-post-depth(listing)"
+        "sysracks-srf-27-6-8:rack-post-depth(listing)"
       ]
     },
     {
@@ -226,13 +226,13 @@
         "eaton-9px3000grt"
       ],
       "providers": [
-        "sysracks-srf-22-6-8"
+        "sysracks-srf-27-6-8"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 4 x rack-units, have 22",
+      "detail": "need 4 x rack-units, have 27",
       "weak_evidence": [
-        "sysracks-srf-22-6-8:rack-units(listing)"
+        "sysracks-srf-27-6-8:rack-units(listing)"
       ]
     },
     {
@@ -277,11 +277,11 @@
         "hammond-rsus1931bk1"
       ],
       "providers": [
-        "sysracks-srf-22-6-8"
+        "sysracks-srf-27-6-8"
       ],
       "rule": "value",
       "status": "PASS",
-      "detail": "hammond-rsus1931bk1 needs EIA-310 19 in; provided by sysracks-srf-22-6-8",
+      "detail": "hammond-rsus1931bk1 needs EIA-310 19 in; provided by sysracks-srf-27-6-8",
       "note": "",
       "weak_evidence": []
     }
@@ -293,17 +293,7 @@
       "detail": "not in the assembly: building wiring in the wall; its receptacles are leviton-2320"
     }
   ],
-  "renders": [
-    "byson-gable-vent-16x16: render.png missing or older than its model (run make render)",
-    "eaton-9px3000grt: render.png missing or older than its model (run make render)",
-    "labrack-fan-plate: render.png missing or older than its model (run make render)",
-    "labrack-rear-baffle: render.png missing or older than its model (run make render)",
-    "labrack-rear-seal: render.png missing or older than its model (run make render)",
-    "leviton-2320: render.png missing or older than its model (run make render)",
-    "orion-oa280ec-22-1tb24a: render.png missing or older than its model (run make render)",
-    "sysracks-srf-22-6-8: render.png missing or older than its model (run make render)",
-    "models/renders/assembly.png missing or older than the assembly (run make render)"
-  ],
+  "renders": [],
   "datasheets": [
     {
       "part": "byson-gable-vent-16x16",
@@ -341,12 +331,12 @@
       "detail": "not fetched locally: https://orionfans.com/productFiles/datasheet/OA280EC.pdf (run make datasheets)"
     },
     {
-      "part": "sysracks-srf-22-6-8",
+      "part": "sysracks-srf-27-6-8",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://sracks-api.sysracks.com/storage/files/files/2180/sysracks-srf-manual-5.pdf (run make datasheets)"
     },
     {
-      "part": "sysracks-srf-22-6-8",
+      "part": "sysracks-srf-27-6-8",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://sracks-api.sysracks.com/storage/files/files/3223/design-drawing-37u-1-1-1024x725.png (run make datasheets)"
     }
@@ -388,12 +378,12 @@
       "unknown": 1,
       "assumed": 1
     },
-    "sysracks-srf-22-6-8": {
-      "listing": 8,
+    "sysracks-srf-27-6-8": {
+      "listing": 10,
+      "datasheet": 5,
       "standard": 3,
-      "datasheet": 4,
-      "unknown": 5,
-      "allowance": 7
+      "unknown": 1,
+      "allowance": 6
     }
   },
   "unspecified_parts": [

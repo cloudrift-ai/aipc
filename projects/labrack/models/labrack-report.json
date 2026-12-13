@@ -34,34 +34,35 @@
       "opening_to_nearest_stud_mm": 29.2
     },
     "free_width_right_of_cabinet_mm": 197.8,
-    "headroom_above_cabinet_mm": 181.0,
+    "headroom_above_cabinet_mm": 59.0,
     "front_past_alcove_mm": 74.9,
     "depth_status": "OPEN: the cabinet stands out of the alcove by this much; owner will solve later"
   },
   "cabinet": {
-    "model": "Sysracks SRF 22.6.8 22U floor-standing cabinet (600 x 800)",
+    "model": "Sysracks SRF 27.6.8 27U floor-standing cabinet (600 x 800)",
     "outer_mm": [
       600.0,
       800.0,
-      1243.0
+      1387.8
     ],
-    "underside_above_floor_mm": 100.0,
+    "underside_above_floor_mm": 77.2,
     "rail_spacing_mm": 686.0,
     "front_rail_from_front_mm": 75.0,
     "rear_door": "removed; the wall is the back"
   },
   "rack_units": {
-    "gpulab": "U14-U19 (shelf brackets U14-U15), the highest the exhaust fan allows",
-    "free_above": "U20-U22, in the exhaust zone",
-    "switch": "U13",
-    "ups_a": "U11-U12",
-    "ups_b": "U9-U10",
-    "future": "U1-U8",
+    "gpulab": "U13-U18 (shelf brackets U13-U14), the highest that keeps it under the exhaust fan",
+    "free_above": "U19-U27, in the exhaust zone",
+    "switch": "U12",
+    "ups_a": "U10-U11",
+    "ups_b": "U8-U9",
+    "future": "U1-U7",
     "below_shelf": "intake zone: outside air runs forward from the intake fan through these units and up to the shelf",
-    "deck_to_exhaust_plate_mm": 11.6,
-    "future_limits": "a rack-mount chassis, or a shelf that stops at the rear rails: a deck reaching the wall below U8 would cover the intake fan (plate 161-546 mm above the floor)",
-    "deck_top_above_floor_mm": 885.9,
-    "node_top_above_floor_mm": 1090.4
+    "deck_to_exhaust_plate_mm": 250.8,
+    "node_top_to_exhaust_plate_mm": 46.2,
+    "future_limits": "a rack-mount chassis, or a shelf that stops at the rear rails: a deck reaching the wall below U9 would cover the intake fan (plate 138-523 mm above the floor)",
+    "deck_top_above_floor_mm": 768.6,
+    "node_top_above_floor_mm": 973.2
   },
   "seal": {
     "foam_mm": [
@@ -70,7 +71,7 @@
     ],
     "compressed_to_mm": 75,
     "compression": 0.262,
-    "foam_length_m": 6.56,
+    "foam_length_m": 7.14,
     "foam_length_basis": "ring length x 2 layers",
     "stop_blocks_mm": [
       50.8,
@@ -84,15 +85,15 @@
       110.0,
       12.0
     ],
-    "top_above_floor_mm": 842.8,
+    "top_above_floor_mm": 725.5,
     "below_deck_folds_mm": 5.0
   },
   "wall_openings": {
     "size_mm": 304.8,
     "centre_from_cabinet_left_mm": 300.0,
-    "intake_centre_above_floor_mm": 353.2,
-    "exhaust_centre_above_floor_mm": 1089.8,
-    "vertical_separation_mm": 736.6,
+    "intake_centre_above_floor_mm": 330.4,
+    "exhaust_centre_above_floor_mm": 1211.8,
+    "vertical_separation_mm": 881.4,
     "basis": "centred behind the cabinet, inside the foam ring; the cabinet stands where they are centred in the stud bay"
   },
   "air_path_round_shelf": {
@@ -137,12 +138,12 @@
     "free_area_needed_ft2_full_speed": 0.95,
     "basis": "Byson MaxShield 16 x 16 in aluminum gable vent, anodized louvers, steel mesh, 107 sq in net free area (allowance: not published)",
     "mount": "set into the wall from outside, neck in a 16 in recess, flange on the siding",
-    "fan_face_to_louver_face_mm": 50.0,
+    "fan_face_to_louver_face_mm": 94.1,
     "stud_notch_mm": {
       "width_per_side_max": 21.6,
       "depth": "the neck's 35.6 mm minus the siding and sheathing (not measured)",
-      "depth_limit": 22.2,
-      "skin_needed_min": 13.4,
+      "depth_limit": 34.9,
+      "skin_needed_min": 0.7,
       "basis": "IRC R602.6: a stud in an exterior wall may be notched to 25 % of its depth"
     }
   },
@@ -174,17 +175,17 @@
       "centre_right_of_cabinet_mm": 98.9,
       "centre_from_alcove_left_mm": 777.4,
       "centres_above_floor_mm": {
-        "a": 769.5,
-        "b": 619.5
+        "a": 652.2,
+        "b": 502.2
       },
       "basis": "wall beside the cabinet, outside the foam ring, level with the two UPSs (A above B); UPS cords through a brush grommet in the right side panel near the back"
     }
   },
   "mass_kg": {
-    "cabinet": 80.0,
+    "cabinet": 90.0,
     "gpulab_shelf_and_node": 19.37,
     "ups": 54.8,
-    "total": 154.2,
+    "total": 164.2,
     "cabinet_rating": 800.0
   },
   "gpulab_instances": 179,

@@ -6,7 +6,7 @@ Library spec: [parts/purchased/eaton-9px3000grt](../../../parts/purchased/eaton-
 
 | | |
 | --- | --- |
-| Role | one online UPS per circuit: UPS A (U11-U12) for the GPU lab and the intake fan, UPS B (U9-U10) for the future server and the exhaust fan |
+| Role | one online UPS per circuit: UPS A (U10-U11) for the GPU lab and the intake fan, UPS B (U8-U9) for the future server and the exhaust fan |
 | Status | selected |
 | Quantity | 2 |
 | Systems | rack |
@@ -33,7 +33,7 @@ of the rear rails.
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
 | provisional | budget | `ac-power` | load 3500.0 W of 6000.0 W x derate 0.8 = 4800.0 W (58% of rating) |
-| provisional | count | `rack-units` | need 4 x rack-units, have 22 |
+| provisional | count | `rack-units` | need 4 x rack-units, have 27 |
 | pass | value | `mains-circuit` | eaton-9px3000grt needs NEMA L6-20R, 200-240 V, 20 A; provided by leviton-2320 |
 | pass | count | `mains-circuit` | need 2 x mains-circuit=nema l6-20r, 200-240 v, 20 a, have 2 |
 

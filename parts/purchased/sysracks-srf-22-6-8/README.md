@@ -38,6 +38,10 @@ stated three ways (27 in / 686 mm on the product page, 700 mm on the series page
 clear area between the frame and the hinges, and the clear depth from the rear rail
 to the door are unpublished: measure them before laying out the duct cutouts.
 
+The catalog heights look like heights on casters: the catalog lists the 37U at 1870
+mm, the drawing's height on casters (1870.5; 1793.3 body). If so, this cabinet's body
+is about 1166 mm on 77 mm casters, not the 1243 mm below (see sysracks-srf-27-6-8).
+
 Sysracks USA, West Sacramento CA: listed at 1,050 USD on sysracks.com
 (December 2026).
 
@@ -45,15 +49,12 @@ Sysracks USA, West Sacramento CA: listed at 1,050 USD on sysracks.com
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [labrack](../../../projects/labrack/parts/sysracks-srf-22-6-8.md) | 1 | selected | 22U cabinet with its rear door off, pushed against the garage wall on a foam seal; the wall is its back |
+- No build references this part.
 
 ## Model
 
 - [sysracks-srf-22-6-8.step](sysracks-srf-22-6-8.step)
 - Source: constructed. Panel envelope from the outer dims, written by the labrack layout: side panels, roof, floor, front door, rails and the rear frame; no rear door.
-- Written by the `labrack` build's generator
 
 ## Datasheets
 

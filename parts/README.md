@@ -102,7 +102,8 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [sullins-pptc221lfbn-rc](purchased/sullins-pptc221lfbn-rc/README.md) | Sullins PPTC221LFBN-RC 1 x 22 female socket header, 2.54 mm, through-hole | none |
 | [super-flower-leadex-2800w](purchased/super-flower-leadex-2800w/README.md) | Super Flower Leadex 2800W ATX 3.1 (SF-2800F14HP) | none |
 | [sysracks-srf-22-6-10](purchased/sysracks-srf-22-6-10/README.md) | Sysracks SRF 22.6.10 22U floor-standing cabinet (600 x 1000) | none |
-| [sysracks-srf-22-6-8](purchased/sysracks-srf-22-6-8/README.md) | Sysracks SRF 22.6.8 22U floor-standing cabinet (600 x 800) | [labrack](../projects/labrack/parts/sysracks-srf-22-6-8.md) |
+| [sysracks-srf-22-6-8](purchased/sysracks-srf-22-6-8/README.md) | Sysracks SRF 22.6.8 22U floor-standing cabinet (600 x 800) | none |
+| [sysracks-srf-27-6-8](purchased/sysracks-srf-27-6-8/README.md) | Sysracks SRF 27.6.8 27U floor-standing cabinet (600 x 800) | [labrack](../projects/labrack/parts/sysracks-srf-27-6-8.md) |
 | [thermaltake-ct200-pwm](purchased/thermaltake-ct200-pwm/README.md) | Thermaltake CT200 PC Cooling Fan, 200 mm 4-pin PWM, black (CL-F177-PL20BL-A) | [airack](../projects/airack/parts/thermaltake-ct200-pwm.md) |
 | [u-channel-edge-trim](purchased/u-channel-edge-trim/README.md) | U-channel push-on edge trim for sheet steel | [airack](../projects/airack/parts/u-channel-edge-trim.md) |
 | [ubiquiti-uacc-pro-max-16-rm](purchased/ubiquiti-uacc-pro-max-16-rm/README.md) | Ubiquiti UACC-Pro-Max-16-RM 1U rack mount kit | [airack](../projects/airack/parts/ubiquiti-uacc-pro-max-16-rm.md) |
