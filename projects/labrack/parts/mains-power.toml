@@ -4,7 +4,7 @@ status = "unspecified"
 quantity = 2
 systems = ["rack"]
 notes = """
-Planned, not installed. Each circuit: a 20 A 2-pole breaker, 12 AWG copper, one NEMA
+Planned, not installed. Each circuit: a 20 A 2-pole breaker, 12 AWG copper, one Leviton 2320 NEMA
 L6-20R (NEC 210.21(B)(3): a 20 A circuit takes 20 A receptacles) on the wall beside
 the cabinet, outside the foam seal, feeding one Eaton 9PX3000GRT through its
 C19-to-L6-20P cord. 4,800 W per circuit, 3,840 W continuous (16 A). Circuit A: UPS A,
@@ -21,12 +21,12 @@ circuit_voltage = { value = 240.0, unit = "V", evidence = "allowance", note = "p
 circuit_current = { value = 20.0, unit = "A", evidence = "allowance", note = "planned 20 A 2-pole breaker" }
 
 [[provides]]
-type = "mains-circuit"
+type = "branch-circuit"
 replaces = "ac-power"
-value = "NEMA L6-20R, 200-240 V, 20 A"
+value = "2-pole, 20 A, up to 250 V"
 count = 1
 evidence = "allowance"
-note = "one L6-20R per planned circuit, feeding one UPS; planned, not installed"
+note = "240 V, 20 A 2-pole GFCI breaker, 12 AWG, one Leviton 2320 L6-20R; planned, not installed"
 
 [assembly]
-not_modeled = "building wiring; the two L6-20R receptacles and the UPS plugs are modeled as building wiring (system.toml keepout garage-receptacles)"
+not_modeled = "building wiring in the wall; its receptacles are leviton-2320"

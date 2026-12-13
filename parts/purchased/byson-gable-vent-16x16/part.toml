@@ -1,0 +1,36 @@
+id = "byson-gable-vent-16x16"
+name = "Byson MaxShield 16 x 16 in aluminum gable vent, anodized louvers, steel mesh"
+category = "purchased"
+evidence = "listing"
+no_datasheet_reason = "Sold on Amazon and Walmart with no manufacturer datasheet; sizes are from the Amazon listing as read by the owner (2026-12-12). Net free area is not published."
+notes = """
+Fixed-louver aluminium vent with a galvanized steel mesh, sold as a gable or HVAC
+vent. Listed neck 15.7 x 15.7 in, 1.4 in deep; the flange's outer size is not
+recorded. The mesh is probably coarse (bird) mesh, not insect screen: fit a fine
+screen or filter behind an intake. Net free area is not published: the estimate
+below (neck area x 0.5 for the louver blades x 0.87 for the mesh) is an allowance;
+ask the seller, or measure the blade gaps, before relying on it. Amazon ASIN
+B0BFXGF3LW.
+"""
+
+[links]
+product = "https://www.amazon.com/dp/B0BFXGF3LW"
+listing_walmart = "https://www.walmart.ca/en/ip/Byson-16-x-Aluminum-Gable-Vent-Anodized-Louvered-Weatherproof-Louver-Air-Grille-Steel-Mesh-HVAC-Attic-Container-Shed/2CQLOU1X1NFX"
+
+[model]
+source = "constructed"
+notes = "Neck envelope only, written by the labrack layout; the flange size is unknown."
+
+[dims]
+neck_width = { value = 398.8, unit = "mm", evidence = "listing", source = "Amazon listing (owner, 2026-12-12): neck 15.7 in" }
+neck_height = { value = 398.8, unit = "mm", evidence = "listing", source = "Amazon listing (owner, 2026-12-12): neck 15.7 in" }
+depth = { value = 35.6, unit = "mm", evidence = "listing", source = "Amazon listing (owner, 2026-12-12): depth 1.4 in" }
+flange_width = { value = "", unit = "mm", evidence = "unknown", note = "measure on arrival" }
+net_free_area = { value = 107.0, unit = "in2", evidence = "allowance", note = "15.7 x 15.7 in neck x 0.5 louver x 0.87 mesh; not published" }
+
+[[provides]]
+type = "exterior-louver"
+value = 107.0
+count = 1
+evidence = "allowance"
+note = "net free area in sq in, estimated; see dims.net_free_area"

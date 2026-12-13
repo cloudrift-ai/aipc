@@ -48,6 +48,9 @@ BAFFLE = spec.get("labrack-rear-baffle")
 PLATE = spec.get("labrack-fan-plate")
 MAINS = spec.get("mains-power")
 UPS = spec.get("eaton-9px3000grt")
+RECEPTACLE = spec.get("leviton-2320")
+LOUVER = spec.get("byson-gable-vent-16x16")
+LOUVER_BOX = spec.get("labrack-louver-box")
 
 U = 44.45  # EIA-310 rack unit
 INCH = 25.4
@@ -59,7 +62,7 @@ WALL_OPENING = 12 * INCH  # 12 x 12 in fan openings
 WALL_THICKNESS = 140.0  # 2x4 stud, sheathing, siding and drywall (assumed; measure the wall)
 EDGE_MARGIN = 10.0  # fan plate to the foam ring, and plate to baffle
 FANS_PER_SIDE = 1  # a 600 mm wide back covers one 12 x 12 in opening per zone
-LOUVER_FREE_AREA = 0.5  # free fraction of a stamped louver face (allowance)
+LOUVER_SPREAD_MIN = 50.0  # box depth behind the louver's neck, for the air from the 12 in hole to spread
 LOUVER_VELOCITY_MAX = 600.0  # fpm: above this a louver whistles and pulls in rain
 DESIGN_TARGET_W = 10000.0  # owner's earlier long-term goal; this 600 mm cabinet's fans cool about half
 CFM_PER_W_C = 1 / 1.76  # sea-level air: W = CFM x dT(C) / 1.76
@@ -71,7 +74,6 @@ ALCOVE_HEIGHT = 60 * INCH
 ALCOVE_LEFT_CLEAR = 20.0  # cabinet's left side to the alcove's left side; the free width goes to the receptacles
 
 # --- Receptacles: one NEMA L6-20R per circuit on the wall beside the cabinet (allowances) ------------
-RECEPTACLE_PLATE = (2.75 * INCH, 4.5 * INCH)  # standard single-gang wall plate, width x height
 RECEPTACLE_PROUD = 6.0  # plate and receptacle face in front of the wall
 PLUG_DIAMETER = 60.0  # L6-20P plug body and cord
 PLUG_REACH = 120.0  # wall face to the cord's bend behind the plug
@@ -209,6 +211,24 @@ for side, z in (("intake", z_intake), ("exhaust", z_exhaust)):
     solids[f"fan_plate_{side}"] = plate.cut(y_cylinder(PLATE.dim("fan_hole_diameter"), pt, x_mid, y_wall - pt, z))
     colors[f"fan_plate_{side}"] = cq.Color(0.62, 0.52, 0.38)
 solids["garage_wall"] = wall
+
+# --- Louvers outside: each on a stand-off box round its opening, no damper (owner, 2026-12-12) --------
+# Flat on the wall a louver passes air only over the hole; the box spreads it over the whole louver face.
+y_out = y_wall + WALL_THICKNESS
+bi, bd, bt = LOUVER_BOX.dim("inner_size"), LOUVER_BOX.dim("depth"), LOUVER_BOX.dim("wall_thickness")
+nw, nh, nd = LOUVER.dim("neck_width"), LOUVER.dim("neck_height"), LOUVER.dim("depth")
+assert nw <= bi and nh <= bi, ("louver neck larger than the box", (nw, nh), bi)
+assert bi >= WALL_OPENING, ("box smaller than the wall opening", bi)
+assert bd - nd >= LOUVER_SPREAD_MIN, ("box too shallow for the air to spread behind the louver", bd, nd)
+bo = bi + 2 * bt
+assert z_exhaust - z_intake >= bo, ("louver boxes overlap", z_exhaust - z_intake, bo)
+assert z_intake - bo / 2 >= 0, ("intake louver box below the floor", z_intake - bo / 2)
+for side, z in (("intake", z_intake), ("exhaust", z_exhaust)):
+    frame = box(bo, bd, bo, x_mid - bo / 2, y_out, z - bo / 2).cut(box(bi, bd, bi, x_mid - bi / 2, y_out, z - bi / 2))
+    solids[f"louver_box_{side}"] = frame
+    colors[f"louver_box_{side}"] = cq.Color(0.62, 0.52, 0.38)
+    solids[f"louver_{side}"] = box(nw, nd, nh, x_mid - nw / 2, y_out + bd - nd, z - nh / 2)
+    colors[f"louver_{side}"] = cq.Color(0.78, 0.80, 0.82)
 colors["garage_wall"] = cq.Color(0.85, 0.83, 0.78, 0.35)
 solids["garage_floor"] = box(wall_x1 - wall_x0, ALCOVE_DEPTH + WALL_THICKNESS, 100, wall_x0, y_alcove_front, -100)
 colors["garage_floor"] = cq.Color(0.70, 0.70, 0.68, 0.5)
@@ -281,17 +301,15 @@ z_rec_mid = (u_z(*bays["ups_b"])[0] + u_z(*bays["ups_a"])[1]) / 2
 # room for a baffle, which puts it at U{lowest_full_shelf_u} or higher, above the future bay. So the future bay
 # takes a rack-mount chassis or a shelf that stops at the rear rails.
 lowest_full_shelf_u = math.ceil((min_deck - bracket_below - RAIL_Z0) / U) + 1
-rec_w, rec_h = RECEPTACLE_PLATE
+rec_w, rec_h = RECEPTACLE.dim("plate_width"), RECEPTACLE.dim("plate_height")
 assert RECEPTACLE_PITCH >= rec_h, "receptacle plates overlap"
 receptacle_z = {"a": z_rec_mid + RECEPTACLE_PITCH / 2, "b": z_rec_mid - RECEPTACLE_PITCH / 2}  # A above, like UPS A
 for circuit, z in receptacle_z.items():
-    solids[f"garage_receptacle_{circuit}"] = box(
-        rec_w, RECEPTACLE_PROUD, rec_h, x_rec - rec_w / 2, y_wall - RECEPTACLE_PROUD, z - rec_h / 2
-    )
-    colors[f"garage_receptacle_{circuit}"] = cq.Color(0.92, 0.90, 0.85)
+    solids[f"receptacle_{circuit}"] = box(rec_w, RECEPTACLE_PROUD, rec_h, x_rec - rec_w / 2, y_wall - RECEPTACLE_PROUD, z - rec_h / 2)
+    colors[f"receptacle_{circuit}"] = cq.Color(0.80, 0.81, 0.82)
     plug_len = PLUG_REACH - RECEPTACLE_PROUD
-    solids[f"garage_receptacle_{circuit}_plug"] = y_cylinder(PLUG_DIAMETER, plug_len, x_rec, y_wall - PLUG_REACH, z)
-    colors[f"garage_receptacle_{circuit}_plug"] = cq.Color(0.15, 0.15, 0.15)
+    solids[f"ups_{circuit}_plug"] = y_cylinder(PLUG_DIAMETER, plug_len, x_rec, y_wall - PLUG_REACH, z)
+    colors[f"ups_{circuit}_plug"] = cq.Color(0.15, 0.15, 0.15)
 
 # --- Alcove -----------------------------------------------------------------------------------------
 site = ("garage_wall", "garage_floor")
@@ -353,7 +371,7 @@ assert gpulab_psu_use["part"] == "purchased/corsair-ws3000", "gpulab changed its
 # --- Report ---------------------------------------------------------------------------------------
 derate = next(p for p in FAN.provides if p["type"] == "cabinet-heat-removal")["derate"]
 est_cfm = FANS_PER_SIDE * FAN.dim("airflow") * derate  # intake and exhaust in series count once
-louver_free_ft2 = FANS_PER_SIDE * (WALL_OPENING / INCH / 12) ** 2 * LOUVER_FREE_AREA
+louver_free_ft2 = FANS_PER_SIDE * LOUVER.dim("net_free_area") / 144
 fan_hole_ft2 = FANS_PER_SIDE * math.pi / 4 * (PLATE.dim("fan_hole_diameter") / INCH / 12) ** 2
 FT2 = (INCH * 12) ** 2
 
@@ -472,7 +490,8 @@ report = {
         "limit": LOUVER_VELOCITY_MAX,
         "free_area_needed_ft2_current_load_15C": round(load_cfm_15 / LOUVER_VELOCITY_MAX, 2),
         "free_area_needed_ft2_full_speed": round(est_cfm / LOUVER_VELOCITY_MAX, 2),
-        "basis": f"a 12 x 12 in louver face with {LOUVER_FREE_AREA:.0%} free area (allowance)",
+        "basis": f"{LOUVER.name}, {LOUVER.dim('net_free_area'):.0f} sq in net free area (allowance: not published)",
+        "louver_box_mm": [round(bo, 1), round(bd, 1)],
     },
     "electrical": {
         "fans_w": fans_w,
@@ -515,6 +534,10 @@ report = {
     "gpulab_instances": len(node),
     "collision_pairs_checked": {"labrack": pairs, "against_gpulab": node_pairs},
 }
+assert load_cfm_15 / louver_free_ft2 <= LOUVER_VELOCITY_MAX, ("louver too small for the current load", round(load_cfm_15 / louver_free_ft2))
+need_sq_in = math.ceil(load_cfm_15 / LOUVER_VELOCITY_MAX * 144)
+declared_louver = next(r for r in system["requires"] if r["type"] == "exterior-louver")
+assert declared_louver["min"] == need_sq_in, f"system.toml exterior-louver min {declared_louver['min']} != {need_sq_in} sq in; update it"
 assert ups_input_max <= circuit_cont_w, ("a fully loaded UPS over its circuit's continuous rating", ups_input_max, circuit_cont_w)
 assert circuit_a_bypass_w <= circuit_cont_w, ("circuit A over its continuous rating with UPS A on bypass", circuit_a_bypass_w)
 (OUT / "labrack-report.json").write_text(json.dumps(report, indent=2) + "\n")

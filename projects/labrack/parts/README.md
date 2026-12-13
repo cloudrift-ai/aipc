@@ -8,8 +8,10 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 
 | Part | Qty | Status | Systems | Worst check | Role |
 | --- | ---: | --- | --- | --- | --- |
+| [byson-gable-vent-16x16](byson-gable-vent-16x16.md) | 2 | selected | rack | provisional | exterior louver over each wall fan opening, on a stand-off box: intake (low) and exhaust (high) |
 | [eaton-9px3000grt](eaton-9px3000grt.md) | 2 | selected | rack | provisional | one online UPS per circuit: UPS A (U11-U12) for the GPU lab and the intake fan, UPS B (U9-U10) for the future server and the exhaust fan |
 | [hammond-rsus1931bk1](hammond-rsus1931bk1.md) | 1 | selected | rack | provisional | the GPU lab's sliding shelf, moved into this cabinet with the node on it |
+| [leviton-2320](leviton-2320.md) | 2 | selected | rack | provisional | one L6-20R per circuit on the wall beside the cabinet, outside the foam seal: A (upper) feeds UPS A, B (lower) feeds UPS B |
 | [mains-power](mains-power.md) | 2 | unspecified | rack | provisional | two 20 A 240 V circuits, each to one NEMA L6-20R feeding one Eaton 9PX 3 kVA UPS |
 | [orion-oa280ec-22-1tb24a](orion-oa280ec-22-1tb24a.md) | 2 | selected | rack | provisional | wall fans embedded in the garage wall behind the cabinet: one intake below the shelf, one exhaust above it, each in a 12 x 12 in opening |
 | [sysracks-srf-22-6-8](sysracks-srf-22-6-8.md) | 1 | selected | rack | provisional | 22U cabinet with its rear door off, pushed against the garage wall on a foam seal; the wall is its back |
@@ -19,6 +21,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | Part | Qty | Status | Systems | Worst check | Role |
 | --- | ---: | --- | --- | --- | --- |
 | [labrack-fan-plate](labrack-fan-plate.md) | 2 | design | rack | provisional | mounting plate and sleeve for each wall fan, on the room side of its opening |
+| [labrack-louver-box](labrack-louver-box.md) | 2 | design | rack | - | stand-off box on the outside wall round each fan opening, holding its louver |
 | [labrack-rear-baffle](labrack-rear-baffle.md) | 1 | design | rack | - | splits the space behind the rear rails into the intake zone under the shelf and the exhaust zone above |
 | [labrack-rear-seal](labrack-rear-seal.md) | 1 | design | rack | - | foam ring and stop blocks sealing the cabinet's open back to the garage wall |
 

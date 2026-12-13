@@ -22,6 +22,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [asetek-tr4-bracket](purchased/asetek-tr4-bracket/README.md) | Asetek TR4/SP3 mounting bracket for round-pump AIOs | [aipc](../projects/aipc/parts/asetek-tr4-bracket.md) |
 | [asrock-arc-pro-b60-creator](purchased/asrock-arc-pro-b60-creator/README.md) | ASRock Intel Arc Pro B60 Creator 24 GB (B60 CT 24G) | [gpulab](../projects/gpulab/parts/asrock-arc-pro-b60-creator.md) |
 | [busboard-pad2](purchased/busboard-pad2/README.md) | BusBoard Prototype Systems PAD2 PadBoard, 100 x 80 mm, pad-per-hole, double-sided PTH | none |
+| [byson-gable-vent-16x16](purchased/byson-gable-vent-16x16/README.md) | Byson MaxShield 16 x 16 in aluminum gable vent, anodized louvers, steel mesh | [labrack](../projects/labrack/parts/byson-gable-vent-16x16.md) |
 | [cablesandkits-c2200072](purchased/cablesandkits-c2200072/README.md) | CablesAndKits AC power cord, C14 to C7, 18 AWG, 6 ft (C2200072) | [airack](../projects/airack/parts/cablesandkits-c2200072.md) |
 | [coolerguys-12v-5v-2a-molex](purchased/coolerguys-12v-5v-2a-molex/README.md) | Coolerguys 100-240V AC to 12V & 5V DC power supply with 4-pin Molex (2A) | [airack](../projects/airack/parts/coolerguys-12v-5v-2a-molex.md) |
 | [corsair-cmp64gx5m4b6400c32](purchased/corsair-cmp64gx5m4b6400c32/README.md) | Corsair CMP64GX5M4B6400C32 DDR5 kit, 4 x 16 GB | [aipc](../projects/aipc/parts/corsair-cmp64gx5m4b6400c32.md) |
@@ -49,6 +50,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [intel-arc-pro-b70](purchased/intel-arc-pro-b70/README.md) | Intel Arc Pro B70 32 GB (Intel reference) | [gpulab](../projects/gpulab/parts/intel-arc-pro-b70.md) |
 | [keystone-1451b](purchased/keystone-1451b/README.md) | Keystone 1451B #6-32 F/F brass standoff, 3/8 in | [aipc](../projects/aipc/parts/keystone-1451b.md) |
 | [keystone-1451d](purchased/keystone-1451d/README.md) | Keystone 1451D #6-32 F/F brass standoff, 5/8 in | [gpulab](../projects/gpulab/parts/keystone-1451d.md) |
+| [leviton-2320](purchased/leviton-2320/README.md) | Leviton 2320 locking receptacle, NEMA L6-20R, 20 A 250 V, flush mount, industrial grade | [labrack](../projects/labrack/parts/leviton-2320.md) |
 | [lian-li-ga2-lite-360](purchased/lian-li-ga2-lite-360/README.md) | Lian Li GA II LITE Performance 360 (GA2L36PB) | [aipc](../projects/aipc/parts/lian-li-ga2-lite-360.md) |
 | [linkreal-lrfc6911n](purchased/linkreal-lrfc6911n/README.md) | Linkreal (LR-Link) LRFC6911N, 1 x SFF-8643 to PCIe x16 slot (x4) adapter | [aipc](../projects/aipc/parts/linkreal-lrfc6911n.md) |
 | [littelfuse-37215000411](purchased/littelfuse-37215000411/README.md) | Littelfuse 37215000411 TR5 time-lag fuse, 5 A 250 V, 372 series, short leads | none |
@@ -149,6 +151,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [fan-power-harness](fabricated/fan-power-harness/README.md) | Fused PCIe-powered harness for the pressure fan | [aipc](../projects/aipc/parts/fan-power-harness.md) |
 | [fanctl-pcb](fabricated/fanctl-pcb/README.md) | Fan controller PCB, 2-layer through-hole, 100 x 82.72 mm | [fanctl](../projects/fanctl/parts/fanctl-pcb.md) |
 | [labrack-fan-plate](fabricated/labrack-fan-plate/README.md) | Lab rack wall fan plate: mounting plate and sleeve for one Orion OA280EC in a 12 x 12 in wall opening | [labrack](../projects/labrack/parts/labrack-fan-plate.md) |
+| [labrack-louver-box](fabricated/labrack-louver-box/README.md) | Lab rack louver stand-off box: a frame on the outside wall that holds a 16 x 16 in louver off one 12 x 12 in fan opening | [labrack](../projects/labrack/parts/labrack-louver-box.md) |
 | [labrack-rear-baffle](fabricated/labrack-rear-baffle/README.md) | Lab rack rear baffle: horizontal board at shelf height between the rear rails and the wall | [labrack](../projects/labrack/parts/labrack-rear-baffle.md) |
 | [labrack-rear-seal](fabricated/labrack-rear-seal/README.md) | Lab rack rear seal: closed-cell foam gasket round the cabinet's open back, with hardwood stop blocks | [labrack](../projects/labrack/parts/labrack-rear-seal.md) |
 | [rack-fan-harness](fabricated/rack-fan-harness/README.md) | Rack fan and sensor cabling | [airack](../projects/airack/parts/rack-fan-harness.md) |

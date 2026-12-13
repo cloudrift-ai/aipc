@@ -13,8 +13,9 @@ plywood, or steel on a wood frame) screwed and sealed over the room-side face of
 opening, with the fan's body in the wall. Line the opening with a sealed sleeve (sheet
 metal or plywood) from the plate to the outside face, so outside air can't leak into
 the wall cavity. The plate lies inside the cabinet's foam seal ring. Outside, each
-opening needs a louver hood with a backdraft damper and screen, and the intake a
-filter; none is chosen. Sizes come from the labrack layout.
+opening gets a louver on a stand-off box (byson-gable-vent-16x16 on
+labrack-louver-box), no damper, and the intake a fine screen or filter. Sizes come
+from the labrack layout.
 
 ![Part views](render.png)
 

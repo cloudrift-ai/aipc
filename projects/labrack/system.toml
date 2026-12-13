@@ -20,6 +20,14 @@ unit = "W"
 evidence = "allowance"
 note = "GPU lab node: Corsair WS3000 wall draw at 3 kW out (library spec); 220-240 V only, C19 inlet"
 
+[[requires]]
+type = "exterior-louver"
+min = 101
+count = 2
+unit = "in2"
+evidence = "allowance"
+note = "net free area per exterior louver, so the air at the current load (15 C rise) stays under 600 fpm; cad/layout.py asserts this matches its computed need"
+
 [[provides]]
 type = "ec-fan-control"
 value = "PWM 300 Hz-30 kHz open-collector pull-down (or 0-10 V), open-collector tach 3 PPR, signal ground"
@@ -43,6 +51,6 @@ match = ["^reserve_(switch|future)$"]
 reason = "rack units reserved between the rails, from the front to the rear rails: a 1U network switch under the GPU lab, and another server under the two UPSs. Neither chosen yet"
 
 [[keepouts]]
-id = "garage-receptacles"
-match = ["^garage_receptacle_[ab](_plug)?$"]
-reason = "building wiring: the NEMA L6-20R receptacles of circuits A and B (parts/mains-power.toml) on the wall beside the cabinet, and the envelope of each UPS's L6-20P plug in them"
+id = "ups-input-plugs"
+match = ["^ups_[ab]_plug$"]
+reason = "the L6-20P plug of each Eaton 9PX's supplied input cord, in its receptacle on the wall beside the cabinet (envelope: plug body and cord bend)"

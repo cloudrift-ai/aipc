@@ -1,0 +1,15 @@
+part = "purchased/byson-gable-vent-16x16"
+role = "exterior louver over each wall fan opening, on a stand-off box: intake (low) and exhaust (high)"
+status = "selected"
+quantity = 2
+systems = ["rack"]
+notes = """
+Chosen 2026-12-12 (owner). No dampers. About 107 sq in net free area (estimated):
+enough for the current load (101 sq in at a 15 C rise, about 560 fpm), short of the
+137 sq in for full fan speed (about 770 fpm, some whistle). The 18 x 18 in from the
+same line gives more margin. Fit a fine insect screen or the filter behind the
+intake louver.
+"""
+
+[assembly]
+match = ["^louver_(intake|exhaust)$"]

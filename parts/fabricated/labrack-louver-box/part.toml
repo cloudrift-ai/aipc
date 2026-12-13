@@ -1,0 +1,21 @@
+id = "labrack-louver-box"
+name = "Lab rack louver stand-off box: a frame on the outside wall that holds a 16 x 16 in louver off one 12 x 12 in fan opening"
+category = "fabricated"
+evidence = "allowance"
+notes = """
+Mounted flat over a 12 x 12 in hole, a louver passes air only where it overlaps the
+hole. This box (treated 1x lumber or aluminium angle) is screwed through the siding
+into the studs round the opening, flashed at the top and sealed, and holds the louver
+on its front, so the air from the hole spreads over the whole louver face. Its inside
+fits the louver's neck; it is deep enough for the louver plus room for the air to
+spread. No damper (owner, 2026-12-12). Sizes come from the labrack layout.
+"""
+
+[model]
+source = "generated"
+notes = "Four-sided frame from projects/labrack/cad/layout.py; flashing and fasteners are not modeled."
+
+[dims]
+inner_size = { value = 406.4, unit = "mm", evidence = "allowance", note = "16 in square inside, for the louver's 15.7 in neck" }
+depth = { value = 101.6, unit = "mm", evidence = "allowance", note = "4 in out from the siding" }
+wall_thickness = { value = 19.0, unit = "mm", evidence = "allowance", note = "3/4 in (1x) treated lumber" }

@@ -1,0 +1,16 @@
+part = "purchased/leviton-2320"
+role = "one L6-20R per circuit on the wall beside the cabinet, outside the foam seal: A (upper) feeds UPS A, B (lower) feeds UPS B"
+status = "selected"
+quantity = 2
+systems = ["rack"]
+notes = """
+Chosen 2026-12-12 (owner); Hubbell HBL2320 is the same device. Each in its own deep
+single-gang new-work box nailed to the stud nearest the cabinet's right side, one
+above the other, 150 mm apart, under a Leviton SL721 plate (1-gang, 1.6 in opening,
+430 stainless). Two single-gang boxes instead of one 2-gang: two-gang plates with
+two 1.60 in openings are hard to find, and the UPS plugs would sit 46 mm apart.
+Box fill per box with 12/2 cable: about 13.5 cu in. Label each A or B.
+"""
+
+[assembly]
+match = ["^receptacle_[ab]$"]

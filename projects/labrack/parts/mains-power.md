@@ -11,7 +11,7 @@ Library spec: [parts/purchased/mains-power](../../../parts/purchased/mains-power
 | Quantity | 2 |
 | Systems | rack |
 
-Planned, not installed. Each circuit: a 20 A 2-pole breaker, 12 AWG copper, one NEMA
+Planned, not installed. Each circuit: a 20 A 2-pole breaker, 12 AWG copper, one Leviton 2320 NEMA
 L6-20R (NEC 210.21(B)(3): a 20 A circuit takes 20 A receptacles) on the wall beside
 the cabinet, outside the foam seal, feeding one Eaton 9PX3000GRT through its
 C19-to-L6-20P cord. 4,800 W per circuit, 3,840 W continuous (16 A). Circuit A: UPS A,
@@ -29,16 +29,16 @@ before buying the breakers.
 | circuit_voltage | 240 V | allowance | planned 240 V split-phase circuit |
 | circuit_current | 20 A | allowance | planned 20 A 2-pole breaker |
 
-- provides `mains-circuit`: replaces `ac-power`, sets value NEMA L6-20R, 200-240 V, 20 A, count 1, evidence allowance — one L6-20R per planned circuit, feeding one UPS; planned, not installed
+- provides `branch-circuit`: replaces `ac-power`, sets value 2-pole, 20 A, up to 250 V, count 1, evidence allowance — 240 V, 20 A 2-pole GFCI breaker, 12 AWG, one Leviton 2320 L6-20R; planned, not installed
 
 ## Assembly
 
-- **not in the assembly**: building wiring; the two L6-20R receptacles and the UPS plugs are modeled as building wiring (system.toml keepout garage-receptacles)
+- **not in the assembly**: building wiring in the wall; its receptacles are leviton-2320
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| provisional | value | `mains-circuit` | eaton-9px3000grt needs NEMA L6-20R, 200-240 V, 20 A; provided by mains-power |
-| provisional | count | `mains-circuit` | need 2 x mains-circuit=nema l6-20r, 200-240 v, 20 a, have 2 |
+| provisional | value | `branch-circuit` | leviton-2320 needs 2-pole, 20 A, up to 250 V; provided by mains-power |
+| provisional | count | `branch-circuit` | need 2 x branch-circuit=2-pole, 20 a, up to 250 v, have 2 |
 

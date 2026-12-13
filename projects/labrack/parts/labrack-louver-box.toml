@@ -1,0 +1,8 @@
+part = "fabricated/labrack-louver-box"
+role = "stand-off box on the outside wall round each fan opening, holding its louver"
+status = "design"
+quantity = 2
+systems = ["rack"]
+
+[assembly]
+match = ["^louver_box_(intake|exhaust)$"]

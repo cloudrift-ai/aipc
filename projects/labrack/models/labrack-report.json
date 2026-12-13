@@ -112,13 +112,17 @@
     "headroom_w_15C_rise": 1276
   },
   "louver_velocity_fpm": {
-    "free_area_ft2_per_side": 0.5,
-    "at_estimated_cfm": 1135,
-    "at_current_load_15C": 836,
+    "free_area_ft2_per_side": 0.74,
+    "at_estimated_cfm": 764,
+    "at_current_load_15C": 562,
     "limit": 600.0,
     "free_area_needed_ft2_current_load_15C": 0.7,
     "free_area_needed_ft2_full_speed": 0.95,
-    "basis": "a 12 x 12 in louver face with 50% free area (allowance)"
+    "basis": "Byson MaxShield 16 x 16 in aluminum gable vent, anodized louvers, steel mesh, 107 sq in net free area (allowance: not published)",
+    "louver_box_mm": [
+      444.4,
+      101.6
+    ]
   },
   "electrical": {
     "fans_w": 240.0,
@@ -162,7 +166,7 @@
   },
   "gpulab_instances": 179,
   "collision_pairs_checked": {
-    "labrack": 946,
-    "against_gpulab": 7697
+    "labrack": 1128,
+    "against_gpulab": 8413
   }
 }

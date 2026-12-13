@@ -1,0 +1,49 @@
+id = "leviton-2320"
+name = "Leviton 2320 locking receptacle, NEMA L6-20R, 20 A 250 V, flush mount, industrial grade"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+2-pole 3-wire grounding twist-lock receptacle, NEMA L6-20R, 20 A 250 VAC, flush
+mount on a standard strap in a single-gang box. Back and side wiring, terminals take
+14-8 AWG. Operating temperature -40 to 60 C. UL 498, NEMA WD-1 and WD-6. Its round
+face takes a 1.60 in diameter wallplate opening, such as Leviton's 84020-40 or SL721
+(C-Series, 430 stainless). The body size is from a distributor listing (1.690 in wide,
+1.310 in deep, 3.630 in high), not from Leviton's page.
+"""
+
+[links]
+product = "https://leviton.com/products/2320"
+plate_sl721 = "https://leviton.com/products/sl721"
+
+[[datasheets]]
+title = "Leviton 2320 product page, technical information"
+url = "https://leviton.com/products/2320"
+
+[model]
+source = "constructed"
+notes = "Envelope of its standard-size wallplate and face as mounted, written by the labrack layout; the body in the box is not modeled."
+
+[dims]
+rated_current = { value = 20.0, unit = "A", evidence = "datasheet", source = "Leviton product page: amperage 20 A" }
+rated_voltage = { value = 250.0, unit = "V", evidence = "datasheet", source = "Leviton product page: voltage 250 VAC" }
+wire_gauge_max = { value = 8.0, unit = "AWG", evidence = "datasheet", source = "Leviton product page: terminal accom. 14-8 AWG" }
+face_diameter = { value = 40.6, unit = "mm", evidence = "datasheet", source = "Leviton product page, related wallplates: 1-gang locking 1.60 in dia. device receptacle wallplate" }
+body_width = { value = 42.9, unit = "mm", evidence = "listing", source = "Stoneway listing: 1.690 in width" }
+body_depth = { value = 33.3, unit = "mm", evidence = "listing", source = "Stoneway listing: 1.310 in depth" }
+body_height = { value = 92.2, unit = "mm", evidence = "listing", source = "Stoneway listing: 3.630 in height" }
+plate_width = { value = 69.9, unit = "mm", evidence = "allowance", note = "standard-size 1-gang plate, 2.75 in; Leviton's SL721 page gives no dimensions" }
+plate_height = { value = 114.3, unit = "mm", evidence = "allowance", note = "standard-size 1-gang plate, 4.5 in" }
+
+[[provides]]
+type = "mains-circuit"
+value = "NEMA L6-20R, 200-240 V, 20 A"
+count = 1
+evidence = "datasheet"
+note = "one L6-20R outlet; the circuit behind it sets the voltage and breaker"
+
+[[requires]]
+type = "branch-circuit"
+value = "2-pole, 20 A, up to 250 V"
+count = 1
+evidence = "datasheet"
+note = "NEC 210.21(B)(1): a single receptacle on its own circuit is rated at least the circuit's breaker; L6-20R on a 20 A circuit"

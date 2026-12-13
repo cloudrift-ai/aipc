@@ -110,9 +110,16 @@ The intake and exhaust fans run **in series**: the same air passes both, so thei
 
 The heat in the cabinet is the GPU lab at full load (3.26 kW) plus both UPSs' full-load losses (2 × 150 W, an upper bound). It needs about three quarters of the fans' estimated airflow at a 15 °C rise, leaving about 1.3 kW. **This layout tops out near 5–6 kW.** Adding the AIPC workstations (about 2.8 kW) would take it to about 6 kW, at a 20 °C rise or more. The 10 kW goal needs two fans per side, which needs an 800 mm wide cabinet. These are estimates from the free-air rating; measure the rise once the rack runs.
 
-**Louvers.** A 12 × 12 in exterior louver with 50 % free area gives 0.5 ft². That is 836 fpm at the current load, over the 600 fpm limit where louvers whistle and pull in rain, and 1,135 fpm at full speed. Fit exterior hoods with at least 0.70 ft² free area for the current load and 0.95 ft² for full speed: a 15 × 15 in louver face (about 0.78 ft² free) covers the current load, a 17 × 17 in face (about 1 ft²) full speed. Use the listed net free area with the insect screen fitted: at least 101 sq in, 137 sq in for full speed; a 16 × 16 in aluminium louver usually gets there.
+**Louvers.** A plain 12 × 12 in louver with 50 % free area gives only 0.5 ft²: 836 fpm at the current load, over the 600 fpm limit where louvers whistle and pull in rain. Each opening gets a [Byson MaxShield 16 × 16 in aluminium gable vent](../parts/byson-gable-vent-16x16.md) (owner, 2026-12-12): neck 15.7 × 15.7 in, 1.4 in deep, steel mesh. Its net free area isn't published; the estimate is about **107 sq in** (neck area × 0.5 for the blades × 0.87 for the mesh), against **101 sq in** needed for the current load at a 15 °C rise:
 
-**Mount each louver on a stand-off box.** Mounted flat on the wall over the 12 × 12 in hole, only the part of the louver over the hole passes air, about 0.5 ft² whatever its size. A shallow box (about 3–4 in deep, treated wood or aluminium angle) screwed to the siding round the hole, flashed and sealed, with the louver on its front, spreads the air over the whole face. The hole stays 12 × 12 in, inside one stud bay; the box and louver can overlap the studs.
+| Fan speed | Air through the louver | Limit |
+| --- | --- | --- |
+| Current load (418 CFM at a 15 °C rise) | 562 fpm | 600 fpm |
+| Full speed (about 570 CFM) | 764 fpm | 600 fpm: some whistle |
+
+The layout asserts the current load stays under 600 fpm with the louver's free area. Full speed needs 137 sq in; the 18 × 18 in from the same line gives more margin. Ask the seller for the net free area, or measure the blade gaps, to firm up the estimate. Its steel mesh is probably coarse: fit a fine insect screen or the filter behind the intake louver.
+
+**Mount each louver on a stand-off box.** Mounted flat on the wall over the 12 × 12 in hole, only the part of the louver over the hole passes air, about 0.5 ft² whatever its size. A [stand-off box](../parts/labrack-louver-box.md), 16 × 16 in inside and 4 in deep, of treated 1x lumber or aluminium angle (444 mm square outside), screwed through the siding into the studs round the hole, flashed at the top and sealed, takes the louver's neck in its front and spreads the air over the whole face; 2.6 in of it stays clear behind the neck. The hole stays 12 × 12 in, inside one stud bay; the box and louver can overlap the studs.
 
 **No dampers** (owner, 2026-12-12). The fan fills most of the wall's depth, and the openings lead into the sealed cabinet, not the garage, so with the fans stopped outside air only reaches the cabinet. The louvers and screens keep out rain, insects and leaves. The cost: with the rack off, cold damp air and wind can move through the cabinet (open item 10). A gravity shutter fits in a 5–6 in box if that turns out to matter.
 
@@ -146,7 +153,7 @@ The 9PX3000GRT is an online double-conversion UPS: 3,000 VA / 3,000 W, 2U, 604.5
 
 Garage receptacles need GFCI protection (NEC 210.8(A)(2)): check the UPSs' leakage against the 5 mA trip before buying the breakers.
 
-**Receptacles beside the cabinet.** The two L6-20R receptacles go on the wall to the cabinet's right, one above the other in single-gang boxes, 150 mm apart, centred 128 mm right of the cabinet and 620 (B) and 770 mm (A) above the floor, level with the two UPSs. Each UPS's L6-20P cord leaves through a brush grommet in the right side panel near the back. Not between the fans behind the cabinet:
+**Receptacles beside the cabinet.** Two [Leviton 2320](../parts/leviton-2320.md) L6-20R receptacles (Hubbell HBL2320 is the same device), each in a deep single-gang new-work box nailed to the stud nearest the cabinet's right side under a Leviton SL721 plate (1-gang, 1.6 in opening, stainless), go on the wall to the cabinet's right, one above the other in single-gang boxes, 150 mm apart, centred 128 mm right of the cabinet and 620 (B) and 770 mm (A) above the floor, level with the two UPSs. Each UPS's L6-20P cord leaves through a brush grommet in the right side panel near the back. Not between the fans behind the cabinet:
 
 - the wall between the fans is the strip the intake air flows up behind the rails, and from the baffle up it is behind the shelf deck, which runs to 12.6 mm from the wall;
 - inside the foam ring a plug can only be reached by rolling the 154 kg cabinet out, and the plug is how the rack is cut off in an emergency.
@@ -161,7 +168,7 @@ The cabinet (80 kg listed), the GPU lab (19.4 kg) and the two UPSs (2 × 27.4 kg
 
 1. **Measure the cabinet** once assembled: the front door's depth, the rear frame's flat width, rail positions and bottom height, the underside height on casters. Then rebuild the layout before cutting the wall.
 2. **Open the garage wall:** stud positions, wall thickness, and a curb, sill or baseboard at the seal's bottom edge.
-3. **Exterior louvers:** aluminium louvers with insect screens on stand-off boxes, no dampers, at least 101 sq in net free area each (137 sq in for full speed), about 16 × 16 in; an intake filter. Not chosen.
+3. **Exterior louvers:** Byson MaxShield 16 × 16 in on stand-off boxes, no dampers (chosen). Confirm the net free area (estimated 107 sq in, 101 needed), measure the flange, and choose the intake's fine screen or filter.
 4. **Circuits:** two 20 A 240 V circuits with L6-20R receptacles. `mains-power` is BLOCKED in the check until they're installed and recorded.
 5. **Right-angle C19 cord and slim Ethernet** for the 50 mm in front of the deck.
 6. **fanctl for the OA280EC:** fanctl's garage site is redesigned for these fans (e617864). Still open: the fans' signal isolation (ask Orion, then the diode test), the stall alarm and the shutdown, and a test on the real fans.

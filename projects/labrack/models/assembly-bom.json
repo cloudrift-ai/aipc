@@ -1,6 +1,20 @@
 {
   "rule": "every assembly instance belongs to a part folder or a declared keepout; every part is modeled, covered or explicitly not modeled",
   "parts": {
+    "byson-gable-vent-16x16": {
+      "name": "Byson MaxShield 16 x 16 in aluminum gable vent, anodized louvers, steel mesh",
+      "category": "purchased",
+      "quantity": 2,
+      "state": "modeled",
+      "instances": 2,
+      "expected_instances": 2,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "louver_intake",
+        "louver_exhaust"
+      ]
+    },
     "eaton-9px3000grt": {
       "name": "Eaton 9PX UPS 9PX3000GRT, 3000 VA / 3000 W, 208 V, 2U",
       "category": "purchased",
@@ -52,6 +66,20 @@
         "fan_plate_exhaust"
       ]
     },
+    "labrack-louver-box": {
+      "name": "Lab rack louver stand-off box: a frame on the outside wall that holds a 16 x 16 in louver off one 12 x 12 in fan opening",
+      "category": "fabricated",
+      "quantity": 2,
+      "state": "modeled",
+      "instances": 2,
+      "expected_instances": 2,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "louver_box_intake",
+        "louver_box_exhaust"
+      ]
+    },
     "labrack-rear-baffle": {
       "name": "Lab rack rear baffle: horizontal board at shelf height between the rear rails and the wall",
       "category": "fabricated",
@@ -85,6 +113,20 @@
         "seal_stop_4"
       ]
     },
+    "leviton-2320": {
+      "name": "Leviton 2320 locking receptacle, NEMA L6-20R, 20 A 250 V, flush mount, industrial grade",
+      "category": "purchased",
+      "quantity": 2,
+      "state": "modeled",
+      "instances": 2,
+      "expected_instances": 2,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "receptacle_a",
+        "receptacle_b"
+      ]
+    },
     "mains-power": {
       "name": "Mains circuit, UPS and PDU (not specified)",
       "category": "purchased",
@@ -93,7 +135,7 @@
       "instances": 0,
       "expected_instances": 2,
       "covered_by": null,
-      "not_modeled": "building wiring; the two L6-20R receptacles and the UPS plugs are modeled as building wiring (system.toml keepout garage-receptacles)",
+      "not_modeled": "building wiring in the wall; its receptacles are leviton-2320",
       "instance_names": []
     },
     "orion-oa280ec-22-1tb24a": {
@@ -142,11 +184,9 @@
       "reserve_switch",
       "reserve_future"
     ],
-    "keepout:garage-receptacles": [
-      "garage_receptacle_a",
-      "garage_receptacle_a_plug",
-      "garage_receptacle_b",
-      "garage_receptacle_b_plug"
+    "keepout:ups-input-plugs": [
+      "ups_a_plug",
+      "ups_b_plug"
     ],
     "keepout:gpulab-node": [
       "gpulab_H12D_8D_board",
