@@ -33,7 +33,7 @@ The rack stands in an alcove the owner measured at 34.5 in wide, 31.5 in deep an
 
 **Depth is short by 75 mm.** The cabinet needs 875 mm from the wall and the alcove is 800 mm deep, so the glass door stands 75 mm out of it. The owner will solve this later; the layout reports it (`alcove.front_past_alcove_mm`) and doesn't assert on it. Width and height are asserted.
 
-**Studs** (owner, 2026-12-13): 16 in on centre, the first one's centre 6.8–7 in from the alcove's left side, so the bay between the first two is 14.5 in clear. The cabinet stands where its fan openings are centred in that bay for either reading: 78.5 mm from the left side, openings 226–531 mm from it, 29 mm clear of each stud (room for a sleeve). The layout asserts no stud crosses an opening or a receptacle box. The 16 × 16 in louvers can't go in the wall here (their 15.7 in neck is wider than the bay without cutting a stud), so they stay on stand-off boxes, which reach over both studs to screw into.
+**Studs** (owner, 2026-12-13): 16 in on centre, the first one's centre 6.8–7 in from the alcove's left side, so the bay between the first two is 14.5 in clear. The cabinet stands where its fan openings are centred in that bay for either reading: 78.5 mm from the left side, openings 226–531 mm from it, 29 mm clear of each stud (room for a sleeve). The layout asserts no stud crosses an opening or a receptacle box. The louvers' 16 in recesses notch both studs (see [Louvers](#heat-and-airflow)).
 
 ## Cabinet
 
@@ -121,9 +121,11 @@ The heat in the cabinet is the GPU lab at full load (3.26 kW) plus both UPSs' fu
 
 The layout asserts the current load stays under 600 fpm with the louver's free area. Full speed needs 137 sq in; the 18 × 18 in from the same line gives more margin. Ask the seller for the net free area, or measure the blade gaps, to firm up the estimate. Its steel mesh is probably coarse: fit a fine insect screen or the filter behind the intake louver.
 
-**Mount each louver on a stand-off box.** Mounted flat on the wall over the 12 × 12 in hole, only the part of the louver over the hole passes air, about 0.5 ft² whatever its size. A [stand-off box](../parts/labrack-louver-box.md), 16 × 16 in inside and 4 in deep, of treated 1x lumber or aluminium angle (444 mm square outside), screwed through the siding into the studs round the hole, flashed at the top and sealed, takes the louver's neck in its front and spreads the air over the whole face; 2.6 in of it stays clear behind the neck. The hole stays 12 × 12 in, inside one stud bay; the box and louver can overlap the studs.
+**Each louver sets into the wall from outside** (owner, 2026-12-13), as the seller's size table shows: cut a 16 × 16 in recess (the nominal wall opening) round the 12 × 12 in fan opening, 1.4 in deep from the outside face, push the 15.7 in neck into it and screw the 18 × 18 in flange to the siding, flashed at the top and sealed. The 12 × 12 in opening behind it, and its sleeve, stay as they are. The air spreads over the louver in the 50 mm between the fan's face and the louver's face (wall assumed 140 mm): the 280 mm fan feeds a 399 mm neck, so the louver's outer rim passes less air than its middle. Flare the sleeve's outer end to the bay's width so the air reaches the edges.
 
-**No dampers** (owner, 2026-12-12). The fan fills most of the wall's depth, and the openings lead into the sealed cabinet, not the garage, so with the fans stopped outside air only reaches the cabinet. The louvers and screens keep out rain, insects and leaves. The cost: with the rack off, cold damp air and wind can move through the cabinet (open item 10). A gravity shutter fits in a 5–6 in box if that turns out to matter.
+**The recess notches both studs.** The 16 in recess is wider than the 14.5 in bay, so it cuts into each stud beside it, up to 21.6 mm of the stud's 38 mm face, over the louver's height, and as deep as the neck reaches past the siding and sheathing. IRC R602.6 lets an exterior-wall stud be notched to 25 % of its depth, 22.2 mm for a 2x4, so the siding and sheathing together must be at least 13.4 mm (about ½ in) thick; otherwise frame the opening with a header. The layout reports this (`louver_velocity_fpm.stud_notch_mm`); the skin isn't measured yet (open item 2).
+
+**No dampers** (owner, 2026-12-12). The fan fills most of the wall's depth, and the openings lead into the sealed cabinet, not the garage, so with the fans stopped outside air only reaches the cabinet. The louvers and screens keep out rain, insects and leaves. The cost: with the rack off, cold damp air and wind can move through the cabinet (open item 10). A gravity shutter would need a stand-off box outside if that turns out to matter.
 
 **Hot days.** The GPUs breathe outside air, so on a 35 °C day their inlet is at least 35 °C, plus whatever recirculates inside the cabinet, and the exhaust is 15–20 °C hotter. Cap GPU power on hot days, or accept throttling.
 
@@ -169,8 +171,8 @@ The cabinet (80 kg listed), the GPU lab (19.4 kg) and the two UPSs (2 × 27.4 kg
 ## Open items
 
 1. **Measure the cabinet** once assembled: the front door's depth, the rear frame's flat width, rail positions and bottom height, the underside height on casters. Then rebuild the layout before cutting the wall.
-2. **Open the garage wall:** wall thickness, blocking or wiring in the fan bay, and a curb, sill or baseboard at the seal's bottom edge.
-3. **Exterior louvers:** Byson MaxShield 16 × 16 in on stand-off boxes, no dampers (chosen). Confirm the net free area (estimated 107 sq in, 101 needed), measure the flange, and choose the intake's fine screen or filter.
+2. **Open the garage wall:** wall thickness, the siding and sheathing's thickness (at least 13.4 mm for the louver recess's stud notch), blocking or wiring in the fan bay, and a curb, sill or baseboard at the seal's bottom edge.
+3. **Exterior louvers:** Byson MaxShield 16 × 16 in set into the wall, no dampers (chosen). Confirm the net free area (estimated 107 sq in, 101 needed), measure the flange, and choose the intake's fine screen or filter.
 4. **Circuits:** two 20 A 240 V circuits with L6-20R receptacles. `mains-power` is BLOCKED in the check until they're installed and recorded.
 5. **Right-angle C19 cord and slim Ethernet** for the 50 mm in front of the deck.
 6. **fanctl for the OA280EC:** fanctl's garage site is redesigned for these fans (e617864). Still open: the fans' signal isolation (ask Orion, then the diode test), the stall alarm and the shutdown, and a test on the real fans.

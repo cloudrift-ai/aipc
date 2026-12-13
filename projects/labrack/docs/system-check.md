@@ -11,12 +11,12 @@ Statuses: **FAIL** means declared data conflicts; **BLOCKED** means the data nee
 - byson-gable-vent-16x16: render.png missing or older than its model (run make render)
 - eaton-9px3000grt: render.png missing or older than its model (run make render)
 - labrack-fan-plate: render.png missing or older than its model (run make render)
-- labrack-louver-box: render.png missing or older than its model (run make render)
 - labrack-rear-baffle: render.png missing or older than its model (run make render)
 - labrack-rear-seal: render.png missing or older than its model (run make render)
 - leviton-2320: render.png missing or older than its model (run make render)
 - orion-oa280ec-22-1tb24a: render.png missing or older than its model (run make render)
 - sysracks-srf-22-6-8: render.png missing or older than its model (run make render)
+- models/renders/assembly.png missing or older than the assembly (run make render)
 
 ## Unspecified parts
 
@@ -52,7 +52,7 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 
 ## Datasheets
 
-- **byson-gable-vent-16x16**: no datasheet recorded. Sold on Amazon and Walmart with no manufacturer datasheet; sizes are from the Amazon listing as read by the owner (2026-12-12). Net free area is not published.
+- **byson-gable-vent-16x16**: no datasheet recorded. Sold on Amazon and Walmart with no manufacturer datasheet; sizes are from the Amazon listing's size table (owner, 2026-12-12 and 2026-12-13). Net free area is not published.
 
 Not fetched locally (run `make datasheets`): eaton-9px3000grt, hammond-rsus1931bk1, leviton-2320, orion-oa280ec-22-1tb24a, sysracks-srf-22-6-8.
 
@@ -60,11 +60,10 @@ Not fetched locally (run `make datasheets`): eaton-9px3000grt, hammond-rsus1931b
 
 Dimensions not backed by a datasheet, standard or measurement, by part:
 
-- byson-gable-vent-16x16: 1 allowance, 3 listing, 1 unknown
+- byson-gable-vent-16x16: 2 allowance, 5 listing
 - eaton-9px3000grt: 10 datasheet, 1 unknown
 - hammond-rsus1931bk1: 1 allowance, 10 datasheet, 3 photo-estimate, 1 unknown
 - labrack-fan-plate: 3 allowance
-- labrack-louver-box: 3 allowance
 - labrack-rear-baffle: 2 allowance
 - labrack-rear-seal: 5 allowance
 - leviton-2320: 2 allowance, 4 datasheet, 3 listing

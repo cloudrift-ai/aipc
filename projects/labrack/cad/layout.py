@@ -50,7 +50,6 @@ MAINS = spec.get("mains-power")
 UPS = spec.get("eaton-9px3000grt")
 RECEPTACLE = spec.get("leviton-2320")
 LOUVER = spec.get("byson-gable-vent-16x16")
-LOUVER_BOX = spec.get("labrack-louver-box")
 
 U = 44.45  # EIA-310 rack unit
 INCH = 25.4
@@ -62,7 +61,6 @@ WALL_OPENING = 12 * INCH  # 12 x 12 in fan openings
 WALL_THICKNESS = 140.0  # 2x4 stud, sheathing, siding and drywall (assumed; measure the wall)
 EDGE_MARGIN = 10.0  # fan plate to the foam ring, and plate to baffle
 FANS_PER_SIDE = 1  # a 600 mm wide back covers one 12 x 12 in opening per zone
-LOUVER_SPREAD_MIN = 50.0  # box depth behind the louver's neck, for the air from the 12 in hole to spread
 LOUVER_VELOCITY_MAX = 600.0  # fpm: above this a louver whistles and pulls in rain
 DESIGN_TARGET_W = 10000.0  # owner's earlier long-term goal; this 600 mm cabinet's fans cool about half
 CFM_PER_W_C = 1 / 1.76  # sea-level air: W = CFM x dT(C) / 1.76
@@ -76,6 +74,8 @@ ALCOVE_HEIGHT = 60 * INCH
 STUD_SPACING = 16 * INCH
 STUD_WIDTH = 1.5 * INCH  # a 2x4 on edge (standard)
 FIRST_STUD_FROM_LEFT = (6.8 * INCH, 7.0 * INCH)  # owner's measurement, as a range
+STUD_DEPTH = 3.5 * INCH  # a 2x4 (standard)
+STUD_NOTCH_MAX = 0.25  # IRC R602.6: notch in an exterior or bearing wall stud, fraction of its depth
 RECEPTACLE_BOX_WIDTH = 2.3 * INCH  # single-gang old-work box, outside width (allowance)
 
 # --- Receptacles: one NEMA L6-20R per circuit on the wall beside the cabinet (allowances) ------------
@@ -239,23 +239,28 @@ for side, z in (("intake", z_intake), ("exhaust", z_exhaust)):
     colors[f"fan_plate_{side}"] = cq.Color(0.62, 0.52, 0.38)
 solids["garage_wall"] = wall
 
-# --- Louvers outside: each on a stand-off box round its opening, no damper (owner, 2026-12-12) --------
-# Flat on the wall a louver passes air only over the hole; the box spreads it over the whole louver face.
+# --- Louvers: each set into the wall from outside (owner, 2026-12-13), no damper ---------------------
+# The neck goes into a 16 in recess cut round the 12 in fan opening, as deep as the neck; the flange lies on
+# the siding. The recess is wider than the stud bay, so it notches the studs either side (reported below).
 y_out = y_wall + WALL_THICKNESS
-bi, bd, bt = LOUVER_BOX.dim("inner_size"), LOUVER_BOX.dim("depth"), LOUVER_BOX.dim("wall_thickness")
 nw, nh, nd = LOUVER.dim("neck_width"), LOUVER.dim("neck_height"), LOUVER.dim("depth")
-assert nw <= bi and nh <= bi, ("louver neck larger than the box", (nw, nh), bi)
-assert bi >= WALL_OPENING, ("box smaller than the wall opening", bi)
-assert bd - nd >= LOUVER_SPREAD_MIN, ("box too shallow for the air to spread behind the louver", bd, nd)
-bo = bi + 2 * bt
-assert z_exhaust - z_intake >= bo, ("louver boxes overlap", z_exhaust - z_intake, bo)
-assert z_intake - bo / 2 >= 0, ("intake louver box below the floor", z_intake - bo / 2)
+lo, lf, lfd = LOUVER.dim("wall_opening"), LOUVER.dim("flange_width"), LOUVER.dim("face_depth")
+assert nw <= lo and nh <= lo, ("louver neck larger than its wall opening", (nw, nh), lo)
+assert lo >= WALL_OPENING, ("louver opening smaller than the fan opening", lo)
+spread = WALL_THICKNESS - fan_d  # fan face to the louver's outside face, where the air spreads to the neck
+assert spread - nd >= 0, ("louver neck runs into the fan", spread, nd)
+assert z_exhaust - z_intake >= lf, ("louver flanges overlap", z_exhaust - z_intake, lf)
+assert z_intake - lf / 2 >= 0, ("intake louver below the floor", z_intake - lf / 2)
 for side, z in (("intake", z_intake), ("exhaust", z_exhaust)):
-    frame = box(bo, bd, bo, x_mid - bo / 2, y_out, z - bo / 2).cut(box(bi, bd, bi, x_mid - bi / 2, y_out, z - bi / 2))
-    solids[f"louver_box_{side}"] = frame
-    colors[f"louver_box_{side}"] = cq.Color(0.62, 0.52, 0.38)
-    solids[f"louver_{side}"] = box(nw, nd, nh, x_mid - nw / 2, y_out + bd - nd, z - nh / 2)
+    wall = wall.cut(box(lo, nd, lo, x_mid - lo / 2, y_out - nd, z - lo / 2))
+    neck = box(nw, nd, nh, x_mid - nw / 2, y_out - nd, z - nh / 2)
+    solids[f"louver_{side}"] = neck.union(box(lf, lfd, lf, x_mid - lf / 2, y_out, z - lf / 2))
     colors[f"louver_{side}"] = cq.Color(0.78, 0.80, 0.82)
+solids["garage_wall"] = wall
+recess = (ALCOVE_LEFT_CLEAR + x_mid - lo / 2, ALCOVE_LEFT_CLEAR + x_mid + lo / 2)
+notch_w = max(
+    min(b, recess[1]) - max(a, recess[0]) for first in FIRST_STUD_FROM_LEFT for a, b in studs(first) if a < recess[1] and b > recess[0]
+)
 colors["garage_wall"] = cq.Color(0.85, 0.83, 0.78, 0.35)
 solids["garage_floor"] = box(wall_x1 - wall_x0, ALCOVE_DEPTH + WALL_THICKNESS, 100, wall_x0, y_alcove_front, -100)
 colors["garage_floor"] = cq.Color(0.70, 0.70, 0.68, 0.5)
@@ -530,7 +535,15 @@ report = {
         "free_area_needed_ft2_current_load_15C": round(load_cfm_15 / LOUVER_VELOCITY_MAX, 2),
         "free_area_needed_ft2_full_speed": round(est_cfm / LOUVER_VELOCITY_MAX, 2),
         "basis": f"{LOUVER.name}, {LOUVER.dim('net_free_area'):.0f} sq in net free area (allowance: not published)",
-        "louver_box_mm": [round(bo, 1), round(bd, 1)],
+        "mount": "set into the wall from outside, neck in a 16 in recess, flange on the siding",
+        "fan_face_to_louver_face_mm": round(spread, 1),
+        "stud_notch_mm": {
+            "width_per_side_max": round(notch_w, 1),
+            "depth": f"the neck's {nd:.1f} mm minus the siding and sheathing (not measured)",
+            "depth_limit": round(STUD_NOTCH_MAX * STUD_DEPTH, 1),
+            "skin_needed_min": round(nd - STUD_NOTCH_MAX * STUD_DEPTH, 1),
+            "basis": "IRC R602.6: a stud in an exterior wall may be notched to 25 % of its depth",
+        },
     },
     "electrical": {
         "fans_w": fans_w,

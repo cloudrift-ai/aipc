@@ -66,20 +66,6 @@
         "fan_plate_exhaust"
       ]
     },
-    "labrack-louver-box": {
-      "name": "Lab rack louver stand-off box: a frame on the outside wall that holds a 16 x 16 in louver off one 12 x 12 in fan opening",
-      "category": "fabricated",
-      "quantity": 2,
-      "state": "modeled",
-      "instances": 2,
-      "expected_instances": 2,
-      "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
-        "louver_box_intake",
-        "louver_box_exhaust"
-      ]
-    },
     "labrack-rear-baffle": {
       "name": "Lab rack rear baffle: horizontal board at shelf height between the rear rails and the wall",
       "category": "fabricated",

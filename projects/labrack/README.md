@@ -15,8 +15,7 @@ A 22U Sysracks SRF 22.6.8 with its rear door off, pushed against the garage's ex
 | [Lab rack rear baffle](parts/labrack-rear-baffle.md) | 1 | Board at shelf height from the rear rails to the wall: intake zone below, exhaust zone above |
 | [Orion OA280EC-22-1TB24A](parts/orion-oa280ec-22-1tb24a.md) | 2 | 280 mm 230 V EC fans in 12 × 12 in wall openings: intake below the shelf, exhaust above |
 | [Lab rack fan plate](parts/labrack-fan-plate.md) | 2 | Mounting plate and opening sleeve for each fan, on the room side of the wall |
-| [Byson gable vent 16 × 16 in](parts/byson-gable-vent-16x16.md) | 2 | Aluminium louver with steel mesh over each fan opening outside, no damper; about 107 sq in net free area (estimated) |
-| [Lab rack louver box](parts/labrack-louver-box.md) | 2 | Stand-off box on the outside wall holding each louver, so air spreads over its whole face |
+| [Byson gable vent 16 × 16 in](parts/byson-gable-vent-16x16.md) | 2 | Aluminium louver with steel mesh set into the wall over each fan opening from outside (16 in recess, flange on the siding), no damper; about 107 sq in net free area (estimated) |
 | [Hammond RSUS1931BK1](parts/hammond-rsus1931bk1.md) | 1 | The GPU lab's sliding shelf, with the node on it, at U14, the top of the rack; a switch (U13), the two UPSs (U9–U12) and room for another server (U1–U8) below |
 | [Eaton 9PX3000GRT](parts/eaton-9px3000grt.md) | 2 | 3 kVA online UPS, 2U: UPS A (U11–U12) for the GPU lab and the intake fan, UPS B (U9–U10) for the future server and the exhaust fan |
 | [Leviton 2320](parts/leviton-2320.md) | 2 | NEMA L6-20R receptacle, one per circuit, in single-gang boxes beside the cabinet under SL721 plates |

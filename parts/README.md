@@ -151,7 +151,6 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [fan-power-harness](fabricated/fan-power-harness/README.md) | Fused PCIe-powered harness for the pressure fan | [aipc](../projects/aipc/parts/fan-power-harness.md) |
 | [fanctl-pcb](fabricated/fanctl-pcb/README.md) | Fan controller PCB, 2-layer through-hole, 100 x 82.72 mm | [fanctl](../projects/fanctl/parts/fanctl-pcb.md) |
 | [labrack-fan-plate](fabricated/labrack-fan-plate/README.md) | Lab rack wall fan plate: mounting plate and sleeve for one Orion OA280EC in a 12 x 12 in wall opening | [labrack](../projects/labrack/parts/labrack-fan-plate.md) |
-| [labrack-louver-box](fabricated/labrack-louver-box/README.md) | Lab rack louver stand-off box: a frame on the outside wall that holds a 16 x 16 in louver off one 12 x 12 in fan opening | [labrack](../projects/labrack/parts/labrack-louver-box.md) |
 | [labrack-rear-baffle](fabricated/labrack-rear-baffle/README.md) | Lab rack rear baffle: horizontal board at shelf height between the rear rails and the wall | [labrack](../projects/labrack/parts/labrack-rear-baffle.md) |
 | [labrack-rear-seal](fabricated/labrack-rear-seal/README.md) | Lab rack rear seal: closed-cell foam gasket round the cabinet's open back, with hardwood stop blocks | [labrack](../projects/labrack/parts/labrack-rear-seal.md) |
 | [rack-fan-harness](fabricated/rack-fan-harness/README.md) | Rack fan and sensor cabling | [airack](../projects/airack/parts/rack-fan-harness.md) |

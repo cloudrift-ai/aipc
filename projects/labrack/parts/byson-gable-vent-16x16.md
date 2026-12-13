@@ -6,7 +6,7 @@ Library spec: [parts/purchased/byson-gable-vent-16x16](../../../parts/purchased/
 
 | | |
 | --- | --- |
-| Role | exterior louver over each wall fan opening, on a stand-off box: intake (low) and exhaust (high) |
+| Role | exterior louver over each wall fan opening, set into the wall from outside: intake (low) and exhaust (high) |
 | Status | selected |
 | Quantity | 2 |
 | Systems | rack |

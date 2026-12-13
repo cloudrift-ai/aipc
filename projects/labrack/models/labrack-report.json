@@ -136,10 +136,15 @@
     "free_area_needed_ft2_current_load_15C": 0.7,
     "free_area_needed_ft2_full_speed": 0.95,
     "basis": "Byson MaxShield 16 x 16 in aluminum gable vent, anodized louvers, steel mesh, 107 sq in net free area (allowance: not published)",
-    "louver_box_mm": [
-      444.4,
-      101.6
-    ]
+    "mount": "set into the wall from outside, neck in a 16 in recess, flange on the siding",
+    "fan_face_to_louver_face_mm": 50.0,
+    "stud_notch_mm": {
+      "width_per_side_max": 21.6,
+      "depth": "the neck's 35.6 mm minus the siding and sheathing (not measured)",
+      "depth_limit": 22.2,
+      "skin_needed_min": 13.4,
+      "basis": "IRC R602.6: a stud in an exterior wall may be notched to 25 % of its depth"
+    }
   },
   "electrical": {
     "fans_w": 240.0,
@@ -184,7 +189,7 @@
   },
   "gpulab_instances": 179,
   "collision_pairs_checked": {
-    "labrack": 1128,
-    "against_gpulab": 8413
+    "labrack": 1035,
+    "against_gpulab": 8055
   }
 }

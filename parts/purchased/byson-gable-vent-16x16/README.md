@@ -10,8 +10,9 @@
 | Listing_walmart | <https://www.walmart.ca/en/ip/Byson-16-x-Aluminum-Gable-Vent-Anodized-Louvered-Weatherproof-Louver-Air-Grille-Steel-Mesh-HVAC-Attic-Container-Shed/2CQLOU1X1NFX> |
 
 Fixed-louver aluminium vent with a galvanized steel mesh, sold as a gable or HVAC
-vent. Listed neck 15.7 x 15.7 in, 1.4 in deep; the flange's outer size is not
-recorded. The mesh is probably coarse (bird) mesh, not insect screen: fit a fine
+vent. It sets into a 16 x 16 in (nominal) wall opening from outside: the
+15.7 x 15.7 in neck, 1.4 in deep, goes into the opening and the 18 x 18 in flange
+lies on the siding, screwed through the neck's sides or the flange. The mesh is probably coarse (bird) mesh, not insect screen: fit a fine
 screen or filter behind an intake. Net free area is not published: the estimate
 below (neck area x 0.5 for the louver blades x 0.87 for the mesh) is an allowance;
 ask the seller, or measure the blade gaps, before relying on it. Amazon ASIN
@@ -23,17 +24,17 @@ B0BFXGF3LW.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [labrack](../../../projects/labrack/parts/byson-gable-vent-16x16.md) | 2 | selected | exterior louver over each wall fan opening, on a stand-off box: intake (low) and exhaust (high) |
+| [labrack](../../../projects/labrack/parts/byson-gable-vent-16x16.md) | 2 | selected | exterior louver over each wall fan opening, set into the wall from outside: intake (low) and exhaust (high) |
 
 ## Model
 
 - [byson-gable-vent-16x16.step](byson-gable-vent-16x16.step)
-- Source: constructed. Neck envelope only, written by the labrack layout; the flange size is unknown.
+- Source: constructed. Neck and flange envelopes, written by the labrack layout; blades and mesh are not modeled.
 - Written by the `labrack` build's generator
 
 ## Datasheets
 
-- None recorded. Sold on Amazon and Walmart with no manufacturer datasheet; sizes are from the Amazon listing as read by the owner (2026-12-12). Net free area is not published.
+- None recorded. Sold on Amazon and Walmart with no manufacturer datasheet; sizes are from the Amazon listing's size table (owner, 2026-12-12 and 2026-12-13). Net free area is not published.
 
 ## Dimensions
 
@@ -41,8 +42,10 @@ B0BFXGF3LW.
 | --- | --- | --- | --- |
 | neck_width | 398.8 mm | listing | Amazon listing (owner, 2026-12-12): neck 15.7 in |
 | neck_height | 398.8 mm | listing | Amazon listing (owner, 2026-12-12): neck 15.7 in |
-| depth | 35.6 mm | listing | Amazon listing (owner, 2026-12-12): depth 1.4 in |
-| flange_width | **unknown**  | unknown | measure on arrival |
+| depth | 35.6 mm | listing | Byson size table on the listing (owner's screenshot, 2026-12-13): depth D1 1.4 in, the neck behind the flange |
+| wall_opening | 406.4 mm | listing | Byson size table on the listing (owner's screenshot, 2026-12-13): wall opening (nominal) 16 x 16 in |
+| flange_width | 457.2 mm | listing | Byson size table on the listing (owner's screenshot, 2026-12-13): overall size L2 18.0 x 18.0 in |
+| face_depth | 25 mm | allowance | flange and blade frame proud of the siding, estimated from the listing photo; measure on arrival |
 | net_free_area | 107 in2 | allowance | 15.7 x 15.7 in neck x 0.5 louver x 0.87 mesh; not published |
 
 ## Interfaces
