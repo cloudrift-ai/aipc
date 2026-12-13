@@ -29,7 +29,7 @@ These parts have not been chosen, so nothing that depends on them can be checked
 
 Every assembly instance belongs to a part or a declared keepout. Parts not in the assembly, and unresolved geometry conflicts the layout reports:
 
-- **mains-power**: not in the assembly: building wiring, receptacles and PDUs; PDU not chosen
+- **mains-power**: not in the assembly: PDUs not chosen. The two L6-30R receptacles and the PDU plugs are modeled as building wiring (system.toml keepout garage-receptacles)
 
 ## Datasheets
 

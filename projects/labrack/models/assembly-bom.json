@@ -79,7 +79,7 @@
       "instances": 0,
       "expected_instances": 2,
       "covered_by": null,
-      "not_modeled": "building wiring, receptacles and PDUs; PDU not chosen",
+      "not_modeled": "PDUs not chosen. The two L6-30R receptacles and the PDU plugs are modeled as building wiring (system.toml keepout garage-receptacles)",
       "instance_names": []
     },
     "orion-oa280ec-22-1tb24a": {
@@ -123,6 +123,12 @@
     "keepout:garage-wall": [
       "garage_wall",
       "garage_floor"
+    ],
+    "keepout:garage-receptacles": [
+      "garage_receptacle_a",
+      "garage_receptacle_a_plug",
+      "garage_receptacle_b",
+      "garage_receptacle_b_plug"
     ],
     "keepout:gpulab-node": [
       "gpulab_H12D_8D_board",

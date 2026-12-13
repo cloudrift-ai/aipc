@@ -8,6 +8,19 @@
     "deck_to_wall_mm": 12.6,
     "plug_room_in_front_of_deck_mm": 50.0
   },
+  "alcove": {
+    "size_mm": [
+      876.3,
+      800.1,
+      1524.0
+    ],
+    "size_basis": "owner's measurement 2026-12-12: 34.5 in wide, 31.5 in deep, 60 in tall",
+    "cabinet_from_left_side_mm": 20.0,
+    "free_width_right_of_cabinet_mm": 256.3,
+    "headroom_above_cabinet_mm": 181.0,
+    "front_past_alcove_mm": 74.9,
+    "depth_status": "OPEN: the cabinet stands out of the alcove by this much; owner will solve later"
+  },
   "cabinet": {
     "model": "Sysracks SRF 22.6.8 22U floor-standing cabinet (600 x 800)",
     "outer_mm": [
@@ -105,7 +118,17 @@
     "gpulab_w": 3260.0,
     "circuit_capacity_w": 7200.0,
     "circuit_continuous_w": 5760.0,
-    "circuit_a_w": 3500.0
+    "circuit_a_w": 3500.0,
+    "receptacles": {
+      "type": "NEMA L6-30R, one per circuit, single-gang",
+      "centre_from_cabinet_left_mm": 728.1,
+      "centre_right_of_cabinet_mm": 128.1,
+      "centres_above_floor_mm": {
+        "a": 952.9,
+        "b": 1102.9
+      },
+      "basis": "wall beside the cabinet, outside the foam ring, level with the free rack units for the PDUs; PDU cords through a brush grommet in the right side panel near the back"
+    }
   },
   "mass_kg": {
     "cabinet": 80.0,
@@ -115,7 +138,7 @@
   },
   "gpulab_instances": 179,
   "collision_pairs_checked": {
-    "labrack": 630,
-    "against_gpulab": 6265
+    "labrack": 780,
+    "against_gpulab": 6981
   }
 }

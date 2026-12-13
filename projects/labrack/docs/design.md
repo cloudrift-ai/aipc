@@ -20,6 +20,19 @@ All numbers below come from [models/labrack-report.json](../models/labrack-repor
 
 The 800 mm cabinet stands 75 mm off the wall on the foam seal, and the shelf deck runs 62 mm out of its open back. The GPU lab's board I/O, the R9700's outputs and the WS3000's AC inlet all face the front of the deck. Their cables turn sideways in the 50 mm in front of the deck and run down the side to a hole in the wall. Straight plugs need about 100 mm; with them the cabinet would stand 125 mm off the wall, which is too much for the foam.
 
+## Alcove
+
+The rack stands in an alcove the owner measured at 34.5 in wide, 31.5 in deep and 60 in tall (876 × 800 × 1,524 mm, 2026-12-12).
+
+| | mm |
+| --- | --- |
+| Cabinet's left side to the alcove's left side | 20 |
+| Free width right of the cabinet, for the receptacles | 256 |
+| Headroom above the cabinet (on 100 mm casters, allowance) | 181 |
+| **Cabinet front past the alcove's front** | **75 (open)** |
+
+**Depth is short by 75 mm.** The cabinet needs 875 mm from the wall and the alcove is 800 mm deep, so the glass door stands 75 mm out of it. The owner will solve this later; the layout reports it (`alcove.front_past_alcove_mm`) and doesn't assert on it. Width and height are asserted.
+
 ## Cabinet
 
 The [Sysracks SRF 22.6.8](../parts/sysracks-srf-22-6-8.md) is 600 × 800 × 1243 mm with 22U of rail, about 1,050 USD at Sysracks USA. Its **rear door comes off**; everything else is sealed:
@@ -98,9 +111,9 @@ The GPU lab needs about two thirds of the fans' estimated airflow at a 15 °C ri
 
 ## Fan control (assumed fanctl)
 
-The owner's assumption (2026-12-12) is that fanctl will run the two OA280EC fans. It is recorded in [system.toml](../system.toml) as an `ec-fan-control` provider with `assumed` evidence. fanctl's board, firmware and garage site are unchanged: its garage site still names 12 V Orion PC fans. What fanctl must do for these fans, from the OA280EC datasheet:
+The owner's assumption (2026-12-12) is that fanctl will run the two OA280EC fans. It is recorded in [system.toml](../system.toml) as an `ec-fan-control` provider with `assumed` evidence. fanctl's garage site has since been redesigned for these fans (commit e617864: speed input and tach only, 1 kHz PWM, 3 pulses per revolution); the provider stays assumed here until the board is built and tested on the fans. What fanctl must do for these fans, from the OA280EC datasheet:
 
-- **Speed input:** pull it down with an open collector, PWM at 300 Hz to 30 kHz, against the fan's own 10 kΩ pull-up to its 10 V output. Sink at most 1 mA. fanctl's NPN pull-down at 25 kHz does this, with the firmware's inversion. 0 % duty stops the fan.
+- **Speed input:** pull it down with an open collector, PWM at 300 Hz to 30 kHz, against the fan's own 10 kΩ pull-up to its 10 V output. Sink at most 1 mA. fanctl's NPN pull-down does this at 1 kHz on the garage site, with the firmware's inversion. 0 % duty stops the fan.
 - **Tach:** open collector, 3 pulses per revolution, pull-up at most 10 V. fanctl's 10 kΩ pull-up to 3.3 V is within that. The firmware's `pulses_per_rev` must be 3.
 - **Power:** the fans take mains (230 V, 150–270 VAC, 120 W each), not fanctl's 12 V. Only the signal ground joins fanctl. Whether terminals 1–5 are isolated from mains is not published: ask Orion (Knight Electronics, 214-340-0265) before wiring them to the ESP32.
 
@@ -115,6 +128,13 @@ Two 30 A 240 V circuits are planned, each to one NEMA L6-30R and a 30 A 240 V ra
 
 The WS3000 needs 220–240 V with a C19 inlet. Garage receptacles need GFCI protection (NEC 210.8(A)(2)): check the PSUs' leakage against the 5 mA trip before buying the breakers. Horizontal 1U PDUs fit in the free units above the GPU lab.
 
+**Receptacles beside the cabinet.** The two L6-30R receptacles go on the wall to the cabinet's right, one above the other in single-gang boxes, 150 mm apart, centred 128 mm right of the cabinet and 953 and 1,103 mm above the floor, level with the free rack units where the PDUs go. Each PDU's L6-30P cord leaves through a brush grommet in the right side panel near the back. Not between the fans behind the cabinet:
+
+- the shelf deck runs to 12.6 mm from the wall, and the RTX 3090 and its power cable come to about 824 mm high within 45 mm of it; the exhaust fan's plate starts at 897 mm. That leaves about 73 mm, under a 114 mm wall plate, with no room for a plug;
+- inside the foam ring a plug can only be reached by rolling the 99 kg cabinet out, and the plug is how the rack is cut off in an emergency.
+
+The model has each plate and a 60 mm × 120 mm envelope for each plug (allowances), with at least 40 mm to grip a plug on each side.
+
 ## Mass
 
 The cabinet (80 kg listed) and the GPU lab (19.4 kg) total about 99 kg, well under the 800 kg rating listed for the series.
@@ -126,8 +146,10 @@ The cabinet (80 kg listed) and the GPU lab (19.4 kg) total about 99 kg, well und
 3. **Exterior hoods:** louvers with backdraft dampers and screens, at least 0.64 ft² free area each (0.95 ft² for full speed); an intake filter. Not chosen.
 4. **Rack PDUs** (30 A 240 V, L6-30P, C13/C19 outlets with 20 A banks) and the circuits. `mains-power` is BLOCKED in the check until they're chosen.
 5. **Right-angle C19 cord and slim Ethernet** for the 50 mm in front of the deck.
-6. **fanctl for the OA280EC:** new garage site and firmware (3 PPR, channel roles), the fans' signal isolation, the stall alarm and the shutdown. fanctl is not changed yet.
+6. **fanctl for the OA280EC:** fanctl's garage site is redesigned for these fans (e617864). Still open: the fans' signal isolation (ask Orion, then the diode test), the stall alarm and the shutdown, and a test on the real fans.
 7. **Foam:** choose a closed-cell strip and check its compression data at 75 mm from 102 mm.
 8. **Measure the real airflow** from the intake-to-exhaust temperature rise at a known load. Then replace the 0.5 derate in the fan spec.
 9. **Growth:** beyond about 5–6 kW, two fans per side need an 800 mm wide cabinet.
 10. **Condensation and dust:** cold, damp intake air in winter.
+11. **Alcove depth:** the cabinet stands 75 mm out of the 31.5 in alcove. Owner to solve later.
+12. **Receptacles:** confirm the stud bay beside the cabinet for two single-gang boxes, and the grommet hole in the right side panel.

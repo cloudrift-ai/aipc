@@ -62,6 +62,20 @@ LOUVER_VELOCITY_MAX = 600.0  # fpm: above this a louver whistles and pulls in ra
 DESIGN_TARGET_W = 10000.0  # owner's long-term goal: what the two 30 A circuits can feed
 CFM_PER_W_C = 1 / 1.76  # sea-level air: W = CFM x dT(C) / 1.76
 
+# --- Site: the garage alcove the rack stands in (owner's measurements, 2026-12-12) ------------------
+ALCOVE_DEPTH = 31.5 * INCH  # wall to the alcove's open front
+ALCOVE_WIDTH = 34.5 * INCH
+ALCOVE_HEIGHT = 60 * INCH
+ALCOVE_LEFT_CLEAR = 20.0  # cabinet's left side to the alcove's left side; the free width goes to the receptacles
+
+# --- Receptacles: one NEMA L6-30R per circuit on the wall beside the cabinet (allowances) ------------
+RECEPTACLE_PLATE = (2.75 * INCH, 4.5 * INCH)  # standard single-gang wall plate, width x height
+RECEPTACLE_PROUD = 6.0  # plate and receptacle face in front of the wall
+PLUG_DIAMETER = 60.0  # L6-30P plug body
+PLUG_REACH = 120.0  # wall face to the cord's bend behind the plug
+RECEPTACLE_PITCH = 150.0  # centre to centre, one above the other
+GRIP_ROOM = 40.0  # free space on each side of a plug to grip it
+
 
 def box(w, d, h, x, y, z):
     return cq.Workplane("XY").box(w, d, h, centered=(False, False, False)).translate((x, y, z))
@@ -165,8 +179,9 @@ solids["baffle"] = box(CW - 2 * T, body_d - baffle_front, baffle_t, T, baffle_fr
 )
 colors["baffle"] = cq.Color(0.85, 0.80, 0.55)
 
-wall_x0, wall_x1 = -300.0, CW + 300.0
-wall = box(wall_x1 - wall_x0, WALL_THICKNESS, Z0 + CH + 200, wall_x0, y_wall, 0)
+wall_x0, wall_x1 = -ALCOVE_LEFT_CLEAR, ALCOVE_WIDTH - ALCOVE_LEFT_CLEAR  # the alcove's sides
+y_alcove_front = y_wall - ALCOVE_DEPTH
+wall = box(wall_x1 - wall_x0, WALL_THICKNESS, ALCOVE_HEIGHT, wall_x0, y_wall, 0)
 fan_w, fan_h, fan_d = FAN.dim("width"), FAN.dim("height"), FAN.dim("depth")
 assert fan_w <= WALL_OPENING and fan_h <= WALL_OPENING, ("fan larger than the wall opening", fan_w, WALL_OPENING)
 assert fan_d <= WALL_THICKNESS, ("fan deeper than the wall", fan_d, WALL_THICKNESS)
@@ -183,7 +198,7 @@ for side, z in (("intake", z_intake), ("exhaust", z_exhaust)):
     colors[f"fan_plate_{side}"] = cq.Color(0.62, 0.52, 0.38)
 solids["garage_wall"] = wall
 colors["garage_wall"] = cq.Color(0.85, 0.83, 0.78, 0.35)
-solids["garage_floor"] = box(wall_x1 - wall_x0, y_wall + WALL_THICKNESS + 300, 100, wall_x0, -300, -100)
+solids["garage_floor"] = box(wall_x1 - wall_x0, ALCOVE_DEPTH + WALL_THICKNESS, 100, wall_x0, y_alcove_front, -100)
 colors["garage_floor"] = cq.Color(0.70, 0.70, 0.68, 0.5)
 
 # --- Shelf and the GPU lab node ---------------------------------------------------------------------
@@ -216,6 +231,35 @@ top_u = math.ceil((node_top - RAIL_Z0) / U)
 assert top_u <= U_COUNT, ("GPU lab node above the top rack unit", top_u)
 assert node_bb.ymin >= YF - 1e-6 and node_bb.ymax <= deck_rear + 1e-6, "GPU lab node beyond the deck"
 assert y_wall - pt > deck_rear, "fan plates reach the shelf deck"
+
+# --- Receptacles beside the cabinet ---------------------------------------------------------------
+# On the wall to the cabinet's right, outside the foam ring: reachable without moving the cabinet and
+# clear of the air path. Centred on the free rack units, where the PDUs go; each PDU's cord leaves
+# through a brush grommet in the right side panel near the back.
+x_rec = (CW + wall_x1) / 2
+assert x_rec - PLUG_DIAMETER / 2 - CW >= GRIP_ROOM, ("no room to grip the plugs beside the cabinet", x_rec)
+assert wall_x1 - (x_rec + PLUG_DIAMETER / 2) >= GRIP_ROOM, ("no room to grip the plugs at the alcove side", x_rec)
+z_free0, z_free1 = RAIL_Z0 + top_u * U, RAIL_Z0 + U_COUNT * U
+z_rec_mid = (z_free0 + z_free1) / 2
+rec_w, rec_h = RECEPTACLE_PLATE
+assert RECEPTACLE_PITCH >= rec_h, "receptacle plates overlap"
+receptacle_z = {"a": z_rec_mid - RECEPTACLE_PITCH / 2, "b": z_rec_mid + RECEPTACLE_PITCH / 2}
+for circuit, z in receptacle_z.items():
+    solids[f"garage_receptacle_{circuit}"] = box(
+        rec_w, RECEPTACLE_PROUD, rec_h, x_rec - rec_w / 2, y_wall - RECEPTACLE_PROUD, z - rec_h / 2
+    )
+    colors[f"garage_receptacle_{circuit}"] = cq.Color(0.92, 0.90, 0.85)
+    plug_len = PLUG_REACH - RECEPTACLE_PROUD
+    solids[f"garage_receptacle_{circuit}_plug"] = y_cylinder(PLUG_DIAMETER, plug_len, x_rec, y_wall - PLUG_REACH, z)
+    colors[f"garage_receptacle_{circuit}_plug"] = cq.Color(0.15, 0.15, 0.15)
+
+# --- Alcove -----------------------------------------------------------------------------------------
+site = ("garage_wall", "garage_floor")
+placed = cq.Compound.makeCompound([s.val() for n, s in solids.items() if n not in site]).BoundingBox()
+assert placed.xmin >= wall_x0 - 1e-6 and placed.xmax <= wall_x1 + 1e-6, ("rack wider than the alcove", placed.xmin, placed.xmax)
+assert placed.zmax <= ALCOVE_HEIGHT + 1e-6, ("rack taller than the alcove", placed.zmax, ALCOVE_HEIGHT)
+# Depth is an open finding the owner will solve later (2026-12-12): reported, not asserted.
+depth_over = y_alcove_front - placed.ymin
 
 # --- Checks ---------------------------------------------------------------------------------------
 for name, shape in solids.items():
@@ -294,6 +338,15 @@ report = {
         "deck_to_wall_mm": round(y_wall - deck_rear, 1),
         "plug_room_in_front_of_deck_mm": PLUG_ROOM,
     },
+    "alcove": {
+        "size_mm": [round(ALCOVE_WIDTH, 1), round(ALCOVE_DEPTH, 1), round(ALCOVE_HEIGHT, 1)],
+        "size_basis": "owner's measurement 2026-12-12: 34.5 in wide, 31.5 in deep, 60 in tall",
+        "cabinet_from_left_side_mm": ALCOVE_LEFT_CLEAR,
+        "free_width_right_of_cabinet_mm": round(wall_x1 - CW, 1),
+        "headroom_above_cabinet_mm": round(ALCOVE_HEIGHT - placed.zmax, 1),
+        "front_past_alcove_mm": round(depth_over, 1),
+        "depth_status": "OPEN: the cabinet stands out of the alcove by this much; owner will solve later" if depth_over > 0 else "fits",
+    },
     "cabinet": {
         "model": CAB.name,
         "outer_mm": [CW, CD, CH],
@@ -365,6 +418,14 @@ report = {
         "circuit_capacity_w": mains["capacity"],
         "circuit_continuous_w": mains["capacity"] * mains["derate"],
         "circuit_a_w": psu_w + fans_w,
+        "receptacles": {
+            "type": "NEMA L6-30R, one per circuit, single-gang",
+            "centre_from_cabinet_left_mm": round(x_rec, 1),
+            "centre_right_of_cabinet_mm": round(x_rec - CW, 1),
+            "centres_above_floor_mm": {k: round(z, 1) for k, z in receptacle_z.items()},
+            "basis": "wall beside the cabinet, outside the foam ring, level with the free rack units for the PDUs; "
+            "PDU cords through a brush grommet in the right side panel near the back",
+        },
     },
     "mass_kg": {
         "cabinet": CAB.dim("mass"),
@@ -381,3 +442,5 @@ print(
     f"cad: lab rack, {len(solids)} + {len(node)} gpulab instances; wall to front {y_wall:.0f} mm; shelf at U{shelf_u};",
     f"seal {gap} mm ({compression:.0%}); est. {est_cfm:.0f} CFM, {report['airflow']['heat_removal_w']}",
 )
+if depth_over > 0:
+    print(f"cad: OPEN: cabinet front {depth_over:.0f} mm past the {ALCOVE_DEPTH / INCH:.1f} in alcove (owner: solve later)")

@@ -19,7 +19,9 @@ and the two wall fans (2 x 120 W, 1 A) on circuit A; circuit B free for the AIPC
 workstations later (Berserk and Kenshin together about 11.6 A). The compatibility
 check pools both circuits; the per-circuit split is in docs/design.md. Garage
 receptacles need GFCI protection (NEC 210.8(A)(2)): check the PSUs' leakage
-against a 5 mA trip before buying the breakers. PDU not chosen.
+against a 5 mA trip before buying the breakers. PDU not chosen. The receptacles go on the
+wall beside the cabinet, one above the other, outside the foam seal: reachable without
+moving the cabinet.
 
 ## Changes for this build
 
@@ -27,7 +29,7 @@ against a 5 mA trip before buying the breakers. PDU not chosen.
 
 ## Assembly
 
-- **not in the assembly**: building wiring, receptacles and PDUs; PDU not chosen
+- **not in the assembly**: PDUs not chosen. The two L6-30R receptacles and the PDU plugs are modeled as building wiring (system.toml keepout garage-receptacles)
 
 ## Compatibility checks
 

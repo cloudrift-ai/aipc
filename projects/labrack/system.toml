@@ -25,7 +25,7 @@ type = "ec-fan-control"
 value = "PWM 300 Hz-30 kHz open-collector pull-down (or 0-10 V), open-collector tach 3 PPR, signal ground"
 count = 2
 evidence = "assumed"
-note = "owner's assumption (2026-12-12): fanctl will drive the two OA280EC speed inputs and read their tachs. fanctl is not changed yet; its garage site still names 12 V Orion PC fans"
+note = "owner's assumption (2026-12-12): fanctl will drive the two OA280EC speed inputs and read their tachs. fanctl's garage site now drives the two OA280EC (commit e617864), with their signal isolation still assumed there; kept assumed here until the board is built and tested on the fans"
 
 [[keepouts]]
 id = "gpulab-node"
@@ -35,4 +35,9 @@ reason = "the GPU lab node (board, cards, risers, PSU, posts, cables), imported 
 [[keepouts]]
 id = "garage-wall"
 match = ["^garage_(wall|floor)$"]
-reason = "the garage's exterior wall with two 12 x 12 in fan openings, and its floor; building, not parts"
+reason = "the garage's exterior wall with two 12 x 12 in fan openings, and its floor, spanning the 34.5 x 31.5 x 60 in alcove the rack stands in; building, not parts"
+
+[[keepouts]]
+id = "garage-receptacles"
+match = ["^garage_receptacle_[ab](_plug)?$"]
+reason = "building wiring: the NEMA L6-30R receptacles of circuits A and B (parts/mains-power.toml) on the wall beside the cabinet, and the envelope of each PDU's L6-30P plug in them"

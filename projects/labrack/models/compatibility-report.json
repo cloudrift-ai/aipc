@@ -164,7 +164,7 @@
     {
       "part": "mains-power",
       "status": "BLOCKED",
-      "detail": "not in the assembly: building wiring, receptacles and PDUs; PDU not chosen"
+      "detail": "not in the assembly: PDUs not chosen. The two L6-30R receptacles and the PDU plugs are modeled as building wiring (system.toml keepout garage-receptacles)"
     }
   ],
   "renders": [],
