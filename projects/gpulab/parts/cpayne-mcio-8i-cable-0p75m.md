@@ -6,27 +6,28 @@ Library spec: [parts/purchased/cpayne-mcio-8i-cable-0p75m](../../../parts/purcha
 
 | | |
 | --- | --- |
-| Role | x8 link from a host adapter port to a riser board, for the four risers within 0.75 m |
+| Role | x8 link from a host adapter port to a riser board, for the five risers within 0.75 m |
 | Status | candidate |
-| Quantity | 4 |
+| Quantity | 5 |
 | Systems | node |
 
 Modeled whole: both plugs and the flat ribbon along its route (up beside the
-host adapter, back over the board, down behind it, across the deck under the
-cards and up into the riser-end plug from the front). Twists and folds at the
+host adapter, back over the board, down through a deck slot behind it, across
+the tray under the deck and up through a slot into the riser-end plug from the
+front). Twists and folds at the
 corners are not modeled. Route lengths are in models/gpulab-fit-report.json.
 
 ![Part in the assembly](../models/renders/parts/cpayne-mcio-8i-cable-0p75m.png)
 
 ## Assembly
 
-- 4 instances in the assembly
+- 5 instances in the assembly
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 19.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
-| provisional | count | `mcio-8i-cable` | need 6 x mcio-8i-cable, have 6 |
-| provisional | count | `mcio-8i-port` | need 6 x mcio-8i-port, have 6 |
+| BLOCKED | budget | `shelf-load` | load 20.2 kg of 39.0 kg x derate 1.0 = 39.0 kg (52% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| provisional | count | `mcio-8i-cable` | need 8 x mcio-8i-cable, have 8 |
+| provisional | count | `mcio-8i-port` | need 8 x mcio-8i-port, have 8 |
 

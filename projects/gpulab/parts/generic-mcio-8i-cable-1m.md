@@ -6,27 +6,27 @@ Library spec: [parts/purchased/generic-mcio-8i-cable-1m](../../../parts/purchase
 
 | | |
 | --- | --- |
-| Role | x8 link from a host adapter port to one of the two rearmost riser boards, beyond the reach of C-Payne's 0.75 m cable |
+| Role | x8 link from a host adapter port to one of the three rearmost riser boards, beyond the reach of C-Payne's 0.75 m cable |
 | Status | candidate |
-| Quantity | 2 |
+| Quantity | 3 |
 | Systems | node |
 
-The layout gives each riser the shortest cable that reaches it: with the cards
-spread over the deck, the B60's and the 3090's risers need about 777 and
-847 mm (ribbon path, both plugs and 60 mm slack). Check the PCIe 4.0 link on
-these two before buying the rest.
+The layout gives each riser the shortest cable that reaches it: with eight
+cards over the deck, the B60's, 3090's and B50's risers need about 830-930 mm
+(ribbon path, both plugs and 60 mm slack; models/gpulab-fit-report.json). Check
+the PCIe 4.0 link on one of these before buying the rest.
 
 ![Part in the assembly](../models/renders/parts/generic-mcio-8i-cable-1m.png)
 
 ## Assembly
 
-- 2 instances in the assembly
+- 3 instances in the assembly
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 19.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
-| provisional | count | `mcio-8i-cable` | need 6 x mcio-8i-cable, have 6 |
-| provisional | count | `mcio-8i-port` | need 6 x mcio-8i-port, have 6 |
+| BLOCKED | budget | `shelf-load` | load 20.2 kg of 39.0 kg x derate 1.0 = 39.0 kg (52% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| provisional | count | `mcio-8i-cable` | need 8 x mcio-8i-cable, have 8 |
+| provisional | count | `mcio-8i-port` | need 8 x mcio-8i-port, have 8 |
 

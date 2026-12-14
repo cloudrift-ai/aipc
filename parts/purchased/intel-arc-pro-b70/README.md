@@ -9,7 +9,6 @@
 | Product | <https://www.intel.com/content/www/us/en/products/sku/245797/intel-arc-pro-b70-graphics/specifications.html> |
 
 Launched Q1 2026. Blower: air exits through the bracket.
-Occupies 3 positions (thickness plus a few mm air gap at the 20.32 mm pitch).
 Running on an MCIO riser at x8; values marked review/listing are provisional.
 
 ![Part views](render.png)
@@ -18,7 +17,7 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../projects/gpulab/parts/intel-arc-pro-b70.md) | 1 | candidate | GPU under test (blower cooler), 3 deck positions |
+| [gpulab](../../../projects/gpulab/parts/intel-arc-pro-b70.md) | 1 | candidate | GPU under test (blower cooler) |
 
 ## Model
 
@@ -45,7 +44,6 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 ## Interfaces
 
 - requires `riser-x16-slot` value PCIe x16 count 1 (datasheet) — PCIe 5.0 x16 card on an x8 riser link
-- requires `gpu-deck-position` count 3 (allowance)
 - requires `pcie-8pin` count 1 (datasheet) — 1 x 8-pin PCIe
 - requires `dc-power` load 230 load_limited 190 (datasheet) — stock board power, including the 75 W slot power drawn through the riser; capped to 190 W for the 2800 W PSU budget: xpu-smi config -d <gpu> --powerlimit 190, set at boot and confirm the driver accepts it
 

@@ -1,7 +1,7 @@
 part = "purchased/wurth-970140324"
 role = "GPU post bases, bearing directly on the steel shelf"
 status = "selected"
-quantity = 14
+quantity = 16
 systems = ["node"]
 
 [assembly]

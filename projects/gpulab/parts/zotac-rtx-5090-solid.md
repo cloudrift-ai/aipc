@@ -6,12 +6,11 @@ Library spec: [parts/purchased/zotac-rtx-5090-solid](../../../parts/purchased/zo
 
 | | |
 | --- | --- |
-| Role | GPU under test (open-air cooler), 5 deck positions |
+| Role | GPU under test (open-air cooler) |
 | Status | candidate |
 | Quantity | 1 |
 | Systems | node |
 
-Occupies 5 positions (thickness plus 15-25 mm air gap at the 20.32 mm pitch).
 Runs on an MCIO riser at x8; values marked review/listing are provisional.
 
 ![Part in the assembly](../models/renders/parts/zotac-rtx-5090-solid.png)
@@ -19,8 +18,8 @@ Runs on an MCIO riser at x8; values marked review/listing are provisional.
 ## Changes for this build
 
 - requires `riser-x16-slot`: replaces `pcie-x16-slot` — PCIe 5.0 x16 card on an x8 riser link
-- requires `gpu-deck-position`: sets count 5, evidence allowance
 - requires `dc-power`: sets load_limited 400 — stock board power, including the 75 W slot power drawn through the riser; capped to 400 W for the PSU budget: nvidia-smi -i <gpu> -pl 400, set at boot and confirm the driver accepts it
+- requires `gpu-deck-depth`: sets load 85.8, unit mm, evidence allowance — deck depth along the shelf: thickness 67.8 mm plus the 18 mm least air gap in front of its open-air cooler (cad/layout.py AIR_GAP)
 
 ## Assembly
 
@@ -30,10 +29,10 @@ Runs on an MCIO riser at x8; values marked review/listing are provisional.
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 19.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (50% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
-| provisional | budget | `dc-power` | load 2200.0 W of 3000.0 W x derate 0.8 = 2400.0 W (73% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2750.0 W |
-| provisional | count | `gpu-deck-position` | need 23 x gpu-deck-position, have 26 |
+| BLOCKED | budget | `shelf-load` | load 20.2 kg of 39.0 kg x derate 1.0 = 39.0 kg (52% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
+| provisional | budget | `dc-power` | load 2280.0 W of 3000.0 W x derate 0.8 = 2400.0 W (76% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2830.0 W |
+| provisional | budget | `gpu-deck-depth` | load 476.3 mm of 505.4 mm x derate 1.0 = 505.4 mm (94% of rating) |
 | pass | count | `12v-2x6` | need 4 x 12v-2x6, have 4 |
 | pass | value | `riser-x16-slot` | zotac-rtx-5090-solid needs PCIe x16; provided by cpayne-cp0231-mcio-device-adapter |
-| pass | count | `riser-x16-slot` | need 6 x riser-x16-slot=pcie x16, have 6 |
+| pass | count | `riser-x16-slot` | need 8 x riser-x16-slot=pcie x16, have 8 |
 

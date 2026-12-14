@@ -33,7 +33,7 @@ card's cooler must clear it.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../projects/gpulab/parts/cpayne-cp0231-mcio-device-adapter.md) | 6 | candidate | GPU riser: MCIO 8i in, x16 slot (x8 electrical) for one GPU |
+| [gpulab](../../../projects/gpulab/parts/cpayne-cp0231-mcio-device-adapter.md) | 8 | candidate | GPU riser: MCIO 8i in, x16 slot (x8 electrical) for one GPU |
 
 ## Model
 

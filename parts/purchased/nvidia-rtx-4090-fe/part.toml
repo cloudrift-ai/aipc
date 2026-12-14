@@ -4,7 +4,6 @@ category = "purchased"
 evidence = "datasheet"
 notes = """
 Same flow-through layout as the 3090 FE.
-Occupies 4 positions (thickness plus 15-25 mm air gap at the 20.32 mm pitch).
 Running on an MCIO riser at x8; values marked review/listing are provisional.
 """
 
@@ -32,11 +31,6 @@ type = "riser-x16-slot"
 value = "PCIe x16"
 count = 1
 note = "PCIe 4.0 x16 card on an x8 riser link"
-
-[[requires]]
-type = "gpu-deck-position"
-count = 4
-evidence = "allowance"
 
 [[requires]]
 type = "12v-2x6"

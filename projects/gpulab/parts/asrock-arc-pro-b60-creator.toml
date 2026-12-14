@@ -1,8 +1,15 @@
 part = "purchased/asrock-arc-pro-b60-creator"
-role = "GPU under test (blower cooler), 3 deck positions"
+role = "GPU under test (blower cooler)"
 status = "candidate"
 quantity = 1
 systems = ["node"]
+
+[[requires]]
+type = "gpu-deck-depth"
+load = 42.0
+unit = "mm"
+evidence = "allowance"
+note = "deck depth along the shelf: thickness 39.0 mm plus the 3 mm least air gap in front of its blower cooler (cad/layout.py AIR_GAP)"
 
 [assembly]
 match = ["^GPU_asrock_arc_pro_b60_creator$"]

@@ -1,12 +1,13 @@
 part = "purchased/cpayne-mcio-8i-cable-0p75m"
-role = "x8 link from a host adapter port to a riser board, for the four risers within 0.75 m"
+role = "x8 link from a host adapter port to a riser board, for the five risers within 0.75 m"
 status = "candidate"
-quantity = 4
+quantity = 5
 systems = ["node"]
 notes = """
 Modeled whole: both plugs and the flat ribbon along its route (up beside the
-host adapter, back over the board, down behind it, across the deck under the
-cards and up into the riser-end plug from the front). Twists and folds at the
+host adapter, back over the board, down through a deck slot behind it, across
+the tray under the deck and up through a slot into the riser-end plug from the
+front). Twists and folds at the
 corners are not modeled. Route lengths are in models/gpulab-fit-report.json.
 """
 

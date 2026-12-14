@@ -47,6 +47,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [heat-set-insert-m4x8-1](purchased/heat-set-insert-m4x8-1/README.md) | M4 x 8.1 mm brass heat-set insert (CNC Kitchen or ruthex standard) | [aipc](../projects/aipc/parts/heat-set-insert-m4x8-1.md) |
 | [huananzhi-h12d-8d](purchased/huananzhi-h12d-8d/README.md) | HUANANZHI H12D-8D motherboard with BMC | [aipc](../projects/aipc/parts/huananzhi-h12d-8d.md), [gpulab](../projects/gpulab/parts/huananzhi-h12d-8d.md) |
 | [infineon-irf4905pbf](purchased/infineon-irf4905pbf/README.md) | Infineon IRF4905PbF P-channel HEXFET power MOSFET, -55 V, 20 mOhm, TO-220AB | none |
+| [intel-arc-pro-b50](purchased/intel-arc-pro-b50/README.md) | Intel Arc Pro B50 16 GB (Intel reference design) | [gpulab](../projects/gpulab/parts/intel-arc-pro-b50.md) |
 | [intel-arc-pro-b70](purchased/intel-arc-pro-b70/README.md) | Intel Arc Pro B70 32 GB (Intel reference) | [gpulab](../projects/gpulab/parts/intel-arc-pro-b70.md) |
 | [keystone-1451b](purchased/keystone-1451b/README.md) | Keystone 1451B #6-32 F/F brass standoff, 3/8 in | [aipc](../projects/aipc/parts/keystone-1451b.md) |
 | [keystone-1451d](purchased/keystone-1451d/README.md) | Keystone 1451D #6-32 F/F brass standoff, 5/8 in | [gpulab](../projects/gpulab/parts/keystone-1451d.md) |

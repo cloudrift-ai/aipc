@@ -1,8 +1,15 @@
 part = "purchased/amd-rx-7900-xtx-reference"
-role = "GPU under test (open-air cooler), 4 deck positions"
+role = "GPU under test (open-air cooler)"
 status = "candidate"
 quantity = 1
 systems = ["node"]
+
+[[requires]]
+type = "gpu-deck-depth"
+load = 69.5
+unit = "mm"
+evidence = "allowance"
+note = "deck depth along the shelf: thickness 51.5 mm plus the 18 mm least air gap in front of its open-air cooler (cad/layout.py AIR_GAP)"
 
 [assembly]
 match = ["^GPU_amd_rx_7900_xtx_reference$"]

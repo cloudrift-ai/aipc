@@ -1,0 +1,48 @@
+id = "intel-arc-pro-b50"
+name = "Intel Arc Pro B50 16 GB (Intel reference design)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Dual-slot, low-profile card powered from the slot alone (70 W, no power connector).
+Blower: Intel's datasheet render shows a radial fan at the tail end and vents in the
+bracket (StorageReview calls it passively cooled; the datasheet render disagrees).
+PCIe 5.0 x16 edge, x8 electrical, so an x8 riser link costs it nothing.
+Intel ships the low-profile bracket fitted; ServeTheHome says a full-height bracket
+is in the box. A riser card on bracket posts needs the full-height one: check the
+box before buying it into a build that uses posts.
+Intel's own version is not sold; partner boards may differ in size and cooler.
+"""
+
+[links]
+product = "https://www.intel.com/content/www/us/en/products/sku/242615/intel-arc-pro-b50-graphics/specifications.html"
+
+[[datasheets]]
+title = "Intel Arc Pro B50 GPU datasheet"
+url = "https://www.intel.com/content/dam/www/central-libraries/us/en/documents/2026-03/datasheet-b50-gpu.pdf"
+
+[[datasheets]]
+title = "Intel Arc Pro B50 specifications"
+url = "https://www.intel.com/content/www/us/en/products/sku/242615/intel-arc-pro-b50-graphics/specifications.html"
+
+[model]
+source = "constructed"
+notes = "Body envelope only: length x height x thickness."
+
+[dims]
+length = { value = 168.0, evidence = "datasheet", source = "Intel datasheet p.3: 168 mm x 69 mm" }
+height = { value = 69.0, evidence = "datasheet", source = "Intel datasheet p.3: 168 mm x 69 mm (low profile, without the bracket)" }
+thickness = { value = 40.0, evidence = "review", source = "Creative Bloq review: 167 x 69 x 40 mm; Intel datasheet p.3: dual slot" }
+tgp = { value = 70.0, unit = "W", evidence = "datasheet", source = "Intel datasheet p.3: 70 W total board power" }
+mass = { value = 0.33, unit = "kg", evidence = "datasheet", source = "Intel specifications page: weight 330 g" }
+
+[[requires]]
+type = "riser-x16-slot"
+value = "PCIe x16"
+count = 1
+note = "Intel datasheet p.3: Gen 5.0 x16 (x8 electrical), with 4.0 backwards compatibility"
+
+[[requires]]
+type = "dc-power"
+load = 70.0
+evidence = "datasheet"
+note = "Intel datasheet p.3: 70 W total board power, no connector required; all of it through the slot"

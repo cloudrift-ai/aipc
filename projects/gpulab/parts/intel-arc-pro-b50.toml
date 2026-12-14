@@ -1,0 +1,20 @@
+part = "purchased/intel-arc-pro-b50"
+role = "GPU under test (blower cooler), on an MCIO riser; powered from the slot through the riser"
+status = "candidate"
+quantity = 1
+systems = ["node"]
+notes = """
+The eighth card: 70 W from the riser's slot power, so it needs no PSU output
+(the WS3000's 8-pin and 12V-2x6 outputs are all in use). Fit its full-height
+bracket for the posts.
+"""
+
+[[requires]]
+type = "gpu-deck-depth"
+load = 43.0
+unit = "mm"
+evidence = "allowance"
+note = "deck depth along the shelf: thickness 40.0 mm plus the 3 mm least air gap in front of its blower cooler (cad/layout.py AIR_GAP)"
+
+[assembly]
+match = ["^GPU_intel_arc_pro_b50$"]

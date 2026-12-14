@@ -1,9 +1,9 @@
 part = "purchased/pcie-8pin-splitter"
 role = "feeds two riser boards (75 W each) from one PSU 6+2 lead"
 status = "candidate"
-quantity = 2
+quantity = 4
 systems = ["node"]
-notes = "The WS3000's eight 6+2 connectors cover the four GPU 8-pin inputs and four riser feeds; two splitters turn two of those into riser pairs for the six risers."
+notes = "The WS3000's eight 6+2 connectors cover the four GPU 8-pin inputs (7900 XTX x2, B70, B60) and four riser feeds; each feed goes through a splitter to a pair of risers, eight in all."
 
 [assembly]
 not_modeled = "flexible cable"

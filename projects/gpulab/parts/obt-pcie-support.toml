@@ -1,7 +1,7 @@
 part = "purchased/obt-pcie-support"
 role = "GPU bracket posts (two per card)"
 status = "selected"
-quantity = 14
+quantity = 16
 systems = ["node"]
 
 [assembly]

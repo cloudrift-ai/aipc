@@ -147,12 +147,12 @@ The 9PX3000GRT is an online double-conversion UPS: 3,000 VA / 3,000 W, 2U, 604.5
 
 | Circuit | UPS | Loads | UPS load | Circuit, continuous |
 | --- | --- | --- | --- | --- |
-| A | A (U10–U11) | GPU lab at its card caps (2,200 W DC, about 2,390 W from the wall) and the intake fan (120 W) | 2,511 W, 84 % | about 2,700 W of 3,840 W |
+| A | A (U10–U11) | GPU lab at its card caps (2,280 W DC, about 2,480 W from the wall) and the intake fan (120 W) | 2,598 W, 87 % | about 2,790 W of 3,840 W |
 | B | B (U8–U9) | The exhaust fan (120 W); the future server later | 120 W | — |
 
-- **UPS A carries the GPU lab only with its card power caps on** (see the [gpulab README](../../gpulab/README.md#power)). At 84 % it is over the repo's usual 80 % margin; the owner accepted that. Uncapped, the WS3000's 3,260 W full load is over UPS A's 3,000 W: the UPS goes to bypass, and circuit A carries 3,380 W, still inside its 3,840 W. The layout asserts UPS A's capped load against its rating and circuit A's bypass load against the circuit.
+- **UPS A carries the GPU lab only with its card power caps on** (see the [gpulab README](../../gpulab/README.md#power)). At 87 % it is over the repo's usual 80 % margin. The owner accepted 84 % for the seven-card GPU lab; the eighth card (2026-12-13) raised it to 87 %, which is open for the owner to accept or answer with lower caps. Uncapped, the WS3000's 3,260 W full load is over UPS A's 3,000 W: the UPS goes to bypass, and circuit A carries 3,380 W, still inside its 3,840 W. The layout asserts UPS A's capped load against its rating and circuit A's bypass load against the circuit.
 - **One wall fan on each UPS,** so an outage or one UPS's failure leaves at least one fan running. Each fan is wired from a C13 outlet of its UPS.
-- **Runtime:** about 6 minutes at full load, longer at 84 %. Enough for a clean shutdown, not to ride out long outages; add battery modules for that.
+- **Runtime:** about 6 minutes at full load, longer at 87 %. Enough for a clean shutdown, not to ride out long outages; add battery modules for that.
 - **Inside the rails:** each UPS is 604.5 mm deep, leaving 83.5 mm to the rear rails for its rear plugs, so nothing reaches the strip in front of the fans.
 
 Garage receptacles need GFCI protection (NEC 210.8(A)(2)): check the UPSs' leakage against the 5 mA trip before buying the breakers.

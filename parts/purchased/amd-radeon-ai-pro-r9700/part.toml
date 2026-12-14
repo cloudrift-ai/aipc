@@ -4,7 +4,6 @@ category = "purchased"
 evidence = "datasheet"
 notes = """
 Blower: air exits through the bracket. The dimension sheet found is PowerColor's, hosted by a retailer.
-Occupies 3 positions (thickness plus a few mm air gap at the 20.32 mm pitch).
 Running on an MCIO riser at x8; values marked review/listing are provisional.
 """
 
@@ -36,11 +35,6 @@ type = "riser-x16-slot"
 value = "PCIe x16"
 count = 1
 note = "PCIe 5.0 x16 card on an x8 riser link"
-
-[[requires]]
-type = "gpu-deck-position"
-count = 3
-evidence = "allowance"
 
 [[requires]]
 type = "12v-2x6"

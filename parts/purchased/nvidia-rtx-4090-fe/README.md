@@ -9,7 +9,6 @@
 | Product | <https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/> |
 
 Same flow-through layout as the 3090 FE.
-Occupies 4 positions (thickness plus 15-25 mm air gap at the 20.32 mm pitch).
 Running on an MCIO riser at x8; values marked review/listing are provisional.
 
 ![Part views](render.png)
@@ -18,7 +17,7 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpulab](../../../projects/gpulab/parts/nvidia-rtx-4090-fe.md) | 1 | candidate | GPU under test (flow-through cooler), 4 deck positions |
+| [gpulab](../../../projects/gpulab/parts/nvidia-rtx-4090-fe.md) | 1 | candidate | GPU under test (flow-through cooler) |
 
 ## Model
 
@@ -45,7 +44,6 @@ Running on an MCIO riser at x8; values marked review/listing are provisional.
 ## Interfaces
 
 - requires `riser-x16-slot` value PCIe x16 count 1 (datasheet) — PCIe 4.0 x16 card on an x8 riser link
-- requires `gpu-deck-position` count 4 (allowance)
 - requires `12v-2x6` count 1 (datasheet) — 16-pin 12VHPWR; a 12V-2x6 cable fits
 - requires `dc-power` load 450 load_limited 320 (datasheet) — stock board power, including the 75 W slot power drawn through the riser; capped to 320 W for the 2800 W PSU budget: nvidia-smi -i <gpu> -pl 320, set at boot and confirm the driver accepts it
 

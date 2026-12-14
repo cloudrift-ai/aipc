@@ -6,11 +6,12 @@ systems = ["shelf", "rack"]
 on_shelf = false
 
 [[provides]]
-type = "gpu-deck-position"
-count = 26
+type = "gpu-deck-depth"
+capacity = 505.4
+unit = "mm"
 systems = ["node"]
 evidence = "allowance"
-note = "26 card positions on one 20.32 mm pitch drilled along the deck behind the board (cad/layout.py): two post holes and four riser standoff holes per card"
+note = "deck depth for the riser cards, from the crossing strip behind the board to the rearmost riser standoff hole's edge distance (cad/layout.py asserts it matches)"
 
 [assembly]
 match = ["^Hammond_", "^RSUS1931BK1_drill_plan_deck"]
