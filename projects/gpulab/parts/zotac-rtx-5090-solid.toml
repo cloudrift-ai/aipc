@@ -19,10 +19,10 @@ note = "stock board power, including the 75 W slot power drawn through the riser
 
 [[requires]]
 type = "gpu-deck-depth"
-load = 85.8
+load = 77.8
 unit = "mm"
 evidence = "allowance"
-note = "deck depth along the shelf: thickness 67.8 mm plus the 18 mm least air gap in front of its open-air cooler (cad/layout.py AIR_GAP)"
+note = "deck depth along the shelf: thickness 67.8 mm plus the 10 mm least air gap in front of its cooler, the same for every card (cad/layout.py AIR_GAP_MIN)"
 
 [assembly]
 match = ["^GPU_zotac_rtx_5090_solid$"]

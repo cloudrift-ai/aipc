@@ -18,12 +18,12 @@ up through one hole beside each card's tail; the board's leads stay on top
 geometry, asserts it matches the library model and never exports it.
 
 Behind the board the eight riser cards stand upright across the width at free
-spacing (each its thickness plus the air gap in front of its cooler; the spare
-depth raises the smallest gaps first), turned round: bracket
+spacing (each its thickness plus one common air gap in front of its cooler; the
+first card's gap is longer where the MCIO ribbons need it), turned round: bracket
 on the left (low X) on two metal posts, tail to the right, cooler side toward
 the front, PCB planes normal to Y. The 2-slot blowers stand between the bigger
-cards, so close to the card in front that their risers move to a second lane,
-LANE_SHIFT to the right, where their MCIO plugs clear the riser in front. Each C-Payne CP-0231 riser lies under its own
+cards; a riser too close to the one in front for its MCIO plug moves to a
+second lane, LANE_SHIFT to the right, where the plug clears the riser in front. Each C-Payne CP-0231 riser lies under its own
 card on four M3 standoffs, so its MCIO input opens toward the host; the flat
 MCIO cables come down behind the board through slots in the deck, run in the
 tray under it and come back up through a slot in front of each riser's plug.
@@ -60,7 +60,8 @@ EDGE = 10.0  # PSU and post line inset from the deck edges
 REAR_MARGIN = 0.5  # least deck behind the rearmost card body
 PSU_BRACKET_MARGIN = 1.0  # PSU bracket foot behind the deck front edge
 HOLE_EDGE_MIN = 6.0  # least distance from a deck hole to the deck edge
-AIR_GAP = {"open-air": 18.0, "flow-through": 18.0, "blower": 3.0}  # free space beside a card's cooler side
+COOLERS = ("open-air", "flow-through", "blower")
+AIR_GAP_MIN = 10.0  # least free space in front of any card's cooler side; every gap between cards is the same (allowance)
 CARD_EDGE_ABOVE_RISER = 4.0  # a card's edge-finger bottom above the riser or board PCB top (connector seat allowance)
 # A card's cooler and backplate start this far above the riser or board PCB top. The card PCB's main edge rests on
 # the x16 slot top (11.0 mm, C-Payne's model); the CP-0231's 11.4 mm power header sits under the cooler, so coolers
@@ -120,8 +121,8 @@ ATX_SITES = {"A": (0.65, 0.4), "C": (5.55, 0.4), "F": (11.75, 1.3), "G": (0.65, 
 ADAPTER_SLOTS = (1, 2, 3, 4)
 # Riser cards from the board toward the rear: the big cards (3.5 and 3 slots, open-air or flow-through) by capped
 # power, so the heaviest leads stay shortest (5090 400 W, 4090 320, 7900 XTX 320, 3090 250), each followed by a
-# 2-slot blower (R9700 270, B70 190, B60 160, B50 70). The spare depth raises the smallest air gaps first; the
-# blowers' risers take the second lane. Every value comes from its part.toml.
+# 2-slot blower (R9700 270, B70 190, B60 160, B50 70). Every gap between cards is the same. Every value comes from
+# its part.toml.
 CARDS = ["zotac-rtx-5090-solid", "amd-radeon-ai-pro-r9700", "nvidia-rtx-4090-fe", "intel-arc-pro-b70",
          "amd-rx-7900-xtx-reference", "asrock-arc-pro-b60-creator", "nvidia-rtx-3090-fe", "intel-arc-pro-b50"]
 
@@ -132,7 +133,7 @@ def box(x0, y0, z0, dx, dy, dz):
 
 def cooler_type(part):
     role = part.role
-    return next(kind for kind in AIR_GAP if f"({kind} cooler)" in role)
+    return next(kind for kind in COOLERS if f"({kind} cooler)" in role)
 
 
 solids: dict[str, cq.Workplane] = {}
@@ -376,7 +377,7 @@ assert abs(provided_depth - math.floor(deck_depth_available * 10) / 10) < 0.05, 
 
 def deck_depth(part):
     """Depth one card takes: thickness plus the least air gap in front of its cooler (its part.toml says the same)."""
-    need = part.dim("thickness") + AIR_GAP[cooler_type(part)]
+    need = part.dim("thickness") + AIR_GAP_MIN
     declared = next(r["load"] for r in part.requires if r["type"] == "gpu-deck-depth")
     assert abs(declared - need) < 0.05, (part.id, "gpu-deck-depth in parts/<id>.toml", declared, "layout needs", round(need, 2))
     return need
@@ -386,14 +387,15 @@ card_parts = [spec.get(c) for c in CARDS]
 depth_needed = sum(deck_depth(p) for p in card_parts)
 depth_spare = deck_depth_available - depth_needed
 assert depth_spare >= 0, ("the cards need more deck depth than there is", round(depth_needed, 1), round(deck_depth_available, 1))
-# The first card's gap also has to let the MCIO ribbons turn in the tray: from the rearmost drop behind the board a
-# bend and a straight back, then a straight and a bend up into its riser slot (see mcio_route), TRAY_CLEAR apart.
+# The first card's gap also has to let its MCIO ribbon turn in the tray: from the front drop behind the board (a port-1
+# drop; the port assignment takes no drop that doesn't fit) a bend and a straight back, then a straight and a bend up
+# into its riser slot (see mcio_route), TRAY_CLEAR apart.
 first_part = card_parts[0]
-drop_y_max = BY + BD + DROP_SETBACK + (RIB_T + 1.0)
+drop_y_front = BY + BD + DROP_SETBACK
 slot_from_plane = RISER.dim("slot_center_y") - RISER.dim("mcio_y1") - PLUG_L - MCIO_R  # riser slot Y minus card plane Y
-first_gap_min = (drop_y_max + 2 * (MCIO_R + TRAY_STRAIGHT) + TRAY_CLEAR
+first_gap_min = (drop_y_front + 2 * (MCIO_R + TRAY_STRAIGHT) + TRAY_CLEAR
                  - (front_zone_end + first_part.dim("thickness") - BACK_SIDE + slot_from_plane))
-least_gap = [max(AIR_GAP[cooler_type(p)], first_gap_min if n == 0 else 0.0) for n, p in enumerate(card_parts)]
+least_gap = [max(AIR_GAP_MIN, first_gap_min if n == 0 else 0.0) for n in range(len(card_parts))]
 gap_total = deck_depth_available - sum(p.dim("thickness") for p in card_parts)
 
 
@@ -452,6 +454,8 @@ for _ in range(20):
     least_gap = [low + (ds + 0.01 if ds > 1e-6 else 0.0) for low, ds in zip(least_gap, short, strict=True)]
 else:
     raise AssertionError(("riser slots and standoff holes do not settle", short))
+between = [c["gap"] for c in card_plan[1:]]
+assert max(between) - min(between) < 0.01, ("the gaps between cards are not equal", [round(g, 2) for g in between])
 plane_by_lane = {}
 for n, part in enumerate(card_parts, 1):
     card_id = part.id
@@ -710,7 +714,8 @@ def mcio_route(port, place):
     assert math.dist(pts[-1], (mx, my - PLUG_L, mz)) < 1e-6
     for a, b in zip(pts, pts[1:], strict=False):
         segs.append((a, b, "flat" if a[2] == b[2] == pz and (a[0] != b[0]) else across))
-    assert dy + MCIO_R + TRAY_STRAIGHT < yv - MCIO_R - TRAY_STRAIGHT, ("riser slot too close to the board", place["card"])
+    if dy + MCIO_R + TRAY_STRAIGHT + TRAY_CLEAR > yv - MCIO_R - TRAY_STRAIGHT + 1e-6:
+        return None  # the ribbon can't turn in the tray between this drop and this riser slot
     run = sum(math.dist(a, b) for a, b, _ in segs)
     return run + 2 * PLUG_L + CABLE_SLACK, segs
 
@@ -724,6 +729,8 @@ pair = {(i, n): mcio_route(port, place) for i, port in enumerate(host_ports) for
 
 
 def assignment_score(order):
+    if any(pair[(i, n)] is None for n, i in enumerate(order)):
+        return (len(order) + 1, 0, 0.0)  # a ribbon that can't turn in the tray rules the assignment out
     runs = [pair[(i, n)][0] for n, i in enumerate(order)]
     picks = [shortest_cable(r) for r in runs]
     if None in picks:
@@ -732,6 +739,7 @@ def assignment_score(order):
 
 
 best_order = min(itertools.permutations(range(len(host_ports)), len(placements)), key=assignment_score)
+assert all(pair[(i, n)] is not None for n, i in enumerate(best_order)), "no port assignment lets every ribbon turn in the tray"
 routes, mcio_paths, mcio_names = [], [], []
 for n, (place, i) in enumerate(zip(placements, best_order, strict=True), 1):
     port = host_ports[i]
@@ -825,10 +833,10 @@ for a_i, a in enumerate(names):
 # The cards must clear each other with their air gaps (cooler side to the front), and the crossing strip.
 for front, rear in zip(placements, placements[1:], strict=False):
     gap = rear["body_y_mm"][0] - front["body_y_mm"][1]
-    need = AIR_GAP[rear["cooler"]]
+    need = AIR_GAP_MIN
     assert gap >= need - 0.01, ("air gap", front["card"], rear["card"], gap, need)
 first = placements[0]
-assert first["body_y_mm"][0] - AIR_GAP[first["cooler"]] >= front_zone_end - 0.01, ("first card's air gap in the crossing strip", first)
+assert first["body_y_mm"][0] - AIR_GAP_MIN >= front_zone_end - 0.01, ("first card's air gap in the crossing strip", first)
 riser_free = min(riser_xy(0, RW, placements[0]["pcb_plane_y_mm"])[1], placements[0]["riser_mcio_mate"][1] - PLUG_L) - (BY + BD)
 
 # --- Deck drill plan, shelf envelope, assembly ----------------------------------------------------
@@ -892,8 +900,8 @@ report = {
     "psu": {"ac_face_y_mm": PSU_Y, "modular_face_y_mm": PSU_FACE_Y, "bracket": "psu_bracket (AIPC), turned 180 degrees",
             "bracket_anchors_xy_mm": [[round(x, 2), round(y, 2)] for x, y in psu_anchors],
             "lie_on": "the same side as AIPC's PSUs, so the two upper rear-face #6-32 holes meet the bracket"},
-    "card_spacing": {"rule": "free: each card its thickness plus the air gap in front of its cooler, at least AIR_GAP for its "
-                             "cooler; the spare depth raises the smallest gaps first",
+    "card_spacing": {"rule": "free: every card its thickness plus one common air gap in front of its cooler (at least "
+                             "AIR_GAP_MIN); the first card's gap is longer where the MCIO ribbons need it",
                      "deck_depth_available_mm": round(deck_depth_available, 2), "deck_depth_needed_mm": round(depth_needed, 2),
                      "spare_mm": round(depth_spare, 2), "gap_level_mm": round(gap_level, 2),
                      "crossing_strip_y_mm": [round(BY + BD, 2), round(front_zone_end, 2)], "lead_crossing_y_mm": round(cross_y, 2),

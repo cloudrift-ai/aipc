@@ -202,7 +202,7 @@
       ],
       "rule": "budget",
       "status": "PROVISIONAL",
-      "detail": "load 476.3 mm of 505.4 mm x derate 1.0 = 505.4 mm (94% of rating)",
+      "detail": "load 472.3 mm of 505.4 mm x derate 1.0 = 505.4 mm (93% of rating)",
       "contributors": [
         "amd-radeon-ai-pro-r9700",
         "amd-rx-7900-xtx-reference",

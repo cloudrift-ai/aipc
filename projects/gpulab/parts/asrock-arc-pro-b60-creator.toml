@@ -6,10 +6,10 @@ systems = ["node"]
 
 [[requires]]
 type = "gpu-deck-depth"
-load = 42.0
+load = 49.0
 unit = "mm"
 evidence = "allowance"
-note = "deck depth along the shelf: thickness 39.0 mm plus the 3 mm least air gap in front of its blower cooler (cad/layout.py AIR_GAP)"
+note = "deck depth along the shelf: thickness 39.0 mm plus the 10 mm least air gap in front of its cooler, the same for every card (cad/layout.py AIR_GAP_MIN)"
 
 [assembly]
 match = ["^GPU_asrock_arc_pro_b60_creator$"]

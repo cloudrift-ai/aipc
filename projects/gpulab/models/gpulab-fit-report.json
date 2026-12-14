@@ -8,7 +8,7 @@
     "standoffs": "keystone-1451d x 8, straight on the steel deck",
     "io_edge_y_mm": 4.0,
     "pcb_bottom_z_mm": 15.875,
-    "riser_1_free_to_board_edge_mm": 68.5,
+    "riser_1_free_to_board_edge_mm": 64.5,
     "standoff_xy_mm": {
       "A": [
         298.49,
@@ -62,9 +62,7 @@
     "pcb_bottom_z_mm": 16.0,
     "hole_x_mm": [
       53.1,
-      83.1,
-      153.1,
-      183.1
+      153.1
     ],
     "screw_stack": {
       "standoff": "wurth-970160321",
@@ -99,11 +97,11 @@
     "lie_on": "the same side as AIPC's PSUs, so the two upper rear-face #6-32 holes meet the bracket"
   },
   "card_spacing": {
-    "rule": "free: each card its thickness plus the air gap in front of its cooler, at least AIR_GAP for its cooler; the spare depth raises the smallest gaps first",
+    "rule": "free: every card its thickness plus one common air gap in front of its cooler (at least AIR_GAP_MIN); the first card's gap is longer where the MCIO ribbons need it",
     "deck_depth_available_mm": 505.4,
-    "deck_depth_needed_mm": 476.3,
-    "spare_mm": 29.1,
-    "gap_level_mm": 8.52,
+    "deck_depth_needed_mm": 472.3,
+    "spare_mm": 33.1,
+    "gap_level_mm": 13.47,
     "crossing_strip_y_mm": [
       249.0,
       279.5
@@ -135,45 +133,45 @@
       "cooler": "open-air",
       "lane": 0,
       "lane_shift_mm": 0.0,
-      "pcb_plane_y_mm": 366.1,
+      "pcb_plane_y_mm": 362.1,
       "riser_spacing_mm": null,
       "post_xy_mm": [
         [
           10.0,
-          357.1
+          353.1
         ],
         [
           10.0,
-          336.78
+          332.78
         ]
       ],
       "body_y_mm": [
-        302.3,
-        370.1
+        298.3,
+        366.1
       ],
       "body_x_mm": [
         14.05,
         343.75
       ],
-      "air_gap_mm": 22.8,
+      "air_gap_mm": 18.8,
       "riser": 1,
       "riser_mcio_mate": [
         93.1,
-        347.5,
+        343.5,
         11.35
       ],
       "riser_power_face": [
         79.75,
-        341.3,
+        337.3,
         23.27
       ],
       "riser_standoff_y": [
-        346.28,
-        366.6
+        342.28,
+        362.6
       ],
       "card_top_z": 159.37,
       "tail_x": 343.75,
-      "body_center_y": 336.20000000000005,
+      "body_center_y": 332.20000000000005,
       "power": [
         [
           "12v-2x6",
@@ -185,47 +183,47 @@
     {
       "card": "amd-radeon-ai-pro-r9700",
       "cooler": "blower",
-      "lane": 1,
-      "lane_shift_mm": 30.0,
-      "pcb_plane_y_mm": 414.62,
-      "riser_spacing_mm": 48.52,
+      "lane": 0,
+      "lane_shift_mm": 0.0,
+      "pcb_plane_y_mm": 415.57,
+      "riser_spacing_mm": 53.47,
       "post_xy_mm": [
         [
-          40.0,
-          405.62
+          10.0,
+          406.57
         ],
         [
-          40.0,
-          385.3
+          10.0,
+          386.25
         ]
       ],
       "body_y_mm": [
-        378.62,
-        418.62
+        379.57,
+        419.57
       ],
       "body_x_mm": [
-        44.05,
-        310.75
+        14.05,
+        280.75
       ],
-      "air_gap_mm": 8.52,
+      "air_gap_mm": 13.47,
       "riser": 2,
       "riser_mcio_mate": [
-        123.1,
-        396.0225,
+        93.1,
+        396.9714285714286,
         11.35
       ],
       "riser_power_face": [
-        109.75,
-        389.8225,
+        79.75,
+        390.7714285714286,
         23.27
       ],
       "riser_standoff_y": [
-        394.8,
-        415.12
+        395.75,
+        416.07
       ],
       "card_top_z": 132.77,
-      "tail_x": 310.75,
-      "body_center_y": 398.6225,
+      "tail_x": 280.75,
+      "body_center_y": 399.5714285714286,
       "power": [
         [
           "12v-2x6",
@@ -239,45 +237,45 @@
       "cooler": "flow-through",
       "lane": 0,
       "lane_shift_mm": 0.0,
-      "pcb_plane_y_mm": 493.62,
-      "riser_spacing_mm": 79.0,
+      "pcb_plane_y_mm": 490.04,
+      "riser_spacing_mm": 74.47,
       "post_xy_mm": [
         [
           10.0,
-          484.62
+          481.04
         ],
         [
           10.0,
-          464.3
+          460.72
         ]
       ],
       "body_y_mm": [
-        436.62,
-        497.62
+        433.04,
+        494.04
       ],
       "body_x_mm": [
         14.05,
         318.05
       ],
-      "air_gap_mm": 18.0,
+      "air_gap_mm": 13.47,
       "riser": 3,
       "riser_mcio_mate": [
         93.1,
-        475.0225,
+        471.4428571428572,
         11.35
       ],
       "riser_power_face": [
         79.75,
-        468.8225,
+        465.2428571428572,
         23.27
       ],
       "riser_standoff_y": [
-        473.8,
-        494.12
+        470.22,
+        490.54
       ],
       "card_top_z": 158.57,
       "tail_x": 318.05,
-      "body_center_y": 467.1225,
+      "body_center_y": 463.5428571428572,
       "power": [
         [
           "12v-2x6",
@@ -289,47 +287,47 @@
     {
       "card": "intel-arc-pro-b70",
       "cooler": "blower",
-      "lane": 1,
-      "lane_shift_mm": 30.0,
-      "pcb_plane_y_mm": 541.14,
-      "riser_spacing_mm": 47.52,
+      "lane": 0,
+      "lane_shift_mm": 0.0,
+      "pcb_plane_y_mm": 542.51,
+      "riser_spacing_mm": 52.47,
       "post_xy_mm": [
         [
-          40.0,
-          532.14
+          10.0,
+          533.51
         ],
         [
-          40.0,
-          511.82
+          10.0,
+          513.19
         ]
       ],
       "body_y_mm": [
-        506.14,
-        545.14
+        507.51,
+        546.51
       ],
       "body_x_mm": [
-        44.05,
-        311.05
+        14.05,
+        281.05
       ],
-      "air_gap_mm": 8.52,
+      "air_gap_mm": 13.47,
       "riser": 4,
       "riser_mcio_mate": [
-        123.1,
-        522.545,
+        93.1,
+        523.9142857142857,
         11.35
       ],
       "riser_power_face": [
-        109.75,
-        516.345,
+        79.75,
+        517.7142857142858,
         23.27
       ],
       "riser_standoff_y": [
-        521.32,
-        541.64
+        522.69,
+        543.01
       ],
       "card_top_z": 131.57,
-      "tail_x": 311.05,
-      "body_center_y": 525.645,
+      "tail_x": 281.05,
+      "body_center_y": 527.0142857142857,
       "power": [
         [
           "pcie-8pin",
@@ -343,45 +341,45 @@
       "cooler": "open-air",
       "lane": 0,
       "lane_shift_mm": 0.0,
-      "pcb_plane_y_mm": 612.86,
-      "riser_spacing_mm": 71.71,
+      "pcb_plane_y_mm": 607.49,
+      "riser_spacing_mm": 64.97,
       "post_xy_mm": [
         [
           10.0,
-          603.86
+          598.49
         ],
         [
           10.0,
-          583.53
+          578.17
         ]
       ],
       "body_y_mm": [
-        565.36,
-        616.86
+        559.99,
+        611.49
       ],
       "body_x_mm": [
         14.05,
         301.05
       ],
-      "air_gap_mm": 20.21,
+      "air_gap_mm": 13.47,
       "riser": 5,
       "riser_mcio_mate": [
         93.1,
-        594.255,
+        588.8857142857142,
         11.35
       ],
       "riser_power_face": [
         79.75,
-        588.0550000000001,
+        582.6857142857143,
         23.27
       ],
       "riser_standoff_y": [
-        593.03,
-        613.36
+        587.67,
+        607.99
       ],
       "card_top_z": 144.57,
       "tail_x": 301.05,
-      "body_center_y": 591.105,
+      "body_center_y": 585.7357142857143,
       "power": [
         [
           "pcie-8pin",
@@ -393,47 +391,47 @@
     {
       "card": "asrock-arc-pro-b60-creator",
       "cooler": "blower",
-      "lane": 1,
-      "lane_shift_mm": 30.0,
-      "pcb_plane_y_mm": 660.38,
-      "riser_spacing_mm": 47.52,
+      "lane": 0,
+      "lane_shift_mm": 0.0,
+      "pcb_plane_y_mm": 659.96,
+      "riser_spacing_mm": 52.47,
       "post_xy_mm": [
         [
-          40.0,
-          651.38
+          10.0,
+          650.96
         ],
         [
-          40.0,
-          631.06
+          10.0,
+          630.64
         ]
       ],
       "body_y_mm": [
-        625.38,
-        664.38
+        624.96,
+        663.96
       ],
       "body_x_mm": [
-        44.05,
-        315.05
+        14.05,
+        285.05
       ],
-      "air_gap_mm": 8.52,
+      "air_gap_mm": 13.47,
       "riser": 6,
       "riser_mcio_mate": [
-        123.1,
-        641.7775,
+        93.1,
+        641.3571428571428,
         11.35
       ],
       "riser_power_face": [
-        109.75,
-        635.5775000000001,
+        79.75,
+        635.1571428571428,
         23.27
       ],
       "riser_standoff_y": [
-        640.56,
-        660.88
+        640.14,
+        660.46
       ],
       "card_top_z": 133.57,
-      "tail_x": 315.05,
-      "body_center_y": 644.8775,
+      "tail_x": 285.05,
+      "body_center_y": 644.4571428571428,
       "power": [
         [
           "pcie-8pin",
@@ -447,45 +445,45 @@
       "cooler": "flow-through",
       "lane": 0,
       "lane_shift_mm": 0.0,
-      "pcb_plane_y_mm": 732.38,
-      "riser_spacing_mm": 72.0,
+      "pcb_plane_y_mm": 727.43,
+      "riser_spacing_mm": 67.47,
       "post_xy_mm": [
         [
           10.0,
-          723.38
+          718.43
         ],
         [
           10.0,
-          703.06
+          698.11
         ]
       ],
       "body_y_mm": [
-        682.38,
-        736.38
+        677.43,
+        731.43
       ],
       "body_x_mm": [
         14.05,
         327.05
       ],
-      "air_gap_mm": 18.0,
+      "air_gap_mm": 13.47,
       "riser": 7,
       "riser_mcio_mate": [
         93.1,
-        713.7775,
+        708.8285714285713,
         11.35
       ],
       "riser_power_face": [
         79.75,
-        707.5775000000001,
+        702.6285714285714,
         23.27
       ],
       "riser_standoff_y": [
-        712.56,
-        732.88
+        707.61,
+        727.93
       ],
       "card_top_z": 159.57,
       "tail_x": 327.05,
-      "body_center_y": 709.3775,
+      "body_center_y": 704.4285714285713,
       "power": [
         [
           "12v-2x6",
@@ -497,17 +495,17 @@
     {
       "card": "intel-arc-pro-b50",
       "cooler": "blower",
-      "lane": 1,
-      "lane_shift_mm": 30.0,
+      "lane": 0,
+      "lane_shift_mm": 0.0,
       "pcb_plane_y_mm": 780.9,
-      "riser_spacing_mm": 48.52,
+      "riser_spacing_mm": 53.47,
       "post_xy_mm": [
         [
-          40.0,
+          10.0,
           771.9
         ],
         [
-          40.0,
+          10.0,
           751.58
         ]
       ],
@@ -516,19 +514,19 @@
         784.9
       ],
       "body_x_mm": [
-        44.05,
-        212.05
+        14.05,
+        182.05
       ],
-      "air_gap_mm": 8.52,
+      "air_gap_mm": 13.47,
       "riser": 8,
       "riser_mcio_mate": [
-        123.1,
-        762.3000000000001,
+        93.1,
+        762.2999999999998,
         11.35
       ],
       "riser_power_face": [
-        109.75,
-        756.1000000000001,
+        79.75,
+        756.0999999999999,
         23.27
       ],
       "riser_standoff_y": [
@@ -536,8 +534,8 @@
         781.4
       ],
       "card_top_z": 90.57,
-      "tail_x": 212.05,
-      "body_center_y": 764.9000000000001,
+      "tail_x": 182.05,
+      "body_center_y": 764.8999999999999,
       "power": [],
       "connector_from_tail": null
     }
@@ -561,9 +559,9 @@
       "host_slot": 2,
       "host_port": 1,
       "cable": "cpayne-mcio-8i-cable-0p75m",
-      "route_mm": 616,
+      "route_mm": 644,
       "cable_mm": 750.0,
-      "spare_mm": 134,
+      "spare_mm": 106,
       "basis": "ribbon path between the plug exits (bends at the allowance radius) + both plugs + slack; folds at the corners in the tray not counted"
     },
     {
@@ -572,9 +570,9 @@
       "host_slot": 2,
       "host_port": 2,
       "cable": "cpayne-mcio-8i-cable-0p75m",
-      "route_mm": 643,
+      "route_mm": 641,
       "cable_mm": 750.0,
-      "spare_mm": 107,
+      "spare_mm": 109,
       "basis": "ribbon path between the plug exits (bends at the allowance radius) + both plugs + slack; folds at the corners in the tray not counted"
     },
     {
@@ -583,9 +581,9 @@
       "host_slot": 3,
       "host_port": 2,
       "cable": "cpayne-mcio-8i-cable-0p75m",
-      "route_mm": 685,
+      "route_mm": 706,
       "cable_mm": 750.0,
-      "spare_mm": 65,
+      "spare_mm": 44,
       "basis": "ribbon path between the plug exits (bends at the allowance radius) + both plugs + slack; folds at the corners in the tray not counted"
     },
     {
@@ -594,9 +592,9 @@
       "host_slot": 1,
       "host_port": 2,
       "cable": "cpayne-mcio-8i-cable-0p75m",
-      "route_mm": 722,
+      "route_mm": 717,
       "cable_mm": 750.0,
-      "spare_mm": 28,
+      "spare_mm": 33,
       "basis": "ribbon path between the plug exits (bends at the allowance radius) + both plugs + slack; folds at the corners in the tray not counted"
     },
     {
@@ -605,9 +603,9 @@
       "host_slot": 3,
       "host_port": 1,
       "cable": "generic-mcio-8i-cable-1m",
-      "route_mm": 831,
+      "route_mm": 845,
       "cable_mm": 1000.0,
-      "spare_mm": 169,
+      "spare_mm": 155,
       "basis": "ribbon path between the plug exits (bends at the allowance radius) + both plugs + slack; folds at the corners in the tray not counted"
     },
     {
@@ -616,9 +614,9 @@
       "host_slot": 4,
       "host_port": 1,
       "cable": "generic-mcio-8i-cable-1m",
-      "route_mm": 928,
+      "route_mm": 924,
       "cable_mm": 1000.0,
-      "spare_mm": 72,
+      "spare_mm": 76,
       "basis": "ribbon path between the plug exits (bends at the allowance radius) + both plugs + slack; folds at the corners in the tray not counted"
     },
     {
@@ -627,9 +625,9 @@
       "host_slot": 4,
       "host_port": 2,
       "cable": "generic-mcio-8i-cable-1m",
-      "route_mm": 912,
+      "route_mm": 925,
       "cable_mm": 1000.0,
-      "spare_mm": 88,
+      "spare_mm": 75,
       "basis": "ribbon path between the plug exits (bends at the allowance radius) + both plugs + slack; folds at the corners in the tray not counted"
     }
   ],
@@ -699,77 +697,77 @@
         ],
         [
           93.1,
-          284.5,
+          280.5,
           -20.0
         ],
         [
           93.1,
-          294.5,
+          290.5,
           -20.0
         ],
         [
           93.1,
-          297.5,
+          293.5,
           -19.6
         ],
         [
           93.1,
-          300.2,
+          296.2,
           -18.5
         ],
         [
           93.1,
-          302.6,
+          298.6,
           -16.6
         ],
         [
           93.1,
-          304.5,
+          300.5,
           -14.2
         ],
         [
           93.1,
-          305.6,
+          301.6,
           -11.5
         ],
         [
           93.1,
-          306.0,
+          302.0,
           -8.5
         ],
         [
           93.1,
-          306.0,
+          302.0,
           -0.2
         ],
         [
           93.1,
-          306.4,
+          302.4,
           2.8
         ],
         [
           93.1,
-          307.5,
+          303.5,
           5.6
         ],
         [
           93.1,
-          309.4,
+          305.4,
           8.0
         ],
         [
           93.1,
-          311.8,
+          307.8,
           9.8
         ],
         [
           93.1,
-          314.5,
+          310.5,
           11.0
         ],
         [
           93.1,
-          317.5,
+          313.5,
           11.3
         ]
       ]
@@ -838,78 +836,78 @@
           -20.0
         ],
         [
-          123.1,
-          333.0,
+          93.1,
+          334.0,
           -20.0
         ],
         [
-          123.1,
-          343.0,
+          93.1,
+          344.0,
           -20.0
         ],
         [
-          123.1,
-          346.0,
+          93.1,
+          346.9,
           -19.6
         ],
         [
-          123.1,
-          348.8,
+          93.1,
+          349.7,
           -18.5
         ],
         [
-          123.1,
-          351.2,
+          93.1,
+          352.1,
           -16.6
         ],
         [
-          123.1,
-          353.0,
+          93.1,
+          353.9,
           -14.2
         ],
         [
-          123.1,
-          354.1,
+          93.1,
+          355.1,
           -11.5
         ],
         [
-          123.1,
-          354.5,
+          93.1,
+          355.5,
           -8.5
         ],
         [
-          123.1,
-          354.5,
+          93.1,
+          355.5,
           -0.2
         ],
         [
-          123.1,
-          354.9,
+          93.1,
+          355.9,
           2.8
         ],
         [
-          123.1,
-          356.1,
+          93.1,
+          357.0,
           5.6
         ],
         [
-          123.1,
-          357.9,
+          93.1,
+          358.8,
           8.0
         ],
         [
-          123.1,
-          360.3,
+          93.1,
+          361.2,
           9.8
         ],
         [
-          123.1,
-          363.0,
+          93.1,
+          364.0,
           11.0
         ],
         [
-          123.1,
-          366.0,
+          93.1,
+          367.0,
           11.3
         ]
       ]
@@ -979,77 +977,77 @@
         ],
         [
           93.1,
-          412.0,
+          408.4,
           -20.0
         ],
         [
           93.1,
-          422.0,
+          418.4,
           -20.0
         ],
         [
           93.1,
-          425.0,
+          421.4,
           -19.6
         ],
         [
           93.1,
-          427.8,
+          424.2,
           -18.5
         ],
         [
           93.1,
-          430.2,
+          426.6,
           -16.6
         ],
         [
           93.1,
-          432.0,
+          428.4,
           -14.2
         ],
         [
           93.1,
-          433.1,
+          429.6,
           -11.5
         ],
         [
           93.1,
-          433.5,
+          429.9,
           -8.5
         ],
         [
           93.1,
-          433.5,
+          429.9,
           -0.2
         ],
         [
           93.1,
-          433.9,
+          430.3,
           2.8
         ],
         [
           93.1,
-          435.1,
+          431.5,
           5.6
         ],
         [
           93.1,
-          436.9,
+          433.3,
           8.0
         ],
         [
           93.1,
-          439.3,
+          435.7,
           9.8
         ],
         [
           93.1,
-          442.0,
+          438.5,
           11.0
         ],
         [
           93.1,
-          445.0,
+          441.4,
           11.3
         ]
       ]
@@ -1118,78 +1116,78 @@
           -20.0
         ],
         [
-          123.1,
-          459.5,
+          93.1,
+          460.9,
           -20.0
         ],
         [
-          123.1,
-          469.5,
+          93.1,
+          470.9,
           -20.0
         ],
         [
-          123.1,
-          472.5,
+          93.1,
+          473.9,
           -19.6
         ],
         [
-          123.1,
-          475.3,
+          93.1,
+          476.7,
           -18.5
         ],
         [
-          123.1,
-          477.7,
+          93.1,
+          479.0,
           -16.6
         ],
         [
-          123.1,
-          479.5,
+          93.1,
+          480.9,
           -14.2
         ],
         [
-          123.1,
-          480.7,
+          93.1,
+          482.0,
           -11.5
         ],
         [
-          123.1,
-          481.0,
+          93.1,
+          482.4,
           -8.5
         ],
         [
-          123.1,
-          481.0,
+          93.1,
+          482.4,
           -0.2
         ],
         [
-          123.1,
-          481.4,
+          93.1,
+          482.8,
           2.8
         ],
         [
-          123.1,
-          482.6,
+          93.1,
+          484.0,
           5.6
         ],
         [
-          123.1,
-          484.4,
+          93.1,
+          485.8,
           8.0
         ],
         [
-          123.1,
-          486.8,
+          93.1,
+          488.2,
           9.8
         ],
         [
-          123.1,
-          489.6,
+          93.1,
+          490.9,
           11.0
         ],
         [
-          123.1,
-          492.5,
+          93.1,
+          493.9,
           11.3
         ]
       ]
@@ -1259,77 +1257,77 @@
         ],
         [
           93.1,
-          531.3,
+          525.9,
           -20.0
         ],
         [
           93.1,
-          541.3,
+          535.9,
           -20.0
         ],
         [
           93.1,
-          544.2,
+          538.9,
           -19.6
         ],
         [
           93.1,
-          547.0,
+          541.6,
           -18.5
         ],
         [
           93.1,
-          549.4,
+          544.0,
           -16.6
         ],
         [
           93.1,
-          551.2,
+          545.8,
           -14.2
         ],
         [
           93.1,
-          552.4,
+          547.0,
           -11.5
         ],
         [
           93.1,
-          552.8,
+          547.4,
           -8.5
         ],
         [
           93.1,
-          552.8,
+          547.4,
           -0.2
         ],
         [
           93.1,
-          553.1,
+          547.8,
           2.8
         ],
         [
           93.1,
-          554.3,
+          548.9,
           5.6
         ],
         [
           93.1,
-          556.1,
+          550.8,
           8.0
         ],
         [
           93.1,
-          558.5,
+          553.1,
           9.8
         ],
         [
           93.1,
-          561.3,
+          555.9,
           11.0
         ],
         [
           93.1,
-          564.3,
+          558.9,
           11.3
         ]
       ]
@@ -1398,78 +1396,78 @@
           -20.0
         ],
         [
-          123.1,
-          578.8,
+          93.1,
+          578.4,
           -20.0
         ],
         [
-          123.1,
-          588.8,
+          93.1,
+          588.4,
           -20.0
         ],
         [
-          123.1,
-          591.8,
+          93.1,
+          591.3,
           -19.6
         ],
         [
-          123.1,
-          594.5,
+          93.1,
+          594.1,
           -18.5
         ],
         [
-          123.1,
-          596.9,
+          93.1,
+          596.5,
           -16.6
         ],
         [
-          123.1,
-          598.7,
+          93.1,
+          598.3,
           -14.2
         ],
         [
-          123.1,
-          599.9,
+          93.1,
+          599.5,
           -11.5
         ],
         [
-          123.1,
-          600.3,
+          93.1,
+          599.9,
           -8.5
         ],
         [
-          123.1,
-          600.3,
+          93.1,
+          599.9,
           -0.2
         ],
         [
-          123.1,
-          600.7,
+          93.1,
+          600.2,
           2.8
         ],
         [
-          123.1,
-          601.8,
+          93.1,
+          601.4,
           5.6
         ],
         [
-          123.1,
-          603.6,
+          93.1,
+          603.2,
           8.0
         ],
         [
-          123.1,
-          606.0,
+          93.1,
+          605.6,
           9.8
         ],
         [
-          123.1,
-          608.8,
+          93.1,
+          608.4,
           11.0
         ],
         [
-          123.1,
-          611.8,
+          93.1,
+          611.4,
           11.3
         ]
       ]
@@ -1539,77 +1537,77 @@
         ],
         [
           93.1,
-          650.8,
+          645.8,
           -20.0
         ],
         [
           93.1,
-          660.8,
+          655.8,
           -20.0
         ],
         [
           93.1,
-          663.8,
+          658.8,
           -19.6
         ],
         [
           93.1,
-          666.5,
+          661.6,
           -18.5
         ],
         [
           93.1,
-          668.9,
+          664.0,
           -16.6
         ],
         [
           93.1,
-          670.7,
+          665.8,
           -14.2
         ],
         [
           93.1,
-          671.9,
+          666.9,
           -11.5
         ],
         [
           93.1,
-          672.3,
+          667.3,
           -8.5
         ],
         [
           93.1,
-          672.3,
+          667.3,
           -0.2
         ],
         [
           93.1,
-          672.7,
+          667.7,
           2.8
         ],
         [
           93.1,
-          673.8,
+          668.9,
           5.6
         ],
         [
           93.1,
-          675.6,
+          670.7,
           8.0
         ],
         [
           93.1,
-          678.0,
+          673.1,
           9.8
         ],
         [
           93.1,
-          680.8,
+          675.9,
           11.0
         ],
         [
           93.1,
-          683.8,
+          678.8,
           11.3
         ]
       ]
@@ -1678,77 +1676,77 @@
           -20.0
         ],
         [
-          123.1,
+          93.1,
           699.3,
           -20.0
         ],
         [
-          123.1,
+          93.1,
           709.3,
           -20.0
         ],
         [
-          123.1,
+          93.1,
           712.3,
           -19.6
         ],
         [
-          123.1,
-          715.1,
+          93.1,
+          715.0,
           -18.5
         ],
         [
-          123.1,
+          93.1,
           717.4,
           -16.6
         ],
         [
-          123.1,
+          93.1,
           719.3,
           -14.2
         ],
         [
-          123.1,
+          93.1,
           720.4,
           -11.5
         ],
         [
-          123.1,
+          93.1,
           720.8,
           -8.5
         ],
         [
-          123.1,
+          93.1,
           720.8,
           -0.2
         ],
         [
-          123.1,
+          93.1,
           721.2,
           2.8
         ],
         [
-          123.1,
+          93.1,
           722.3,
           5.6
         ],
         [
-          123.1,
+          93.1,
           724.2,
           8.0
         ],
         [
-          123.1,
-          726.6,
+          93.1,
+          726.5,
           9.8
         ],
         [
-          123.1,
+          93.1,
           729.3,
           11.0
         ],
         [
-          123.1,
+          93.1,
           732.3,
           11.3
         ]
@@ -1761,8 +1759,8 @@
       "cable": "cable_zotac_rtx_5090_solid_12v_2x6_1",
       "kind": "12v-2x6",
       "to": "GPU_zotac_rtx_5090_solid",
-      "route_mm": 692,
-      "buy_at_least_mm": 761,
+      "route_mm": 688,
+      "buy_at_least_mm": 757,
       "stock_mm": 675.0,
       "extension_needed": true
     },
@@ -1770,8 +1768,8 @@
       "cable": "cable_riser_1_pcie_6pin",
       "kind": "riser",
       "to": "riser_1_CP0231",
-      "route_mm": 593,
-      "buy_at_least_mm": 652,
+      "route_mm": 589,
+      "buy_at_least_mm": 648,
       "stock_mm": 750.0,
       "extension_needed": false
     },
@@ -1779,8 +1777,8 @@
       "cable": "cable_amd_radeon_ai_pro_r9700_12v_2x6_1",
       "kind": "12v-2x6",
       "to": "GPU_amd_radeon_ai_pro_r9700",
-      "route_mm": 521,
-      "buy_at_least_mm": 573,
+      "route_mm": 552,
+      "buy_at_least_mm": 607,
       "stock_mm": 675.0,
       "extension_needed": false
     },
@@ -1788,8 +1786,8 @@
       "cable": "cable_riser_2_pcie_6pin",
       "kind": "riser",
       "to": "riser_2_CP0231",
-      "route_mm": 627,
-      "buy_at_least_mm": 690,
+      "route_mm": 658,
+      "buy_at_least_mm": 724,
       "stock_mm": 750.0,
       "extension_needed": false
     },
@@ -1797,8 +1795,8 @@
       "cable": "cable_nvidia_rtx_4090_fe_12v_2x6_1",
       "kind": "12v-2x6",
       "to": "GPU_nvidia_rtx_4090_fe",
-      "route_mm": 793,
-      "buy_at_least_mm": 872,
+      "route_mm": 790,
+      "buy_at_least_mm": 869,
       "stock_mm": 675.0,
       "extension_needed": true
     },
@@ -1806,8 +1804,8 @@
       "cable": "cable_riser_3_pcie_6pin",
       "kind": "riser",
       "to": "riser_3_CP0231",
-      "route_mm": 681,
-      "buy_at_least_mm": 749,
+      "route_mm": 677,
+      "buy_at_least_mm": 745,
       "stock_mm": 750.0,
       "extension_needed": false
     },
@@ -1815,8 +1813,8 @@
       "cable": "cable_intel_arc_pro_b70_pcie_8pin_1",
       "kind": "pcie-8pin",
       "to": "GPU_intel_arc_pro_b70",
-      "route_mm": 611,
-      "buy_at_least_mm": 672,
+      "route_mm": 642,
+      "buy_at_least_mm": 706,
       "stock_mm": 600.0,
       "extension_needed": true
     },
@@ -1824,8 +1822,8 @@
       "cable": "cable_riser_4_pcie_6pin",
       "kind": "riser",
       "to": "riser_4_CP0231",
-      "route_mm": 719,
-      "buy_at_least_mm": 790,
+      "route_mm": 750,
+      "buy_at_least_mm": 825,
       "stock_mm": 750.0,
       "extension_needed": true
     },
@@ -1833,8 +1831,8 @@
       "cable": "cable_amd_rx_7900_xtx_reference_pcie_8pin_1",
       "kind": "pcie-8pin",
       "to": "GPU_amd_rx_7900_xtx_reference",
-      "route_mm": 809,
-      "buy_at_least_mm": 890,
+      "route_mm": 803,
+      "buy_at_least_mm": 884,
       "stock_mm": 600.0,
       "extension_needed": true
     },
@@ -1842,8 +1840,8 @@
       "cable": "cable_amd_rx_7900_xtx_reference_pcie_8pin_2",
       "kind": "pcie-8pin",
       "to": "GPU_amd_rx_7900_xtx_reference",
-      "route_mm": 828,
-      "buy_at_least_mm": 911,
+      "route_mm": 823,
+      "buy_at_least_mm": 905,
       "stock_mm": 600.0,
       "extension_needed": true
     },
@@ -1851,8 +1849,8 @@
       "cable": "cable_riser_5_pcie_6pin",
       "kind": "riser",
       "to": "riser_5_CP0231",
-      "route_mm": 774,
-      "buy_at_least_mm": 851,
+      "route_mm": 768,
+      "buy_at_least_mm": 845,
       "stock_mm": 750.0,
       "extension_needed": true
     },
@@ -1860,8 +1858,8 @@
       "cable": "cable_asrock_arc_pro_b60_creator_pcie_8pin_1",
       "kind": "pcie-8pin",
       "to": "GPU_asrock_arc_pro_b60_creator",
-      "route_mm": 681,
-      "buy_at_least_mm": 750,
+      "route_mm": 711,
+      "buy_at_least_mm": 782,
       "stock_mm": 600.0,
       "extension_needed": true
     },
@@ -1869,8 +1867,8 @@
       "cable": "cable_riser_6_pcie_6pin",
       "kind": "riser",
       "to": "riser_6_CP0231",
-      "route_mm": 812,
-      "buy_at_least_mm": 894,
+      "route_mm": 842,
+      "buy_at_least_mm": 926,
       "stock_mm": 750.0,
       "extension_needed": true
     },
@@ -1878,8 +1876,8 @@
       "cable": "cable_nvidia_rtx_3090_fe_12v_2x6_1",
       "kind": "12v-2x6",
       "to": "GPU_nvidia_rtx_3090_fe",
-      "route_mm": 1017,
-      "buy_at_least_mm": 1118,
+      "route_mm": 1012,
+      "buy_at_least_mm": 1113,
       "stock_mm": 675.0,
       "extension_needed": true
     },
@@ -1887,8 +1885,8 @@
       "cable": "cable_riser_7_pcie_6pin",
       "kind": "riser",
       "to": "riser_7_CP0231",
-      "route_mm": 880,
-      "buy_at_least_mm": 968,
+      "route_mm": 875,
+      "buy_at_least_mm": 963,
       "stock_mm": 750.0,
       "extension_needed": true
     },
@@ -1896,8 +1894,8 @@
       "cable": "cable_riser_8_pcie_6pin",
       "kind": "riser",
       "to": "riser_8_CP0231",
-      "route_mm": 934,
-      "buy_at_least_mm": 1027,
+      "route_mm": 964,
+      "buy_at_least_mm": 1060,
       "stock_mm": 750.0,
       "extension_needed": true
     },
@@ -1985,7 +1983,7 @@
         "face": "deck",
         "centre_mm": [
           382.0,
-          336.2
+          332.2
         ],
         "size_mm": [
           28.57,
@@ -2007,7 +2005,7 @@
         "face": "deck",
         "centre_mm": [
           382.0,
-          398.62
+          399.57
         ],
         "size_mm": [
           28.57,
@@ -2029,7 +2027,7 @@
         "face": "deck",
         "centre_mm": [
           382.0,
-          467.12
+          463.54
         ],
         "size_mm": [
           28.57,
@@ -2051,7 +2049,7 @@
         "face": "deck",
         "centre_mm": [
           382.0,
-          525.64
+          527.01
         ],
         "size_mm": [
           28.57,
@@ -2073,7 +2071,7 @@
         "face": "deck",
         "centre_mm": [
           382.0,
-          591.11
+          585.74
         ],
         "size_mm": [
           28.57,
@@ -2095,7 +2093,7 @@
         "face": "deck",
         "centre_mm": [
           382.0,
-          644.88
+          644.46
         ],
         "size_mm": [
           28.57,
@@ -2117,7 +2115,7 @@
         "face": "deck",
         "centre_mm": [
           382.0,
-          709.38
+          704.43
         ],
         "size_mm": [
           28.57,
@@ -2249,7 +2247,7 @@
         "face": "deck",
         "centre_mm": [
           93.1,
-          306.0
+          302.0
         ],
         "size_mm": [
           36.0,
@@ -2270,8 +2268,8 @@
         "name": "MCIO riser slot 2 (amd-radeon-ai-pro-r9700)",
         "face": "deck",
         "centre_mm": [
-          123.1,
-          354.52
+          93.1,
+          355.47
         ],
         "size_mm": [
           36.0,
@@ -2293,7 +2291,7 @@
         "face": "deck",
         "centre_mm": [
           93.1,
-          433.52
+          429.94
         ],
         "size_mm": [
           36.0,
@@ -2314,8 +2312,8 @@
         "name": "MCIO riser slot 4 (intel-arc-pro-b70)",
         "face": "deck",
         "centre_mm": [
-          123.1,
-          481.04
+          93.1,
+          482.41
         ],
         "size_mm": [
           36.0,
@@ -2337,7 +2335,7 @@
         "face": "deck",
         "centre_mm": [
           93.1,
-          552.75
+          547.39
         ],
         "size_mm": [
           36.0,
@@ -2358,8 +2356,8 @@
         "name": "MCIO riser slot 6 (asrock-arc-pro-b60-creator)",
         "face": "deck",
         "centre_mm": [
-          123.1,
-          600.28
+          93.1,
+          599.86
         ],
         "size_mm": [
           36.0,
@@ -2381,7 +2379,7 @@
         "face": "deck",
         "centre_mm": [
           93.1,
-          672.28
+          667.33
         ],
         "size_mm": [
           36.0,
@@ -2402,7 +2400,7 @@
         "name": "MCIO riser slot 8 (intel-arc-pro-b50)",
         "face": "deck",
         "centre_mm": [
-          123.1,
+          93.1,
           720.8
         ],
         "size_mm": [
@@ -2574,7 +2572,7 @@
       "part": "zotac-rtx-5090-solid post M3",
       "xy_mm": [
         10.0,
-        357.1
+        353.1
       ],
       "diameter_mm": 3.5
     },
@@ -2582,7 +2580,7 @@
       "part": "zotac-rtx-5090-solid post M3",
       "xy_mm": [
         10.0,
-        336.78
+        332.78
       ],
       "diameter_mm": 3.5
     },
@@ -2590,7 +2588,7 @@
       "part": "riser 1 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         153.1,
-        366.6
+        362.6
       ],
       "diameter_mm": 3.5
     },
@@ -2598,7 +2596,7 @@
       "part": "riser 1 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         153.1,
-        346.28
+        342.28
       ],
       "diameter_mm": 3.5
     },
@@ -2606,7 +2604,7 @@
       "part": "riser 1 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         53.1,
-        366.6
+        362.6
       ],
       "diameter_mm": 3.5
     },
@@ -2614,55 +2612,55 @@
       "part": "riser 1 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         53.1,
-        346.28
+        342.28
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "amd-radeon-ai-pro-r9700 post M3",
       "xy_mm": [
-        40.0,
-        405.62
+        10.0,
+        406.57
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "amd-radeon-ai-pro-r9700 post M3",
       "xy_mm": [
-        40.0,
-        385.3
+        10.0,
+        386.25
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "riser 2 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        183.1,
-        415.12
+        153.1,
+        416.07
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "riser 2 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        183.1,
-        394.8
+        153.1,
+        395.75
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "riser 2 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        83.1,
-        415.12
+        53.1,
+        416.07
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "riser 2 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        83.1,
-        394.8
+        53.1,
+        395.75
       ],
       "diameter_mm": 3.5
     },
@@ -2670,7 +2668,7 @@
       "part": "nvidia-rtx-4090-fe post M3",
       "xy_mm": [
         10.0,
-        484.62
+        481.04
       ],
       "diameter_mm": 3.5
     },
@@ -2678,7 +2676,7 @@
       "part": "nvidia-rtx-4090-fe post M3",
       "xy_mm": [
         10.0,
-        464.3
+        460.72
       ],
       "diameter_mm": 3.5
     },
@@ -2686,7 +2684,7 @@
       "part": "riser 3 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         153.1,
-        494.12
+        490.54
       ],
       "diameter_mm": 3.5
     },
@@ -2694,7 +2692,7 @@
       "part": "riser 3 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         153.1,
-        473.8
+        470.22
       ],
       "diameter_mm": 3.5
     },
@@ -2702,7 +2700,7 @@
       "part": "riser 3 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         53.1,
-        494.12
+        490.54
       ],
       "diameter_mm": 3.5
     },
@@ -2710,55 +2708,55 @@
       "part": "riser 3 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         53.1,
-        473.8
+        470.22
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "intel-arc-pro-b70 post M3",
       "xy_mm": [
-        40.0,
-        532.14
+        10.0,
+        533.51
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "intel-arc-pro-b70 post M3",
       "xy_mm": [
-        40.0,
-        511.82
+        10.0,
+        513.19
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "riser 4 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        183.1,
-        541.64
+        153.1,
+        543.01
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "riser 4 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        183.1,
-        521.32
+        153.1,
+        522.69
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "riser 4 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        83.1,
-        541.64
+        53.1,
+        543.01
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "riser 4 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        83.1,
-        521.32
+        53.1,
+        522.69
       ],
       "diameter_mm": 3.5
     },
@@ -2766,7 +2764,7 @@
       "part": "amd-rx-7900-xtx-reference post M3",
       "xy_mm": [
         10.0,
-        603.86
+        598.49
       ],
       "diameter_mm": 3.5
     },
@@ -2774,7 +2772,7 @@
       "part": "amd-rx-7900-xtx-reference post M3",
       "xy_mm": [
         10.0,
-        583.53
+        578.17
       ],
       "diameter_mm": 3.5
     },
@@ -2782,7 +2780,7 @@
       "part": "riser 5 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         153.1,
-        613.36
+        607.99
       ],
       "diameter_mm": 3.5
     },
@@ -2790,7 +2788,7 @@
       "part": "riser 5 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         153.1,
-        593.03
+        587.67
       ],
       "diameter_mm": 3.5
     },
@@ -2798,7 +2796,7 @@
       "part": "riser 5 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         53.1,
-        613.36
+        607.99
       ],
       "diameter_mm": 3.5
     },
@@ -2806,55 +2804,55 @@
       "part": "riser 5 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         53.1,
-        593.03
+        587.67
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "asrock-arc-pro-b60-creator post M3",
       "xy_mm": [
-        40.0,
-        651.38
+        10.0,
+        650.96
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "asrock-arc-pro-b60-creator post M3",
       "xy_mm": [
-        40.0,
-        631.06
+        10.0,
+        630.64
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "riser 6 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        183.1,
-        660.88
+        153.1,
+        660.46
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "riser 6 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        183.1,
-        640.56
+        153.1,
+        640.14
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "riser 6 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        83.1,
-        660.88
+        53.1,
+        660.46
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "riser 6 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        83.1,
-        640.56
+        53.1,
+        640.14
       ],
       "diameter_mm": 3.5
     },
@@ -2862,7 +2860,7 @@
       "part": "nvidia-rtx-3090-fe post M3",
       "xy_mm": [
         10.0,
-        723.38
+        718.43
       ],
       "diameter_mm": 3.5
     },
@@ -2870,7 +2868,7 @@
       "part": "nvidia-rtx-3090-fe post M3",
       "xy_mm": [
         10.0,
-        703.06
+        698.11
       ],
       "diameter_mm": 3.5
     },
@@ -2878,7 +2876,7 @@
       "part": "riser 7 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         153.1,
-        732.88
+        727.93
       ],
       "diameter_mm": 3.5
     },
@@ -2886,7 +2884,7 @@
       "part": "riser 7 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         153.1,
-        712.56
+        707.61
       ],
       "diameter_mm": 3.5
     },
@@ -2894,7 +2892,7 @@
       "part": "riser 7 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         53.1,
-        732.88
+        727.93
       ],
       "diameter_mm": 3.5
     },
@@ -2902,14 +2900,14 @@
       "part": "riser 7 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
         53.1,
-        712.56
+        707.61
       ],
       "diameter_mm": 3.5
     },
     {
       "part": "intel-arc-pro-b50 post M3",
       "xy_mm": [
-        40.0,
+        10.0,
         771.9
       ],
       "diameter_mm": 3.5
@@ -2917,7 +2915,7 @@
     {
       "part": "intel-arc-pro-b50 post M3",
       "xy_mm": [
-        40.0,
+        10.0,
         751.58
       ],
       "diameter_mm": 3.5
@@ -2925,7 +2923,7 @@
     {
       "part": "riser 8 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        183.1,
+        153.1,
         781.4
       ],
       "diameter_mm": 3.5
@@ -2933,7 +2931,7 @@
     {
       "part": "riser 8 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        183.1,
+        153.1,
         761.08
       ],
       "diameter_mm": 3.5
@@ -2941,7 +2939,7 @@
     {
       "part": "riser 8 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        83.1,
+        53.1,
         781.4
       ],
       "diameter_mm": 3.5
@@ -2949,13 +2947,13 @@
     {
       "part": "riser 8 standoff, M3 from below (C-Payne 3D model)",
       "xy_mm": [
-        83.1,
+        53.1,
         761.08
       ],
       "diameter_mm": 3.5
     }
   ],
-  "collision_pairs_checked": 629,
+  "collision_pairs_checked": 573,
   "hammond": {
     "static_boolean_pairs_checked": 0,
     "continuous_travel_envelope_pairs_checked": 0

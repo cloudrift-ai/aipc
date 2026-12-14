@@ -6,10 +6,10 @@ systems = ["node"]
 
 [[requires]]
 type = "gpu-deck-depth"
-load = 72.0
+load = 64.0
 unit = "mm"
 evidence = "allowance"
-note = "deck depth along the shelf: thickness 54.0 mm plus the 18 mm least air gap in front of its flow-through cooler (cad/layout.py AIR_GAP)"
+note = "deck depth along the shelf: thickness 54.0 mm plus the 10 mm least air gap in front of its cooler, the same for every card (cad/layout.py AIR_GAP_MIN)"
 
 [assembly]
 match = ["^GPU_nvidia_rtx_3090_fe$"]

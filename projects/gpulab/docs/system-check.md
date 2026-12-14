@@ -23,7 +23,7 @@ These parts have not been chosen, so nothing that depends on them can be checked
 | provisional | value | `board-standoff` | huananzhi-h12d-8d needs #6-32 F/F; provided by keystone-1451d (populated sites A/C/F/G/H/K/L/M) |
 | provisional | count | `board-standoff` | need 8 x board-standoff=#6-32 f/f, have 8 |
 | provisional | budget | `dc-power` | load 2280.0 W of 3000.0 W x derate 0.8 = 2400.0 W (76% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2830.0 W |
-| provisional | budget | `gpu-deck-depth` | load 476.3 mm of 505.4 mm x derate 1.0 = 505.4 mm (94% of rating) |
+| provisional | budget | `gpu-deck-depth` | load 472.3 mm of 505.4 mm x derate 1.0 = 505.4 mm (93% of rating) |
 | provisional | count | `mcio-8i-cable` | need 8 x mcio-8i-cable, have 8 |
 | provisional | count | `mcio-8i-port` | need 8 x mcio-8i-port, have 8 |
 | provisional | count | `pcie-8pin` | need 16 x pcie-8pin, have 16 |

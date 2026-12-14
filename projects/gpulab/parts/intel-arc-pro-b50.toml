@@ -11,10 +11,10 @@ bracket for the posts.
 
 [[requires]]
 type = "gpu-deck-depth"
-load = 43.0
+load = 50.0
 unit = "mm"
 evidence = "allowance"
-note = "deck depth along the shelf: thickness 40.0 mm plus the 3 mm least air gap in front of its blower cooler (cad/layout.py AIR_GAP)"
+note = "deck depth along the shelf: thickness 40.0 mm plus the 10 mm least air gap in front of its cooler, the same for every card (cad/layout.py AIR_GAP_MIN)"
 
 [assembly]
 match = ["^GPU_intel_arc_pro_b50$"]

@@ -15,7 +15,7 @@ Library spec: [parts/purchased/intel-arc-pro-b70](../../../parts/purchased/intel
 
 ## Changes for this build
 
-- requires `gpu-deck-depth`: sets load 42, unit mm, evidence allowance — deck depth along the shelf: thickness 39.0 mm plus the 3 mm least air gap in front of its blower cooler (cad/layout.py AIR_GAP)
+- requires `gpu-deck-depth`: sets load 49, unit mm, evidence allowance — deck depth along the shelf: thickness 39.0 mm plus the 10 mm least air gap in front of its cooler, the same for every card (cad/layout.py AIR_GAP_MIN)
 
 ## Assembly
 
@@ -27,7 +27,7 @@ Library spec: [parts/purchased/intel-arc-pro-b70](../../../parts/purchased/intel
 | --- | --- | --- | --- |
 | BLOCKED | budget | `shelf-load` | load 20.2 kg of 39.0 kg x derate 1.0 = 39.0 kg (52% of rating); unknown load for ['amd-radeon-ai-pro-r9700'] |
 | provisional | budget | `dc-power` | load 2280.0 W of 3000.0 W x derate 0.8 = 2400.0 W (76% of rating); relies on configured limits of ['amd-radeon-ai-pro-r9700', 'amd-rx-7900-xtx-reference', 'asrock-arc-pro-b60-creator', 'intel-arc-pro-b70', 'nvidia-rtx-3090-fe', 'nvidia-rtx-4090-fe', 'zotac-rtx-5090-solid']; unlimited peak 2830.0 W |
-| provisional | budget | `gpu-deck-depth` | load 476.3 mm of 505.4 mm x derate 1.0 = 505.4 mm (94% of rating) |
+| provisional | budget | `gpu-deck-depth` | load 472.3 mm of 505.4 mm x derate 1.0 = 505.4 mm (93% of rating) |
 | provisional | count | `pcie-8pin` | need 16 x pcie-8pin, have 16 |
 | pass | value | `riser-x16-slot` | intel-arc-pro-b70 needs PCIe x16; provided by cpayne-cp0231-mcio-device-adapter |
 | pass | count | `riser-x16-slot` | need 8 x riser-x16-slot=pcie x16, have 8 |
