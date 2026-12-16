@@ -1,5 +1,5 @@
 part = "purchased/heat-set-insert-m4x8-1"
-role = "four fan-screw threads in the GPU hood's fan panel"
+role = "four fan-screw threads in the GPU shroud's fan panel"
 status = "selected"
 quantity = 4
 systems = ["berserk"]

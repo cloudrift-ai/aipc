@@ -21,7 +21,7 @@ Library spec: [parts/purchased/generic-usb3-panel-port-22mm](../../../parts/purc
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 18.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb', 'soft-foam-tape-4mm'] |
 | provisional | value | `usb-a-port` | generic-usb3-panel-port-22mm needs USB 5 Gbps; provided by gigabyte-x870e-aorus-pro |
 | provisional | count | `usb-a-port` | need 2 x usb-a-port=usb 5 gbps, have 7 |
 

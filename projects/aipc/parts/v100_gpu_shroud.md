@@ -6,7 +6,7 @@ Library spec: [parts/printed/v100_gpu_shroud](../../../parts/printed/v100_gpu_sh
 
 | | |
 | --- | --- |
-| Role | hood over the four MI50s with integral 45 degree fan panel |
+| Role | foam-lined sleeve round the four MI50s with an integral 20 degree fan panel; also holds the cards upright |
 | Status | design |
 | Quantity | 1 |
 | Systems | berserk |
@@ -21,9 +21,9 @@ Library spec: [parts/printed/v100_gpu_shroud](../../../parts/printed/v100_gpu_sh
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 18.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
-| provisional | value | `fan-mount` | sanyo-denki-9gv1412p1g001 needs 140 mm, 124.5 mm pitch; provided by gpu_exhaust_fan_flange, v100_gpu_shroud |
-| provisional | count | `fan-mount` | need 2 x fan-mount=140 mm, 124.5 mm pitch, have 2 |
+| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb', 'soft-foam-tape-4mm'] |
+| provisional | value | `fan-mount` | sanyo-denki-9gv1412p1g001 needs 140 mm, 124.5 mm pitch; provided by v100_gpu_shroud |
+| provisional | count | `fan-mount` | need 1 x fan-mount=140 mm, 124.5 mm pitch, have 1 |
 | provisional | value | `heat-set-insert-hole` | heat-set-insert-m4x8-1 needs M4 x 8.1, 5.6 mm hole; provided by v100_gpu_shroud |
 | provisional | count | `heat-set-insert-hole` | need 4 x heat-set-insert-hole=m4 x 8.1, 5.6 mm hole, have 4 |
 

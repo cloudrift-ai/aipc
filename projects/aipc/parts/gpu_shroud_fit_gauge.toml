@@ -1,0 +1,9 @@
+part = "printed/gpu_shroud_fit_gauge"
+role = "width gauge: try the GPU shroud's inside width on the four seated cards before the long print"
+status = "design"
+quantity = 1
+systems = ["berserk"]
+on_shelf = false
+
+[assembly]
+not_modeled = "fit gauge, not installed"

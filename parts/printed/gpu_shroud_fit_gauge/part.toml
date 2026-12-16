@@ -1,5 +1,5 @@
-id = "tnut_fit_coupon"
-name = "tnut_fit_coupon"
+id = "gpu_shroud_fit_gauge"
+name = "gpu_shroud_fit_gauge"
 category = "printed"
 evidence = "allowance"
 
@@ -11,4 +11,4 @@ source = "generated"
 notes = "Exported by cad/shelf_layout.py flat, as printed; print/ only places it on the plate."
 
 [dims]
-mass = { value = 0.0076, unit = "kg", evidence = "allowance", note = "OrcaSlicer filament estimate, 2026-12-02" }
+mass = { value = 0.0106, unit = "kg", evidence = "allowance", note = "OrcaSlicer filament estimate, 2026-12-15" }

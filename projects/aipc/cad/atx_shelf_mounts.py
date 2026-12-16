@@ -14,7 +14,7 @@ from rack_shelf_coordinates import k_xy, k_shape
 # Other selectable positions retain their provisional survey coordinates.
 POST_SLOT_X = (23.88, 45., 65., 84.52, 105.16, 125.16, 145.80, 165.80)
 # Eight selectable positions on one continuous rear rail, common to both boards.
-# Current card layout populates all eight on Berserk and two on Kenshin.
+# Kenshin uses two. Berserk uses none since the GPU shroud holds its cards (2026-12-15).
 # Post coordinates are survey estimates, not a standardized card-flange drawing.
 SHARED_POST_X = {'Berserk': tuple(sorted(round(x-bp.X,2) for xs in bp.BRACKET_POST_X.values() for x in xs)),
                  'Kenshin': (45., 65.)}

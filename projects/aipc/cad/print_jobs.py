@@ -25,8 +25,8 @@ BED_W, BED_D = PRINTER.bed
 EDGE_MARGIN = 12.0
 MOBO_EDGE_MARGIN = mobo_mount.PRINT_EDGE_MARGIN
 MIN_GAP = 8.0  # leaves 2 mm between neighboring 3 mm brims
-PALETTE = {"gpu_exhaust": "#268a99", "v100": "#37a0a5", "mobo_adapter": "#3b82f6", "psu": "#f59e0b",
-           "fan120": "#f97316", "fan140": "#a855f7", "gpu_rest": "#22c55e", "tnut": "#37a0a5", "nic": "#db2777"}
+PALETTE = {"gpu_shroud": "#268a99", "v100": "#37a0a5", "mobo_adapter": "#3b82f6", "psu": "#f59e0b",
+           "fan120": "#f97316", "fan140": "#a855f7", "gpu_rest": "#22c55e", "nic": "#db2777"}
 LABELS = {"atx_mobo_adapter_front": "ATX front section",
           "atx_mobo_adapter_rail": "ATX rail section",
           "h12d_mobo_adapter_rail": "H12D rail section",
@@ -38,7 +38,7 @@ LABELS = {"atx_mobo_adapter_front": "ATX front section",
           "fan120_aio_center_spacer": "120 mm fan spacer",
           "gpu_rest": "GPU rest",
           "v100_gpu_shroud": "V100 GPU shroud",
-          "tnut_fit_coupon": "M4 T-nut and insert fit test"}
+          "gpu_shroud_fit_gauge": "GPU shroud width gauge"}
 
 
 def print_orientation(part, mesh):
@@ -48,17 +48,14 @@ def print_orientation(part, mesh):
     STLs stay in shelf coordinates; only the 3MF bed orientation changes.
     """
     vertices, triangles, (width, depth, height) = mesh
-    if part.startswith("gpu_exhaust_"):
-        return mesh, {"gpu_exhaust_fan_flange": "flat fan face on bed; straight neck up, no supports",
-                      "gpu_exhaust_roof_flange": "flat square mating face on bed; neck up, no supports"}[part]
     if part.endswith("_aio_hose_brace"):
         return mesh, "mirrored inward web on bed; hose-load plane within layers; broad original-foot clearance; no supports"
     if part == "psu_bracket":
         return mesh, psu_bracket.PRINT_NOTE
     if part == "v100_gpu_shroud":
-        return mesh, "integral fan face on bed, rotated90deg; continuous exterior, no internal ribs, short 60-degree mouth; no removable supports"
-    if part == "tnut_fit_coupon":
-        return mesh, "flat coupon, M4 rectangular T-nut pocket and insert hole open up"
+        return mesh, "integral fan face on bed, rotated 90 degrees; every outside face within 45 degrees of vertical; no removable supports"
+    if part == "gpu_shroud_fit_gauge":
+        return mesh, "flat U on its side face, no supports"
     if part in {"fan140_aio_frame", "fan120_aio_frame"}:
         rotated = [(y, round(width - x, 5), z) for x, y, z in vertices]
         return (rotated, triangles, (depth, width, height)), "flat, rotated 90 degrees for larger bed-edge clearance"
@@ -86,10 +83,8 @@ def pack_jobs(meshes):
         "08_fan120_aio_frame": single("fan120_aio_frame", 2),
         "09_berserk_nic_holder": single("berserk_nic_holder"),
         "10_fan120_aio_center_spacer": single("fan120_aio_center_spacer"),
-        "11_tnut_fit_coupon": single("tnut_fit_coupon"),
+        "11_gpu_shroud_fit_gauge": single("gpu_shroud_fit_gauge"),
         "12_v100_gpu_shroud": single("v100_gpu_shroud"),
-        "13_gpu_exhaust_fan_flange": single("gpu_exhaust_fan_flange"),
-        "14_gpu_exhaust_roof_flange": single("gpu_exhaust_roof_flange"),
 
     }
 
@@ -100,7 +95,7 @@ def main():
     for name, profile in mobo_mount.print_profiles(PRINTER).items():
         (OUT / "profiles" / name).write_text(json.dumps(profile, indent=2) + "\n")
     (OUT/"profiles/motherboard-rails-supported.json").unlink(missing_ok=True)
-    # All current cooling jobs (hood, flanges, coupon) use this process.
+    # The GPU shroud and its fit gauge use this process.
     cooling_process=PRINTER.load_profile("printer:ht-pla-gf-psu.json")
     cooling_process.update({"name":"0.20mm HT-PLA-GF cooling @Qidi X-Plus Gen1","setting_id":"HTPLAGF_COOLING_SLOW"})
     (OUT/"profiles/ht-pla-gf-cooling.json").write_text(json.dumps(cooling_process,indent=2)+"\n")
@@ -190,7 +185,7 @@ def main():
             counts[part] += copies
         make_3mf(OUT / f"{job}.3mf", placements, meshes)
         make_svg(OUT / f"{job}.svg", placements, meshes, PRINTER.bed, EDGE_MARGIN, PALETTE, LABELS)
-        heat_material = any(key in job for key in ("psu", "v100_", "gpu_exhaust_", "tnut_"))
+        heat_material = any(key in job for key in ("psu", "v100_", "gpu_shroud_"))
         summary[job] = {
             "process_profile": psu_bracket.PROCESS if "psu" in job else "profiles/ht-pla-gf-cooling.json" if heat_material else mobo_mount.PROFILE[placements[0][0]] if "mobo_adapter" in job else "printer:process.json",
             "filament_profile": "printer:polymaker-ht-pla-gf-230c.json" if heat_material else "printer:duramic-petg-240c.json",

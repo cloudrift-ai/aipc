@@ -14,7 +14,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../projects/aipc/parts/v100_gpu_shroud.md) | 1 | design | hood over the four MI50s with integral 45 degree fan panel |
+| [aipc](../../../projects/aipc/parts/v100_gpu_shroud.md) | 1 | design | foam-lined sleeve round the four MI50s with an integral 20 degree fan panel; also holds the cards upright |
 
 ## Model
 
@@ -30,7 +30,7 @@
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| mass | 0.2528 kg | allowance | OrcaSlicer filament estimate, 2026-12-04 (35-degree short hood) |
+| mass | 0.2967 kg | allowance | OrcaSlicer filament estimate, 2026-12-15 (20-degree sleeve) |
 
 ## Interfaces
 

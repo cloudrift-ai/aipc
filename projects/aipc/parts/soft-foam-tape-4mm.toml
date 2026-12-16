@@ -1,0 +1,8 @@
+part = "purchased/soft-foam-tape-4mm"
+role = "closes the 3 mm gaps between the GPU shroud and the four MI50s, and holds the cards upright"
+status = "candidate"
+quantity = 1
+systems = ["berserk"]
+
+[assembly]
+not_modeled = "compressible strip in the modeled 3 mm gap round the cards; about 1 m, one roll"

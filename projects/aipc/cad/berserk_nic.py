@@ -261,7 +261,7 @@ def kenshin_qsfp_plug(card):
 
 def dac_route(berserk_plug, kenshin_plug):
     """Berserk plug end -> up beside the plug, left of the V100 fan -> rearward above the NIC card and the
-    AIO hoses -> across Kenshin's board just behind the exhaust duct -> right-edge lane -> loop -> Kenshin
+    AIO hoses -> across Kenshin's board behind the fan -> right-edge lane -> loop -> Kenshin
     plug end. The lowered fan (2026-12-04) fills the old crossing just behind the hood."""
     bx, by, bz = berserk_plug.x + berserk_plug.w/2, berserk_plug.y, berserk_plug.z + berserk_plug.h/2
     kx, ky, kz = kenshin_plug.x1, kenshin_plug.y + kenshin_plug.d/2, kenshin_plug.z + kenshin_plug.h/2

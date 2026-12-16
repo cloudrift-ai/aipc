@@ -6,22 +6,24 @@ Library spec: [parts/purchased/obt-pcie-support](../../../parts/purchased/obt-pc
 
 | | |
 | --- | --- |
-| Role | GPU bracket posts (two per card) |
+| Role | RTX 5090 bracket posts |
 | Status | selected |
-| Quantity | 10 |
-| Systems | berserk, kenshin |
+| Quantity | 2 |
+| Systems | kenshin |
+
+Berserk's eight were dropped: the GPU shroud holds the MI50s, whose brackets are removed (owner, 2026-12-15).
 
 ![Part in the assembly](../models/renders/parts/obt-pcie-support.png)
 
 ## Assembly
 
-- 20 instances in the assembly
+- 4 instances in the assembly
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 18.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb', 'soft-foam-tape-4mm'] |
 | pass | value | `post-base-thread` | obt-pcie-support needs M3 female; provided by wurth-970140324 |
-| pass | count | `post-base-thread` | need 10 x post-base-thread=m3 female, have 10 |
+| pass | count | `post-base-thread` | need 2 x post-base-thread=m3 female, have 2 |
 

@@ -1,8 +1,8 @@
 # AIPC: two AI workstations on one rack shelf
 
-Two PCs arranged front to back on a **Hammond RSUS1931BK1 sliding shelf**, using printed mounts instead of cases. The solid tray is **422.656 × 787.4 mm**, with factory-matched slides. The overhead GPU exhaust needs additional rack height.
+Two PCs arranged front to back on a **Hammond RSUS1931BK1 sliding shelf**, using printed mounts instead of cases. The solid tray is **422.656 × 787.4 mm**, with factory-matched slides.
 
-- **Berserk**: HUANANZHI H12D-8D with an AMD EPYC 7702P, **256 GB (8 × 32 GB) Micron DDR4-2933 ECC RDIMM**, and **four AMD Instinct MI50 32 GB** cards cooled by one 140 mm pressure fan through a printed hood and an overhead exhaust duct. Storage: **three 2 TB Micron NVMe drives (two 3400s, one 3500) in RAID 0** (6 TB nominal), holding the OS and model weights. Corsair H115i AIO at the front.
+- **Berserk**: HUANANZHI H12D-8D with an AMD EPYC 7702P, **256 GB (8 × 32 GB) Micron DDR4-2933 ECC RDIMM**, and **four AMD Instinct MI50 32 GB** cards cooled by one 140 mm pressure fan through a printed shroud that closes round all four and holds them upright. Storage: **three 2 TB Micron NVMe drives (two 3400s, one 3500) in RAID 0** (6 TB nominal), holding the OS and model weights. Corsair H115i AIO at the front.
 - **Kenshin**: Gigabyte X870E AORUS PRO with a Ryzen 9 9950X3D and an **RTX 5090**. Lian Li GA II LITE 360 AIO along the left edge. Kenshin is turned so its rear I/O and PCIe brackets face the right shelf edge, which keeps its ConnectX slot reachable.
 
 ![Shelf layout and side clearance](models/dual-pc-hammond-layout.png)
@@ -27,7 +27,7 @@ Everything is generated from Python ([CadQuery](https://cadquery.readthedocs.io/
 | [cad/](cad) | AIPC generators: [shelf_layout.py](cad/shelf_layout.py) builds the assembly and models; [print_jobs.py](cad/print_jobs.py) packs plates. Rendering, checks and slicing come from the shared [hwkit](../../hwkit) package |
 | [build.toml](build.toml) | Build settings read by hwkit: assembly, printer, render sheets, generator scripts |
 
-The [assembly STEP](models/dual-pc-hammond-assembly.step) includes the solid deck, downward folds and illustrative factory slide envelopes. [Hammond dimensions and limitations](models/hammond-shelf-report.json): 711.2 mm travel, 457.2–711.2 mm mounting depth, 39 kg equipment limit; 2U mounting / 3U shelf clearance. The complete PC/duct assembly occupies more height. The 2026-11-16 layout (from the owner's mock-up) turns Kenshin 90° so its rear I/O, RTX 5090 and ConnectX brackets face the right shelf edge, puts its GA II radiator along the left edge behind the Hercules and its HX1200i along the rear. The Hercules and the radiator overhang the left edge up to 1 mm inside a 450 mm rack opening; the HX1200i and radiator overhang the rear by 24.5 and 18 mm. The rear steel extension is retired: every mount now bears on the deck. Kenshin's side-facing plugs project past the rack opening, so unplug them (or use right-angle plugs) before sliding the shelf. Power down and disconnect rack cables and the roof duct before extending.
+The [assembly STEP](models/dual-pc-hammond-assembly.step) includes the solid deck, downward folds and illustrative factory slide envelopes. [Hammond dimensions and limitations](models/hammond-shelf-report.json): 711.2 mm travel, 457.2–711.2 mm mounting depth, 39 kg equipment limit; 2U mounting / 3U shelf clearance. The complete assembly occupies more height. The 2026-11-16 layout (from the owner's mock-up) turns Kenshin 90° so its rear I/O, RTX 5090 and ConnectX brackets face the right shelf edge, puts its GA II radiator along the left edge behind the Hercules and its HX1200i along the rear. The Hercules and the radiator overhang the left edge up to 1 mm inside a 450 mm rack opening; the HX1200i and radiator overhang the rear by 24.5 and 18 mm. The rear steel extension is retired: every mount now bears on the deck. Kenshin's side-facing plugs project past the rack opening, so unplug them (or use right-angle plugs) before sliding the shelf. Power down and disconnect rack cables before extending.
 
 The previous StarTech/King Slide conversion and shim trials are retired. Buying the Hammond shelf has not been confirmed; its price remains blank in the parts sheet.
 
@@ -47,10 +47,8 @@ One model per unique part, in its library folder (see [parts/](parts/README.md#p
 | `berserk_nic_holder` | 1 | Holder for Berserk's NIC riser and ConnectX card, beside the side AIO |
 | `fan120_aio_center_spacer` | 1 | Keeps the middle 120 mm fan coplanar |
 | `gpu_rest` | 1 | Front-end rest for the RTX 5090 |
-| `v100_gpu_shroud` | 1 | Hood over the four MI50s with integral 35° fan panel (part name kept from the V100 design) |
-| `gpu_exhaust_fan_flange` | 1 | Fan outlet to 6-inch duct |
-| `gpu_exhaust_roof_flange` | 1 | Duct to cabinet inner ceiling |
-| `tnut_fit_coupon` | 1 | Test print for the M4 T-nut pocket and the M4 heat-set insert hole |
+| `v100_gpu_shroud` | 1 | Foam-lined shroud round the four MI50s with integral 20° fan panel; also holds the cards upright (part name kept from the V100 design) |
+| `gpu_shroud_fit_gauge` | 1 | Test print of the shroud's inside width, tried on the four seated cards |
 
 
 ## Regenerating

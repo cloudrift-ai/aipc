@@ -21,7 +21,7 @@ Library spec: [parts/purchased/generic-cat6a-keystone-coupler](../../../parts/pu
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 18.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb', 'soft-foam-tape-4mm'] |
 | provisional | value | `keystone-port` | generic-cat6a-keystone-coupler needs 19.2 x 14.9 mm; provided by delock-86275 |
 | provisional | count | `keystone-port` | need 3 x keystone-port=19.2 x 14.9 mm, have 3 |
 

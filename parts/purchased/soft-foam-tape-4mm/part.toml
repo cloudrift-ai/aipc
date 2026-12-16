@@ -1,0 +1,17 @@
+id = "soft-foam-tape-4mm"
+name = "Very soft self-adhesive foam tape, 4 mm thick, about 20 mm wide (not chosen)"
+category = "purchased"
+evidence = "allowance"
+no_datasheet_reason = "Generic tape; no product chosen."
+notes = """
+Pick a low-density polyurethane or EPDM sponge that a finger squeezes to half its
+thickness with no effort. Firm closed-cell or solid silicone strip pushes the
+shroud's 3.2 mm walls outward all the time, and they are near the GPU exhaust.
+"""
+
+[model]
+source = "constructed"
+
+[dims]
+thickness = { value = 4.0, evidence = "allowance", source = "free thickness that fills a 3 mm gap at 25 % compression" }
+width = { value = 20.0, evidence = "allowance", source = "fits the 21 mm flat foam band under the shroud's roof" }

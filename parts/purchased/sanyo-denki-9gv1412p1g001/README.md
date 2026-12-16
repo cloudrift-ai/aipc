@@ -27,7 +27,7 @@ current is several times the rated current (p.616): size the fuse for it.
 ## Model
 
 - [sanyo-denki-9gv1412p1g001.step](sanyo-denki-9gv1412p1g001.step)
-- Source: constructed. Body envelope tilted 45 degrees on the hood panel.
+- Source: constructed. Upright body envelope; a build tilts it as it mounts it.
 - Vendor CAD: https://products.sanyodenki.com/en/sanace/dc/ (CAD after registration)
 - Written by the `aipc` build's generator
 
@@ -56,7 +56,7 @@ current is several times the rated current (p.616): size the fuse for it.
 ## Interfaces
 
 - provides `gpu-forced-airflow` count 4 (allowance) — free-air rating; loaded airflow through the hood unqualified
-- requires `fan-mount` value 140 mm, 124.5 mm pitch count 2 (datasheet) — inlet on the hood panel, outlet on the exhaust flange
+- requires `fan-mount` value 140 mm, 124.5 mm pitch count 1 (datasheet) — bolted through one flange face; the other side may exhaust freely
 - requires `fan-power` value 12 V PWM 4-wire, 4.6 A count 1 (datasheet)
 - requires `dc-power` load 55.2 (datasheet)
 

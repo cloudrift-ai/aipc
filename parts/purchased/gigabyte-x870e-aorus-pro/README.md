@@ -38,6 +38,12 @@ Turned 180 degrees on the shelf; rear I/O faces the centre corridor. M.2 count a
 | pcb_width | 305 mm | datasheet | ATX form factor 30.5 x 24.4 cm |
 | pcb_depth | 244 mm | datasheet | ATX form factor 30.5 x 24.4 cm |
 | mass | 1.3 kg | assumed |  |
+| atx24_from_cpu_edge | 60 mm | photo-estimate | manual rev. 1004 p.4 layout diagram, scaled; near end of the 24-pin header and its lugs, from the CPU-end (EPS) edge |
+| atx24_length | 61 mm | photo-estimate | manual rev. 1004 p.4 layout diagram, scaled; header body 55 mm plus the two lugs |
+| fan_headers_from_cpu_edge | 4 mm | photo-estimate | manual rev. 1004 p.4 layout diagram, scaled; CPU_OPT, CPU_FAN and SYS_FAN4 sit in one row on the CPU-end edge |
+| fan_headers_depth | 7 mm | photo-estimate | manual rev. 1004 p.4 layout diagram, scaled |
+| fan_headers_from_front_edge | 39 mm | photo-estimate | manual rev. 1004 p.4 layout diagram, scaled; front edge is opposite the rear I/O |
+| fan_headers_length | 36 mm | photo-estimate | manual rev. 1004 p.4 layout diagram, scaled |
 
 ## Interfaces
 

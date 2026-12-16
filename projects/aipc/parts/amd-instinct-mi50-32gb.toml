@@ -1,13 +1,13 @@
 part = "purchased/amd-instinct-mi50-32gb"
-role = "Berserk GPUs (passive, ducted)"
+role = "Berserk GPUs (passive, cooled by the shroud fan)"
 status = "selected"
 quantity = 4
 systems = ["berserk"]
 notes = """
-Replaces the four V100s (owner, 2026-11-27). Same bracket plane as the V100s, so
-the printed rail posts and the hood are unchanged; the 0.3 mm longer body moves
-the tail ends toward the front radiator. The card body and its power cable
-route are one unit here: one Hercules dual-head PCIe 8-pin cable per card.
+Replaces the four V100s (owner, 2026-11-27). The card body and its power cable
+route are one unit here: one Hercules dual-head PCIe 8-pin cable per card. The
+brackets come off and no rods are fitted: the GPU shroud holds the four cards
+(owner, 2026-12-15).
 """
 
 [[requires]]
@@ -16,5 +16,5 @@ load_limited = 225.0
 note = "owner 2026-12-15: 225 W per card, the default and maximum power limit of these cards' VBIOS (amdgpu power1_cap_default and power1_cap_max, read on Berserk), so nothing sets it at boot"
 
 [assembly]
-match = ["^Berserk_MI50_32GB_PCIE\\d$", "^Berserk_PCIE\\d_GPU_flange_hole_pattern_survey$", "^MI50_PCIE\\d_power_survey_segment_\\d+$"]
-instances_per_unit = 6
+match = ["^Berserk_MI50_32GB_PCIE\\d$", "^MI50_PCIE\\d_power_survey_segment_\\d+$"]
+instances_per_unit = 5

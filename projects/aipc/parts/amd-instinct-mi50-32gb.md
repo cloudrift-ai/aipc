@@ -6,15 +6,15 @@ Library spec: [parts/purchased/amd-instinct-mi50-32gb](../../../parts/purchased/
 
 | | |
 | --- | --- |
-| Role | Berserk GPUs (passive, ducted) |
+| Role | Berserk GPUs (passive, cooled by the shroud fan) |
 | Status | selected |
 | Quantity | 4 |
 | Systems | berserk |
 
-Replaces the four V100s (owner, 2026-11-27). Same bracket plane as the V100s, so
-the printed rail posts and the hood are unchanged; the 0.3 mm longer body moves
-the tail ends toward the front radiator. The card body and its power cable
-route are one unit here: one Hercules dual-head PCIe 8-pin cable per card.
+Replaces the four V100s (owner, 2026-11-27). The card body and its power cable
+route are one unit here: one Hercules dual-head PCIe 8-pin cable per card. The
+brackets come off and no rods are fitted: the GPU shroud holds the four cards
+(owner, 2026-12-15).
 
 ![Part in the assembly](../models/renders/parts/amd-instinct-mi50-32gb.png)
 
@@ -24,13 +24,13 @@ route are one unit here: one Hercules dual-head PCIe 8-pin cable per card.
 
 ## Assembly
 
-- 24 instances in the assembly
+- 20 instances in the assembly
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 18.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb', 'soft-foam-tape-4mm'] |
 | provisional | budget | `dc-power` | load 1292.0 W of 1600.0 W x derate 0.8125 = 1300.0 W (81% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
 | provisional | count | `gpu-forced-airflow` | need 4 x gpu-forced-airflow, have 4 |
 | provisional | count | `pcie-8pin` | need 9 x pcie-8pin, have 16 |

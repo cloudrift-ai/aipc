@@ -34,7 +34,7 @@ the radiator's air-exit fins (owner, 2026-12-07). Probe 2
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 18.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb', 'soft-foam-tape-4mm'] |
 | pass | value | `thermistor-header` | xspc-wire-sensor-10k needs 2-pin 10K NTC; provided by gigabyte-x870e-aorus-pro |
 | pass | count | `thermistor-header` | need 2 x thermistor-header=2-pin 10k ntc, have 2 |
 

@@ -6,23 +6,21 @@ Library spec: [parts/purchased/rack-cabinet](../../../parts/purchased/rack-cabin
 
 | | |
 | --- | --- |
-| Role | cabinet that receives the shelf and the roof exhaust |
+| Role | cabinet that receives the shelf |
 | Status | selected |
 | Quantity | 1 |
 | Systems | rack |
 
-![Part in the assembly](../models/renders/parts/rack-cabinet.png)
-
 ## Assembly
 
-- 1 instances in the assembly
+- **not in the assembly**: the cabinet around the shelf; its opening and height are layout limits, not geometry
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
 | BLOCKED | value | `cabinet-front-clearance` | system needs 26.0; provider value unknown |
-| BLOCKED | value | `cabinet-height-above-shelf` | system needs 400.0; provider value unknown |
+| BLOCKED | value | `cabinet-height-above-shelf` | system needs 222.25; provider value unknown |
 | BLOCKED | value | `cabinet-rear-clearance` | system needs 135.7; provider value unknown |
 | BLOCKED | value | `rack-post-depth` | hammond-rsus1931bk1 needs 457.2..711.2; provider value unknown |
 | pass | value | `rack-standard` | hammond-rsus1931bk1 needs EIA-310 19 in; provided by rack-cabinet |

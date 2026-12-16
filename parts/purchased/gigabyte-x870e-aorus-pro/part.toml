@@ -26,6 +26,13 @@ source = "constructed"
 pcb_width = { value = 305.0, evidence = "datasheet", source = "ATX form factor 30.5 x 24.4 cm" }
 pcb_depth = { value = 244.0, evidence = "datasheet", source = "ATX form factor 30.5 x 24.4 cm" }
 mass = { value = 1.3, unit = "kg", evidence = "assumed" }
+# The diagram is not dimensioned, but its PCB outline scales to 305 x 244 mm within 0.2 % both ways; read to about 1 mm.
+atx24_from_cpu_edge = { value = 60.0, evidence = "photo-estimate", source = "manual rev. 1004 p.4 layout diagram, scaled", note = "near end of the 24-pin header and its lugs, from the CPU-end (EPS) edge" }
+atx24_length = { value = 61.0, evidence = "photo-estimate", source = "manual rev. 1004 p.4 layout diagram, scaled", note = "header body 55 mm plus the two lugs" }
+fan_headers_from_cpu_edge = { value = 4.0, evidence = "photo-estimate", source = "manual rev. 1004 p.4 layout diagram, scaled", note = "CPU_OPT, CPU_FAN and SYS_FAN4 sit in one row on the CPU-end edge" }
+fan_headers_depth = { value = 7.0, evidence = "photo-estimate", source = "manual rev. 1004 p.4 layout diagram, scaled" }
+fan_headers_from_front_edge = { value = 39.0, evidence = "photo-estimate", source = "manual rev. 1004 p.4 layout diagram, scaled", note = "front edge is opposite the rear I/O" }
+fan_headers_length = { value = 36.0, evidence = "photo-estimate", source = "manual rev. 1004 p.4 layout diagram, scaled" }
 
 [[provides]]
 type = "cpu-socket"

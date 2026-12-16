@@ -33,7 +33,7 @@ ATX_HOLE_B_X = 3.75*25.4
 PCIE_SLOT1_FROM_HOLE_B = 47.29
 SLOT_PLANES = {f'PCIE{i+1}': round(X+ATX_HOLE_B_X+PCIE_SLOT1_FROM_HOLE_B-2*i*SLOT_PITCH,2) for i in range(4)}
 GPU_BODY_X = {k: round(v-36.0,2) for k,v in SLOT_PLANES.items()}
-# OBT rod axes = bracket screw notches. CEM Fig. 6-5 puts the notch on the PCB
+# Bracket screw notch axes, where the rear rail has its (now unused) rod holes. CEM Fig. 6-5 puts the notch on the PCB
 # plane (1.27 mm ref); a dual-slot bracket's second tab is one slot pitch
 # toward the cooler (low X). Earlier body+7/+27 guesses sat about 9 mm toward
 # the cooler, which a seated-card photo (2026-11-14) showed as leaning rods.

@@ -20,7 +20,7 @@ url = "https://publish.sanyodenki.com/San_Ace_E/book/data/San_Ace_E.pdf"
 [model]
 source = "constructed"
 vendor_cad = "https://products.sanyodenki.com/en/sanace/dc/ (CAD after registration)"
-notes = "Body envelope tilted 45 degrees on the hood panel."
+notes = "Upright body envelope; a build tilts it as it mounts it."
 
 [dims]
 size = { value = 140.0, evidence = "datasheet", source = "San Ace catalog p.185" }
@@ -39,8 +39,8 @@ mass = { value = 0.63, unit = "kg", evidence = "datasheet", source = "San Ace ca
 [[requires]]
 type = "fan-mount"
 value = "140 mm, 124.5 mm pitch"
-count = 2
-note = "inlet on the hood panel, outlet on the exhaust flange"
+count = 1
+note = "bolted through one flange face; the other side may exhaust freely"
 
 [[requires]]
 type = "fan-power"

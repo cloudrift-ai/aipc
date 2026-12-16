@@ -2,529 +2,9 @@
   "status": "nominal CAD clearance check; hardware dimensions and physical fit unverified",
   "M4_mount_count": 23,
   "M3_motherboard_mount_count": 10,
-  "M3_direct_metal_post_count": 10,
+  "M3_direct_metal_post_count": 2,
   "M3_shared_post_adapter_count": 0,
   "through_post_mounts": [
-    {
-      "part": "berserk_mobo_adapter_right_drill_plan",
-      "center_xy_mm": [
-        255.54,
-        348.2
-      ],
-      "base_part": "970140324",
-      "base_height_mm": 14.0,
-      "base_across_flats_mm": 5.5,
-      "internal_thread_length_mm": 14.0,
-      "manufacturer_drawing": "https://www.we-online.com/components/products/datasheet/970140324.pdf",
-      "purchase_link": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970140324/9488563",
-      "OBT_stud_length_mm": 9.0,
-      "OBT_stud_basis": "owner-reported 2026-10-23; tolerance not measured",
-      "bottom_screw": "M3x8",
-      "shelf_thickness_nominal_mm": 1.52,
-      "washer_stack": "two OD12 x 1 mm plus two OD7 x 0.5 mm steel washers per post",
-      "nominal_lower_thread_engagement_mm": 3.48,
-      "nominal_tip_clearance_mm": 1.52,
-      "physical_fit_verified": false,
-      "adapter_thickness_mm": 6,
-      "printed_base_opening": {
-        "profile": "regular hexagon",
-        "sides": 6,
-        "across_flats_mm": 6.0,
-        "across_corners_mm": 6.92820323027551,
-        "length_Y_mm": 6.92820323027551,
-        "width_X_mm": 6.0,
-        "clearance_per_hex_face_mm": 0.25,
-        "designed_adjustment_mm": {
-          "X": 0,
-          "Y": 0
-        },
-        "fit": "snug design allowance; actual printed fit unverified",
-        "required_base_orientation": "one hex corner points toward PCB (opposite flats parallel Y); hold with wrench, not plastic",
-        "arbitrary_base_rotation_allowed": false,
-        "physical_fit_verified": false
-      },
-      "base_seats_on": "steel shelf at Z0; plastic is clearance only",
-      "under_shelf_washers_mm": [
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ]
-      ],
-      "thread_fit_verified": false,
-      "access": "bottom screwdriver and SW5.5 open wrench above adapter; point one hex corner toward PCB. Hold base with wrench when tightening either end, not plastic. Assemble before GPUs. Fixed lower OBT nut height must match fully seated card.",
-      "drill_use": "locate base with fully seated card; mark and drill steel3.5mm on sound steel. Enlarged plastic slot is clearance, not a drill bushing."
-    },
-    {
-      "part": "berserk_mobo_adapter_right_drill_plan",
-      "center_xy_mm": [
-        235.22,
-        348.2
-      ],
-      "base_part": "970140324",
-      "base_height_mm": 14.0,
-      "base_across_flats_mm": 5.5,
-      "internal_thread_length_mm": 14.0,
-      "manufacturer_drawing": "https://www.we-online.com/components/products/datasheet/970140324.pdf",
-      "purchase_link": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970140324/9488563",
-      "OBT_stud_length_mm": 9.0,
-      "OBT_stud_basis": "owner-reported 2026-10-23; tolerance not measured",
-      "bottom_screw": "M3x8",
-      "shelf_thickness_nominal_mm": 1.52,
-      "washer_stack": "two OD12 x 1 mm plus two OD7 x 0.5 mm steel washers per post",
-      "nominal_lower_thread_engagement_mm": 3.48,
-      "nominal_tip_clearance_mm": 1.52,
-      "physical_fit_verified": false,
-      "adapter_thickness_mm": 6,
-      "printed_base_opening": {
-        "profile": "regular hexagon",
-        "sides": 6,
-        "across_flats_mm": 6.0,
-        "across_corners_mm": 6.92820323027551,
-        "length_Y_mm": 6.92820323027551,
-        "width_X_mm": 6.0,
-        "clearance_per_hex_face_mm": 0.25,
-        "designed_adjustment_mm": {
-          "X": 0,
-          "Y": 0
-        },
-        "fit": "snug design allowance; actual printed fit unverified",
-        "required_base_orientation": "one hex corner points toward PCB (opposite flats parallel Y); hold with wrench, not plastic",
-        "arbitrary_base_rotation_allowed": false,
-        "physical_fit_verified": false
-      },
-      "base_seats_on": "steel shelf at Z0; plastic is clearance only",
-      "under_shelf_washers_mm": [
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ]
-      ],
-      "thread_fit_verified": false,
-      "access": "bottom screwdriver and SW5.5 open wrench above adapter; point one hex corner toward PCB. Hold base with wrench when tightening either end, not plastic. Assemble before GPUs. Fixed lower OBT nut height must match fully seated card.",
-      "drill_use": "locate base with fully seated card; mark and drill steel3.5mm on sound steel. Enlarged plastic slot is clearance, not a drill bushing."
-    },
-    {
-      "part": "berserk_mobo_adapter_right_drill_plan",
-      "center_xy_mm": [
-        214.9,
-        348.2
-      ],
-      "base_part": "970140324",
-      "base_height_mm": 14.0,
-      "base_across_flats_mm": 5.5,
-      "internal_thread_length_mm": 14.0,
-      "manufacturer_drawing": "https://www.we-online.com/components/products/datasheet/970140324.pdf",
-      "purchase_link": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970140324/9488563",
-      "OBT_stud_length_mm": 9.0,
-      "OBT_stud_basis": "owner-reported 2026-10-23; tolerance not measured",
-      "bottom_screw": "M3x8",
-      "shelf_thickness_nominal_mm": 1.52,
-      "washer_stack": "two OD12 x 1 mm plus two OD7 x 0.5 mm steel washers per post",
-      "nominal_lower_thread_engagement_mm": 3.48,
-      "nominal_tip_clearance_mm": 1.52,
-      "physical_fit_verified": false,
-      "adapter_thickness_mm": 6,
-      "printed_base_opening": {
-        "profile": "regular hexagon",
-        "sides": 6,
-        "across_flats_mm": 6.0,
-        "across_corners_mm": 6.92820323027551,
-        "length_Y_mm": 6.92820323027551,
-        "width_X_mm": 6.0,
-        "clearance_per_hex_face_mm": 0.25,
-        "designed_adjustment_mm": {
-          "X": 0,
-          "Y": 0
-        },
-        "fit": "snug design allowance; actual printed fit unverified",
-        "required_base_orientation": "one hex corner points toward PCB (opposite flats parallel Y); hold with wrench, not plastic",
-        "arbitrary_base_rotation_allowed": false,
-        "physical_fit_verified": false
-      },
-      "base_seats_on": "steel shelf at Z0; plastic is clearance only",
-      "under_shelf_washers_mm": [
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ]
-      ],
-      "thread_fit_verified": false,
-      "access": "bottom screwdriver and SW5.5 open wrench above adapter; point one hex corner toward PCB. Hold base with wrench when tightening either end, not plastic. Assemble before GPUs. Fixed lower OBT nut height must match fully seated card.",
-      "drill_use": "locate base with fully seated card; mark and drill steel3.5mm on sound steel. Enlarged plastic slot is clearance, not a drill bushing."
-    },
-    {
-      "part": "berserk_mobo_adapter_right_drill_plan",
-      "center_xy_mm": [
-        194.58,
-        348.2
-      ],
-      "base_part": "970140324",
-      "base_height_mm": 14.0,
-      "base_across_flats_mm": 5.5,
-      "internal_thread_length_mm": 14.0,
-      "manufacturer_drawing": "https://www.we-online.com/components/products/datasheet/970140324.pdf",
-      "purchase_link": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970140324/9488563",
-      "OBT_stud_length_mm": 9.0,
-      "OBT_stud_basis": "owner-reported 2026-10-23; tolerance not measured",
-      "bottom_screw": "M3x8",
-      "shelf_thickness_nominal_mm": 1.52,
-      "washer_stack": "two OD12 x 1 mm plus two OD7 x 0.5 mm steel washers per post",
-      "nominal_lower_thread_engagement_mm": 3.48,
-      "nominal_tip_clearance_mm": 1.52,
-      "physical_fit_verified": false,
-      "adapter_thickness_mm": 6,
-      "printed_base_opening": {
-        "profile": "regular hexagon",
-        "sides": 6,
-        "across_flats_mm": 6.0,
-        "across_corners_mm": 6.92820323027551,
-        "length_Y_mm": 6.92820323027551,
-        "width_X_mm": 6.0,
-        "clearance_per_hex_face_mm": 0.25,
-        "designed_adjustment_mm": {
-          "X": 0,
-          "Y": 0
-        },
-        "fit": "snug design allowance; actual printed fit unverified",
-        "required_base_orientation": "one hex corner points toward PCB (opposite flats parallel Y); hold with wrench, not plastic",
-        "arbitrary_base_rotation_allowed": false,
-        "physical_fit_verified": false
-      },
-      "base_seats_on": "steel shelf at Z0; plastic is clearance only",
-      "under_shelf_washers_mm": [
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ]
-      ],
-      "thread_fit_verified": false,
-      "access": "bottom screwdriver and SW5.5 open wrench above adapter; point one hex corner toward PCB. Hold base with wrench when tightening either end, not plastic. Assemble before GPUs. Fixed lower OBT nut height must match fully seated card.",
-      "drill_use": "locate base with fully seated card; mark and drill steel3.5mm on sound steel. Enlarged plastic slot is clearance, not a drill bushing."
-    },
-    {
-      "part": "berserk_mobo_adapter_right_drill_plan",
-      "center_xy_mm": [
-        174.26,
-        348.2
-      ],
-      "base_part": "970140324",
-      "base_height_mm": 14.0,
-      "base_across_flats_mm": 5.5,
-      "internal_thread_length_mm": 14.0,
-      "manufacturer_drawing": "https://www.we-online.com/components/products/datasheet/970140324.pdf",
-      "purchase_link": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970140324/9488563",
-      "OBT_stud_length_mm": 9.0,
-      "OBT_stud_basis": "owner-reported 2026-10-23; tolerance not measured",
-      "bottom_screw": "M3x8",
-      "shelf_thickness_nominal_mm": 1.52,
-      "washer_stack": "two OD12 x 1 mm plus two OD7 x 0.5 mm steel washers per post",
-      "nominal_lower_thread_engagement_mm": 3.48,
-      "nominal_tip_clearance_mm": 1.52,
-      "physical_fit_verified": false,
-      "adapter_thickness_mm": 6,
-      "printed_base_opening": {
-        "profile": "regular hexagon",
-        "sides": 6,
-        "across_flats_mm": 6.0,
-        "across_corners_mm": 6.92820323027551,
-        "length_Y_mm": 6.92820323027551,
-        "width_X_mm": 6.0,
-        "clearance_per_hex_face_mm": 0.25,
-        "designed_adjustment_mm": {
-          "X": 0,
-          "Y": 0
-        },
-        "fit": "snug design allowance; actual printed fit unverified",
-        "required_base_orientation": "one hex corner points toward PCB (opposite flats parallel Y); hold with wrench, not plastic",
-        "arbitrary_base_rotation_allowed": false,
-        "physical_fit_verified": false
-      },
-      "base_seats_on": "steel shelf at Z0; plastic is clearance only",
-      "under_shelf_washers_mm": [
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ]
-      ],
-      "thread_fit_verified": false,
-      "access": "bottom screwdriver and SW5.5 open wrench above adapter; point one hex corner toward PCB. Hold base with wrench when tightening either end, not plastic. Assemble before GPUs. Fixed lower OBT nut height must match fully seated card.",
-      "drill_use": "locate base with fully seated card; mark and drill steel3.5mm on sound steel. Enlarged plastic slot is clearance, not a drill bushing."
-    },
-    {
-      "part": "berserk_mobo_adapter_right_drill_plan",
-      "center_xy_mm": [
-        153.94,
-        348.2
-      ],
-      "base_part": "970140324",
-      "base_height_mm": 14.0,
-      "base_across_flats_mm": 5.5,
-      "internal_thread_length_mm": 14.0,
-      "manufacturer_drawing": "https://www.we-online.com/components/products/datasheet/970140324.pdf",
-      "purchase_link": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970140324/9488563",
-      "OBT_stud_length_mm": 9.0,
-      "OBT_stud_basis": "owner-reported 2026-10-23; tolerance not measured",
-      "bottom_screw": "M3x8",
-      "shelf_thickness_nominal_mm": 1.52,
-      "washer_stack": "two OD12 x 1 mm plus two OD7 x 0.5 mm steel washers per post",
-      "nominal_lower_thread_engagement_mm": 3.48,
-      "nominal_tip_clearance_mm": 1.52,
-      "physical_fit_verified": false,
-      "adapter_thickness_mm": 6,
-      "printed_base_opening": {
-        "profile": "regular hexagon",
-        "sides": 6,
-        "across_flats_mm": 6.0,
-        "across_corners_mm": 6.92820323027551,
-        "length_Y_mm": 6.92820323027551,
-        "width_X_mm": 6.0,
-        "clearance_per_hex_face_mm": 0.25,
-        "designed_adjustment_mm": {
-          "X": 0,
-          "Y": 0
-        },
-        "fit": "snug design allowance; actual printed fit unverified",
-        "required_base_orientation": "one hex corner points toward PCB (opposite flats parallel Y); hold with wrench, not plastic",
-        "arbitrary_base_rotation_allowed": false,
-        "physical_fit_verified": false
-      },
-      "base_seats_on": "steel shelf at Z0; plastic is clearance only",
-      "under_shelf_washers_mm": [
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ]
-      ],
-      "thread_fit_verified": false,
-      "access": "bottom screwdriver and SW5.5 open wrench above adapter; point one hex corner toward PCB. Hold base with wrench when tightening either end, not plastic. Assemble before GPUs. Fixed lower OBT nut height must match fully seated card.",
-      "drill_use": "locate base with fully seated card; mark and drill steel3.5mm on sound steel. Enlarged plastic slot is clearance, not a drill bushing."
-    },
-    {
-      "part": "berserk_mobo_adapter_right_drill_plan",
-      "center_xy_mm": [
-        133.62,
-        348.2
-      ],
-      "base_part": "970140324",
-      "base_height_mm": 14.0,
-      "base_across_flats_mm": 5.5,
-      "internal_thread_length_mm": 14.0,
-      "manufacturer_drawing": "https://www.we-online.com/components/products/datasheet/970140324.pdf",
-      "purchase_link": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970140324/9488563",
-      "OBT_stud_length_mm": 9.0,
-      "OBT_stud_basis": "owner-reported 2026-10-23; tolerance not measured",
-      "bottom_screw": "M3x8",
-      "shelf_thickness_nominal_mm": 1.52,
-      "washer_stack": "two OD12 x 1 mm plus two OD7 x 0.5 mm steel washers per post",
-      "nominal_lower_thread_engagement_mm": 3.48,
-      "nominal_tip_clearance_mm": 1.52,
-      "physical_fit_verified": false,
-      "adapter_thickness_mm": 6,
-      "printed_base_opening": {
-        "profile": "regular hexagon",
-        "sides": 6,
-        "across_flats_mm": 6.0,
-        "across_corners_mm": 6.92820323027551,
-        "length_Y_mm": 6.92820323027551,
-        "width_X_mm": 6.0,
-        "clearance_per_hex_face_mm": 0.25,
-        "designed_adjustment_mm": {
-          "X": 0,
-          "Y": 0
-        },
-        "fit": "snug design allowance; actual printed fit unverified",
-        "required_base_orientation": "one hex corner points toward PCB (opposite flats parallel Y); hold with wrench, not plastic",
-        "arbitrary_base_rotation_allowed": false,
-        "physical_fit_verified": false
-      },
-      "base_seats_on": "steel shelf at Z0; plastic is clearance only",
-      "under_shelf_washers_mm": [
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ]
-      ],
-      "thread_fit_verified": false,
-      "access": "bottom screwdriver and SW5.5 open wrench above adapter; point one hex corner toward PCB. Hold base with wrench when tightening either end, not plastic. Assemble before GPUs. Fixed lower OBT nut height must match fully seated card.",
-      "drill_use": "locate base with fully seated card; mark and drill steel3.5mm on sound steel. Enlarged plastic slot is clearance, not a drill bushing."
-    },
-    {
-      "part": "berserk_mobo_adapter_right_drill_plan",
-      "center_xy_mm": [
-        113.3,
-        348.2
-      ],
-      "base_part": "970140324",
-      "base_height_mm": 14.0,
-      "base_across_flats_mm": 5.5,
-      "internal_thread_length_mm": 14.0,
-      "manufacturer_drawing": "https://www.we-online.com/components/products/datasheet/970140324.pdf",
-      "purchase_link": "https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/970140324/9488563",
-      "OBT_stud_length_mm": 9.0,
-      "OBT_stud_basis": "owner-reported 2026-10-23; tolerance not measured",
-      "bottom_screw": "M3x8",
-      "shelf_thickness_nominal_mm": 1.52,
-      "washer_stack": "two OD12 x 1 mm plus two OD7 x 0.5 mm steel washers per post",
-      "nominal_lower_thread_engagement_mm": 3.48,
-      "nominal_tip_clearance_mm": 1.52,
-      "physical_fit_verified": false,
-      "adapter_thickness_mm": 6,
-      "printed_base_opening": {
-        "profile": "regular hexagon",
-        "sides": 6,
-        "across_flats_mm": 6.0,
-        "across_corners_mm": 6.92820323027551,
-        "length_Y_mm": 6.92820323027551,
-        "width_X_mm": 6.0,
-        "clearance_per_hex_face_mm": 0.25,
-        "designed_adjustment_mm": {
-          "X": 0,
-          "Y": 0
-        },
-        "fit": "snug design allowance; actual printed fit unverified",
-        "required_base_orientation": "one hex corner points toward PCB (opposite flats parallel Y); hold with wrench, not plastic",
-        "arbitrary_base_rotation_allowed": false,
-        "physical_fit_verified": false
-      },
-      "base_seats_on": "steel shelf at Z0; plastic is clearance only",
-      "under_shelf_washers_mm": [
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          12,
-          4.4,
-          1
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ],
-        [
-          7,
-          3.2,
-          0.5
-        ]
-      ],
-      "thread_fit_verified": false,
-      "access": "bottom screwdriver and SW5.5 open wrench above adapter; point one hex corner toward PCB. Hold base with wrench when tightening either end, not plastic. Assemble before GPUs. Fixed lower OBT nut height must match fully seated card.",
-      "drill_use": "locate base with fully seated card; mark and drill steel3.5mm on sound steel. Enlarged plastic slot is clearance, not a drill bushing."
-    },
     {
       "part": "kenshin_mobo_adapter_left_drill_plan",
       "center_xy_mm": [
@@ -1380,7 +860,7 @@
       "fastener": "M4 with steel backing",
       "center_xy_mm": [
         123.58,
-        375.0
+        372.5
       ],
       "washer_seat_z_mm": 6.0,
       "washer_max_od_mm": 12.0,
@@ -1393,10 +873,10 @@
       "driver_clear_height_mm": 35,
       "slot_axis": "shelf Y (front-to-rear)",
       "checked_adjustment_mm": [
-        -1.25,
-        1.25
+        -4.0,
+        4.0
       ],
-      "nominal_rear_washer_margin_mm": 406.4,
+      "nominal_rear_washer_margin_mm": 408.9,
       "minimum_washer_margin_to_deck_edge_at_checked_travel_mm": 117.58,
       "bare_bracket_tool_access": true,
       "install_before": []
@@ -1406,7 +886,7 @@
       "fastener": "M4 with steel backing",
       "center_xy_mm": [
         233.58,
-        375.0
+        372.5
       ],
       "washer_seat_z_mm": 6.0,
       "washer_max_od_mm": 12.0,
@@ -1419,10 +899,10 @@
       "driver_clear_height_mm": 35,
       "slot_axis": "shelf Y (front-to-rear)",
       "checked_adjustment_mm": [
-        -1.25,
-        1.25
+        -4.0,
+        4.0
       ],
-      "nominal_rear_washer_margin_mm": 406.4,
+      "nominal_rear_washer_margin_mm": 408.9,
       "minimum_washer_margin_to_deck_edge_at_checked_travel_mm": 183.076,
       "bare_bracket_tool_access": true,
       "install_before": []
@@ -1432,7 +912,7 @@
       "fastener": "M4 with steel backing",
       "center_xy_mm": [
         178.58,
-        380.5
+        376.5
       ],
       "washer_seat_z_mm": 6.0,
       "washer_max_od_mm": 12.0,
@@ -1445,10 +925,10 @@
       "driver_clear_height_mm": 35,
       "slot_axis": "shelf Y (front-to-rear)",
       "checked_adjustment_mm": [
-        -1.25,
-        1.25
+        -4.0,
+        4.0
       ],
-      "nominal_rear_washer_margin_mm": 400.9,
+      "nominal_rear_washer_margin_mm": 404.9,
       "minimum_washer_margin_to_deck_edge_at_checked_travel_mm": 172.58,
       "bare_bracket_tool_access": true,
       "install_before": []
@@ -2074,13 +1554,13 @@
     {
       "center_mm": [
         116.32999999999998,
-        405.76047687287524,
-        79.62503652039564
+        391.2907539220229,
+        57.504134356077195
       ],
       "axis": [
         0,
-        0.8191520442889918,
-        0.573576436351046
+        0.9396926207859084,
+        0.3420201433256687
       ],
       "fastener": "M4x12 socket-cap screw, OD9x1 washer, M4x8.1 heat-set insert",
       "insert_hole_mm": 5.6,
@@ -2091,13 +1571,13 @@
     {
       "center_mm": [
         116.32999999999998,
-        334.35021054717,
-        181.60946603437512
+        348.7092460779771,
+        174.4958656439228
       ],
       "axis": [
         0,
-        0.8191520442889918,
-        0.573576436351046
+        0.9396926207859084,
+        0.3420201433256687
       ],
       "fastener": "M4x12 socket-cap screw, OD9x1 washer, M4x8.1 heat-set insert",
       "insert_hole_mm": 5.6,
@@ -2108,13 +1588,13 @@
     {
       "center_mm": [
         240.82999999999998,
-        405.76047687287524,
-        79.62503652039564
+        391.2907539220229,
+        57.504134356077195
       ],
       "axis": [
         0,
-        0.8191520442889918,
-        0.573576436351046
+        0.9396926207859084,
+        0.3420201433256687
       ],
       "fastener": "M4x12 socket-cap screw, OD9x1 washer, M4x8.1 heat-set insert",
       "insert_hole_mm": 5.6,
@@ -2125,13 +1605,13 @@
     {
       "center_mm": [
         240.82999999999998,
-        334.35021054717,
-        181.60946603437512
+        348.7092460779771,
+        174.4958656439228
       ],
       "axis": [
         0,
-        0.8191520442889918,
-        0.573576436351046
+        0.9396926207859084,
+        0.3420201433256687
       ],
       "fastener": "M4x12 socket-cap screw, OD9x1 washer, M4x8.1 heat-set insert",
       "insert_hole_mm": 5.6,
@@ -2140,96 +1620,6 @@
       "insert_dimensions_evidence": "listing"
     }
   ],
-  "GPU_exhaust": {
-    "status": "35-degree adjustable duct-route study; rigid flange interfaces require dry fit",
-    "material": "Polymaker HT-PLA-GF, hardened0.4mm nozzle,230C/50C; recheck after annealing",
-    "ceiling_height_above_shelf_mm": 400.0,
-    "roof_center_xy_mm": [
-      178.57999999999998,
-      506.923410199086
-    ],
-    "route": "existing V100 extraction fan -> short straight flange -> adjustable6in flex bend -> inner-ceiling chamber",
-    "layout": "GPU inlet fixed; fan and outlet tilt upward 35 degrees; PC positions retained",
-    "rack_space": "tilted fan topZ233.44 and duct require reserved volume toZ400 above shelf; not a self-contained6U unit",
-    "flex_route": "owner authorizes schematic component overlaps; reshape hose around actual components, do not force rigid parts or obstruct fan inlets. Centerline is a planning curve, not an installation jig.",
-    "bend_radius_mm_schematic": 150.0,
-    "hose_nominal_id_mm": 152.4,
-    "hose_OD_mm_provisional": 154.4,
-    "modeled_centerline_length_mm": 241.3,
-    "purchase_length": "one1m length of6in wire-supported ventilation hose; trim after test fit; seller/pack pending",
-    "fan_flange": {
-      "face_mm": 10.0,
-      "neck_mm": 28.0,
-      "plate_opening": "intersection of centered 138 mm square and diameter 145.5 mm circle; stays inside the 140 mm fan face; seal mating seam",
-      "hole_pitch_mm": 124.5,
-      "clearance_holes_mm": 4.5,
-      "pockets_mm": [
-        12.2,
-        6.4,
-        4.8
-      ],
-      "nut_dimensions_provisional": true,
-      "back_to_neck_end_y_mm": 432.310899075986,
-      "print": "flat face on bed, neck up, no supports",
-      "hardware": "4 M4x16,4 M4 hammer T-nuts,4 OD9x1washers; bench mount before hose; test the plate 11 coupon first"
-    },
-    "roof_flange": {
-      "face_mm": 6.0,
-      "neck_mm": 40.0,
-      "square_mm": 176.0,
-      "hole_centers_xy_mm": [
-        [
-          100.57999999999998,
-          428.923410199086
-        ],
-        [
-          100.57999999999998,
-          584.923410199086
-        ],
-        [
-          256.58,
-          428.923410199086
-        ],
-        [
-          256.58,
-          584.923410199086
-        ]
-      ],
-      "slots_mm": [
-        8,
-        5.5
-      ],
-      "roof_hole_mm": 154,
-      "gasket_mm": 2,
-      "sheet_thickness_mm_provisional": 1.2,
-      "hardware": "4M4x20,4nuts,8OD12x1washers; resize for actual ceiling stack"
-    },
-    "spigot_od_bore_mm": [
-      151.5,
-      145.5
-    ],
-    "clamps": {
-      "part": "McMaster53185K52",
-      "quantity": 2,
-      "unit_price_usd": 21.92,
-      "price_date": "2026-10-17",
-      "url": "https://www.mcmaster.com/53185K52/",
-      "range_mm": [
-        152,
-        159
-      ],
-      "band_width_mm": 22.225,
-      "geometry": "published band width/thickness; estimated latch; not manufacturerCAD",
-      "fit": "measure installed hoseOD; center band on28mm fan neck with2.89mm margin each end; do not crush3mm HT-PLA-GF wall"
-    },
-    "release": "support hose, open both lever clamps, ease cuffs off necks and flex the loop free. Preserve service slack; no rigid axial-slide clearance claim.",
-    "support": "owned strap to rack near roof carries hose weight; keep tension off fan and PCB",
-    "roof_work": "inner ceiling only, not outer lid; survey factory fans, wiring, ribs, baffles and roof-channel outlet area before drilling/cutting",
-    "known_component_intersections": [],
-    "provisional_cable_reserve_intersections": [],
-    "cable_fit_condition": "tilted rigid fan/flange clear the modeled24-pin reserve; confirm actual header, latch and cable routing during dry fit",
-    "airflow": "not calculated from free-air rating; qualify actual GPU and printed-part temperatures, roof restriction/backflow and seal leakage under load. Roof fanidentity/curve unconfirmed."
-  },
   "V100_plenum_join_fasteners": [],
   "Kenshin_AIO_radiator_fasteners": [
     {
@@ -2751,7 +2141,7 @@
   "planned_upgrade_cable_conflicts": [],
   "V100_plenum_joint": {
     "type": "none; integral fan panel",
-    "support": "three internalM4 slots on6mm shelf base;mount bare hood through fan opening before fan/duct;seal common inlet with flexible nonconductive skirt;independently support duct",
+    "support": "three internal M4 slots on a 6 mm shelf base flush with Berserk's holder; mount through the bare fan opening before the fan; foam tape on the sleeve, the sides and the sill",
     "physical_fit_verified": false
   }
 }

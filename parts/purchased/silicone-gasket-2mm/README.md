@@ -13,14 +13,13 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../projects/aipc/parts/silicone-gasket-2mm.md) | 1 | candidate | roof flange seal |
 | [airack](../../../projects/airack/parts/silicone-gasket-2mm.md) | 8 | candidate | seal between each fan frame and its cabinet panel: a 200 x 200 mm sheet with the rotor opening cut out |
 
 ## Model
 
 - [silicone-gasket-2mm.step](silicone-gasket-2mm.step)
 - Source: constructed
-- Written by the `aipc` build's generator
+- Written by the `airack` build's generator
 
 ## Datasheets
 

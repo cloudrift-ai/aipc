@@ -38,8 +38,8 @@
       "category": "purchased",
       "quantity": 4,
       "state": "modeled",
-      "instances": 24,
-      "expected_instances": 24,
+      "instances": 20,
+      "expected_instances": 20,
       "covered_by": null,
       "not_modeled": null,
       "instance_names": [
@@ -47,10 +47,6 @@
         "Berserk_MI50_32GB_PCIE2",
         "Berserk_MI50_32GB_PCIE3",
         "Berserk_MI50_32GB_PCIE4",
-        "Berserk_PCIE1_GPU_flange_hole_pattern_survey",
-        "Berserk_PCIE2_GPU_flange_hole_pattern_survey",
-        "Berserk_PCIE3_GPU_flange_hole_pattern_survey",
-        "Berserk_PCIE4_GPU_flange_hole_pattern_survey",
         "MI50_PCIE1_power_survey_segment_1",
         "MI50_PCIE1_power_survey_segment_2",
         "MI50_PCIE1_power_survey_segment_3",
@@ -265,7 +261,7 @@
       "category": "purchased",
       "quantity": 1,
       "state": "modeled",
-      "instances": 83,
+      "instances": 59,
       "expected_instances": null,
       "covered_by": null,
       "not_modeled": null,
@@ -274,25 +270,9 @@
         "V100_inlet_M4_-62.25_62.25",
         "V100_inlet_M4_62.25_-62.25",
         "V100_inlet_M4_62.25_62.25",
-        "V100_hood_shelf_M4_123.57999999999998_375.0",
-        "V100_hood_shelf_M4_233.57999999999998_375.0",
-        "V100_hood_shelf_M4_178.57999999999998_380.5",
-        "Berserk_PCIE1_stock_backing_washer_1",
-        "Berserk_PCIE1_M3x8.0_and_washer_1_survey",
-        "Berserk_PCIE1_stock_backing_washer_2",
-        "Berserk_PCIE1_M3x8.0_and_washer_2_survey",
-        "Berserk_PCIE2_stock_backing_washer_1",
-        "Berserk_PCIE2_M3x8.0_and_washer_1_survey",
-        "Berserk_PCIE2_stock_backing_washer_2",
-        "Berserk_PCIE2_M3x8.0_and_washer_2_survey",
-        "Berserk_PCIE3_stock_backing_washer_1",
-        "Berserk_PCIE3_M3x8.0_and_washer_1_survey",
-        "Berserk_PCIE3_stock_backing_washer_2",
-        "Berserk_PCIE3_M3x8.0_and_washer_2_survey",
-        "Berserk_PCIE4_stock_backing_washer_1",
-        "Berserk_PCIE4_M3x8.0_and_washer_1_survey",
-        "Berserk_PCIE4_stock_backing_washer_2",
-        "Berserk_PCIE4_M3x8.0_and_washer_2_survey",
+        "V100_hood_shelf_M4_123.57999999999998_372.5",
+        "V100_hood_shelf_M4_233.57999999999998_372.5",
+        "V100_hood_shelf_M4_178.57999999999998_376.5",
         "Kenshin_RTX5090_stock_backing_washer_1",
         "Kenshin_RTX5090_M3x8.0_and_washer_1_survey",
         "Kenshin_RTX5090_stock_backing_washer_2",
@@ -341,31 +321,10 @@
         "kenshin_mobo_adapter_left_drill_plan_shelf_bolt_163.166_615.78",
         "kenshin_mobo_adapter_right_drill_plan_shelf_bolt_147.156_507.78",
         "kenshin_mobo_adapter_right_drill_plan_shelf_bolt_147.156_428.78",
-        "fan_outlet_M4_-62.25_-62.25",
-        "fan_outlet_M4_-62.25_62.25",
-        "fan_outlet_M4_62.25_-62.25",
-        "fan_outlet_M4_62.25_62.25",
-        "roof_M4_-78.0_-78.0",
-        "roof_M4_-78.0_78.0",
-        "roof_M4_78.0_-78.0",
-        "roof_M4_78.0_78.0",
         "Side_AIO_M4_shelf_screw_39.328_447.9",
         "Side_AIO_M4_shelf_screw_39.328_525.9",
         "Side_AIO_M4_shelf_screw_39.328_687.9",
         "Side_AIO_M4_shelf_screw_39.328_765.9"
-      ]
-    },
-    "flex-duct-6in": {
-      "name": "6 in wire-supported flexible duct, uninsulated",
-      "category": "purchased",
-      "quantity": 1,
-      "state": "modeled",
-      "instances": 1,
-      "expected_instances": 1,
-      "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
-        "flex_duct_6in_ADJUSTABLE_ROUTE"
       ]
     },
     "generic-cat6a-keystone-coupler": {
@@ -443,32 +402,6 @@
         "Kenshin_ATX_board"
       ]
     },
-    "gpu_exhaust_fan_flange": {
-      "name": "gpu_exhaust_fan_flange",
-      "category": "printed",
-      "quantity": 1,
-      "state": "modeled",
-      "instances": 1,
-      "expected_instances": 1,
-      "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
-        "gpu_exhaust_fan_flange"
-      ]
-    },
-    "gpu_exhaust_roof_flange": {
-      "name": "gpu_exhaust_roof_flange",
-      "category": "printed",
-      "quantity": 1,
-      "state": "modeled",
-      "instances": 1,
-      "expected_instances": 1,
-      "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
-        "gpu_exhaust_roof_flange"
-      ]
-    },
     "gpu_rest": {
       "name": "gpu_rest",
       "category": "printed",
@@ -481,6 +414,17 @@
       "instance_names": [
         "printed_Kenshin_GPU_rest_survey"
       ]
+    },
+    "gpu_shroud_fit_gauge": {
+      "name": "gpu_shroud_fit_gauge",
+      "category": "printed",
+      "quantity": 1,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 1,
+      "covered_by": null,
+      "not_modeled": "fit gauge, not installed",
+      "instance_names": []
     },
     "h12d_mobo_adapter_rail": {
       "name": "h12d_mobo_adapter_rail",
@@ -620,20 +564,6 @@
       "not_modeled": "outside the shelf; supply not specified",
       "instance_names": []
     },
-    "mcmaster-53185k52": {
-      "name": "McMaster-Carr 53185K52 lever-release hose clamp",
-      "category": "purchased",
-      "quantity": 2,
-      "state": "modeled",
-      "instances": 2,
-      "expected_instances": 2,
-      "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
-        "53185K52_fan_clamp_envelope",
-        "53185K52_roof_clamp_envelope"
-      ]
-    },
     "micron-3400-2tb": {
       "name": "Micron 3400 2 TB NVMe (MTFDKBA2T0TFH)",
       "category": "purchased",
@@ -698,29 +628,13 @@
     "obt-pcie-support": {
       "name": "Open Benchtable PCI-E support rod with nut",
       "category": "purchased",
-      "quantity": 10,
+      "quantity": 2,
       "state": "modeled",
-      "instances": 20,
-      "expected_instances": 20,
+      "instances": 4,
+      "expected_instances": 4,
       "covered_by": null,
       "not_modeled": null,
       "instance_names": [
-        "Berserk_PCIE1_metal_OBT_PCIe_post_1_survey",
-        "Berserk_PCIE1_OBT_9mm_stud_1",
-        "Berserk_PCIE1_metal_OBT_PCIe_post_2_survey",
-        "Berserk_PCIE1_OBT_9mm_stud_2",
-        "Berserk_PCIE2_metal_OBT_PCIe_post_1_survey",
-        "Berserk_PCIE2_OBT_9mm_stud_1",
-        "Berserk_PCIE2_metal_OBT_PCIe_post_2_survey",
-        "Berserk_PCIE2_OBT_9mm_stud_2",
-        "Berserk_PCIE3_metal_OBT_PCIe_post_1_survey",
-        "Berserk_PCIE3_OBT_9mm_stud_1",
-        "Berserk_PCIE3_metal_OBT_PCIe_post_2_survey",
-        "Berserk_PCIE3_OBT_9mm_stud_2",
-        "Berserk_PCIE4_metal_OBT_PCIe_post_1_survey",
-        "Berserk_PCIE4_OBT_9mm_stud_1",
-        "Berserk_PCIE4_metal_OBT_PCIe_post_2_survey",
-        "Berserk_PCIE4_OBT_9mm_stud_2",
         "Kenshin_RTX5090_metal_OBT_PCIe_post_1_survey",
         "Kenshin_RTX5090_OBT_9mm_stud_1",
         "Kenshin_RTX5090_metal_OBT_PCIe_post_2_survey",
@@ -787,14 +701,12 @@
       "name": "SysRacks SP 12.900 12U soundproof cabinet (600 x 900)",
       "category": "purchased",
       "quantity": 1,
-      "state": "modeled",
-      "instances": 1,
-      "expected_instances": null,
+      "state": "not_modeled",
+      "instances": 0,
+      "expected_instances": 1,
       "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
-        "inner_ceiling_patch_PROVISIONAL"
-      ]
+      "not_modeled": "the cabinet around the shelf; its opening and height are layout limits, not geometry",
+      "instance_names": []
     },
     "rosewill-hercules-1600": {
       "name": "Rosewill Hercules 1600 W PSU (reused)",
@@ -854,28 +766,15 @@
         "Berserk_SFF-8643_cable_survey_segment_7"
       ]
     },
-    "silicone-gasket-2mm": {
-      "name": "2 mm silicone foam gasket sheet, 200 x 200 mm",
+    "soft-foam-tape-4mm": {
+      "name": "Very soft self-adhesive foam tape, 4 mm thick, about 20 mm wide (not chosen)",
       "category": "purchased",
-      "quantity": 1,
-      "state": "modeled",
-      "instances": 1,
-      "expected_instances": 1,
-      "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
-        "roof_silicone_gasket"
-      ]
-    },
-    "tnut_fit_coupon": {
-      "name": "tnut_fit_coupon",
-      "category": "printed",
       "quantity": 1,
       "state": "not_modeled",
       "instances": 0,
       "expected_instances": 1,
       "covered_by": null,
-      "not_modeled": "fit coupon, not installed",
+      "not_modeled": "compressible strip in the modeled 3 mm gap round the cards; about 1 m, one roll",
       "instance_names": []
     },
     "v100-tail-support": {
@@ -914,21 +813,13 @@
     "wurth-970140324": {
       "name": "Wurth 970140324 M3 F/F standoff, 14 mm, SW5.5",
       "category": "purchased",
-      "quantity": 10,
+      "quantity": 2,
       "state": "modeled",
-      "instances": 10,
-      "expected_instances": 10,
+      "instances": 2,
+      "expected_instances": 2,
       "covered_by": null,
       "not_modeled": null,
       "instance_names": [
-        "Berserk_PCIE1_M3_SW5p5_14mm_standoff_1",
-        "Berserk_PCIE1_M3_SW5p5_14mm_standoff_2",
-        "Berserk_PCIE2_M3_SW5p5_14mm_standoff_1",
-        "Berserk_PCIE2_M3_SW5p5_14mm_standoff_2",
-        "Berserk_PCIE3_M3_SW5p5_14mm_standoff_1",
-        "Berserk_PCIE3_M3_SW5p5_14mm_standoff_2",
-        "Berserk_PCIE4_M3_SW5p5_14mm_standoff_1",
-        "Berserk_PCIE4_M3_SW5p5_14mm_standoff_2",
         "Kenshin_RTX5090_M3_SW5p5_14mm_standoff_1",
         "Kenshin_RTX5090_M3_SW5p5_14mm_standoff_2"
       ]
@@ -993,6 +884,9 @@
     ],
     "keepout:kenshin-24pin-reserve": [
       "Kenshin_24-pin_survey"
+    ],
+    "keepout:kenshin-cpu-edge-fan-plugs": [
+      "Kenshin_CPU-edge_fan_plugs"
     ],
     "keepout:berserk-riser-sata-plug": [
       "Berserk_riser_SATA_power_plug"

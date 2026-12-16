@@ -7,7 +7,7 @@
   "edge_margin_mm": 12.0,
   "motherboard_edge_margin_exception_mm": 3.25,
   "minimum_part_gap_mm": 8.0,
-  "parts_total": 18,
+  "parts_total": 16,
   "installation_released": false,
   "gcode_status": "run `make gcode` for provisional fit-prototype G-code; print each plate `copies` times",
   "jobs": {
@@ -191,22 +191,22 @@
         159.5
       ]
     },
-    "11_tnut_fit_coupon": {
+    "11_gpu_shroud_fit_gauge": {
       "process_profile": "profiles/ht-pla-gf-cooling.json",
       "filament_profile": "printer:polymaker-ht-pla-gf-230c.json",
       "required_nozzle": "0.4mm hardened steel",
       "supports_required": false,
       "copies": 1,
       "items": {
-        "tnut_fit_coupon": 1
+        "gpu_shroud_fit_gauge": 1
       },
       "count": 1,
-      "highest_part_mm": 10.0,
+      "highest_part_mm": 9.1,
       "occupied_bounds_mm": [
-        123.0,
-        82.0,
-        147.0,
-        118.0
+        104.6,
+        12.84,
+        165.399,
+        187.16
       ]
     },
     "12_v100_gpu_shroud": {
@@ -219,48 +219,12 @@
         "v100_gpu_shroud": 1
       },
       "count": 1,
-      "highest_part_mm": 77.422,
+      "highest_part_mm": 73.992,
       "occupied_bounds_mm": [
-        38.496,
-        13.34,
-        231.505,
-        186.66
-      ]
-    },
-    "13_gpu_exhaust_fan_flange": {
-      "process_profile": "profiles/ht-pla-gf-cooling.json",
-      "filament_profile": "printer:polymaker-ht-pla-gf-230c.json",
-      "required_nozzle": "0.4mm hardened steel",
-      "supports_required": false,
-      "copies": 1,
-      "items": {
-        "gpu_exhaust_fan_flange": 1
-      },
-      "count": 1,
-      "highest_part_mm": 38.0,
-      "occupied_bounds_mm": [
-        55.0,
-        20.0,
-        215.0,
-        180.0
-      ]
-    },
-    "14_gpu_exhaust_roof_flange": {
-      "process_profile": "profiles/ht-pla-gf-cooling.json",
-      "filament_profile": "printer:polymaker-ht-pla-gf-230c.json",
-      "required_nozzle": "0.4mm hardened steel",
-      "supports_required": false,
-      "copies": 1,
-      "items": {
-        "gpu_exhaust_roof_flange": 1
-      },
-      "count": 1,
-      "highest_part_mm": 46.0,
-      "occupied_bounds_mm": [
-        47.0,
-        12.0,
-        223.0,
-        188.0
+        38.207,
+        12.84,
+        231.79399999999998,
+        187.16
       ]
     }
   }

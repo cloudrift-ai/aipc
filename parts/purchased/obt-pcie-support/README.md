@@ -13,7 +13,7 @@
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../projects/aipc/parts/obt-pcie-support.md) | 10 | selected | GPU bracket posts (two per card) |
+| [aipc](../../../projects/aipc/parts/obt-pcie-support.md) | 2 | selected | RTX 5090 bracket posts |
 | [gpulab](../../../projects/gpulab/parts/obt-pcie-support.md) | 16 | selected | GPU bracket posts (two per card) |
 
 ## Model

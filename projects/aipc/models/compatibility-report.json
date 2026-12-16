@@ -1,8 +1,8 @@
 {
   "date": "2026-12-15",
   "summary": {
-    "BLOCKED": 19,
-    "PROVISIONAL": 62,
+    "BLOCKED": 21,
+    "PROVISIONAL": 60,
     "PASS": 15
   },
   "lint": [],
@@ -80,8 +80,8 @@
       ],
       "rule": "value",
       "status": "BLOCKED",
-      "detail": "system needs 400.0; provider value unknown",
-      "note": "where the roof flange was placed, not a derived need: the pressure fan top is Z233.4 and the 6 in duct bend adds to that. Replace with the real cabinet ceiling once known",
+      "detail": "system needs 222.25; provider value unknown",
+      "note": "the layout's component planning band: every modeled part stays under it (the MI50 power leads reach Z215, the GPU fan Z194.8). The exhaust duct to the cabinet ceiling was dropped (owner, 2026-12-15)",
       "weak_evidence": [
         "system:cabinet-height-above-shelf(allowance)"
       ]
@@ -142,14 +142,15 @@
         "shelf"
       ],
       "requirers": [
-        "amd-instinct-mi50-32gb"
+        "amd-instinct-mi50-32gb",
+        "soft-foam-tape-4mm"
       ],
       "providers": [
         "hammond-rsus1931bk1"
       ],
       "rule": "budget",
       "status": "BLOCKED",
-      "detail": "load 18.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb']",
+      "detail": "load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb', 'soft-foam-tape-4mm']",
       "contributors": [
         "amd-epyc-7702p",
         "amd-instinct-mi50-32gb",
@@ -172,7 +173,6 @@
         "generic-cat6a-patch-cords",
         "generic-usb3-panel-port-22mm",
         "gigabyte-x870e-aorus-pro",
-        "gpu_exhaust_fan_flange",
         "gpu_rest",
         "h12d_mobo_adapter_rail",
         "heat-set-insert-m4x8-1",
@@ -192,6 +192,7 @@
         "samsung-990-pro-4tb",
         "sanyo-denki-9gv1412p1g001",
         "sff-8643-pcie-cable",
+        "soft-foam-tape-4mm",
         "v100-tail-support",
         "v100_gpu_shroud",
         "wurth-970140324",
@@ -220,7 +221,6 @@
         "generic-cat6a-patch-cords:shelf-load(assumed)",
         "generic-usb3-panel-port-22mm:shelf-load(assumed)",
         "gigabyte-x870e-aorus-pro:shelf-load(assumed)",
-        "gpu_exhaust_fan_flange:shelf-load(allowance)",
         "gpu_rest:shelf-load(allowance)",
         "h12d_mobo_adapter_rail:shelf-load(allowance)",
         "heat-set-insert-m4x8-1:shelf-load(assumed)",
@@ -238,6 +238,7 @@
         "rosewill-hercules-1600:shelf-load(review)",
         "samsung-990-pro-4tb:shelf-load(assumed)",
         "sff-8643-pcie-cable:shelf-load(assumed)",
+        "soft-foam-tape-4mm:shelf-load(unknown)",
         "v100-tail-support:shelf-load(assumed)",
         "v100_gpu_shroud:shelf-load(allowance)",
         "wurth-970140324:shelf-load(assumed)",
@@ -483,49 +484,6 @@
       ]
     },
     {
-      "type": "duct-connection",
-      "systems": [
-        "berserk"
-      ],
-      "requirers": [
-        "flex-duct-6in"
-      ],
-      "providers": [
-        "gpu_exhaust_fan_flange",
-        "gpu_exhaust_roof_flange"
-      ],
-      "rule": "value",
-      "status": "PROVISIONAL",
-      "detail": "flex-duct-6in needs 6 in; provided by gpu_exhaust_fan_flange, gpu_exhaust_roof_flange",
-      "note": "",
-      "weak_evidence": [
-        "flex-duct-6in:duct-connection(allowance)",
-        "gpu_exhaust_fan_flange:duct-connection(allowance)",
-        "gpu_exhaust_roof_flange:duct-connection(allowance)"
-      ]
-    },
-    {
-      "type": "duct-connection",
-      "systems": [
-        "berserk"
-      ],
-      "requirers": [
-        "flex-duct-6in"
-      ],
-      "providers": [
-        "gpu_exhaust_fan_flange",
-        "gpu_exhaust_roof_flange"
-      ],
-      "rule": "count",
-      "status": "PROVISIONAL",
-      "detail": "need 2 x duct-connection=6 in, have 2",
-      "weak_evidence": [
-        "flex-duct-6in:duct-connection(allowance)",
-        "gpu_exhaust_fan_flange:duct-connection(allowance)",
-        "gpu_exhaust_roof_flange:duct-connection(allowance)"
-      ]
-    },
-    {
       "type": "eps-8pin-cpu",
       "systems": [
         "kenshin"
@@ -610,15 +568,13 @@
         "sanyo-denki-9gv1412p1g001"
       ],
       "providers": [
-        "gpu_exhaust_fan_flange",
         "v100_gpu_shroud"
       ],
       "rule": "value",
       "status": "PROVISIONAL",
-      "detail": "sanyo-denki-9gv1412p1g001 needs 140 mm, 124.5 mm pitch; provided by gpu_exhaust_fan_flange, v100_gpu_shroud",
-      "note": "inlet on the hood panel, outlet on the exhaust flange",
+      "detail": "sanyo-denki-9gv1412p1g001 needs 140 mm, 124.5 mm pitch; provided by v100_gpu_shroud",
+      "note": "bolted through one flange face; the other side may exhaust freely",
       "weak_evidence": [
-        "gpu_exhaust_fan_flange:fan-mount(allowance)",
         "v100_gpu_shroud:fan-mount(allowance)"
       ]
     },
@@ -631,14 +587,12 @@
         "sanyo-denki-9gv1412p1g001"
       ],
       "providers": [
-        "gpu_exhaust_fan_flange",
         "v100_gpu_shroud"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 2 x fan-mount=140 mm, 124.5 mm pitch, have 2",
+      "detail": "need 1 x fan-mount=140 mm, 124.5 mm pitch, have 1",
       "weak_evidence": [
-        "gpu_exhaust_fan_flange:fan-mount(allowance)",
         "v100_gpu_shroud:fan-mount(allowance)"
       ]
     },
@@ -1600,7 +1554,6 @@
     {
       "type": "post-base-thread",
       "systems": [
-        "berserk",
         "kenshin"
       ],
       "requirers": [
@@ -1618,7 +1571,6 @@
     {
       "type": "post-base-thread",
       "systems": [
-        "berserk",
         "kenshin"
       ],
       "requirers": [
@@ -1629,7 +1581,7 @@
       ],
       "rule": "count",
       "status": "PASS",
-      "detail": "need 10 x post-base-thread=m3 female, have 10",
+      "detail": "need 2 x post-base-thread=m3 female, have 2",
       "weak_evidence": []
     },
     {
@@ -1753,9 +1705,19 @@
       "detail": "not in the assembly: flexible wiring; route along the hood clear of the fan rotor"
     },
     {
+      "part": "gpu_shroud_fit_gauge",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: fit gauge, not installed"
+    },
+    {
       "part": "mains-power",
       "status": "BLOCKED",
       "detail": "not in the assembly: outside the shelf; supply not specified"
+    },
+    {
+      "part": "rack-cabinet",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: the cabinet around the shelf; its opening and height are layout limits, not geometry"
     },
     {
       "part": "samsung-990-pro-4tb",
@@ -1763,9 +1725,9 @@
       "detail": "not in the assembly: X870E M.2 slot positions not surveyed; drives sit under the board heatsinks"
     },
     {
-      "part": "tnut_fit_coupon",
+      "part": "soft-foam-tape-4mm",
       "status": "BLOCKED",
-      "detail": "not in the assembly: fit coupon, not installed"
+      "detail": "not in the assembly: compressible strip in the modeled 3 mm gap round the cards; about 1 m, one roll"
     },
     {
       "part": "xspc-wire-sensor-10k",
@@ -1793,53 +1755,7 @@
       "detail": "geometry conflict in the layout: unresolved: the photo-estimated H12D SFF-8643 ports sit under the GPU tails; locate the ports and measure the tail underside, or use a low-profile/right-angle plug, before the GPU upgrade"
     }
   ],
-  "renders": [
-    "ac-power-cords: render.png missing or older than its model (run make render)",
-    "amd-epyc-7702p: render.png missing or older than its model (run make render)",
-    "amd-instinct-mi50-32gb: render.png missing or older than its model (run make render)",
-    "atx_mobo_adapter_front: render.png missing or older than its model (run make render)",
-    "atx_mobo_adapter_rail: render.png missing or older than its model (run make render)",
-    "berserk_nic_holder: render.png missing or older than its model (run make render)",
-    "corsair-h115i: render.png missing or older than its model (run make render)",
-    "corsair-hx1200i: render.png missing or older than its model (run make render)",
-    "delock-86275: render.png missing or older than its model (run make render)",
-    "fan120_aio_center_spacer: render.png missing or older than its model (run make render)",
-    "fan120_aio_frame: render.png missing or older than its model (run make render)",
-    "fan140_aio_frame: render.png missing or older than its model (run make render)",
-    "fan140_aio_hose_brace: render.png missing or older than its model (run make render)",
-    "fasteners: render.png missing or older than its model (run make render)",
-    "flex-duct-6in: render.png missing or older than its model (run make render)",
-    "generic-cat6a-keystone-coupler: render.png missing or older than its model (run make render)",
-    "generic-cat6a-patch-cords: render.png missing or older than its model (run make render)",
-    "gigabyte-x870e-aorus-pro: render.png missing or older than its model (run make render)",
-    "gpu_exhaust_fan_flange: render.png missing or older than its model (run make render)",
-    "gpu_exhaust_roof_flange: render.png missing or older than its model (run make render)",
-    "gpu_rest: render.png missing or older than its model (run make render)",
-    "h12d_mobo_adapter_rail: render.png missing or older than its model (run make render)",
-    "huananzhi-h12d-8d: render.png missing or older than its model (run make render)",
-    "keystone-1451b: render.png missing or older than its model (run make render)",
-    "lian-li-ga2-lite-360: render.png missing or older than its model (run make render)",
-    "linkreal-lrfc6911n: render.png missing or older than its model (run make render)",
-    "mcmaster-53185k52: render.png missing or older than its model (run make render)",
-    "micron-3400-2tb: render.png missing or older than its model (run make render)",
-    "micron-3500-2tb: render.png missing or older than its model (run make render)",
-    "micron-mta36asf4g72pz-2g9: render.png missing or older than its model (run make render)",
-    "nvidia-mcx4131a-gcat: render.png missing or older than its model (run make render)",
-    "obt-pcie-support: render.png missing or older than its model (run make render)",
-    "pcie-8pin-90-adapter: render.png missing or older than its model (run make render)",
-    "psu_bracket: render.png missing or older than its model (run make render)",
-    "qsfp28-passive-dac: render.png missing or older than its model (run make render)",
-    "rack-cabinet: render.png missing or older than its model (run make render)",
-    "rosewill-hercules-1600: render.png missing or older than its model (run make render)",
-    "sanyo-denki-9gv1412p1g001: render.png missing or older than its model (run make render)",
-    "sff-8643-pcie-cable: render.png missing or older than its model (run make render)",
-    "silicone-gasket-2mm: render.png missing or older than its model (run make render)",
-    "tnut_fit_coupon: render.png missing or older than its model (run make render)",
-    "v100-tail-support: render.png missing or older than its model (run make render)",
-    "v100_gpu_shroud: render.png missing or older than its model (run make render)",
-    "wurth-970140324: render.png missing or older than its model (run make render)",
-    "zotac-rtx-5090-solid: render.png missing or older than its model (run make render)"
-  ],
+  "renders": [],
   "datasheets": [
     {
       "part": "ac-power-cords",
@@ -1900,11 +1816,6 @@
       "part": "fasteners",
       "status": "BLOCKED",
       "detail": "Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks."
-    },
-    {
-      "part": "flex-duct-6in",
-      "status": "BLOCKED",
-      "detail": "Not selected; any 152 mm ID wire-supported duct."
     },
     {
       "part": "generic-cat6a-keystone-coupler",
@@ -1982,11 +1893,6 @@
       "detail": "not fetched locally: https://lr-link.com/products/lrfc6911.html (run make datasheets)"
     },
     {
-      "part": "mcmaster-53185k52",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.mcmaster.com/53185K52/ (run make datasheets)"
-    },
-    {
       "part": "micron-3400-2tb",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.mouser.com/datasheet/2/671/Micron_Technology_micron_3400_ssd_product_brief-2499062.pdf (run make datasheets)"
@@ -2057,9 +1963,9 @@
       "detail": "Marketplace cable; 10Gtek publishes no drawing or PCIe rating for it. Listings give 12G SAS, 100 ohm, 30 AWG, sideband."
     },
     {
-      "part": "silicone-gasket-2mm",
+      "part": "soft-foam-tape-4mm",
       "status": "BLOCKED",
-      "detail": "Generic sheet."
+      "detail": "Generic tape; no product chosen."
     },
     {
       "part": "v100-tail-support",
@@ -2163,15 +2069,13 @@
     },
     "gigabyte-x870e-aorus-pro": {
       "datasheet": 2,
-      "assumed": 1
-    },
-    "gpu_exhaust_fan_flange": {
-      "allowance": 1
-    },
-    "gpu_exhaust_roof_flange": {
-      "allowance": 1
+      "assumed": 1,
+      "photo-estimate": 6
     },
     "gpu_rest": {
+      "allowance": 1
+    },
+    "gpu_shroud_fit_gauge": {
       "allowance": 1
     },
     "h12d_mobo_adapter_rail": {
@@ -2263,11 +2167,8 @@
       "assumed": 1,
       "allowance": 4
     },
-    "silicone-gasket-2mm": {
+    "soft-foam-tape-4mm": {
       "allowance": 2
-    },
-    "tnut_fit_coupon": {
-      "allowance": 1
     },
     "v100-tail-support": {
       "allowance": 2,

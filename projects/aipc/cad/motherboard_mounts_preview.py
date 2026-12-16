@@ -153,7 +153,7 @@ def render(out):
         ax.set_ylabel("Shelf Y (mm), rear upward")
         ax.grid(alpha=.12)
     fig.suptitle("Interlocking adapter pairs — eight selectable hex holes per board", fontsize=17, y=.97)
-    fig.legend(handles=[Line2D([],[],marker="D",ls="",color="#88429b",label="Selected GPU posts: 8 Berserk / 2 Kenshin"),Line2D([],[],marker="o",ls="",color="#263a48",label="Motherboard screw"),
+    fig.legend(handles=[Line2D([],[],marker="D",ls="",color="#88429b",label="Selected GPU posts: 2, Kenshin only"),Line2D([],[],marker="o",ls="",color="#263a48",label="Motherboard screw"),
                         Line2D([],[],marker="+",ls="",color="#b52730",label="M3 shelf anchors: five per board"),
                         Line2D([],[],marker="o",ls="",color="#178642",mfc="none",label="Optional shelf slots: five per board; fit before PCB"),
                         Line2D([],[],marker="o",ls="",color="#263a48",mfc="white",label="B*: optional Kenshin PCB hole"),

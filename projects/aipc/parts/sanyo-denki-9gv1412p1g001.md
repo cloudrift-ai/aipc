@@ -27,10 +27,10 @@ the MI50s are under load and stops it otherwise; stopping it is safe (owner,
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 18.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb', 'soft-foam-tape-4mm'] |
 | provisional | budget | `dc-power` | load 1292.0 W of 1600.0 W x derate 0.8125 = 1300.0 W (81% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
-| provisional | value | `fan-mount` | sanyo-denki-9gv1412p1g001 needs 140 mm, 124.5 mm pitch; provided by gpu_exhaust_fan_flange, v100_gpu_shroud |
-| provisional | count | `fan-mount` | need 2 x fan-mount=140 mm, 124.5 mm pitch, have 2 |
+| provisional | value | `fan-mount` | sanyo-denki-9gv1412p1g001 needs 140 mm, 124.5 mm pitch; provided by v100_gpu_shroud |
+| provisional | count | `fan-mount` | need 1 x fan-mount=140 mm, 124.5 mm pitch, have 1 |
 | provisional | value | `fan-power` | sanyo-denki-9gv1412p1g001 needs 12 V PWM 4-wire, 4.6 A; provided by fan-power-harness |
 | provisional | count | `fan-power` | need 1 x fan-power=12 v pwm 4-wire, 4.6 a, have 1 |
 | provisional | count | `gpu-forced-airflow` | need 4 x gpu-forced-airflow, have 4 |

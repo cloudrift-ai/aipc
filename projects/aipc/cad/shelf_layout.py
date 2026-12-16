@@ -26,7 +26,6 @@ import berserk_platform as bp
 import berserk_aio_brace as aio_brace
 import kenshin_aio_mount as k_aio
 import berserk_nic as nic
-import rack_gpu_exhaust as gpu_exhaust
 import tilted_gpu_cooling as t_cool
 import atx_shelf_mounts as atx_mount
 from hwkit.components import atx_psu_bracket as psu_bracket
@@ -151,7 +150,7 @@ GPU_BRACKET_Y = shelf_y(366.7)+BERSERK_DY
 GPU_FRONT_Y = GPU_BRACKET_Y - GPU_D
 BERSERK_BOARD_Y = bp.FRONT_Y
 COOL_X, COOL_Y, COOL_Z = t_cool.X0, t_cool.CY, t_cool.CZ
-COOL_W, COOL_H, COOL_FAN_D = t_cool.WIDTH, t_cool.HEIGHT, t_cool.FAN_DEPTH
+COOL_W, COOL_H, COOL_FAN_D = t_cool.WIDTH, t_cool.PANEL_TOP - t_cool.PANEL_BOTTOM, t_cool.FAN_DEPTH
 COOL_PANEL_T, COOL_PILOT_D = t_cool.PANEL, 3.3
 COOL_FAN_SIZE, COOL_FAN_HOLES, COOL_FAN_FLANGE_T = t_cool.FAN_SIZE, t_cool.PITCH, t_cool.FAN_FLANGE
 COOL_FAN_INSERT_HOLE_D = t_cool.INSERT_HOLE
@@ -225,7 +224,7 @@ parts = [
         "Included BMC; photo envelope with provisional7mm installed height; verify heatsinks/headers and GPU underside clearance"),
     Box("V100 pressure fan", COOL_FAN_BB.xmin, COOL_FAN_BB.ymin, COOL_FAN_BB.zmin,
         COOL_FAN_BB.xlen, COOL_FAN_BB.ylen, COOL_FAN_BB.zlen,
-        "Sanyo 9GV1412P1G001, tilted upward exhaust (t_cool.ANGLE); bounding box only, shape is rotated; occupies reserved upper duct volume"),
+        "Sanyo 9GV1412P1G001, tilted upward exhaust (t_cool.ANGLE); bounding box only, shape is rotated"),
     *(Box(f"Berserk M2 SSD {i+1}", x - m2.dim('width')/2, y - m2.dim('length'), BOARD_Z + BOARD_T,
           m2.dim('width'), m2.dim('length'), m2.dim('thickness'),
           f"{m2.name} at photo-estimated M.2 standoffs; connector end assumed toward the front; clearance beneath the MI50s unverified")
@@ -255,6 +254,8 @@ parts = [
 ]
 # Kenshin's I/O faces +X at the right deck edge; its LAN plug is an allowance at the I/O's front end.
 KENSHIN_ETH_X0, KENSHIN_ETH_Y = 398.0, 425.0
+_X870 = spec.get("gigabyte-x870e-aorus-pro")
+_KB_CPU_EDGE = next(p.x1 for p in parts if p.name == "Kenshin ATX board")  # local X of the CPU-end edge, shelf -Y once turned
 USB = spec.get("generic-usb3-panel-port-22mm")
 KENSHIN_USB_Y = (452.0, 478.0)  # two USB-A plugs behind the LAN plug on the same I/O (allowance, not surveyed)
 assert USB.dim("plug_angled_projection") <= SHELF_W - KENSHIN_ETH_X0, "USB plugs must stay inside the shelf's right edge"
@@ -276,8 +277,14 @@ connectors = [
     *(Box(f"Kenshin USB {i} angled plug", KENSHIN_ETH_X0, y, 25, USB.dim("plug_angled_projection"), USB.dim("plug_width"),
           USB.dim("plug_angled_drop"), "allowance: a USB-A port on Kenshin's +X-facing I/O, position not surveyed; 90-degree plug or adapter")
       for i, y in enumerate(KENSHIN_USB_Y, 1)),
-    Box("Kenshin 24-pin survey", 278 - K_LEFT_SHIFT, REAR_Y, 14, 50, 74, 58,
-        "conservative reserve starts at PCB front edge; official board diagram shows header close to edge; survey latch and cable projection"),
+    # Header positions from the manual's layout diagram; depth and height stay conservative plug-and-cable reserves.
+    Box("Kenshin 24-pin survey", _KB_CPU_EDGE - _X870.dim("atx24_from_cpu_edge") - _X870.dim("atx24_length"), REAR_Y, 14,
+        _X870.dim("atx24_length"), 74, 58,
+        "header position scaled from the manual's layout diagram; 74 mm deep, Z14-72 reserve for the plug, latch and cable bend"),
+    Box("Kenshin CPU-edge fan plugs", _KB_CPU_EDGE - _X870.dim("fan_headers_from_cpu_edge") - _X870.dim("fan_headers_depth"),
+        REAR_Y + _X870.dim("fan_headers_from_front_edge"), BOARD_Z + BOARD_T,
+        _X870.dim("fan_headers_depth"), _X870.dim("fan_headers_length"), 30,
+        "CPU_OPT, CPU_FAN and SYS_FAN4 header row scaled from the manual's layout diagram; 30 mm plug and wire-bend height is an allowance"),
     # Owner's 2026-11-16 mock-up: the ConnectX card sits in the next slot behind
     # the 5090 and stays reachable from the side. Slot position is a photo
     # estimate; the card body uses the datasheet low-profile size.
@@ -300,7 +307,7 @@ def k_aio_box(box):
 
 K_TURNED_PARTS = {'Kenshin ATX board', 'Kenshin RTX 5090',
                  '5090 straight power-cable keepout', 'Kenshin GA II Lite pump',
-                 'Kenshin 24-pin survey', 'Kenshin ConnectX-4 Lx card'}
+                 'Kenshin 24-pin survey', 'Kenshin CPU-edge fan plugs', 'Kenshin ConnectX-4 Lx card'}
 K_AIO_PARTS = {'Kenshin GA II Lite radiator', *(f'Kenshin AIO exhaust fan {i+1}' for i in range(3))}
 # Radiator-local boxes keep their factory-hole construction below.
 k_aio_local_boxes = {p.name: p for p in parts if p.name in K_AIO_PARTS}
@@ -361,7 +368,7 @@ allowed = {
     frozenset(("Kenshin RTX 5090", "5090 straight power-cable keepout")),
     frozenset(("Kenshin ATX board", "Kenshin 24-pin survey")),
     # Two reserves for neighbouring Kenshin parts (DIMMs beside the 24-pin); each is still checked
-    # against the hood, fan and duct on its own.
+    # against the GPU shroud and fan on its own.
     frozenset(("RAM keepout Kenshin measured", "Kenshin 24-pin survey")),
     frozenset(("Berserk LRFC6911N riser x16 slot", "Berserk ConnectX-4 Lx card")),
 }
@@ -371,7 +378,7 @@ for box in parts + connectors:
     depth_limit = SHELF_D + REAR_OVERHANG_LIMIT if box.name in {"Kenshin owned HX1200i PSU", "Kenshin low-profile C13 plug + bend"} or box.name in K_AIO_PARTS else SHELF_D
     front_limit = -BUILD_FORWARD_SHIFT if box.name in {"Berserk H115i radiator", "H115i intake fans", "Berserk owned Hercules 1600W PSU"} else 0
     assert box.y >= front_limit and box.y1 <= depth_limit, box.name
-    assert box.z >= 0 and box.z1 <= (400 if box.name == "V100 pressure fan" else COMPONENT_Z_LIMIT), box.name
+    assert box.z >= 0 and box.z1 <= COMPONENT_Z_LIMIT, box.name
 # Preserve real fitted AIO placement and expose the unresolved planned upgrade.
 # These are conflicts, never allowed physical contacts or a fit approval.
 planned_upgrade_conflicts = []
@@ -753,19 +760,13 @@ for box in connectors:
     assembly.add(box.shape(), name=box.name.replace(" ", "_"),
                  color=cq.Color(.96, .55, .1))
 
-# Broad shelf-mounted rear-array hood with an integral tilted (t_cool.ANGLE) outlet.
-v100_plenum,screw_fit_sample,post_slots=t_cool.parts()
-inlet_y=t_cool.INLET_Y
-plenum_post_slots=[{"post_xy_mm":p,"slot_width_mm":8,"radial_clearance_mm":1} for p in post_slots]
+# Close sleeve round the four-card box with an integral fan panel (tilted_gpu_cooling.py). It stands
+# flush against the rear face of Berserk's motherboard holder.
+v100_plenum=t_cool.shroud()
+inlet_y=t_cool.ROOF_FRONT_Y
 cooling_solids=[("V100 GPU shroud",v100_plenum)]
-# Owner, 2026-12-04, on the fitted first hood: Kenshin's 24-pin plug is not in the hood's way at all;
-# only the RAM is near (modeled as a measured keepout). The 24-pin box is an unmeasured survey
-# envelope from the PCB edge, so the hood alone is exempt from it; cables and the duct still check it.
-HOOD_OWNER_CLEARED = {("V100 GPU shroud", "Kenshin 24-pin survey")}
 for name,solid in cooling_solids:
     for box in parts+connectors:
-        if (name, box.name) in HOOD_OWNER_CLEARED:
-            continue
         assert solid.val().intersect(box.shape().val()).Volume()<.01,(name,box.name)
     assembly.add(solid,name=name.replace(" ","_"),color=cq.Color(.23,.78,.77))
 printed_cooling=t_cool.print_parts()
@@ -776,7 +777,7 @@ for name,shape in cooling_hardware.items():
     assembly.add(shape,name="V100_"+name,color=cq.Color(.65,.65,.68))
 fan_holes=[r["center_mm"] for r in cooling_fasteners]
 plenum_joint_checks=[]  # Integral fan panel; no separate base or joining screws.
-# Three internal shelf bolts carry the hood. Fan/duct are fitted afterwards.
+# Three internal shelf bolts carry the shroud and the fan; the fan is fitted afterwards.
 for x,y in t_cool.ANCHORS:
     bolt=(cq.Workplane('XY').center(x,y).circle(2).extrude(16).translate((0,0,-9))
           .union(cq.Workplane('XY').center(x,y).circle(6).circle(2.75).extrude(1).translate((0,0,6)))
@@ -785,9 +786,15 @@ for x,y in t_cool.ANCHORS:
           .union(cq.Workplane('XY').center(x,y).polygon(6,8.08).circle(2).extrude(3.2).translate((0,0,-SHELF_T-4.2))))
     assert bolt.val().intersect(v100_plenum.val()).Volume()<.01
     assembly.add(bolt,name=f'V100_hood_shelf_M4_{x}_{y}',color=cq.Color(.65,.65,.68))
-    for dy in (-1.25,0,1.25):
+    for dy in (-t_cool.SLOT_TRAVEL,0,t_cool.SLOT_TRAVEL):
         driver=cq.Workplane('XY').center(x,y+dy).circle(3).extrude(210).translate((0,0,11))
         assert driver.val().intersect(v100_plenum.val()).Volume()<.01,(x,y,dy,'long driver through bare fan opening')
+# The sleeve follows the modeled cards: the same gap on every side, and room to the fan panel.
+_cards=[p for p in parts if p.name.startswith("Berserk MI50 32GB")]
+assert len(_cards)==4
+assert abs(min(p.x for p in _cards)-t_cool.GPU_X0)<.01 and abs(max(p.x1 for p in _cards)-t_cool.GPU_X1)<.01
+assert all(abs(p.y1-t_cool.GPU_END_Y)<.01 and abs(p.z-t_cool.GPU_Z0)<.01 and abs(p.z1-t_cool.GPU_TOP)<.01 for p in _cards)
+assert t_cool.panel_clearance()>=15,('card corners too close to the fan panel',t_cool.panel_clearance())
 metal_shelf_holes = []  # only purchased GPU tail spacers use these anchors
 for slot, x in GPU_SLOTS.items():
     px, py = x + 20, GPU_FRONT_Y + 10
@@ -804,7 +811,7 @@ for center in fan_holes:
     mount_holes.append({"component": "V100 integral fan panel", "interface": "M4 heat-set insert hole for the fan inlet-flange screws",
                         "center_mm": center, "axis": [0,t_cool.CA,t_cool.SA], "diameter_mm": COOL_FAN_INSERT_HOLE_D, "verified": False})
 
-# Metal bases pass through the adapter and bear directly on steel. The
+# Kenshin's RTX 5090 keeps two rods. Their metal bases pass through the adapter and bear on steel. The
 # manufacturer's base drawing and owner-reported OBT thread are distinct
 # from the unmeasured rod body / fixed GPU seating-nut height.
 PCIE_POST_SURVEY_H, PCIE_POST_SURVEY_D = 141.0, 6.0
@@ -820,7 +827,7 @@ cq.exporters.export(gpu_backer, str(OUT / "pcie-post-backing-washer-reference.st
 post_locations = []
 gpu_flange_holes = []
 for system, label, points in (
-    *(("Berserk", slot, tuple((x, GPU_BRACKET_Y + 6) for x in bp.BRACKET_POST_X[slot])) for slot in GPU_SLOTS),
+    # Berserk's cards are held by the shroud, without brackets or rods (owner, 2026-12-15).
     # Kenshin's pair is turned with the board: same X, two Y positions.
     ("Kenshin", "RTX5090", tuple(k_xy(x, shelf_y(679+K_REAR_SHIFT)) for x in (53-K_LEFT_SHIFT, 73-K_LEFT_SHIFT))),
 ):
@@ -904,7 +911,7 @@ for system, label, points in (
     if label != "NIC-carrier":
         assembly.add(flange, name=f"{system}_{label}_GPU_flange_hole_pattern_survey",
                      color=cq.Color(.8, .8, .83))
-# Check rear support posts against the shortened extraction duct and feet.
+# Check the remaining support posts against the GPU shroud.
 for post in post_locations:
     post_shape=cq.Workplane("XY").center(post["x_mm"],post["y_mm"]).circle(3).extrude(post["top_z_survey_mm"])
     for name,other in cooling_solids:
@@ -940,6 +947,11 @@ def largest_triangle(points):
 
 for system in ("Berserk", "Kenshin"):
     frames,joints=atx_mount.build(system)
+    if system=="Berserk":
+        # The rear rail keeps its hex holes (already printed) but no rod uses them.
+        for frame in frames.values(): frame["through_post_centers"]=[]
+        holder_rear=max(f["shape"].val().BoundingBox().ymax for f in frames.values())
+        assert abs(holder_rear-t_cool.BASE_Y)<.01,("shroud base must be flush with the holder",holder_rear,t_cool.BASE_Y)
     adapter_seams.extend({"system":system,**j} for j in joints)
     for label,frame in frames.items():
         shape=frame["shape"]
@@ -1002,7 +1014,7 @@ for joint in through_post_access:
     body=(cq.Workplane("XY").polygon(6,(post_hw.BASE_AF+2*post_hw.BODY_FACE_CLEARANCE)/3**.5*2)
           .extrude(RAIL_T).rotate((0,0,0),(0,0,1),hex_rotation(joint["part"])).translate((x,y,0)).val())
     assert shape.intersect(body).Volume()<.01,(joint,"through-base clearance")
-assert len(through_post_access)==10
+assert len(through_post_access)==2  # Kenshin only
 # Geometric equivalence is checked after normalization, not inferred from ATX naming.
 for left,right in (("berserk_mobo_adapter_left_drill_plan","kenshin_mobo_adapter_right_drill_plan"),):
     pair=[next(sh for name,sh,_ in adapter_parts if name==n).val() for n in (left,right)]
@@ -1028,8 +1040,6 @@ for label, shape, _ in adapter_parts:
     mobo_models.setdefault(INSTALLED_MODELS[label], [shape, 0])[1] += 1
 
 print_manifest = [
-    *(export_print(name, shape, 1, "GPU exhaust to provisional inner ceiling; see gpu-exhaust-report.json for interfaces and print orientation")
-      for name, shape in gpu_exhaust.print_parts().items()),
     *(export_print(name, shape, count, MOBO_PURPOSE[name])
       for name, (shape, count) in mobo_models.items()),
     export_print("psu_bracket", psu_frame, 2,
@@ -1047,9 +1057,9 @@ print_manifest = [
     export_print("fan120_aio_center_spacer", k_aio_spacer, 1,
                  "plain 119x119x6 middle fan spacer for a 360mm radiator; keeps three fans coplanar; four clearance holes, no captive nuts"),
     export_print("v100_gpu_shroud", well_print, 1,
-                 "short hood over the GPU tails with a straight 60-degree mouth;6mm beveled shelf base and three internalM4 slots;flush exterior, no internal ribs;integral 35-degree 4mm fan panel with four 13.6mm insert bosses ; Berserk mini-jacks in the open mouth;HT-PLA-GF;fan face down without removable supports"),
-    export_print("tnut_fit_coupon", screw_fit_sample, 1,
-                 "non-installed 24x36x10mm HT-PLA-GF coupon: rectangular M4 T-nut pocket (exhaust fan flange) and one 5.6mm M4 heat-set insert hole (hood fan panel)"),
+                 "close sleeve round the four MI50s: foam-lined roof and sides, sill behind the PCB edge, base flush with Berserk's holder and three internal M4 slots; integral 20-degree 4mm fan panel with four 13.6mm insert bosses; relief for Berserk's mini-jack plugs; HT-PLA-GF; fan face down without removable supports"),
+    export_print("gpu_shroud_fit_gauge", printed_cooling["gpu_shroud_fit_gauge"], 1,
+                 "non-installed flat U with the shroud sleeve's inside width and one fan-panel insert boss; try it on the four seated cards with the foam tape, and one insert, before printing the shroud"),
 
 ]
 
@@ -1200,7 +1210,7 @@ cable_routes = {
         "available_length_mm": 400,
         "points_mm": [(*k_aio_xy(20, K_AIO_Y), 80+i*15), (80, k_aio_xy(20, 0)[1]+12, 95+i*15),
                       (105, 455+i*8, 95+i*15), (270+i*16, 480, 95+i*15)],
-        "note": "Provisional 400 mm hose route from the front radiator tank, past the radiator's inner face in front of Berserk's NIC holder, behind the low V100 fan, over Kenshin's RAM and down into the pump top (owner photos 2026-12-04 show the hoses rising from the pump); dry-fit ports, broad arcs and minimum bend radius. Polyline length is a lower bound."}
+        "note": "Provisional 400 mm hose route from the front radiator tank, past the radiator's inner face in front of Berserk's NIC holder, behind the V100 fan, over Kenshin's RAM and down into the pump top (owner photos 2026-12-04 show the hoses rising from the pump); dry-fit ports, broad arcs and minimum bend radius. Polyline length is a lower bound."}
        for i in range(2)},
     "Berserk AC": {"od_mm": AC_CORDS.dim("cord_od"), "points_mm": [(PSU_BERSERK_X+43,B_PSU_REAR_Y+60,123.5),
             (PSU_BERSERK_X+43,AC_SLOT_XY[1],123.5),(AC_SLOT_XY[0],AC_SLOT_XY[1],123.5),
@@ -1225,7 +1235,7 @@ cable_routes = {
        for index,(slot,x) in enumerate(GPU_SLOTS.items())},
     "QSFP28 DAC": {"od_mm": spec.dim(nic.DAC, "cable_od"),
         "points_mm": nic.dac_route(next(b for b in connectors if b.name == "QSFP28 DAC Berserk plug"), outboard_connectors[0]),
-        "note": "Berserk plug end, up beside the plug left of the V100 fan, rearward above the NIC card and the Kenshin AIO hoses, across Kenshin's board just behind the exhaust duct, rearward in the right-edge lane above the I/O reserve, then out past the deck edge and back into Kenshin's cage. Corners stand for bends of at least the allowance radius; the loop at Kenshin's end is outside the rack opening."},
+        "note": "Berserk plug end, up beside the plug left of the V100 fan, rearward above the NIC card and the Kenshin AIO hoses, across Kenshin's board behind the fan, rearward in the right-edge lane above the I/O reserve, then out past the deck edge and back into Kenshin's cage. Corners stand for bends of at least the allowance radius; the loop at Kenshin's end is outside the rack opening."},
     "Berserk SFF-8643 cable": {"od_mm": spec.dim(nic.SFF, "cable_od"),
         "points_mm": nic.sff_route(next(b for b in connectors if b.name == "Berserk SFF-8643 riser plug"),
                                    next(b for b in connectors if b.name == "Berserk SFF-8643 H12D plug")),
@@ -1463,7 +1473,7 @@ for site in shelf_attachment_holes:
     if "_mobo_adapter_" in site["part"]:
         offsets = (-2.0,0,2.0)
     if site["part"] == "v100_gpu_shroud":
-        offsets = (-1.25,0,1.25)
+        offsets = (-t_cool.SLOT_TRAVEL,0,t_cool.SLOT_TRAVEL)
     for y_offset in offsets:
         wdx, wdy = slot_offset(site, y_offset)
         witness = (cq.Workplane("XY").center(x + wdx, y + wdy)
@@ -1588,7 +1598,6 @@ for site in metal_shelf_holes:
         "driver_side": "below shelf" if tail else "above shelf", "washer_max_od_mm": 12,
         "checked_Y_offsets_mm": list(offsets), "nominal_tool_clearance": True,
         "physical_underside_access_verified": False})
-exhaust_report, exhaust_shapes = gpu_exhaust.integrate(assembly, parts, connectors, OUT)
 
 (OUT / "assembly-access-audit.json").write_text(json.dumps({
     "status": "nominal CAD clearance check; hardware dimensions and physical fit unverified",
@@ -1602,7 +1611,6 @@ exhaust_report, exhaust_shapes = gpu_exhaust.integrate(assembly, parts, connecto
     "metal_mounts": metal_fastener_access,
     "cable_segment_checks": cable_clearance_checks,
     "V100_fan_fasteners": cooling_fasteners,
-    "GPU_exhaust": exhaust_report,
     "V100_plenum_join_fasteners": plenum_joint_checks,
     "Kenshin_AIO_radiator_fasteners": k_aio_mount_checks,
     "H115i_shared_fan_radiator_fasteners": h115i_mount_checks,
@@ -1612,7 +1620,7 @@ exhaust_report, exhaust_shapes = gpu_exhaust.integrate(assembly, parts, connecto
     "planned_upgrade_component_conflicts": planned_upgrade_conflicts,
     "planned_upgrade_cable_conflicts": planned_upgrade_cable_conflicts,
     "V100_plenum_joint": {"type":"none; integral fan panel",
-        "support":"three internalM4 slots on6mm shelf base;mount bare hood through fan opening before fan/duct;seal common inlet with flexible nonconductive skirt;independently support duct",
+        "support":"three internal M4 slots on a 6 mm shelf base flush with Berserk's holder; mount through the bare fan opening before the fan; foam tape on the sleeve, the sides and the sill",
         "physical_fit_verified":False},
 }, indent=2) + "\n")
 
@@ -1802,7 +1810,7 @@ for label,tx in (("4 DIMMs",300+BERSERK_DX),("4 DIMMs",427+BERSERK_DX)):
 hood_bounds = v100_plenum.val().BoundingBox()
 ax.add_patch(Rectangle((hood_bounds.xmin, hood_bounds.ymin), hood_bounds.xlen, hood_bounds.ylen,
                        fill=False, edgecolor="#777777", lw=1.5))
-ax.text(hood_bounds.xmin + 10, hood_bounds.ymin + 16, "printed exhaust plenum", fontsize=6)
+ax.text(hood_bounds.xmin + 10, hood_bounds.ymin + 16, "printed GPU shroud", fontsize=6)
 for site in metal_shelf_holes:
     x, y = site["center_xy_mm"]
     ax.add_patch(Circle((x, y), 2.5, facecolor="#777777"))
@@ -1890,25 +1898,12 @@ for route in cable_routes.values():
               color="#e8881c", lw=1.25, linestyle="--")
 side.axhline(COMPONENT_Z_LIMIT, color="red", linestyle="--", label="222.25 mm component planning band")
 side.axhline(LOWER_Z_REFERENCE, color="#e18b24", linestyle=":", label="177.8 mm comparison height")
-for name in (gpu_exhaust.TRANSITION, gpu_exhaust.ROOF):
-    vertices,_=exhaust_shapes[name].val().tessellate(.8)
-    yz=sorted(set((v.y,v.z) for v in vertices))
-    def turn(o,a,b): return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])
-    halves=[]
-    for points in (yz,yz[::-1]):
-        hull=[]
-        for point in points:
-            while len(hull)>=2 and turn(hull[-2],hull[-1],point)<=0: hull.pop()
-            hull.append(point)
-        halves.extend(hull[:-1])
-    side.add_patch(Polygon(halves,fill=False,edgecolor="#268a99",lw=1.4))
-hose_y,hose_z=gpu_exhaust.hose_path_points()
-side.plot(hose_y,hose_z,color="#268a99",ls="--",label="adjustable flex duct to provisional roof")
+outline,_=t_cool.profiles()
+side.add_patch(Polygon(outline,fill=False,edgecolor="#268a99",lw=1.4,label="GPU shroud"))
 side.add_patch(Rectangle((0,-rail_assembly.SIDE_HEIGHT),SHELF_D,rail_assembly.SIDE_HEIGHT,
                          facecolor="#c4cbd0",edgecolor="#65727c",alpha=.5,label="downward shelf folds (envelope)"))
-side.axhline(400,color="#555",ls=":",label="provisional inner ceiling")
-side.set(xlim=(-45, SHELF_D+95), ylim=(-70, 425), xlabel="front → rear Y (mm)",
-         ylabel="height above shelf deck Z (mm)", title="Side clearance; duct requires upper rack space")
+side.set(xlim=(-45, SHELF_D+95), ylim=(-70, 260), xlabel="front → rear Y (mm)",
+         ylabel="height above shelf deck Z (mm)", title="Side clearance")
 side.legend(loc="upper left", fontsize=8)
 fig.tight_layout()
 fig.savefig(OUT / "dual-pc-hammond-layout.png", dpi=190)
@@ -1917,11 +1912,11 @@ plt.close(fig)
 # Separate cooling views show the broad hood, internal shelf anchors and GPU overlap.
 fig = plt.figure(figsize=(15, 6))
 for index, (title, solids, view) in enumerate([
-    ("One-piece shroud: integral fan panel",
+    ("GPU shroud: sleeve, sill and integral fan panel",
      [(v100_plenum, [.22, .59, .64])],
      (24, -60)),
-    ("Rear-array hood; three shelf anchors",
-     [(v100_plenum, [.30, .64, .43]),*( (p.shape(), [.65,.68,.72]) for p in parts if "V100 16GB" in p.name)],
+    ("GPU shroud over the four cards",
+     [(v100_plenum, [.30, .64, .43]),*( (p.shape(), [.65,.68,.72]) for p in parts if "MI50 32GB" in p.name)],
      (24, 120)),
 ], 1):
     axis = fig.add_subplot(1, 2, index, projection="3d")
@@ -2026,7 +2021,6 @@ clearances = {
     "Kenshin_PSU_rear_overhang_mm": round(kp.y1-SHELF_D,3),
     "GPU_to_shelf_rear_mm": round(SHELF_D-kg.y1,3),
     "Kenshin_post_backer_to_shelf_right_mm": round(SHELF_W - max(b.x1 for b in gpu_backer_boxes if b.name.startswith("Kenshin")), 3),
-    "Berserk_post_cylinder_to_board_rear_mm": round(6 - PCIE_POST_SURVEY_D / 2, 3),
     "Kenshin_post_cylinder_to_board_IO_edge_mm": round(min(p["x_mm"] for p in post_locations if p["system"]=="Kenshin")-PCIE_POST_SURVEY_D/2-kb.x1,3),
     "Berserk_board_to_shelf_right_mm": round(SHELF_W - (BERSERK_X + bp.WIDTH), 3),
     "Kenshin_board_IO_edge_to_shelf_right_mm": round(SHELF_W-kb.x1,3),
@@ -2046,7 +2040,6 @@ clearances = {
 }
 assert clearances["Berserk_GPU_tail_to_Kenshin_board_gap_mm"] >= 20
 assert clearances["Berserk_GPU_to_GPU_x_gap_mm"] >= .6
-assert clearances["Berserk_post_cylinder_to_board_rear_mm"] >= 3
 assert clearances["Berserk_board_to_shelf_right_mm"] >= 4.0
 assert clearances["Kenshin_board_IO_edge_to_shelf_right_mm"] >= KENSHIN_RAIL_DEPTH - .001
 assert clearances["Kenshin_post_backer_to_shelf_right_mm"] >= 7
@@ -2063,6 +2056,11 @@ for b in parts+connectors:
     if b.name == "V100 pressure fan":continue
     assert fan_box.shape().val().intersect(b.shape().val()).Volume()<.01,("tilted fan",b.name)
 clearances["V100_fan_top_above_shelf_mm"]=round(fan_box.z1,3)
+_ram=next(b for b in parts if b.name=="RAM keepout Kenshin measured")
+clearances["V100_fan_to_Kenshin_RAM_front_y_gap_mm"]=round(_ram.y-fan_box.y1,3)
+assert clearances["V100_fan_to_Kenshin_RAM_front_y_gap_mm"]>=7,"the fan hangs lower than the RAM tops, so it must stay in front of them"
+clearances["GPU_shroud_panel_to_card_corner_mm"]=round(t_cool.panel_clearance(),3)
+clearances["GPU_shroud_foam_gap_mm"]=t_cool.FOAM_GAP
 clearances["V100_fan_above_component_band_mm"]=round(fan_box.z1-COMPONENT_Z_LIMIT,3)
 assert clearances["H115i_bottom_to_shelf_deck_mm"] >= 10
 rad_ref_x = H115I_SCREW_X
@@ -2091,14 +2089,14 @@ hole_alignment = {
     "printed_shelf_slot_clearance_checked_in_CAD": True,
     "physical_shelf_verified": False,
 }
-assert len(mounts) == 18 and len(gpu_flange_holes) == 10
+assert len(mounts) == 18 and len(gpu_flange_holes) == 2
 assert not any("NIC" in h["component"] for h in mount_holes)
 pressure_holes = [h["center_mm"] for h in mount_holes if h["interface"] == "pressure fan factory clearance"]
 assert len(pressure_holes) == len(fan_holes) == 4
 assert all(min(sum((a - b) ** 2 for a, b in zip(center, factory)) for factory in pressure_holes) < 1e-8 for center in fan_holes)
 # 28 before 2026-11-19, minus the two Kenshin AIO brace bolts, plus the NIC holder bolts.
 assert len(nic.ANCHORS) == 4
-assert len(shelf_attachment_holes) == 26 + len(nic.ANCHORS) + len(t_cool.ANCHORS) and len(gpu_post_holes) == 10
+assert len(shelf_attachment_holes) == 26 + len(nic.ANCHORS) + len(t_cool.ANCHORS) and len(gpu_post_holes) == 2
 assert sum(h["part"] == "v100_gpu_shroud" for h in shelf_attachment_holes) == 3
 assert len(metal_shelf_holes) == 4
 assert all(sum(site["part"].startswith(f"{system}_mobo_adapter_")
@@ -2133,7 +2131,6 @@ assert hole_alignment["PSU_rear_thread_marks"] == 4
                   "rsus1931bk1-drill-plan-deck.step",
                   "individual printed bracket STEP files"],
     "component_holes": mount_holes + gpu_flange_holes,
-    "GPU_exhaust_interfaces": exhaust_report,
     "shelf_attachment_holes": all_shelf_holes,
     "optional_motherboard_shelf_holes":optional_mobo_shelf_anchors,
     "selectable_GPU_post_slots_per_board":8,
@@ -2177,7 +2174,6 @@ assert hole_alignment["PSU_rear_thread_marks"] == 4
         "standard_pitch_sources":["https://cdn.noctua.at/media/noctua_nf_a14_pwm_infosheet_en_web-1.pdf",
                                   "https://noctua.at/en/products/fan/nf-a12x25-pwm/service"],
         "physical_fit_verified":False},
-    "GPU_exhaust": exhaust_report,
     "H115i_hose_brace": aio_brace.report(RAD_Y+RAD_D,BERSERK_BOARD_Y),
     "Kenshin_AIO_frame_feet": {**k_aio.report(),
         "shelf_anchor_xy_mm":[h["center_xy_mm"] for h in shelf_attachment_holes if h["part"]=="kenshin_aio_screw_frame_drill_plan"],
@@ -2212,8 +2208,8 @@ assert hole_alignment["PSU_rear_thread_marks"] == 4
         "Hercules_left_projection_mm":clearances["Berserk_PSU_left_overhang_mm"],
         "rack_opening_basis":"EIA-310 450 mm minimum opening between rails; side overhang kept 1 mm inside it",
         "Hercules_supported_depth_mm":245,
-        "service":"Power down and disconnect fixed-rack power/data and roof duct before extending. No live-service cable carrier is designed; 711.2mm travel requires measured cabinet/door clearance.",
-        "rack_space":"Shelf alone: 2U mounting, 3U required clearance per Hammond. Component band222.25mm is not total rack height. Fixed exhaust roof is provisionally Z400; overall allocation needs rack measurements.",
+        "service":"Power down and disconnect fixed-rack power and data before extending. No live-service cable carrier is designed; 711.2mm travel requires measured cabinet/door clearance.",
+        "rack_space":"Shelf alone: 2U mounting, 3U required clearance per Hammond. Component band222.25mm is not total rack height. Overall allocation needs rack measurements.",
         "physical_fit_verified":False},
     "shelf": "Hammond RSUS1931BK1 solid 422.656 x 787.4 mm deck with supplied slides; downward folds are dimensioned envelopes, slide cross-sections and bracket positions illustrative",
     "NIC_lane":"Kenshin's ConnectX-4 Lx sits behind the RTX 5090 with its QSFP28 cage on the right shelf edge; Berserk's sits on its riser in the strip between Kenshin's side radiator and motherboard mount, cage facing the rack front.",
@@ -2233,10 +2229,10 @@ assert hole_alignment["PSU_rear_thread_marks"] == 4
         "Berserk_and_Kenshin_motherboards": "two interlocking flat sections per board, each with at least four non-collinear motherboard screws; five independent shelf anchors (two front ears, three under-PCB); eight choices per common rail; eight Berserk and nine Kenshin metal standoffs (Kenshin B optional)",
         "Berserk_and_Kenshin_PSUs": "each PSU rests on steel and uses two upper factory screws for lateral restraint; each open rear frame has a continuous lower rail and a symmetric two-slot shelf foot; PSU patterns and plug clearances remain unmeasured",
         "Berserk_H115i": "trimmed fan-flush replacements preserve the owner-fitted sandwich's ledges,40mm feet and factory axes; ledges bear radiator, 40mm feet fully supported on shelf; revised slots and loaded fit require checking",
-        "five_GPUs": "Ten OBT posts use14mm M3 through-thread SW5.5 bases passing freely through plastic and seating directly on sound steel. M3x8 lower screws through two OD12x1 and two OD7x0.5 washers leave1.52mm nominal gap to owner-reported9mm OBT studs. Five separate shelf bolts retain each adapter pair. Fixed OBT nut height must be checked with fully seated cards. Each MI50 also has a purchased M4 female/female 20 mm tail spacer with a 4 mm silicone bearing pad; avoid bare PCB components",
-    "V100_cooling": "single Sanyo140mm fan on integral 35-degree panel, lowered to Kenshin's RAM; short 3.2mm HT-PLA-GF hood over the GPU tails with6mm base and three internalM4 shelf slots;no fitted collar or individual post cuts;flexible nonconductive inlet seal required;M4 heat-set inserts;physical and thermal qualification pending",
+        "five_GPUs": "The four MI50s stand in their slots with the brackets off; the foam-lined GPU shroud holds them upright. The RTX 5090 keeps two OBT posts, which use14mm M3 through-thread SW5.5 bases passing freely through plastic and seating directly on sound steel. M3x8 lower screws through two OD12x1 and two OD7x0.5 washers leave1.52mm nominal gap to owner-reported9mm OBT studs. Five separate shelf bolts retain each adapter pair. Fixed OBT nut height must be checked with fully seated cards. Each MI50 also has a purchased M4 female/female 20 mm tail spacer with a 4 mm silicone bearing pad; avoid bare PCB components",
+    "V100_cooling": "single Sanyo 140mm fan on an integral 20-degree panel in front of Kenshin's RAM, exhausting freely behind it; 3.2mm HT-PLA-GF sleeve round the four cards with 3mm foam gaps, a sill under their rear ends and a 6mm base flush with Berserk's holder on three internal M4 slots; M4 heat-set inserts; physical and thermal qualification pending",
         "Kenshin_AIO": f"three coplanar owned fans pull outward past the left deck edge through the 360 radiator at{K_AIO_Z:g}mm bottom height; two120mm frames with{k_aio.REACH:g}mm feet inside the AIO footprint bear the radiator weight directly on the deck, plus one plain6mm middle spacer; twelve shared fan/radiator screws clamp the stack; no inward brace; loaded PETG fit unverified",
-        "overall": "balanced drilled-hole concept is plausible, but physical holes, PETG stiffness, cooling and GPU post load paths are unverified"
+        "overall": "balanced drilled-hole concept is plausible, but physical holes, PETG stiffness, cooling and GPU support by the shroud are unverified"
     },
     "GPU_post_thread_stack": post_thread_stack,
     "motherboard_adapter_revision": {"interlocking_pair_count": 2,
@@ -2256,7 +2252,7 @@ assert hole_alignment["PSU_rear_thread_marks"] == 4
                                       "joint_type": "three full-depth drop-in dovetails per board, including one perpendicular key; 0.3mm side clearance; shelf and standoffs retain Z",
                                       "shelf_slots_mm": {"M3_adapter_anchors":[8,4],"GPU_base_clearance":[atx_mount.POST_SLOT_LENGTH,atx_mount.POST_SLOT_WIDTH]},
                                       "GPU_base_opening":post_hw.opening_spec(),
-                                      "M3_anchor_note":"Ten adapter anchors: M3x16,OD7x0.5 top/back washers and nuts; six under-PCB anchors go in first. Ten GPU bases: Wurth970140324 14mm M3 SW5.5 on steel, M3x8 below with two OD12x1 and two OD7x0.5 washers. All steel holes3.5mm; confirm fixed OBT nut height and solid steel before drilling",
+                                      "M3_anchor_note":"Ten adapter anchors: M3x16,OD7x0.5 top/back washers and nuts; six under-PCB anchors go in first. Two GPU bases (RTX 5090): Wurth970140324 14mm M3 SW5.5 on steel, M3x8 below with two OD12x1 and two OD7x0.5 washers. All steel holes3.5mm; confirm fixed OBT nut height and solid steel before drilling",
                                       "bar_width_mm":25.,"ear_width_mm":14.,
                                       "shelf_anchor_access": "front anchors outside PCB; three mandatory anchors per rear section under PCB, fit before motherboard; high-X post/port clearance remains provisional",
                                       "printer_bed_mm": [270, 200],
@@ -2366,18 +2362,18 @@ assert hole_alignment["PSU_rear_thread_marks"] == 4
         "the 422.656mm published deck width does not establish bend radii or exact flat bearing area; measure the real shelf and cabinet before drilling",
         "candidate holes are nominal: survey real folds, slide attachment points and underside access; keep drill chips out of the factory slides",
         "do not drill PSU, radiator, motherboard or GPU bodies; their modeled holes are alignment references for existing factory interfaces",
-        "use wide steel washers or backing strips beneath concentrated brackets, especially GPU post joints; deburr and protect drilled steel edges",
+        "use wide steel washers or backing strips beneath concentrated brackets, especially the RTX 5090's post joints; deburr and protect drilled steel edges",
         "Berserk board has only4.656mm nominal clearance to the right shelf edge; Kenshin's I/O edge sits 25mm inside it with its rear rail flush to the edge; actual board and shelf fit must be checked",
         f"Kenshin's rear I/O, 5090 and ConnectX brackets face the right shelf edge: plugged cables (I/O approach reaches {clearances['Kenshin_IO_service_reserve_past_rack_opening_mm']:g}mm past the 450mm rack opening) must be unplugged or use right-angle plugs before the shelf slides",
         "MI50 length is from AMD and height is the CEM full-height value, but thickness, four PCIe slot centers, flange holes, tail bearing points, the PCIe 8-pin socket position and plug sweeps must be surveyed on the selected cards",
         "four adjacent dual-slot cards have only 0.64 mm nominal lateral margin at a 40 mm survey thickness; verify screws, shrouds and motherboard components",
-        "Hood high-X sidewall must be dry-fitted against actual Berserk rear ports and any I/O shield; unmeasured connector bodies are not established clear by the simplified assembly",
-        "HT-PLA-GF GPU plenum must seal all four heatsinks and rear-post clearance; free-air ratings do not establish operating airflow; inspect actual loaded temperatures and stiffness",
+        "GPU shroud high-X sidewall and its mini-jack relief must be dry-fitted against actual Berserk rear ports and any I/O shield; unmeasured connector bodies are not established clear by the simplified assembly",
+        "the MI50s rely on the shroud and foam for lateral support once their brackets are off; HT-PLA-GF GPU shroud must seal all four heatsinks; free-air ratings do not establish operating airflow; inspect actual loaded temperatures and stiffness",
         "keep Qwen decoder and RDMA readiness separate from mechanical fit; MI50 (gfx906) needs a ROCm build that still supports it, and direct GPU memory transfer is topology-dependent",
         "PSU rear hole patterns, inlet and modular cable bends require physical measurement; keep each PSU's original modular cables",
         "H115i original brackets are owner-fitted in a fan/frame/radiator sandwich; approximate13mm overhang from owner, ledges touch at Z20; angled PCIe 8-pin plugs are modeled with an unverified 18mm projection target; actual product dimensions, the MI50 socket position and cable bends must be checked",
-        f"Side AIO screw heads reach X{-clearances['Kenshin_AIO_left_overhang_with_heads_mm']:g} (1mm inside the 450mm opening) and the radiator reaches Y{SHELF_D+clearances['Kenshin_AIO_rear_overhang_mm']:g}; front fans start Y{RAD_FAN_Y:g}. Measure rack rails, doors and cabinet side intake space. Disconnect fixed-rack cables and exhaust duct before sliding",
-        "ten selected GPU posts need ten14mm Wurth970140324 M3 female bases and M3x8 lower screws (3.48mm nominal engagement,1.52mm nominal gap to owner-reported9mm stud); plastic does not carry their clamp load. Eight selectable slots per board do not require populating all16. Verify fixed OBT nut height with seated card; PCIE1 high-X positions are unverified envelope-derived points near I/O, not manufacturer holes. Ten replacement14mm bases are required; ten rods total (six previously ordered, four additional). Both add-in NICs and risers are deferred",
+        f"Side AIO screw heads reach X{-clearances['Kenshin_AIO_left_overhang_with_heads_mm']:g} (1mm inside the 450mm opening) and the radiator reaches Y{SHELF_D+clearances['Kenshin_AIO_rear_overhang_mm']:g}; front fans start Y{RAD_FAN_Y:g}. Measure rack rails, doors and cabinet side intake space. Disconnect fixed-rack cables before sliding",
+        "the RTX 5090's two posts need two 14mm Wurth970140324 M3 female bases and M3x8 lower screws (3.48mm nominal engagement,1.52mm nominal gap to owner-reported9mm stud); plastic does not carry their clamp load. Verify the fixed OBT nut height with the card seated",
         "ground each motherboard with a metal lead from a standoff to the steel shelf; printed adapters are insulating",
         "Kenshin's AC plug survey volume assumes a side/upward exit inside the bracket window at the HX1200i's -X face; verify the actual inlet and bend",
         "Berserk AC goes down through a slot behind its PSU and leaves under the deck through a notch in the rear lip; Kenshin AC leaves straight out the rear; the three Ethernet cords go down through one hole behind Berserk's I/O to keystone couplers behind the front lip, and Kenshin's two USB cables share that hole to round ports in the lip. The BMC, Kenshin LAN and Kenshin USB port positions, the holder's mounting side and the coupler, USB port and plug sizes are allowances: survey them before cutting, and fit edge trim in every opening",
@@ -2410,11 +2406,10 @@ render_pcie_post_preview(OUT)
 aio_brace.preview(OUT / "fan140-aio-hose-brace.png", RAD_Y + RAD_D)
 k_aio.preview(OUT / "fan120-aio-frames.png", K_AIO_Y, K_AIO_FRAME_REAR_Y)  # radiator-local view
 (OUT / "fan120-aio-frames-and-brace.png").unlink(missing_ok=True)
-gpu_exhaust.preview(OUT / "gpu-exhaust-preview.png", exhaust_shapes, parts)
 print(f"Generated {OUT}")
 
-# Retired outputs belong to the replaced shelf conversion, not this build.
-for pattern in ("rail_shelf_shim_*", "rail-shelf-*", "shelf-side-mounting-pattern.png",
+# Retired outputs: the replaced shelf conversion and the dropped GPU exhaust duct.
+for pattern in ("gpu-exhaust-*", "v100-tilted-exhaust.step", "rail_shelf_shim_*", "rail-shelf-*", "shelf-side-mounting-pattern.png",
                 "shelf-vent-estimate.json", "adjshelfhdv-*.step", "kenshin-berserk-6u-shelf-*"):
     for retired in OUT.glob(pattern):
         retired.unlink()

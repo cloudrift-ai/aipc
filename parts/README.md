@@ -42,7 +42,6 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [espressif-esp32-s3-devkitc-1](purchased/espressif-esp32-s3-devkitc-1/README.md) | Espressif ESP32-S3-DevKitC-1 v1.1 development board | none |
 | [everlight-19-217-ghc-yr1s2-6t](purchased/everlight-19-217-ghc-yr1s2-6t/README.md) | Everlight 19-217/GHC-YR1S2/6T green LED, InGaN, 0603 | none |
 | [fasteners](purchased/fasteners/README.md) | Shelf and component fasteners (metric and UNC screws, washers, nuts) | [aipc](../projects/aipc/parts/fasteners.md), [airack](../projects/airack/parts/fasteners.md), [fanctl](../projects/fanctl/parts/fasteners.md), [gpulab](../projects/gpulab/parts/fasteners.md) |
-| [flex-duct-6in](purchased/flex-duct-6in/README.md) | 6 in wire-supported flexible duct, uninsulated | [aipc](../projects/aipc/parts/flex-duct-6in.md) |
 | [gct-usb4105-gf-a-120](purchased/gct-usb4105-gf-a-120/README.md) | GCT USB4105-GF-A-120 USB Type-C receptacle, USB 2.0, 16 contacts, SMT top mount, 1.20 mm shell stakes | none |
 | [generic-cat6a-keystone-coupler](purchased/generic-cat6a-keystone-coupler/README.md) | Cat6A shielded keystone coupler, RJ45 female to female, straight | [aipc](../projects/aipc/parts/generic-cat6a-keystone-coupler.md) |
 | [generic-cat6a-patch-cords](purchased/generic-cat6a-patch-cords/README.md) | Cat6A slim patch cords: straight under the deck, down-angled at the front | [aipc](../projects/aipc/parts/generic-cat6a-patch-cords.md) |
@@ -68,7 +67,6 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [littelfuse-56000001009](purchased/littelfuse-56000001009/README.md) | Littelfuse 56000001009 PCB socket for TR5/TE5 fuses, 560 series, 5.08 mm, 4.3 mm high | none |
 | [littelfuse-smdj12a](purchased/littelfuse-smdj12a/README.md) | Littelfuse SMDJ12A 3000 W unidirectional TVS diode, 12 V stand-off, DO-214AB (SMC) | none |
 | [mains-power](purchased/mains-power/README.md) | Mains circuit, UPS and PDU (not specified) | [aipc](../projects/aipc/parts/mains-power.md), [airack](../projects/airack/parts/mains-power.md), [gpulab](../projects/gpulab/parts/mains-power.md), [labrack](../projects/labrack/parts/mains-power.md) |
-| [mcmaster-53185k52](purchased/mcmaster-53185k52/README.md) | McMaster-Carr 53185K52 lever-release hose clamp | [aipc](../projects/aipc/parts/mcmaster-53185k52.md) |
 | [meanwell-gst40a12-p1j](purchased/meanwell-gst40a12-p1j/README.md) | Mean Well GST40A12-P1J 12 V 3.34 A 40 W desktop adapter | [fanctl](../projects/fanctl/parts/meanwell-gst40a12-p1j.md) |
 | [meanwell-gst60a12-p1j](purchased/meanwell-gst60a12-p1j/README.md) | Mean Well GST60A12-P1J 12 V 5 A 60 W desktop adapter | none |
 | [microchip-mcp1792-3302h-db](purchased/microchip-mcp1792-3302h-db/README.md) | Microchip MCP1792-3302H/DB 55 V, 100 mA, 3.3 V LDO, SOT-223-3 | none |
@@ -121,7 +119,8 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [samsung-cl21b](purchased/samsung-cl21b/README.md) | Samsung CL21B series MLCC, 0805, X7R, +-10 %, 25 V (2.2 uF and 4.7 uF) | none |
 | [sanyo-denki-9gv1412p1g001](purchased/sanyo-denki-9gv1412p1g001/README.md) | Sanyo Denki San Ace 9GV1412P1G001 140 x 38 mm fan | [aipc](../projects/aipc/parts/sanyo-denki-9gv1412p1g001.md) |
 | [sff-8643-pcie-cable](purchased/sff-8643-pcie-cable/README.md) | 10Gtek CAB-8643/8643-P0.5M, SFF-8643 to SFF-8643 cable, 0.5 m, with sideband (2-pack) | [aipc](../projects/aipc/parts/sff-8643-pcie-cable.md) |
-| [silicone-gasket-2mm](purchased/silicone-gasket-2mm/README.md) | 2 mm silicone foam gasket sheet, 200 x 200 mm | [aipc](../projects/aipc/parts/silicone-gasket-2mm.md), [airack](../projects/airack/parts/silicone-gasket-2mm.md) |
+| [silicone-gasket-2mm](purchased/silicone-gasket-2mm/README.md) | 2 mm silicone foam gasket sheet, 200 x 200 mm | [airack](../projects/airack/parts/silicone-gasket-2mm.md) |
+| [soft-foam-tape-4mm](purchased/soft-foam-tape-4mm/README.md) | Very soft self-adhesive foam tape, 4 mm thick, about 20 mm wide (not chosen) | [aipc](../projects/aipc/parts/soft-foam-tape-4mm.md) |
 | [st-stm32f072rbt6](purchased/st-stm32f072rbt6/README.md) | ST STM32F072RBT6 Cortex-M0 MCU, 128 KB flash, crystal-less USB FS, LQFP64 10 x 10 mm | none |
 | [st-usblc6-2sc6](purchased/st-usblc6-2sc6/README.md) | ST USBLC6-2SC6 two-line USB ESD protection with VBUS clamp, SOT23-6L | none |
 | [sullins-pptc161lfbn-rc](purchased/sullins-pptc161lfbn-rc/README.md) | Sullins PPTC161LFBN-RC 1 x 16 female socket header, 2.54 mm, through-hole | [fanctl](../projects/fanctl/parts/sullins-pptc161lfbn-rc.md) |
@@ -175,12 +174,10 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [fanctl_test_front](printed/fanctl_test_front/README.md) | fanctl_test_front | [fanctl](../projects/fanctl/parts/fanctl_test_front.md) |
 | [fanctl_test_left](printed/fanctl_test_left/README.md) | fanctl_test_left | [fanctl](../projects/fanctl/parts/fanctl_test_left.md) |
 | [fanctl_test_lid](printed/fanctl_test_lid/README.md) | fanctl_test_lid | [fanctl](../projects/fanctl/parts/fanctl_test_lid.md) |
-| [gpu_exhaust_fan_flange](printed/gpu_exhaust_fan_flange/README.md) | gpu_exhaust_fan_flange | [aipc](../projects/aipc/parts/gpu_exhaust_fan_flange.md) |
-| [gpu_exhaust_roof_flange](printed/gpu_exhaust_roof_flange/README.md) | gpu_exhaust_roof_flange | [aipc](../projects/aipc/parts/gpu_exhaust_roof_flange.md) |
 | [gpu_rest](printed/gpu_rest/README.md) | gpu_rest | [aipc](../projects/aipc/parts/gpu_rest.md) |
+| [gpu_shroud_fit_gauge](printed/gpu_shroud_fit_gauge/README.md) | gpu_shroud_fit_gauge | [aipc](../projects/aipc/parts/gpu_shroud_fit_gauge.md) |
 | [h12d_mobo_adapter_rail](printed/h12d_mobo_adapter_rail/README.md) | h12d_mobo_adapter_rail | [aipc](../projects/aipc/parts/h12d_mobo_adapter_rail.md) |
 | [psu_bracket](printed/psu_bracket/README.md) | psu_bracket | [aipc](../projects/aipc/parts/psu_bracket.md), [gpulab](../projects/gpulab/parts/psu_bracket.md) |
-| [tnut_fit_coupon](printed/tnut_fit_coupon/README.md) | tnut_fit_coupon | [aipc](../projects/aipc/parts/tnut_fit_coupon.md) |
 | [v100_gpu_shroud](printed/v100_gpu_shroud/README.md) | v100_gpu_shroud | [aipc](../projects/aipc/parts/v100_gpu_shroud.md) |
 
 ## Fabricated

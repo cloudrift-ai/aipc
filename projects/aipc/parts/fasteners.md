@@ -6,7 +6,7 @@ Library spec: [parts/purchased/fasteners](../../../parts/purchased/fasteners/REA
 
 | | |
 | --- | --- |
-| Role | 45 shelf joints plus radiator, fan, flange and roof screws |
+| Role | shelf joints plus radiator and fan screws |
 | Status | candidate |
 | Quantity | 1 |
 | Systems | berserk, kenshin, shelf |
@@ -23,11 +23,11 @@ M3/M4 hardware; lengths from the measured stacks in docs/assembly.md.
 
 ## Assembly
 
-- 83 instances in the assembly
+- 59 instances in the assembly
 
 ## Compatibility checks
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `shelf-load` | load 18.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
+| BLOCKED | budget | `shelf-load` | load 18.1 kg of 39.0 kg x derate 1.0 = 39.0 kg (46% of rating); unknown load for ['amd-instinct-mi50-32gb', 'soft-foam-tape-4mm'] |
 

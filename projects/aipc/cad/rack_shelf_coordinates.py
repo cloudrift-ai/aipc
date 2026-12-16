@@ -16,9 +16,9 @@ BERSERK_DX, BERSERK_DY = -24.0, 28.0
 # Kenshin local (x, y) -> deck (y + K_TX, K_TY - x). K_TX puts the 25 mm rear
 # motherboard rail flush with the right deck edge, so the rear I/O and the
 # PCIe brackets (RTX 5090 and the ConnectX NIC) face the shelf's right side.
-# K_TY is pinned by a front-to-rear chain with almost no slack: the V100 hood
-# (Y405.7 at 24-pin height) -> Kenshin's 24-pin reserve, which overhangs the
-# CPU-end PCB edge by 15 mm -> 305 mm PCB -> HX1200i (86 mm on its side) ->
+# K_TY is pinned by a front-to-rear chain with almost no slack: the GPU fan
+# (rear corner Y429.6) -> Kenshin's RAM (measured front Y437.4), 16.6 mm
+# behind the CPU-end PCB edge -> 305 mm PCB -> HX1200i (86 mm on its side) ->
 # its bracket's rear M4 washer, which must stay 0.5 mm inside the deck rear.
 KENSHIN_IO_LOCAL_Y, KENSHIN_RAIL_DEPTH = 624.5, 25.0
 K_TX = SHELF_W - KENSHIN_RAIL_DEPTH - KENSHIN_IO_LOCAL_Y

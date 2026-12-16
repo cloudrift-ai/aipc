@@ -1,5 +1,5 @@
 part = "printed/v100_gpu_shroud"
-role = "hood over the four MI50s with integral 45 degree fan panel"
+role = "foam-lined sleeve round the four MI50s with an integral 20 degree fan panel; also holds the cards upright"
 status = "design"
 quantity = 1
 systems = ["berserk"]

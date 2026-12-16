@@ -10,7 +10,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | --- | ---: | --- | --- | --- | --- |
 | [ac-power-cords](ac-power-cords.md) | 2 | candidate | berserk, kenshin | - | PSU mains cords: to the 120 V power strip now, from the rack UPS at 240 V |
 | [amd-epyc-7702p](amd-epyc-7702p.md) | 1 | owned | berserk | provisional | Berserk CPU |
-| [amd-instinct-mi50-32gb](amd-instinct-mi50-32gb.md) | 4 | selected | berserk | BLOCKED | Berserk GPUs (passive, ducted) |
+| [amd-instinct-mi50-32gb](amd-instinct-mi50-32gb.md) | 4 | selected | berserk | BLOCKED | Berserk GPUs (passive, cooled by the shroud fan) |
 | [amd-ryzen-9-9950x3d](amd-ryzen-9-9950x3d.md) | 1 | owned | kenshin | pass | Kenshin CPU |
 | [asetek-tr4-bracket](asetek-tr4-bracket.md) | 1 | selected | berserk | provisional | mounts the H115i pump on the EPYC SP3 socket |
 | [corsair-cmp64gx5m4b6400c32](corsair-cmp64gx5m4b6400c32.md) | 1 | owned | kenshin | provisional | Kenshin memory |
@@ -18,35 +18,33 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [corsair-hx1200i](corsair-hx1200i.md) | 1 | owned | kenshin | BLOCKED | Kenshin PSU |
 | [delock-86275](delock-86275.md) | 3 | candidate | berserk, kenshin | provisional | keystone holders behind the shelf's front lip, one per Ethernet coupler |
 | [eaton-5px3000irt2ug2](eaton-5px3000irt2ug2.md) | 1 | planned | rack | - | 240 V stage: UPS for both PSUs, shared with the rack (see projects/airack/parts/eaton-5px3000irt2ug2.toml) |
-| [fasteners](fasteners.md) | 1 | candidate | berserk, kenshin, shelf | - | 45 shelf joints plus radiator, fan, flange and roof screws |
-| [flex-duct-6in](flex-duct-6in.md) | 1 | candidate | berserk | provisional | GPU exhaust to cabinet ceiling |
+| [fasteners](fasteners.md) | 1 | candidate | berserk, kenshin, shelf | - | shelf joints plus radiator and fan screws |
 | [generic-cat6a-keystone-coupler](generic-cat6a-keystone-coupler.md) | 3 | candidate | berserk, kenshin | provisional | Ethernet feed-throughs in the front lip: Berserk LAN, Berserk BMC, Kenshin LAN |
 | [generic-cat6a-patch-cords](generic-cat6a-patch-cords.md) | 6 | candidate | berserk, kenshin | - | Ethernet: board ports to the front-lip couplers under the deck (3), couplers to the switch (3, down-angled) |
 | [generic-usb3-panel-port-22mm](generic-usb3-panel-port-22mm.md) | 2 | candidate | kenshin | provisional | Kenshin's two front USB-A ports in the shelf's front lip, cabled under the deck to the board's rear I/O |
 | [gigabyte-x870e-aorus-pro](gigabyte-x870e-aorus-pro.md) | 1 | owned | kenshin | provisional | Kenshin motherboard |
 | [hammond-rsus1931bk1](hammond-rsus1931bk1.md) | 1 | selected | shelf, rack | BLOCKED | sliding shelf carrying both PCs |
-| [heat-set-insert-m4x8-1](heat-set-insert-m4x8-1.md) | 4 | selected | berserk | provisional | four fan-screw threads in the GPU hood's fan panel |
+| [heat-set-insert-m4x8-1](heat-set-insert-m4x8-1.md) | 4 | selected | berserk | provisional | four fan-screw threads in the GPU shroud's fan panel |
 | [huananzhi-h12d-8d](huananzhi-h12d-8d.md) | 1 | owned | berserk | provisional | Berserk motherboard |
 | [keystone-1451b](keystone-1451b.md) | 17 | selected | berserk, kenshin | provisional | motherboard standoffs |
 | [lian-li-ga2-lite-360](lian-li-ga2-lite-360.md) | 1 | owned | kenshin | provisional | Kenshin CPU cooler, rear of shelf |
 | [linkreal-lrfc6911n](linkreal-lrfc6911n.md) | 1 | selected | berserk | provisional | Berserk NIC slot: takes an H12D-8D SFF-8643 PCIe x4 port and provides an x16 slot for the ConnectX; lies flat in the printed berserk_nic_holder beside Kenshin's side AIO |
 | [mains-power](mains-power.md) | 1 | unspecified | rack | BLOCKED | AC supply for both PSUs: 120 V outlet and rack power strip now, the rack UPS later |
-| [mcmaster-53185k52](mcmaster-53185k52.md) | 2 | selected | berserk | - | duct clamps |
 | [micron-3400-2tb](micron-3400-2tb.md) | 2 | owned | berserk | provisional | Berserk model storage, two of the three RAID 0 members |
 | [micron-3500-2tb](micron-3500-2tb.md) | 1 | owned | berserk | provisional | Berserk model storage, one of the three RAID 0 members |
 | [micron-mta36asf4g72pz-2g9](micron-mta36asf4g72pz-2g9.md) | 8 | owned | berserk | provisional | Berserk memory, 8 x 32 GB |
 | [nvidia-mcx4131a-gcat](nvidia-mcx4131a-gcat.md) | 2 | owned | berserk, kenshin | BLOCKED | Direct Berserk-Kenshin link over a QSFP28 DAC (one card per system) |
-| [obt-pcie-support](obt-pcie-support.md) | 10 | selected | berserk, kenshin | pass | GPU bracket posts (two per card) |
+| [obt-pcie-support](obt-pcie-support.md) | 2 | selected | kenshin | pass | RTX 5090 bracket posts |
 | [pcie-8pin-90-adapter](pcie-8pin-90-adapter.md) | 8 | candidate | berserk | - | keeps the MI50 power plugs low and clear of the front radiator |
 | [qsfp28-passive-dac](qsfp28-passive-dac.md) | 1 | candidate | berserk, kenshin | provisional | Direct Berserk-Kenshin 50GbE link between the two ConnectX-4 Lx cards |
-| [rack-cabinet](rack-cabinet.md) | 1 | selected | rack | BLOCKED | cabinet that receives the shelf and the roof exhaust |
+| [rack-cabinet](rack-cabinet.md) | 1 | selected | rack | BLOCKED | cabinet that receives the shelf |
 | [rosewill-hercules-1600](rosewill-hercules-1600.md) | 1 | owned | berserk | provisional | Berserk PSU |
 | [samsung-990-pro-4tb](samsung-990-pro-4tb.md) | 2 | owned | kenshin | provisional | Kenshin storage |
 | [sanyo-denki-9gv1412p1g001](sanyo-denki-9gv1412p1g001.md) | 1 | selected | berserk | provisional | pressure fan pulling air through the four MI50s |
 | [sff-8643-pcie-cable](sff-8643-pcie-cable.md) | 1 | selected | berserk | provisional | PCIe x4 link from an H12D-8D SFF-8643 port to the Linkreal LRFC6911N riser |
-| [silicone-gasket-2mm](silicone-gasket-2mm.md) | 1 | candidate | berserk | - | roof flange seal |
+| [soft-foam-tape-4mm](soft-foam-tape-4mm.md) | 1 | candidate | berserk | BLOCKED | closes the 3 mm gaps between the GPU shroud and the four MI50s, and holds the cards upright |
 | [v100-tail-support](v100-tail-support.md) | 4 | candidate | berserk | - | MI50 tail support |
-| [wurth-970140324](wurth-970140324.md) | 10 | selected | berserk, kenshin | pass | GPU post bases, bearing directly on the steel shelf |
+| [wurth-970140324](wurth-970140324.md) | 2 | selected | kenshin | pass | RTX 5090 post bases, bearing directly on the steel shelf |
 | [xspc-wire-sensor-10k](xspc-wire-sensor-10k.md) | 2 | owned | kenshin | pass | Kenshin AIO coolant-temperature stand-in for the radiator fan curve, plus a second probe for intake air |
 | [zotac-rtx-5090-solid](zotac-rtx-5090-solid.md) | 1 | owned | kenshin | BLOCKED | Kenshin GPU |
 
@@ -61,13 +59,11 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [fan120_aio_frame](fan120_aio_frame.md) | 2 | design | kenshin | provisional | 120 mm fan/radiator frame with 33 mm feet inside the AIO footprint, bearing on the deck |
 | [fan140_aio_frame](fan140_aio_frame.md) | 2 | design | berserk | provisional | 140 mm fan/radiator frame with bearing ledge (H115i) |
 | [fan140_aio_hose_brace](fan140_aio_hose_brace.md) | 1 | design | berserk | - | hose-end brace for the 140 mm radiator |
-| [gpu_exhaust_fan_flange](gpu_exhaust_fan_flange.md) | 1 | design | berserk | provisional | fan outlet to 6 in duct |
-| [gpu_exhaust_roof_flange](gpu_exhaust_roof_flange.md) | 1 | design | berserk | provisional | duct to cabinet inner ceiling |
 | [gpu_rest](gpu_rest.md) | 1 | design | kenshin | - | front-end rest for the RTX 5090 |
+| [gpu_shroud_fit_gauge](gpu_shroud_fit_gauge.md) | 1 | design | berserk | - | width gauge: try the GPU shroud's inside width on the four seated cards before the long print |
 | [h12d_mobo_adapter_rail](h12d_mobo_adapter_rail.md) | 1 | design | berserk | provisional | Berserk rear rail with GPU post holes for four dual-slot V100s |
 | [psu_bracket](psu_bracket.md) | 2 | design | berserk, kenshin | provisional | rear restraint for an 86 x 150 mm ATX PSU face |
-| [tnut_fit_coupon](tnut_fit_coupon.md) | 1 | design | berserk | - | test print for the M4 hammer T-nut pocket (exhaust fan flange) and the M4 heat-set insert hole (hood fan panel) |
-| [v100_gpu_shroud](v100_gpu_shroud.md) | 1 | design | berserk | provisional | hood over the four MI50s with integral 45 degree fan panel |
+| [v100_gpu_shroud](v100_gpu_shroud.md) | 1 | design | berserk | provisional | foam-lined sleeve round the four MI50s with an integral 20 degree fan panel; also holds the cards upright |
 
 ## Fabricated
 

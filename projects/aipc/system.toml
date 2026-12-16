@@ -21,10 +21,10 @@ note = "HX1200i rear face at Y811.9 (24.5 mm past the deck) behind the rear rail
 
 [[requires]]
 type = "cabinet-height-above-shelf"
-value = 400.0
+value = 222.25
 systems = ["rack"]
 evidence = "allowance"
-note = "where the roof flange was placed, not a derived need: the pressure fan top is Z233.4 and the 6 in duct bend adds to that. Replace with the real cabinet ceiling once known"
+note = "the layout's component planning band: every modeled part stays under it (the MI50 power leads reach Z215, the GPU fan Z194.8). The exhaust duct to the cabinet ceiling was dropped (owner, 2026-12-15)"
 
 [[requires]]
 type = "rack-units"
@@ -32,7 +32,7 @@ count = 6
 systems = ["rack"]
 evidence = "measured"
 source = "owner, 2026-11-27: the AIPC shelf takes 6U"
-note = "replaces the 11U allowance (slide brackets Z-58 to the provisional roof flange at Z400). The CAD stack from the bracket envelopes (Z-58) to the V100 pressure fan top (Z233.4) is 291 mm = 6.6U, so check which U the shelf ears sit in and what the duct to the inner top crosses above them"
+note = "replaces the 11U allowance. The CAD stack from the bracket envelopes (Z-58) to the planning band (Z222.25) is 280 mm = 6.3U, so check which U the shelf ears sit in"
 
 [[keepouts]]
 id = "rear-io-service-reserve"
@@ -53,6 +53,11 @@ reason = "Kenshin DIMMs behind the GPU hood: owner-measured front and top (2026-
 id = "kenshin-24pin-reserve"
 match = ["^Kenshin_24-pin_survey$"]
 reason = "24-pin latch and cable projection"
+
+[[keepouts]]
+id = "kenshin-cpu-edge-fan-plugs"
+match = ["^Kenshin_CPU-edge_fan_plugs$"]
+reason = "fan plugs and their wires on the board edge under the GPU fan"
 
 [[keepouts]]
 id = "ethernet-plugs"

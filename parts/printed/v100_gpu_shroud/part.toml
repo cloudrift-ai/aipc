@@ -11,7 +11,7 @@ source = "generated"
 notes = "Exported by cad/shelf_layout.py already in print orientation (fan face down); print/ only places it on the plate."
 
 [dims]
-mass = { value = 0.2528, unit = "kg", evidence = "allowance", note = "OrcaSlicer filament estimate, 2026-12-04 (35-degree short hood)" }
+mass = { value = 0.2967, unit = "kg", evidence = "allowance", note = "OrcaSlicer filament estimate, 2026-12-15 (20-degree sleeve)" }
 
 [[provides]]
 type = "fan-mount"
