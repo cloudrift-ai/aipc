@@ -15,7 +15,8 @@ Library spec: [parts/purchased/rosewill-hercules-1600](../../../parts/purchased/
 
 ## Changes for this build
 
-- requires `ac-power`: sets load_limited 1236 — Berserk DC budget with the 180 W MI50 caps, 1112 W / ~0.9 efficiency; the rack UPS budget relies on the caps (uncapped: 1769 W)
+- provides `dc-power`: sets derate 0.8125 — owner 2026-12-15: budget raised from 1,280 W (80 %) to 1,300 W for the MI50s at 225 W; 12V1 110 A (PCIe, peripheral, SATA, ATX); 12V2 50 A (EPS1, EPS2); 1560 W combined +12 V
+- requires `ac-power`: sets load_limited 1436 — Berserk DC budget with the MI50s at 225 W, 1292 W / ~0.9 efficiency; the rack UPS budget relies on that limit (at AMD's 300 W TDP: 1769 W)
 
 ## Assembly
 
@@ -25,10 +26,10 @@ Library spec: [parts/purchased/rosewill-hercules-1600](../../../parts/purchased/
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| BLOCKED | budget | `ac-power` | load 2245.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2778.0 W |
+| BLOCKED | budget | `ac-power` | load 2445.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2778.0 W |
 | BLOCKED | budget | `shelf-load` | load 18.3 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
 | provisional | count | `atx-24pin` | need 1 x atx-24pin, have 1 |
-| provisional | budget | `dc-power` | load 1112.0 W of 1600.0 W x derate 0.8 = 1280.0 W (69% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
+| provisional | budget | `dc-power` | load 1292.0 W of 1600.0 W x derate 0.8125 = 1300.0 W (81% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
 | provisional | budget | `dc-power` | load 23.2 W of 2800.0 W x derate 0.8 = 2240.0 W (1% of rating) |
 | provisional | count | `eps-8pin-cpu` | need 2 x eps-8pin-cpu, have 2 |
 | provisional | count | `pcie-8pin` | need 9 x pcie-8pin, have 16 |

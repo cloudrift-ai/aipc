@@ -12,8 +12,8 @@ route are one unit here: one Hercules dual-head PCIe 8-pin cable per card.
 
 [[requires]]
 type = "dc-power"
-load_limited = 180.0
-note = "rocm-smi power cap 180 W per card for first runs, set at boot; four uncapped cards (1,200 W) overload the Hercules budget"
+load_limited = 225.0
+note = "owner 2026-12-15: 225 W per card, the default and maximum power limit of these cards' VBIOS (amdgpu power1_cap_default and power1_cap_max, read on Berserk), so nothing sets it at boot"
 
 [assembly]
 match = ["^Berserk_MI50_32GB_PCIE\\d$", "^Berserk_PCIE\\d_GPU_flange_hole_pattern_survey$", "^MI50_PCIE\\d_power_survey_segment_\\d+$"]

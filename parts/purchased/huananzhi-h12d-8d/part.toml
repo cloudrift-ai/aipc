@@ -10,8 +10,10 @@ First boot 2026-11-07, read from the running system: PCB V2.0 (DMI), AMI
 BIOS 2.2 dated 2026-01-06, ASPEED BMC firmware 1.01 (BMC MAC
 00:e0:97:2a:aa:fc, DHCP), two Intel I226-V 2.5GbE ports. The I226-V has no
 BMC sideband, so the BMC needs its own RJ45 cable. The bundled EPYC 7702P
-boots, so it is not locked to another vendor's board. The BMC reports FAN1-8
-headers and inlet/outlet temperatures.
+boots, so it is not locked to another vendor's board. The BMC lists FAN1-8
+and inlet/outlet temperatures, but the fan sensors read 0: the fan headers are on
+an ITE IT8613E Super I/O (chip ID read 2026-12-15), which Linux drives with the
+frankcrawford/it87 driver.
 """
 
 [links]
@@ -105,7 +107,7 @@ type = "fan-header-4pin"
 value = "12 V 4-pin PWM"
 count = 5
 evidence = "assumed"
-note = "manual board diagram: CPU FAN1 and SYS FAN1-4 (the BMC reports FAN1-8); the manual lists one 4-pin fan header and gives no current rating; PWM on the SYS headers and their control (BIOS or BMC) unconfirmed"
+note = "manual board diagram: CPU FAN1 and SYS FAN1-4; the manual lists one 4-pin fan header and gives no current rating. Headers are on the IT8613E, not the BMC; PWM and tach confirmed on one SYS FAN header (pwm3/fan3) 2026-12-15"
 
 [[requires]]
 type = "board-standoff"

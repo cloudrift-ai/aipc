@@ -20,7 +20,7 @@ route are one unit here: one Hercules dual-head PCIe 8-pin cable per card.
 
 ## Changes for this build
 
-- requires `dc-power`: sets load_limited 180 — rocm-smi power cap 180 W per card for first runs, set at boot; four uncapped cards (1,200 W) overload the Hercules budget
+- requires `dc-power`: sets load_limited 225 — owner 2026-12-15: 225 W per card, the default and maximum power limit of these cards' VBIOS (amdgpu power1_cap_default and power1_cap_max, read on Berserk), so nothing sets it at boot
 
 ## Assembly
 
@@ -31,7 +31,7 @@ route are one unit here: one Hercules dual-head PCIe 8-pin cable per card.
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
 | BLOCKED | budget | `shelf-load` | load 18.3 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb'] |
-| provisional | budget | `dc-power` | load 1112.0 W of 1600.0 W x derate 0.8 = 1280.0 W (69% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
+| provisional | budget | `dc-power` | load 1292.0 W of 1600.0 W x derate 0.8125 = 1300.0 W (81% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
 | provisional | count | `gpu-forced-airflow` | need 4 x gpu-forced-airflow, have 4 |
 | provisional | count | `pcie-8pin` | need 9 x pcie-8pin, have 16 |
 | provisional | value | `pcie-card-envelope` | amd-instinct-mi50-32gb needs 40.0; provided by huananzhi-h12d-8d |

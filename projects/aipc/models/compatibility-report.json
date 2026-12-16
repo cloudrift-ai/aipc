@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-15",
   "summary": {
     "BLOCKED": 19,
     "PROVISIONAL": 60,
@@ -37,7 +37,7 @@
       ],
       "rule": "budget",
       "status": "BLOCKED",
-      "detail": "load 2245.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2778.0 W",
+      "detail": "load 2445.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2778.0 W",
       "contributors": [
         "corsair-hx1200i",
         "rosewill-hercules-1600"
@@ -412,7 +412,7 @@
       ],
       "rule": "budget",
       "status": "PROVISIONAL",
-      "detail": "load 1112.0 W of 1600.0 W x derate 0.8 = 1280.0 W (69% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W",
+      "detail": "load 1292.0 W of 1600.0 W x derate 0.8125 = 1300.0 W (81% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W",
       "contributors": [
         "amd-epyc-7702p",
         "amd-instinct-mi50-32gb",

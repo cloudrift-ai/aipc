@@ -4,10 +4,15 @@ status = "owned"
 quantity = 1
 systems = ["berserk"]
 
+[[provides]]
+type = "dc-power"
+derate = 0.8125
+note = "owner 2026-12-15: budget raised from 1,280 W (80 %) to 1,300 W for the MI50s at 225 W; 12V1 110 A (PCIe, peripheral, SATA, ATX); 12V2 50 A (EPS1, EPS2); 1560 W combined +12 V"
+
 [[requires]]
 type = "ac-power"
-load_limited = 1236.0
-note = "Berserk DC budget with the 180 W MI50 caps, 1112 W / ~0.9 efficiency; the rack UPS budget relies on the caps (uncapped: 1769 W)"
+load_limited = 1436.0
+note = "Berserk DC budget with the MI50s at 225 W, 1292 W / ~0.9 efficiency; the rack UPS budget relies on that limit (at AMD's 300 W TDP: 1769 W)"
 
 [assembly]
 match = ["^Berserk_owned_Hercules_1600W_PSU$"]

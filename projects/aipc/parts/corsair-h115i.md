@@ -25,7 +25,7 @@ Library spec: [parts/purchased/corsair-h115i](../../../parts/purchased/corsair-h
 | provisional | value | `aio-pump-mount` | asetek-tr4-bracket needs Asetek round pump; provided by corsair-h115i |
 | provisional | count | `aio-pump-mount` | need 1 x aio-pump-mount=asetek round pump, have 1 |
 | provisional | value | `cooler-mount` | amd-epyc-7702p needs SP3; provided by asetek-tr4-bracket |
-| provisional | budget | `dc-power` | load 1112.0 W of 1600.0 W x derate 0.8 = 1280.0 W (69% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
+| provisional | budget | `dc-power` | load 1292.0 W of 1600.0 W x derate 0.8125 = 1300.0 W (81% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
 | provisional | value | `radiator-mount` | corsair-h115i needs 280 mm, 124.5 mm pitch; provided by fan140_aio_frame |
 | provisional | count | `radiator-mount` | need 2 x radiator-mount=280 mm, 124.5 mm pitch, have 2 |
 

@@ -1,0 +1,17 @@
+[Unit]
+Description=Berserk GPU pressure fan on the MI50s' temperatures
+After=systemd-modules-load.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+ExecStartPre=/sbin/modprobe it87
+ExecStart=/usr/bin/python3 /usr/local/sbin/berserk-fancontrol
+# The BIOS curve ignores the GPUs, so leave the fan at the fail-safe duty however the process ends.
+ExecStopPost=/usr/bin/python3 /usr/local/sbin/berserk-fancontrol --failsafe
+WatchdogSec=15
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

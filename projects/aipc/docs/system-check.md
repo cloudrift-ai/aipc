@@ -23,7 +23,7 @@ These parts belong to a later stage of the build and are left out of the checks 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
 | BLOCKED | count | `12v-2x6` | need 1 x 12v-2x6, have None |
-| BLOCKED | budget | `ac-power` | load 2245.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2778.0 W |
+| BLOCKED | budget | `ac-power` | load 2445.0 W; capacity unknown; relies on configured limits of ['rosewill-hercules-1600']; unlimited peak 2778.0 W |
 | BLOCKED | value | `cabinet-front-clearance` | system needs 26.0; provider value unknown (down-angled Ethernet plugs in the front-lip keystone couplers reach Y-26 (allowance); the H115i fan screws reach Y-20; the front rail plane is at the deck front (Y0); the door must clear) |
 | BLOCKED | value | `cabinet-height-above-shelf` | system needs 400.0; provider value unknown (where the roof flange was placed, not a derived need: the pressure fan top is Z233.4 and the 6 in duct bend adds to that. Replace with the real cabinet ceiling once known) |
 | BLOCKED | value | `cabinet-rear-clearance` | system needs 135.7; provider value unknown (HX1200i rear face at Y811.9 (24.5 mm past the deck) behind the rear rail plane at Y711.2 (28 in rail distance) plus 35 mm reserve; the side radiator ends at Y805.4; more at shorter rail distances) |
@@ -38,7 +38,7 @@ These parts belong to a later stage of the build and are left out of the checks 
 | provisional | value | `board-standoff` | huananzhi-h12d-8d needs #6-32 F/F; provided by keystone-1451b (populated sites A/C/F/G/H/K/L/M) |
 | provisional | count | `board-standoff` | need 17 x board-standoff=#6-32 f/f, have 17 |
 | provisional | value | `cooler-mount` | amd-epyc-7702p needs SP3; provided by asetek-tr4-bracket (the SP3 IHS is far larger than a round desktop cold plate) |
-| provisional | budget | `dc-power` | load 1112.0 W of 1600.0 W x derate 0.8 = 1280.0 W (69% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
+| provisional | budget | `dc-power` | load 1292.0 W of 1600.0 W x derate 0.8125 = 1300.0 W (81% of rating); relies on configured limits of ['amd-instinct-mi50-32gb']; unlimited peak 1592.0 W |
 | provisional | budget | `dc-power` | load 908.0 W of 1200.0 W x derate 0.8 = 960.0 W (76% of rating) |
 | provisional | budget | `dc-power` | load 23.2 W of 2800.0 W x derate 0.8 = 2240.0 W (1% of rating) |
 | provisional | value | `duct-connection` | flex-duct-6in needs 6 in; provided by gpu_exhaust_fan_flange, gpu_exhaust_roof_flange |
