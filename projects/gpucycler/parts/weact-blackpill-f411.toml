@@ -1,0 +1,8 @@
+part = "purchased/weact-blackpill-f411"
+role = "prototype: the controller module (STM32F411, USB-C to the host)"
+status = "design"
+quantity = 1
+systems = ["cycler"]
+
+[assembly]
+match = ["^proto_blackpill_module$"]

@@ -1,0 +1,8 @@
+part = "purchased/keystone-3557-2"
+role = "prototype: each lane's ATO fuse holder, right after its input header"
+status = "design"
+quantity = 2
+systems = ["cycler"]
+
+[assembly]
+match = ["^proto_F\\d+_fuseholder$"]

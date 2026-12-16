@@ -1,0 +1,8 @@
+part = "purchased/samsung-cl10b"
+role = "product board: the 0603 X7R capacitors, 68 nF to 1 uF; the quantity is checked against the board by cad/boards.py"
+status = "design"
+quantity = 31
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-pcb"

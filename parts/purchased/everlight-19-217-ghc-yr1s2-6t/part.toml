@@ -1,0 +1,39 @@
+id = "everlight-19-217-ghc-yr1s2-6t"
+name = "Everlight 19-217/GHC-YR1S2/6T green LED, InGaN, 0603"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Everlight data sheet DSE-0025583 Rev.3 (2022-05-31), as served by Everlight Americas. Brilliant green InGaN, water
+clear, 120 degree. Availability (checked 2026-12-15): stocked at LCSC (the /3T reel variant is not).
+
+Ratings (p.2): IF 25 mA max; IFP 50 mA (1/10 duty, 1 kHz); VR 5 V; Pd 95 mW; ESD HBM 150 V only, so handle it as
+ESD-sensitive; -40 to +85 C. The IF derating curve (p.5) falls from 25 mA at about 25 C to about 5 mA at 85 C
+(graph read). At 20 mA (p.3): VF 2.7 min, 3.3 typ, 3.7 max V; Iv 112-285 mcd (bins R1-S2); 520-535 nm. VF at 2 mA
+is not tabulated: about 2.75 V typ read off the IF-VF curve (p.5).
+Package (p.6): 1.6 x 0.8 x 0.4 mm (+-0.1). Pin 1 anode, pin 2 cathode; cathode mark on the bottom. Pads (reference
+only): 0.5 x 0.9 at 1.3 centres. KiCad's LED_0603_1608Metric numbers the cathode pad 1, the reverse of Everlight's
+pin numbers: map the nets by anode and cathode, not by pin number. Moisture-sensitive: use within 168 h of opening
+the bag (p.9).
+"""
+
+[links]
+kicad_footprint = "LED_SMD:LED_0603_1608Metric (KiCad standard library; pad 1 = cathode)"
+
+[[datasheets]]
+title = "Everlight SMD B 19-217/GHC-YR1S2/6T data sheet, DSE-0025583 Rev.3 (2022-05-31)"
+url = "https://everlightamericas.com/datasheets/19-217-GHC-YR1S2-6T.pdf"
+
+[model]
+source = "constructed"
+notes = "Covered by the product board's envelope."
+
+[dims]
+vf_typ = { value = 3.3, unit = "V", evidence = "datasheet", source = "DSE-0025583 Rev.3 p.3: VF 2.7 min, 3.3 typ, 3.7 max V at IF 20 mA" }
+vf_max = { value = 3.7, unit = "V", evidence = "datasheet", source = "DSE-0025583 Rev.3 p.3: VF max at 20 mA" }
+vf_min = { value = 2.7, unit = "V", evidence = "datasheet", source = "DSE-0025583 Rev.3 p.3: VF min at 20 mA" }
+vf_2ma_typ = { value = 2.75, unit = "V", evidence = "datasheet", source = "DSE-0025583 Rev.3 p.5 IF-VF curve, graph-read (coarse, linear axes)" }
+if_max = { value = 0.025, unit = "A", evidence = "datasheet", source = "DSE-0025583 Rev.3 p.2: IF 25 mA" }
+body_length = { value = 1.6, evidence = "datasheet", source = "DSE-0025583 Rev.3 p.6: 1.6 +-0.1" }
+body_width = { value = 0.8, evidence = "datasheet", source = "DSE-0025583 Rev.3 p.6: 0.8 +-0.1" }
+height = { value = 0.4, evidence = "datasheet", source = "DSE-0025583 Rev.3 p.6: 0.4 +-0.1" }
+mass = { value = "", unit = "kg", evidence = "unknown" }

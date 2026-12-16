@@ -1,0 +1,8 @@
+part = "purchased/molex-2191160161"
+role = "product board: each channel's 12V-2x6 input (the P lane, 12V-2x6 population)"
+status = "design"
+quantity = 2
+systems = ["cycler"]
+
+[assembly]
+match = ["^prod_J\\d+_12v2x6$"]

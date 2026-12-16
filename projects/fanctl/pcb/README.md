@@ -31,7 +31,7 @@ Choose to remove or place the fab's order number if it offers that, so it doesn'
 
 ## How it's made
 
-[build.sh](build.sh) rebuilds everything from the generator's output. Run `make cad BUILD=fanctl` first, then:
+[build.sh](build.sh) rebuilds everything from the generator's output by running the shared pipeline, `hwkit pcb fanctl` ([hwkit/pcb](../../../hwkit/pcb), the same as `make pcb BUILD=fanctl`), with this board's script and settings from [build.toml](../build.toml). Run `make cad BUILD=fanctl` first, then:
 
 ```bash
 projects/fanctl/pcb/build.sh
@@ -47,7 +47,7 @@ projects/fanctl/pcb/build.sh
    - checks every part's courtyard is 1 mm inside the board edge, and writes `fanctl.kicad_dru` with the assembly spacing from [docs/pcb.md](../../../docs/pcb.md#layout-for-soldering-and-assembly): 1 mm between courtyards, 2 mm around parts taller than 8 mm;
    - keeps KiCad's round 1.6 mm holes for the jack (Same Sky's 1.0 × 1.6 mm slots are under JLCPCB's rule that a plated slot be at least twice as long as wide), and clips its silkscreen where it hangs past the board edge;
    - draws the silkscreen and exports a Specctra DSN. Ground isn't routed: its pads go to the router with no net, each with two short lanes kept clear of tracks so the pours can reach it with two thermal spokes on each layer.
-2. **The Freerouting CLI** routes the DSN with one optimizer thread, so a rebuild routes the same way. Signals are routed with 0.1 mm more clearance than the house rule, because Freerouting necks a track down to squeeze it onto a pin; `finish` widens any such neck back to 0.3 mm, which fits in the extra clearance, and any necked power track back to 1.75 mm, which the DRC then checks for clearance. Its usage analytics are on by default; build.sh turns them off for each run.
+2. **The Freerouting CLI** routes the DSN with one optimizer thread, so a rebuild routes the same way. Signals are routed with 0.1 mm more clearance than the house rule, because Freerouting necks a track down to squeeze it onto a pin; `finish` widens any such neck back to 0.3 mm, which fits in the extra clearance, and any necked power track back to 1.75 mm, which the DRC then checks for clearance. Its usage analytics are on by default; `hwkit pcb` turns them off for each run.
 3. **`make_pcb.py finish`**:
    - imports the routes, gives the ground pads back their net, removes any via the router left joined on one layer only, stitches ground with vias on a 7.62 mm grid where they clear everything (the antenna keepout included), and pours ground on both layers, dropping any stitch a pour doesn't reach;
    - asserts that every piece of the pours is tied to the other layer at two or more places (docs/pcb.md, Ground), stitching a weak piece on a finer grid first and masking out a scrap held by a single pad's spokes;
@@ -55,7 +55,7 @@ projects/fanctl/pcb/build.sh
    - saves the board with its stackup (1 oz) and revision v1 in it;
    - writes [pcb-report.json](pcb-report.json).
 4. **`kicad-cli`** refills the zones and runs DRC at every severity. Any error, warning or unrouted connection fails the build. The one exception is "footprint not in a library" on the KK footprints, which make_pcb.py builds itself.
-5. **Read-back:** `kicad-cli` exports the routed board's netlist (IPC-D-356), and [readback.py](readback.py) checks every pad's net against `pcb-input.json`. Any pad on a different net, or missing, fails the build.
+5. **Read-back:** `kicad-cli` exports the routed board's netlist (IPC-D-356), and [hwkit/pcb/readback.py](../../../hwkit/pcb/readback.py) checks every pad's net against `pcb-input.json`. Any pad on a different net, or missing, fails the build.
 6. Then it exports the Gerbers, with the silkscreen clipped wherever the mask opens, plus the drill files and renders.
 
 Committed: `fanctl.kicad_pcb`, `fanctl.kicad_pro`, `fanctl.kicad_dru`, `pcb-report.json`, `fanctl-gerbers.zip` and `renders/`. Scratch files (DSN, SES, DRC report, IPC-D-356 netlist, loose Gerbers) go to `build/`; git ignores it and KiCad's per-user `fanctl.kicad_prl`. The Gerbers carry their creation date, so the zip changes on every rebuild even when the board doesn't. Don't edit the board in KiCad by hand: change `cad/board.py` or `make_pcb.py` and rebuild.

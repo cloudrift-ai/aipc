@@ -41,6 +41,7 @@ Sep. 27, 2023, V.2, hosted by SparkFun.
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
 | [fanctl](../../../projects/fanctl/parts/yageo-cfr-25jb-52-1k.md) | 4 | selected | base resistors R1-R4, GPIO to transistor base |
+| [gpucycler](../../../projects/gpucycler/parts/yageo-cfr-25jb-52-1k.md) | 4 | design | prototype: the discharge and PERST# transistors' base resistors and the probe input's series resistor |
 
 ## Model
 

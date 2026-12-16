@@ -1,0 +1,8 @@
+part = "purchased/aos-ao3400a"
+role = "product board: per channel the OFF switch (gate on the dead-man pump), the latch-clear switch, and the PERST# hold (not fitted)"
+status = "design"
+quantity = 6
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-pcb"

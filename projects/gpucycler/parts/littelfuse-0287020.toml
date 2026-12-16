@@ -1,0 +1,8 @@
+part = "purchased/littelfuse-0287020"
+role = "prototype: the 8-pin GPU lane's 20 A fuse"
+status = "design"
+quantity = 1
+systems = ["cycler"]
+
+[assembly]
+match = ["^proto_F\\d+_fuse_littelfuse-0287020$"]

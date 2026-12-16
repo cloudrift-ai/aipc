@@ -1,0 +1,4713 @@
+{
+ "generated_by": "projects/gpucycler/cad/boards.py (proto.py)",
+ "board": {
+  "name": "gpucycler-proto",
+  "length": 136.0,
+  "width": 120.0,
+  "layers": 2,
+  "copper_oz": {
+   "F.Cu": 2.0,
+   "B.Cu": 2.0
+  },
+  "mount_holes": [
+   [
+    4.0,
+    4.0
+   ],
+   [
+    132.0,
+    4.0
+   ],
+   [
+    4.0,
+    116.0
+   ],
+   [
+    132.0,
+    116.0
+   ]
+  ],
+  "mount_keepout": 5.0
+ },
+ "coordinates": "mm from the board's front-left corner, X right, Y toward the input edge; KiCad flips Y",
+ "nets": [
+  "+3V3",
+  "DIS",
+  "GND",
+  "G_DB",
+  "G_DIS",
+  "G_FUSED",
+  "G_GATE",
+  "G_IN",
+  "G_NB",
+  "G_NC",
+  "G_OUT",
+  "G_PB",
+  "G_SW",
+  "HOLD_SNS",
+  "I_G",
+  "I_R",
+  "PERST_B",
+  "PERST_DRV",
+  "PERST_HOLD",
+  "PUMP",
+  "PUMP_AC",
+  "PUMP_HOLD",
+  "PUMP_R",
+  "R_DB",
+  "R_DIS",
+  "R_FUSED",
+  "R_GATE",
+  "R_IN",
+  "R_NB",
+  "R_NC",
+  "R_OUT",
+  "R_PB",
+  "R_SW",
+  "SLOT_3V3",
+  "SLOT_ADC",
+  "V_G",
+  "V_R"
+ ],
+ "power_nets": [
+  "G_FUSED",
+  "G_IN",
+  "G_OUT",
+  "G_SW",
+  "R_FUSED",
+  "R_IN",
+  "R_OUT",
+  "R_SW"
+ ],
+ "components": [
+  {
+   "ref": "J1",
+   "part": "molex-455860005",
+   "footprint": "custom:Molex_45586-0005_PCIe_2x4_RA",
+   "xy": [
+    19.3,
+    120.0
+   ],
+   "rot": 180.0,
+   "side": "top",
+   "height": 10.0,
+   "dnp": false,
+   "edge_exempt": true,
+   "value": "8-pin in",
+   "pads": {
+    "1": {
+     "net": "G_IN"
+    },
+    "2": {
+     "net": "G_IN"
+    },
+    "3": {
+     "net": "G_IN"
+    },
+    "4": {
+     "net": "GND"
+    },
+    "5": {
+     "net": "GND"
+    },
+    "6": {
+     "net": "GND"
+    },
+    "7": {
+     "net": "GND"
+    },
+    "8": {
+     "net": "GND"
+    }
+   },
+   "custom": {
+    "name": "Molex_45586-0005_PCIe_2x4_RA",
+    "pads": [
+     {
+      "num": "1",
+      "shape": "rect",
+      "at": [
+       6.3,
+       13.9
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "2",
+      "shape": "circle",
+      "at": [
+       2.1,
+       13.9
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "3",
+      "shape": "circle",
+      "at": [
+       -2.1,
+       13.9
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "4",
+      "shape": "circle",
+      "at": [
+       -6.3,
+       13.9
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "5",
+      "shape": "circle",
+      "at": [
+       6.3,
+       18.1
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "6",
+      "shape": "circle",
+      "at": [
+       2.1,
+       18.1
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "7",
+      "shape": "circle",
+      "at": [
+       -2.1,
+       18.1
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "8",
+      "shape": "circle",
+      "at": [
+       -6.3,
+       18.1
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "",
+      "type": "np_thru_hole",
+      "shape": "circle",
+      "at": [
+       -6.3,
+       6.6
+      ],
+      "size": [
+       3.0,
+       3.0
+      ],
+      "drill": 3.0
+     },
+     {
+      "num": "",
+      "type": "np_thru_hole",
+      "shape": "circle",
+      "at": [
+       6.3,
+       6.6
+      ],
+      "size": [
+       3.0,
+       3.0
+      ],
+      "drill": 3.0
+     }
+    ],
+    "courtyard": [
+     -9.25,
+     0.0,
+     9.25,
+     19.8
+    ],
+    "silk_lines": [
+     [
+      -9.0,
+      0.3,
+      -9.0,
+      12.8
+     ],
+     [
+      9.0,
+      0.3,
+      9.0,
+      12.8
+     ]
+    ]
+   },
+   "expect_pads": {
+    "1": [
+     13.0,
+     106.1
+    ],
+    "8": [
+     25.6,
+     101.89999999999999
+    ]
+   }
+  },
+  {
+   "ref": "F1",
+   "part": "keystone-3557-2",
+   "footprint": "custom:Keystone_3557-2",
+   "xy": [
+    19.3,
+    85.65
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 20.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "3557-2",
+   "pads": {
+    "1": {
+     "net": "G_IN"
+    },
+    "2": {
+     "net": "G_FUSED"
+    }
+   },
+   "custom": {
+    "name": "Keystone_3557-2",
+    "pads": [
+     {
+      "num": "1",
+      "at": [
+       -1.7,
+       6.75
+      ],
+      "size": [
+       3.0999999999999996,
+       3.0999999999999996
+      ],
+      "drill": 1.9,
+      "shape": "rect"
+     },
+     {
+      "num": "1",
+      "at": [
+       1.7,
+       6.75
+      ],
+      "size": [
+       3.0999999999999996,
+       3.0999999999999996
+      ],
+      "drill": 1.9
+     },
+     {
+      "num": "2",
+      "at": [
+       -1.7,
+       -6.75
+      ],
+      "size": [
+       3.0999999999999996,
+       3.0999999999999996
+      ],
+      "drill": 1.9
+     },
+     {
+      "num": "2",
+      "at": [
+       1.7,
+       -6.75
+      ],
+      "size": [
+       3.0999999999999996,
+       3.0999999999999996
+      ],
+      "drill": 1.9
+     }
+    ],
+    "courtyard": [
+     -3.65,
+     -10.15,
+     3.65,
+     10.15
+    ],
+    "silk_boxes": [
+     [
+      -3.5,
+      -10.0,
+      3.5,
+      10.0
+     ]
+    ]
+   },
+   "spoke_width": 2.0
+  },
+  {
+   "ref": "Q1",
+   "part": "vishay-sup60061el",
+   "footprint": "custom:TO-220_Flat_Slotted",
+   "xy": [
+    23.38,
+    70.9
+   ],
+   "rot": 180.0,
+   "side": "top",
+   "height": 6.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "SUP60061EL",
+   "pads": {
+    "1": {
+     "net": "G_GATE"
+    },
+    "2": {
+     "net": "G_SW"
+    },
+    "3": {
+     "net": "G_FUSED"
+    }
+   },
+   "custom": {
+    "name": "TO-220_Flat_Slotted",
+    "pads": [
+     {
+      "num": "1",
+      "shape": "rect",
+      "at": [
+       0.0,
+       0.0
+      ],
+      "size": [
+       2.04,
+       3.2
+      ],
+      "drill": 1.43
+     },
+     {
+      "num": "2",
+      "shape": "oval",
+      "at": [
+       2.54,
+       0.0
+      ],
+      "size": [
+       2.04,
+       3.2
+      ],
+      "drill": 1.43
+     },
+     {
+      "num": "3",
+      "shape": "oval",
+      "at": [
+       5.08,
+       0.0
+      ],
+      "size": [
+       2.04,
+       3.2
+      ],
+      "drill": 1.43
+     },
+     {
+      "num": "",
+      "type": "np_thru_hole",
+      "shape": "oval",
+      "at": [
+       2.54,
+       16.87
+      ],
+      "size": [
+       3.6,
+       4.640000000000001
+      ],
+      "drill": [
+       3.6,
+       4.640000000000001
+      ]
+     },
+     {
+      "num": "2",
+      "type": "smd",
+      "shape": "rect",
+      "at": [
+       2.54,
+       9.725000000000001
+      ],
+      "size": [
+       9.51,
+       8.450000000000001
+      ],
+      "paste": false
+     }
+    ],
+    "courtyard": [
+     -2.965,
+     -1.85,
+     8.045,
+     20.240000000000002
+    ],
+    "silk_lines": [
+     [
+      -2.715,
+      4.5,
+      -2.715,
+      19.990000000000002
+     ],
+     [
+      7.795,
+      4.5,
+      7.795,
+      19.990000000000002
+     ]
+    ],
+    "row_to_body": 4.5
+   },
+   "ref_at": [
+    26.6,
+    70.89999999999999
+   ],
+   "solid_pads": [
+    "2",
+    "3"
+   ],
+   "min_drill": 1.43
+  },
+  {
+   "ref": "U1",
+   "part": "allegro-acs773lcb-050b-pff",
+   "footprint": "custom:Allegro_CB_PFF_no_perimeter_vias",
+   "xy": [
+    39.7,
+    35.0
+   ],
+   "rot": 90.0,
+   "side": "top",
+   "height": 7.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "ACS773",
+   "pads": {
+    "1": {
+     "net": "+3V3"
+    },
+    "2": {
+     "net": "GND"
+    },
+    "3": {
+     "net": "I_G"
+    },
+    "4": {
+     "net": "G_SW"
+    },
+    "5": {
+     "net": "G_OUT"
+    }
+   },
+   "custom": {
+    "name": "Allegro_CB_PFF_no_perimeter_vias",
+    "pads": [
+     {
+      "num": "1",
+      "shape": "rect",
+      "at": [
+       0.0,
+       0.0
+      ],
+      "size": [
+       1.45,
+       2.4
+      ],
+      "drill": 0.85
+     },
+     {
+      "num": "2",
+      "shape": "oval",
+      "at": [
+       1.91,
+       0.0
+      ],
+      "size": [
+       1.45,
+       2.4
+      ],
+      "drill": 0.85,
+      "zone_connect": "full"
+     },
+     {
+      "num": "3",
+      "shape": "oval",
+      "at": [
+       3.82,
+       0.0
+      ],
+      "size": [
+       1.45,
+       2.4
+      ],
+      "drill": 0.85
+     },
+     {
+      "num": "4",
+      "shape": "oval",
+      "at": [
+       6.91,
+       21.4
+      ],
+      "size": [
+       9.0,
+       6.0
+      ],
+      "drill": [
+       6.0,
+       2.0
+      ],
+      "zone_connect": "full"
+     },
+     {
+      "num": "5",
+      "shape": "oval",
+      "at": [
+       -3.09,
+       21.4
+      ],
+      "size": [
+       9.0,
+       6.0
+      ],
+      "drill": [
+       6.0,
+       2.0
+      ],
+      "zone_connect": "full"
+     }
+    ],
+    "courtyard": [
+     -7.84,
+     -1.45,
+     11.66,
+     24.65
+    ],
+    "fab_boxes": [
+     [
+      -3.09,
+      3.0,
+      6.91,
+      16.0
+     ]
+    ],
+    "silk_boxes": [
+     [
+      -3.09,
+      3.0,
+      6.91,
+      16.0
+     ]
+    ]
+   }
+  },
+  {
+   "ref": "P1",
+   "part": "pcie-pigtail",
+   "footprint": "custom:pigtail_8",
+   "xy": [
+    14.3,
+    6.0
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 3.0,
+   "dnp": false,
+   "edge_exempt": true,
+   "value": "pigtail_8",
+   "pads": {
+    "1": {
+     "net": "G_OUT"
+    },
+    "2": {
+     "net": "G_OUT"
+    },
+    "3": {
+     "net": "G_OUT"
+    },
+    "4": {
+     "net": "GND"
+    },
+    "5": {
+     "net": "GND"
+    },
+    "6": {
+     "net": "GND"
+    },
+    "7": {
+     "net": "GND"
+    },
+    "8": {
+     "net": "GND"
+    }
+   },
+   "custom": {
+    "name": "pigtail_8",
+    "pads": [
+     {
+      "num": "1",
+      "shape": "rect",
+      "at": [
+       0.0,
+       0.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "2",
+      "shape": "circle",
+      "at": [
+       2.0,
+       5.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "3",
+      "shape": "circle",
+      "at": [
+       4.0,
+       0.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "4",
+      "shape": "circle",
+      "at": [
+       8.0,
+       0.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "5",
+      "shape": "circle",
+      "at": [
+       10.0,
+       5.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "6",
+      "shape": "circle",
+      "at": [
+       12.0,
+       0.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "7",
+      "shape": "circle",
+      "at": [
+       14.0,
+       5.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "8",
+      "shape": "circle",
+      "at": [
+       16.0,
+       0.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "",
+      "type": "np_thru_hole",
+      "shape": "oval",
+      "at": [
+       -4.2,
+       -3.0
+      ],
+      "size": [
+       1.4,
+       3.0
+      ],
+      "drill": [
+       1.4,
+       3.0
+      ]
+     },
+     {
+      "num": "",
+      "type": "np_thru_hole",
+      "shape": "oval",
+      "at": [
+       20.200000000000003,
+       -3.0
+      ],
+      "size": [
+       1.4,
+       3.0
+      ],
+      "drill": [
+       1.4,
+       3.0
+      ]
+     }
+    ],
+    "courtyard": [
+     -5.15,
+     -4.75,
+     21.150000000000002,
+     6.85
+    ]
+   }
+  },
+  {
+   "ref": "Q3",
+   "part": "onsemi-2n3906",
+   "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "xy": [
+    28.3,
+    80.1
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 5.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "2N3906",
+   "pads": {
+    "1": {
+     "net": "G_FUSED"
+    },
+    "2": {
+     "net": "G_PB"
+    },
+    "3": {
+     "net": "G_GATE"
+    }
+   },
+   "ref_at": [
+    25.7,
+    80.1
+   ],
+   "ref_rot": 90.0,
+   "spoke_width": 0.5,
+   "min_drill": 1.01
+  },
+  {
+   "ref": "R10",
+   "part": "yageo-cfr-25jb-52-100k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    28.3,
+    75.4
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100k",
+   "pads": {
+    "1": {
+     "net": "G_FUSED"
+    },
+    "2": {
+     "net": "G_PB"
+    }
+   },
+   "ref_at": [
+    41.0,
+    75.39999999999999
+   ],
+   "spoke_width": 0.5,
+   "min_drill": 0.8
+  },
+  {
+   "ref": "R11",
+   "part": "yageo-cfr-25jb-52-100k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    30.3,
+    85.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100k",
+   "pads": {
+    "1": {
+     "net": "G_PB"
+    },
+    "2": {
+     "net": "G_NC"
+    }
+   },
+   "ref_at": [
+    43.0,
+    85.49999999999999
+   ],
+   "min_drill": 0.8
+  },
+  {
+   "ref": "Q4",
+   "part": "onsemi-2n3904",
+   "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "xy": [
+    30.3,
+    90.2
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 5.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "2N3904",
+   "pads": {
+    "1": {
+     "net": "GND"
+    },
+    "2": {
+     "net": "G_NB"
+    },
+    "3": {
+     "net": "G_NC"
+    }
+   },
+   "ref_at": [
+    27.7,
+    90.19999999999999
+   ],
+   "ref_rot": 90.0,
+   "min_drill": 1.01
+  },
+  {
+   "ref": "R12",
+   "part": "yageo-cfr-25jb-52-100k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    30.3,
+    95.6
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100k",
+   "pads": {
+    "1": {
+     "net": "PUMP_HOLD"
+    },
+    "2": {
+     "net": "G_NB"
+    }
+   },
+   "ref_at": [
+    43.0,
+    95.6
+   ],
+   "min_drill": 0.8
+  },
+  {
+   "ref": "R13",
+   "part": "yageo-cfr-25jb-52-100k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    28.8,
+    68.9
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100k",
+   "pads": {
+    "1": {
+     "net": "G_GATE"
+    },
+    "2": {
+     "net": "GND"
+    }
+   },
+   "min_drill": 0.8
+  },
+  {
+   "ref": "C1",
+   "part": "tdk-fg18x7r1h104k",
+   "footprint": "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm",
+   "xy": [
+    29.3,
+    61.9
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 5.5,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100n",
+   "pads": {
+    "1": {
+     "net": "G_SW"
+    },
+    "2": {
+     "net": "G_GATE"
+    }
+   },
+   "spoke_width": 0.5,
+   "min_drill": 0.85
+  },
+  {
+   "ref": "R14",
+   "part": "vishay-pr03-220r",
+   "footprint": "Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P25.40mm_Horizontal",
+   "xy": [
+    23.3,
+    17.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 6.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "220R 3W",
+   "pads": {
+    "1": {
+     "net": "G_OUT"
+    },
+    "2": {
+     "net": "G_DIS"
+    }
+   },
+   "spoke_width": 0.5,
+   "min_drill": 1.08
+  },
+  {
+   "ref": "Q5",
+   "part": "onsemi-2n3904",
+   "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "xy": [
+    47.0,
+    10.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 5.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "2N3904",
+   "pads": {
+    "1": {
+     "net": "GND"
+    },
+    "2": {
+     "net": "G_DB"
+    },
+    "3": {
+     "net": "G_DIS"
+    }
+   },
+   "ref_at": [
+    44.4,
+    10.5
+   ],
+   "ref_rot": 90.0,
+   "min_drill": 1.01
+  },
+  {
+   "ref": "R15",
+   "part": "yageo-cfr-25jb-52-1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    41.0,
+    4.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "1k",
+   "pads": {
+    "1": {
+     "net": "G_DB"
+    },
+    "2": {
+     "net": "DIS"
+    }
+   },
+   "min_drill": 0.8
+  },
+  {
+   "ref": "R16",
+   "part": "yageo-cfr-25jb-52-100k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    23.3,
+    23.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100k",
+   "pads": {
+    "1": {
+     "net": "G_OUT"
+    },
+    "2": {
+     "net": "V_G"
+    }
+   },
+   "spoke_width": 0.5,
+   "min_drill": 0.8
+  },
+  {
+   "ref": "R17",
+   "part": "yageo-cfr-25jb-52-10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    40.3,
+    23.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "10k",
+   "pads": {
+    "1": {
+     "net": "V_G"
+    },
+    "2": {
+     "net": "GND"
+    }
+   },
+   "min_drill": 0.8
+  },
+  {
+   "ref": "C2",
+   "part": "tdk-fg18x7r1h104k",
+   "footprint": "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm",
+   "xy": [
+    44.3,
+    34.4
+   ],
+   "rot": 90.0,
+   "side": "top",
+   "height": 5.5,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100n",
+   "pads": {
+    "1": {
+     "net": "+3V3"
+    },
+    "2": {
+     "net": "GND"
+    }
+   },
+   "ref_at": [
+    46.900000000000006,
+    35.649999999999984
+   ],
+   "min_drill": 0.85
+  },
+  {
+   "ref": "TP1",
+   "part": "testpoint-hole",
+   "footprint": "custom:TestPoint_Hole_1.0mm",
+   "xy": [
+    37.8,
+    9.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 0.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "GND",
+   "pads": {
+    "1": {
+     "net": "GND"
+    }
+   },
+   "custom": {
+    "name": "TestPoint_Hole_1.0mm",
+    "pads": [
+     {
+      "num": "1",
+      "shape": "circle",
+      "at": [
+       0.0,
+       0.0
+      ],
+      "size": [
+       2.2,
+       2.2
+      ],
+      "drill": 1.0
+     }
+    ],
+    "courtyard": [
+     -1.35,
+     -1.35,
+     1.35,
+     1.35
+    ]
+   }
+  },
+  {
+   "ref": "J2",
+   "part": "molex-455860005",
+   "footprint": "custom:Molex_45586-0005_PCIe_2x4_RA",
+   "xy": [
+    66.3,
+    120.0
+   ],
+   "rot": 180.0,
+   "side": "top",
+   "height": 10.0,
+   "dnp": false,
+   "edge_exempt": true,
+   "value": "8-pin in",
+   "pads": {
+    "1": {
+     "net": "R_IN"
+    },
+    "2": {
+     "net": "R_IN"
+    },
+    "3": {
+     "net": "R_IN"
+    },
+    "4": {
+     "net": "GND"
+    },
+    "5": {
+     "net": "GND"
+    },
+    "6": {
+     "net": "GND"
+    },
+    "7": {
+     "net": "GND"
+    },
+    "8": {
+     "net": "GND"
+    }
+   },
+   "custom": {
+    "name": "Molex_45586-0005_PCIe_2x4_RA",
+    "pads": [
+     {
+      "num": "1",
+      "shape": "rect",
+      "at": [
+       6.3,
+       13.9
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "2",
+      "shape": "circle",
+      "at": [
+       2.1,
+       13.9
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "3",
+      "shape": "circle",
+      "at": [
+       -2.1,
+       13.9
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "4",
+      "shape": "circle",
+      "at": [
+       -6.3,
+       13.9
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "5",
+      "shape": "circle",
+      "at": [
+       6.3,
+       18.1
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "6",
+      "shape": "circle",
+      "at": [
+       2.1,
+       18.1
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "7",
+      "shape": "circle",
+      "at": [
+       -2.1,
+       18.1
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "8",
+      "shape": "circle",
+      "at": [
+       -6.3,
+       18.1
+      ],
+      "size": [
+       2.9,
+       2.9
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "",
+      "type": "np_thru_hole",
+      "shape": "circle",
+      "at": [
+       -6.3,
+       6.6
+      ],
+      "size": [
+       3.0,
+       3.0
+      ],
+      "drill": 3.0
+     },
+     {
+      "num": "",
+      "type": "np_thru_hole",
+      "shape": "circle",
+      "at": [
+       6.3,
+       6.6
+      ],
+      "size": [
+       3.0,
+       3.0
+      ],
+      "drill": 3.0
+     }
+    ],
+    "courtyard": [
+     -9.25,
+     0.0,
+     9.25,
+     19.8
+    ],
+    "silk_lines": [
+     [
+      -9.0,
+      0.3,
+      -9.0,
+      12.8
+     ],
+     [
+      9.0,
+      0.3,
+      9.0,
+      12.8
+     ]
+    ]
+   },
+   "expect_pads": {
+    "1": [
+     60.0,
+     106.1
+    ],
+    "8": [
+     72.6,
+     101.89999999999999
+    ]
+   }
+  },
+  {
+   "ref": "F2",
+   "part": "keystone-3557-2",
+   "footprint": "custom:Keystone_3557-2",
+   "xy": [
+    66.3,
+    85.65
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 20.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "3557-2",
+   "pads": {
+    "1": {
+     "net": "R_IN"
+    },
+    "2": {
+     "net": "R_FUSED"
+    }
+   },
+   "custom": {
+    "name": "Keystone_3557-2",
+    "pads": [
+     {
+      "num": "1",
+      "at": [
+       -1.7,
+       6.75
+      ],
+      "size": [
+       3.0999999999999996,
+       3.0999999999999996
+      ],
+      "drill": 1.9,
+      "shape": "rect"
+     },
+     {
+      "num": "1",
+      "at": [
+       1.7,
+       6.75
+      ],
+      "size": [
+       3.0999999999999996,
+       3.0999999999999996
+      ],
+      "drill": 1.9
+     },
+     {
+      "num": "2",
+      "at": [
+       -1.7,
+       -6.75
+      ],
+      "size": [
+       3.0999999999999996,
+       3.0999999999999996
+      ],
+      "drill": 1.9
+     },
+     {
+      "num": "2",
+      "at": [
+       1.7,
+       -6.75
+      ],
+      "size": [
+       3.0999999999999996,
+       3.0999999999999996
+      ],
+      "drill": 1.9
+     }
+    ],
+    "courtyard": [
+     -3.65,
+     -10.15,
+     3.65,
+     10.15
+    ],
+    "silk_boxes": [
+     [
+      -3.5,
+      -10.0,
+      3.5,
+      10.0
+     ]
+    ]
+   },
+   "spoke_width": 2.0
+  },
+  {
+   "ref": "Q2",
+   "part": "vishay-sup60061el",
+   "footprint": "custom:TO-220_Flat_Slotted",
+   "xy": [
+    70.38,
+    70.9
+   ],
+   "rot": 180.0,
+   "side": "top",
+   "height": 6.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "SUP60061EL",
+   "pads": {
+    "1": {
+     "net": "R_GATE"
+    },
+    "2": {
+     "net": "R_SW"
+    },
+    "3": {
+     "net": "R_FUSED"
+    }
+   },
+   "custom": {
+    "name": "TO-220_Flat_Slotted",
+    "pads": [
+     {
+      "num": "1",
+      "shape": "rect",
+      "at": [
+       0.0,
+       0.0
+      ],
+      "size": [
+       2.04,
+       3.2
+      ],
+      "drill": 1.43
+     },
+     {
+      "num": "2",
+      "shape": "oval",
+      "at": [
+       2.54,
+       0.0
+      ],
+      "size": [
+       2.04,
+       3.2
+      ],
+      "drill": 1.43
+     },
+     {
+      "num": "3",
+      "shape": "oval",
+      "at": [
+       5.08,
+       0.0
+      ],
+      "size": [
+       2.04,
+       3.2
+      ],
+      "drill": 1.43
+     },
+     {
+      "num": "",
+      "type": "np_thru_hole",
+      "shape": "oval",
+      "at": [
+       2.54,
+       16.87
+      ],
+      "size": [
+       3.6,
+       4.640000000000001
+      ],
+      "drill": [
+       3.6,
+       4.640000000000001
+      ]
+     },
+     {
+      "num": "2",
+      "type": "smd",
+      "shape": "rect",
+      "at": [
+       2.54,
+       9.725000000000001
+      ],
+      "size": [
+       9.51,
+       8.450000000000001
+      ],
+      "paste": false
+     }
+    ],
+    "courtyard": [
+     -2.965,
+     -1.85,
+     8.045,
+     20.240000000000002
+    ],
+    "silk_lines": [
+     [
+      -2.715,
+      4.5,
+      -2.715,
+      19.990000000000002
+     ],
+     [
+      7.795,
+      4.5,
+      7.795,
+      19.990000000000002
+     ]
+    ],
+    "row_to_body": 4.5
+   },
+   "ref_at": [
+    73.6,
+    70.89999999999999
+   ],
+   "solid_pads": [
+    "2",
+    "3"
+   ],
+   "min_drill": 1.43
+  },
+  {
+   "ref": "U2",
+   "part": "allegro-acs773lcb-050b-pff",
+   "footprint": "custom:Allegro_CB_PFF_no_perimeter_vias",
+   "xy": [
+    86.7,
+    35.0
+   ],
+   "rot": 90.0,
+   "side": "top",
+   "height": 7.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "ACS773",
+   "pads": {
+    "1": {
+     "net": "+3V3"
+    },
+    "2": {
+     "net": "GND"
+    },
+    "3": {
+     "net": "I_R"
+    },
+    "4": {
+     "net": "R_SW"
+    },
+    "5": {
+     "net": "R_OUT"
+    }
+   },
+   "custom": {
+    "name": "Allegro_CB_PFF_no_perimeter_vias",
+    "pads": [
+     {
+      "num": "1",
+      "shape": "rect",
+      "at": [
+       0.0,
+       0.0
+      ],
+      "size": [
+       1.45,
+       2.4
+      ],
+      "drill": 0.85
+     },
+     {
+      "num": "2",
+      "shape": "oval",
+      "at": [
+       1.91,
+       0.0
+      ],
+      "size": [
+       1.45,
+       2.4
+      ],
+      "drill": 0.85,
+      "zone_connect": "full"
+     },
+     {
+      "num": "3",
+      "shape": "oval",
+      "at": [
+       3.82,
+       0.0
+      ],
+      "size": [
+       1.45,
+       2.4
+      ],
+      "drill": 0.85
+     },
+     {
+      "num": "4",
+      "shape": "oval",
+      "at": [
+       6.91,
+       21.4
+      ],
+      "size": [
+       9.0,
+       6.0
+      ],
+      "drill": [
+       6.0,
+       2.0
+      ],
+      "zone_connect": "full"
+     },
+     {
+      "num": "5",
+      "shape": "oval",
+      "at": [
+       -3.09,
+       21.4
+      ],
+      "size": [
+       9.0,
+       6.0
+      ],
+      "drill": [
+       6.0,
+       2.0
+      ],
+      "zone_connect": "full"
+     }
+    ],
+    "courtyard": [
+     -7.84,
+     -1.45,
+     11.66,
+     24.65
+    ],
+    "fab_boxes": [
+     [
+      -3.09,
+      3.0,
+      6.91,
+      16.0
+     ]
+    ],
+    "silk_boxes": [
+     [
+      -3.09,
+      3.0,
+      6.91,
+      16.0
+     ]
+    ]
+   }
+  },
+  {
+   "ref": "P2",
+   "part": "pcie-pigtail",
+   "footprint": "custom:pigtail_6",
+   "xy": [
+    61.3,
+    6.0
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 3.0,
+   "dnp": false,
+   "edge_exempt": true,
+   "value": "pigtail_6",
+   "pads": {
+    "1": {
+     "net": "R_OUT"
+    },
+    "2": {
+     "net": "R_OUT"
+    },
+    "3": {
+     "net": "R_OUT"
+    },
+    "4": {
+     "net": "GND"
+    },
+    "5": {
+     "net": "GND"
+    },
+    "6": {
+     "net": "GND"
+    }
+   },
+   "custom": {
+    "name": "pigtail_6",
+    "pads": [
+     {
+      "num": "1",
+      "shape": "rect",
+      "at": [
+       0.0,
+       0.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "2",
+      "shape": "circle",
+      "at": [
+       2.0,
+       5.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "3",
+      "shape": "circle",
+      "at": [
+       4.0,
+       0.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "4",
+      "shape": "circle",
+      "at": [
+       8.0,
+       0.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "5",
+      "shape": "circle",
+      "at": [
+       10.0,
+       5.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "6",
+      "shape": "circle",
+      "at": [
+       12.0,
+       0.0
+      ],
+      "size": [
+       3.2,
+       3.2
+      ],
+      "drill": 1.8
+     },
+     {
+      "num": "",
+      "type": "np_thru_hole",
+      "shape": "oval",
+      "at": [
+       -4.2,
+       -3.0
+      ],
+      "size": [
+       1.4,
+       3.0
+      ],
+      "drill": [
+       1.4,
+       3.0
+      ]
+     },
+     {
+      "num": "",
+      "type": "np_thru_hole",
+      "shape": "oval",
+      "at": [
+       16.2,
+       -3.0
+      ],
+      "size": [
+       1.4,
+       3.0
+      ],
+      "drill": [
+       1.4,
+       3.0
+      ]
+     }
+    ],
+    "courtyard": [
+     -5.15,
+     -4.75,
+     17.15,
+     6.85
+    ]
+   }
+  },
+  {
+   "ref": "Q6",
+   "part": "onsemi-2n3906",
+   "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "xy": [
+    75.3,
+    80.1
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 5.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "2N3906",
+   "pads": {
+    "1": {
+     "net": "R_FUSED"
+    },
+    "2": {
+     "net": "R_PB"
+    },
+    "3": {
+     "net": "R_GATE"
+    }
+   },
+   "ref_at": [
+    72.7,
+    80.1
+   ],
+   "ref_rot": 90.0,
+   "spoke_width": 0.5,
+   "min_drill": 1.01
+  },
+  {
+   "ref": "R18",
+   "part": "yageo-cfr-25jb-52-100k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    75.3,
+    75.4
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100k",
+   "pads": {
+    "1": {
+     "net": "R_FUSED"
+    },
+    "2": {
+     "net": "R_PB"
+    }
+   },
+   "ref_at": [
+    88.0,
+    75.39999999999999
+   ],
+   "spoke_width": 0.5,
+   "min_drill": 0.8
+  },
+  {
+   "ref": "R19",
+   "part": "yageo-cfr-25jb-52-100k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    77.3,
+    85.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100k",
+   "pads": {
+    "1": {
+     "net": "R_PB"
+    },
+    "2": {
+     "net": "R_NC"
+    }
+   },
+   "ref_at": [
+    90.0,
+    85.49999999999999
+   ],
+   "min_drill": 0.8
+  },
+  {
+   "ref": "Q7",
+   "part": "onsemi-2n3904",
+   "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "xy": [
+    77.3,
+    90.2
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 5.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "2N3904",
+   "pads": {
+    "1": {
+     "net": "GND"
+    },
+    "2": {
+     "net": "R_NB"
+    },
+    "3": {
+     "net": "R_NC"
+    }
+   },
+   "ref_at": [
+    74.7,
+    90.19999999999999
+   ],
+   "ref_rot": 90.0,
+   "min_drill": 1.01
+  },
+  {
+   "ref": "R20",
+   "part": "yageo-cfr-25jb-52-100k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    77.3,
+    95.6
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100k",
+   "pads": {
+    "1": {
+     "net": "PUMP_HOLD"
+    },
+    "2": {
+     "net": "R_NB"
+    }
+   },
+   "ref_at": [
+    90.0,
+    95.6
+   ],
+   "min_drill": 0.8
+  },
+  {
+   "ref": "R21",
+   "part": "yageo-cfr-25jb-52-100k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    75.8,
+    68.9
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100k",
+   "pads": {
+    "1": {
+     "net": "R_GATE"
+    },
+    "2": {
+     "net": "GND"
+    }
+   },
+   "min_drill": 0.8
+  },
+  {
+   "ref": "C3",
+   "part": "tdk-fg18x7r1h104k",
+   "footprint": "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm",
+   "xy": [
+    76.3,
+    61.9
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 5.5,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100n",
+   "pads": {
+    "1": {
+     "net": "R_SW"
+    },
+    "2": {
+     "net": "R_GATE"
+    }
+   },
+   "spoke_width": 0.5,
+   "min_drill": 0.85
+  },
+  {
+   "ref": "R22",
+   "part": "vishay-pr03-220r",
+   "footprint": "Resistor_THT:R_Axial_DIN0617_L17.0mm_D6.0mm_P25.40mm_Horizontal",
+   "xy": [
+    70.3,
+    17.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 6.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "220R 3W",
+   "pads": {
+    "1": {
+     "net": "R_OUT"
+    },
+    "2": {
+     "net": "R_DIS"
+    }
+   },
+   "spoke_width": 0.5,
+   "min_drill": 1.08
+  },
+  {
+   "ref": "Q8",
+   "part": "onsemi-2n3904",
+   "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "xy": [
+    94.0,
+    10.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 5.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "2N3904",
+   "pads": {
+    "1": {
+     "net": "GND"
+    },
+    "2": {
+     "net": "R_DB"
+    },
+    "3": {
+     "net": "R_DIS"
+    }
+   },
+   "ref_at": [
+    91.4,
+    10.5
+   ],
+   "ref_rot": 90.0,
+   "min_drill": 1.01
+  },
+  {
+   "ref": "R23",
+   "part": "yageo-cfr-25jb-52-1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    88.0,
+    4.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "1k",
+   "pads": {
+    "1": {
+     "net": "R_DB"
+    },
+    "2": {
+     "net": "DIS"
+    }
+   },
+   "min_drill": 0.8
+  },
+  {
+   "ref": "R24",
+   "part": "yageo-cfr-25jb-52-100k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    70.3,
+    23.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100k",
+   "pads": {
+    "1": {
+     "net": "R_OUT"
+    },
+    "2": {
+     "net": "V_R"
+    }
+   },
+   "spoke_width": 0.5,
+   "min_drill": 0.8
+  },
+  {
+   "ref": "R25",
+   "part": "yageo-cfr-25jb-52-10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    87.3,
+    23.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "10k",
+   "pads": {
+    "1": {
+     "net": "V_R"
+    },
+    "2": {
+     "net": "GND"
+    }
+   },
+   "min_drill": 0.8
+  },
+  {
+   "ref": "C4",
+   "part": "tdk-fg18x7r1h104k",
+   "footprint": "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm",
+   "xy": [
+    91.3,
+    34.4
+   ],
+   "rot": 90.0,
+   "side": "top",
+   "height": 5.5,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100n",
+   "pads": {
+    "1": {
+     "net": "+3V3"
+    },
+    "2": {
+     "net": "GND"
+    }
+   },
+   "ref_at": [
+    93.9,
+    35.649999999999984
+   ],
+   "min_drill": 0.85
+  },
+  {
+   "ref": "TP2",
+   "part": "testpoint-hole",
+   "footprint": "custom:TestPoint_Hole_1.0mm",
+   "xy": [
+    84.8,
+    9.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 0.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "GND",
+   "pads": {
+    "1": {
+     "net": "GND"
+    }
+   },
+   "custom": {
+    "name": "TestPoint_Hole_1.0mm",
+    "pads": [
+     {
+      "num": "1",
+      "shape": "circle",
+      "at": [
+       0.0,
+       0.0
+      ],
+      "size": [
+       2.2,
+       2.2
+      ],
+      "drill": 1.0
+     }
+    ],
+    "courtyard": [
+     -1.35,
+     -1.35,
+     1.35,
+     1.35
+    ]
+   }
+  },
+  {
+   "ref": "J3",
+   "part": "sullins-pptc201lfbn-rc",
+   "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical",
+   "xy": [
+    121.24,
+    110.0
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 8.5,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "BlackPill P1",
+   "pads": {
+    "1": {
+     "net": null
+    },
+    "2": {
+     "net": "GND"
+    },
+    "3": {
+     "net": "+3V3"
+    },
+    "4": {
+     "net": "PUMP"
+    },
+    "5": {
+     "net": null
+    },
+    "6": {
+     "net": "PERST_DRV"
+    },
+    "7": {
+     "net": "DIS"
+    },
+    "8": {
+     "net": null
+    },
+    "9": {
+     "net": "HOLD_SNS"
+    },
+    "10": {
+     "net": "SLOT_ADC"
+    },
+    "11": {
+     "net": "V_R"
+    },
+    "12": {
+     "net": "V_G"
+    },
+    "13": {
+     "net": "I_R"
+    },
+    "14": {
+     "net": "I_G"
+    },
+    "15": {
+     "net": null
+    },
+    "16": {
+     "net": null
+    },
+    "17": {
+     "net": null
+    },
+    "18": {
+     "net": null
+    },
+    "19": {
+     "net": null
+    },
+    "20": {
+     "net": null
+    }
+   },
+   "hole": 1.02
+  },
+  {
+   "ref": "J4",
+   "part": "sullins-pptc201lfbn-rc",
+   "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x20_P2.54mm_Vertical",
+   "xy": [
+    106.0,
+    110.0
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 8.5,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "BlackPill P2",
+   "pads": {
+    "1": {
+     "net": null
+    },
+    "2": {
+     "net": null
+    },
+    "3": {
+     "net": null
+    },
+    "4": {
+     "net": null
+    },
+    "5": {
+     "net": null
+    },
+    "6": {
+     "net": null
+    },
+    "7": {
+     "net": null
+    },
+    "8": {
+     "net": null
+    },
+    "9": {
+     "net": null
+    },
+    "10": {
+     "net": null
+    },
+    "11": {
+     "net": null
+    },
+    "12": {
+     "net": null
+    },
+    "13": {
+     "net": null
+    },
+    "14": {
+     "net": null
+    },
+    "15": {
+     "net": null
+    },
+    "16": {
+     "net": null
+    },
+    "17": {
+     "net": null
+    },
+    "18": {
+     "net": null
+    },
+    "19": {
+     "net": "GND"
+    },
+    "20": {
+     "net": "+3V3"
+    }
+   },
+   "hole": 1.02
+  },
+  {
+   "ref": "SW1",
+   "part": "grayhill-78b02st",
+   "footprint": "Button_Switch_THT:SW_DIP_SPSTx02_Slide_9.78x7.26mm_W7.62mm_P2.54mm",
+   "xy": [
+    90.0,
+    108.0
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 7.5,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "LOCK",
+   "pads": {
+    "1": {
+     "net": "PUMP_HOLD"
+    },
+    "4": {
+     "net": "GND"
+    },
+    "2": {
+     "net": null
+    },
+    "3": {
+     "net": null
+    }
+   },
+   "min_drill": 0.84
+  },
+  {
+   "ref": "C5",
+   "part": "tdk-fg18x7r1h104k",
+   "footprint": "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm",
+   "xy": [
+    97.0,
+    97.0
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 5.5,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100n",
+   "pads": {
+    "1": {
+     "net": "PUMP_R"
+    },
+    "2": {
+     "net": "PUMP_AC"
+    }
+   },
+   "min_drill": 0.85
+  },
+  {
+   "ref": "R26",
+   "part": "yageo-cfr-25jb-52-1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    89.0,
+    78.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "1k",
+   "pads": {
+    "1": {
+     "net": "PUMP"
+    },
+    "2": {
+     "net": "PUMP_R"
+    }
+   },
+   "min_drill": 0.8
+  },
+  {
+   "ref": "R27",
+   "part": "yageo-cfr-25jb-52-1m",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    89.5,
+    70.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "1M",
+   "pads": {
+    "1": {
+     "net": "HOLD_SNS"
+    },
+    "2": {
+     "net": "PUMP_HOLD"
+    }
+   },
+   "min_drill": 0.8
+  },
+  {
+   "ref": "D1",
+   "part": "vishay-bat85s",
+   "footprint": "Diode_THT:D_DO-35_SOD27_P10.16mm_Horizontal",
+   "xy": [
+    91.0,
+    92.0
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "BAT85S",
+   "pads": {
+    "1": {
+     "net": "PUMP_AC"
+    },
+    "2": {
+     "net": "GND"
+    }
+   },
+   "min_drill": 0.85
+  },
+  {
+   "ref": "D2",
+   "part": "vishay-bat85s",
+   "footprint": "Diode_THT:D_DO-35_SOD27_P10.16mm_Horizontal",
+   "xy": [
+    91.0,
+    87.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "BAT85S",
+   "pads": {
+    "1": {
+     "net": "PUMP_HOLD"
+    },
+    "2": {
+     "net": "PUMP_AC"
+    }
+   },
+   "min_drill": 0.85
+  },
+  {
+   "ref": "C6",
+   "part": "tdk-fg18x7r1e105k",
+   "footprint": "Capacitor_THT:C_Rect_L4.0mm_W2.5mm_P2.50mm",
+   "xy": [
+    97.0,
+    82.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 5.5,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "1u",
+   "pads": {
+    "1": {
+     "net": "PUMP_HOLD"
+    },
+    "2": {
+     "net": "GND"
+    }
+   },
+   "min_drill": 0.85
+  },
+  {
+   "ref": "Q9",
+   "part": "onsemi-2n3904",
+   "footprint": "Package_TO_SOT_THT:TO-92_Inline_Wide",
+   "xy": [
+    106.0,
+    18.0
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 5.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "2N3904",
+   "pads": {
+    "1": {
+     "net": "GND"
+    },
+    "2": {
+     "net": "PERST_B"
+    },
+    "3": {
+     "net": "PERST_HOLD"
+    }
+   },
+   "ref_at": [
+    103.4,
+    18.0
+   ],
+   "ref_rot": 90.0,
+   "min_drill": 1.01
+  },
+  {
+   "ref": "R28",
+   "part": "yageo-cfr-25jb-52-1k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    104.0,
+    25.0
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "1k",
+   "pads": {
+    "1": {
+     "net": "PERST_B"
+    },
+    "2": {
+     "net": "PERST_DRV"
+    }
+   },
+   "min_drill": 0.8
+  },
+  {
+   "ref": "R29",
+   "part": "yageo-cfr-25jb-52-10k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    104.0,
+    30.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "10k",
+   "pads": {
+    "1": {
+     "net": "SLOT_3V3"
+    },
+    "2": {
+     "net": "SLOT_ADC"
+    }
+   },
+   "min_drill": 0.8
+  },
+  {
+   "ref": "R30",
+   "part": "yageo-cfr-25jb-52-100k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    104.0,
+    36.0
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100k",
+   "pads": {
+    "1": {
+     "net": "PERST_B"
+    },
+    "2": {
+     "net": "GND"
+    }
+   },
+   "min_drill": 0.8
+  },
+  {
+   "ref": "R31",
+   "part": "yageo-cfr-25jb-52-100k",
+   "footprint": "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal",
+   "xy": [
+    104.0,
+    41.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 2.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "100k",
+   "pads": {
+    "1": {
+     "net": "DIS"
+    },
+    "2": {
+     "net": "GND"
+    }
+   },
+   "min_drill": 0.8
+  },
+  {
+   "ref": "TP3",
+   "part": "testpoint-hole",
+   "footprint": "custom:TestPoint_Hole_1.0mm",
+   "xy": [
+    100.6,
+    74.5
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 0.0,
+   "dnp": false,
+   "edge_exempt": false,
+   "value": "PUMP_HOLD",
+   "pads": {
+    "1": {
+     "net": "PUMP_HOLD"
+    }
+   },
+   "custom": {
+    "name": "TestPoint_Hole_1.0mm",
+    "pads": [
+     {
+      "num": "1",
+      "shape": "circle",
+      "at": [
+       0.0,
+       0.0
+      ],
+      "size": [
+       2.2,
+       2.2
+      ],
+      "drill": 1.0
+     }
+    ],
+    "courtyard": [
+     -1.35,
+     -1.35,
+     1.35,
+     1.35
+    ]
+   }
+  },
+  {
+   "ref": "J5",
+   "part": "molex-22-05-7038",
+   "footprint": "custom:KK254_RightAngle_1x03",
+   "xy": [
+    112.0,
+    6.0
+   ],
+   "rot": 0.0,
+   "side": "top",
+   "height": 6.0,
+   "dnp": false,
+   "edge_exempt": true,
+   "value": "KK 3",
+   "pads": {
+    "1": {
+     "net": "GND"
+    },
+    "2": {
+     "net": "SLOT_3V3"
+    },
+    "3": {
+     "net": "PERST_HOLD"
+    }
+   },
+   "custom": {
+    "name": "KK254_RightAngle_1x03",
+    "pads": [
+     {
+      "num": "1",
+      "shape": "rect",
+      "at": [
+       0.0,
+       0.0
+      ],
+      "size": [
+       1.9,
+       1.9
+      ],
+      "drill": 1.19
+     },
+     {
+      "num": "2",
+      "shape": "circle",
+      "at": [
+       2.54,
+       0.0
+      ],
+      "size": [
+       1.9,
+       1.9
+      ],
+      "drill": 1.19
+     },
+     {
+      "num": "3",
+      "shape": "circle",
+      "at": [
+       5.08,
+       0.0
+      ],
+      "size": [
+       1.9,
+       1.9
+      ],
+      "drill": 1.19
+     }
+    ],
+    "courtyard": [
+     -2.27,
+     -6.15,
+     7.35,
+     2.0
+    ]
+   }
+  }
+ ],
+ "zones": [
+  {
+   "net": "G_IN",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     3.5,
+     89.9
+    ],
+    [
+     29.6,
+     89.9
+    ],
+    [
+     29.6,
+     119.5
+    ],
+    [
+     3.5,
+     119.5
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "G_IN",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "G_IN",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     28.6,
+     98.5
+    ],
+    [
+     35.6,
+     98.5
+    ],
+    [
+     35.6,
+     119.5
+    ],
+    [
+     28.6,
+     119.5
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "G_IN",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "G_FUSED",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     3.5,
+     76.4
+    ],
+    [
+     22.8,
+     76.4
+    ],
+    [
+     22.8,
+     81.4
+    ],
+    [
+     3.5,
+     81.4
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "G_FUSED",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "G_FUSED",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     3.5,
+     69.4
+    ],
+    [
+     19.57,
+     69.4
+    ],
+    [
+     19.57,
+     76.9
+    ],
+    [
+     3.5,
+     76.9
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "G_FUSED",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "G_SW",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     19.9,
+     67.9
+    ],
+    [
+     22.11,
+     67.9
+    ],
+    [
+     22.11,
+     72.5
+    ],
+    [
+     19.9,
+     72.5
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "G_SW",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "G_SW",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     3.5,
+     36.91
+    ],
+    [
+     27.095,
+     36.91
+    ],
+    [
+     27.095,
+     69.3
+    ],
+    [
+     3.5,
+     69.3
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "G_SW",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "G_OUT",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     3.5,
+     1.0
+    ],
+    [
+     21.7,
+     1.0
+    ],
+    [
+     21.7,
+     36.61
+    ],
+    [
+     3.5,
+     36.61
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "G_OUT",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "G_FUSED",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     22.8,
+     73.7
+    ],
+    [
+     29.7,
+     73.7
+    ],
+    [
+     29.7,
+     82.3
+    ],
+    [
+     22.8,
+     82.3
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "G_FUSED",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "G_SW",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     24.3,
+     60.3
+    ],
+    [
+     30.5,
+     60.3
+    ],
+    [
+     30.5,
+     63.5
+    ],
+    [
+     24.3,
+     63.5
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "G_SW",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "G_OUT",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     20.3,
+     15.5
+    ],
+    [
+     25.3,
+     15.5
+    ],
+    [
+     25.3,
+     27.5
+    ],
+    [
+     20.3,
+     27.5
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "G_OUT",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "R_IN",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     52.0,
+     89.9
+    ],
+    [
+     76.6,
+     89.9
+    ],
+    [
+     76.6,
+     119.5
+    ],
+    [
+     52.0,
+     119.5
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "R_IN",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "R_IN",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     75.6,
+     98.5
+    ],
+    [
+     82.6,
+     98.5
+    ],
+    [
+     82.6,
+     119.5
+    ],
+    [
+     75.6,
+     119.5
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "R_IN",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "R_FUSED",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     52.0,
+     76.4
+    ],
+    [
+     69.8,
+     76.4
+    ],
+    [
+     69.8,
+     81.4
+    ],
+    [
+     52.0,
+     81.4
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "R_FUSED",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "R_FUSED",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     52.0,
+     69.4
+    ],
+    [
+     66.57,
+     69.4
+    ],
+    [
+     66.57,
+     76.9
+    ],
+    [
+     52.0,
+     76.9
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "R_FUSED",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "R_SW",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     66.9,
+     67.9
+    ],
+    [
+     69.11,
+     67.9
+    ],
+    [
+     69.11,
+     72.5
+    ],
+    [
+     66.9,
+     72.5
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "R_SW",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "R_SW",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     52.0,
+     36.91
+    ],
+    [
+     74.095,
+     36.91
+    ],
+    [
+     74.095,
+     69.3
+    ],
+    [
+     52.0,
+     69.3
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "R_SW",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "R_OUT",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     56.0,
+     1.0
+    ],
+    [
+     68.7,
+     1.0
+    ],
+    [
+     68.7,
+     36.61
+    ],
+    [
+     56.0,
+     36.61
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "R_OUT",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "R_FUSED",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     69.8,
+     73.7
+    ],
+    [
+     76.7,
+     73.7
+    ],
+    [
+     76.7,
+     82.3
+    ],
+    [
+     69.8,
+     82.3
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "R_FUSED",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "R_SW",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     71.3,
+     60.3
+    ],
+    [
+     77.5,
+     60.3
+    ],
+    [
+     77.5,
+     63.5
+    ],
+    [
+     71.3,
+     63.5
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "R_SW",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "R_OUT",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     67.3,
+     15.5
+    ],
+    [
+     72.3,
+     15.5
+    ],
+    [
+     72.3,
+     27.5
+    ],
+    [
+     67.3,
+     27.5
+    ]
+   ],
+   "priority": 2,
+   "clearance": 0.4,
+   "name": "R_OUT",
+   "solid": false,
+   "spoke": 1.5
+  },
+  {
+   "net": "GND",
+   "layers": [
+    "B.Cu"
+   ],
+   "outline": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     135.5,
+     0.5
+    ],
+    [
+     135.5,
+     119.5
+    ],
+    [
+     0.5,
+     119.5
+    ]
+   ],
+   "priority": 0,
+   "clearance": 0.4,
+   "name": "GND B.Cu",
+   "solid": false,
+   "spoke": 0.8
+  },
+  {
+   "net": "GND",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     0.5,
+     0.5
+    ],
+    [
+     135.5,
+     0.5
+    ],
+    [
+     135.5,
+     95.89999999999999
+    ],
+    [
+     0.5,
+     95.89999999999999
+    ]
+   ],
+   "priority": 0,
+   "clearance": 0.4,
+   "name": "GND F.Cu",
+   "solid": false,
+   "spoke": 0.8
+  },
+  {
+   "net": "GND",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     35.6,
+     95.89999999999999
+    ],
+    [
+     52.0,
+     95.89999999999999
+    ],
+    [
+     52.0,
+     119.5
+    ],
+    [
+     35.6,
+     119.5
+    ]
+   ],
+   "priority": 0,
+   "clearance": 0.4,
+   "name": "GND F.Cu",
+   "solid": false,
+   "spoke": 0.8
+  },
+  {
+   "net": "GND",
+   "layers": [
+    "F.Cu"
+   ],
+   "outline": [
+    [
+     82.6,
+     95.89999999999999
+    ],
+    [
+     135.5,
+     95.89999999999999
+    ],
+    [
+     135.5,
+     119.5
+    ],
+    [
+     82.6,
+     119.5
+    ]
+   ],
+   "priority": 0,
+   "clearance": 0.4,
+   "name": "GND F.Cu",
+   "solid": false,
+   "spoke": 0.8
+  }
+ ],
+ "keepouts": [
+  {
+   "name": "G ground return",
+   "layers": [
+    "B.Cu"
+   ],
+   "outline": [
+    [
+     9.0,
+     4.0
+    ],
+    [
+     31.8,
+     4.0
+    ],
+    [
+     31.8,
+     117.0
+    ],
+    [
+     9.0,
+     117.0
+    ]
+   ],
+   "tracks": true,
+   "vias": false,
+   "fills": false
+  },
+  {
+   "name": "P1 tie slot",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "outline": [
+    [
+     8.550000000000002,
+     0.65
+    ],
+    [
+     11.65,
+     0.65
+    ],
+    [
+     11.65,
+     5.35
+    ],
+    [
+     8.550000000000002,
+     5.35
+    ]
+   ],
+   "tracks": true,
+   "vias": true,
+   "fills": false
+  },
+  {
+   "name": "P1 tie slot",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "outline": [
+    [
+     32.949999999999996,
+     0.65
+    ],
+    [
+     36.050000000000004,
+     0.65
+    ],
+    [
+     36.050000000000004,
+     5.35
+    ],
+    [
+     32.949999999999996,
+     5.35
+    ]
+   ],
+   "tracks": true,
+   "vias": true,
+   "fills": false
+  },
+  {
+   "name": "Q1 tab nut",
+   "layers": [
+    "B.Cu"
+   ],
+   "outline": [
+    [
+     24.8745,
+     54.24
+    ],
+    [
+     24.737,
+     55.2842
+    ],
+    [
+     24.334,
+     56.2573
+    ],
+    [
+     23.6928,
+     57.0928
+    ],
+    [
+     22.8573,
+     57.734
+    ],
+    [
+     21.8842,
+     58.137
+    ],
+    [
+     20.84,
+     58.2745
+    ],
+    [
+     19.7958,
+     58.137
+    ],
+    [
+     18.8227,
+     57.734
+    ],
+    [
+     17.9872,
+     57.0928
+    ],
+    [
+     17.346,
+     56.2573
+    ],
+    [
+     16.943,
+     55.2842
+    ],
+    [
+     16.8055,
+     54.24
+    ],
+    [
+     16.943,
+     53.1958
+    ],
+    [
+     17.346,
+     52.2227
+    ],
+    [
+     17.9872,
+     51.3872
+    ],
+    [
+     18.8227,
+     50.746
+    ],
+    [
+     19.7958,
+     50.343
+    ],
+    [
+     20.84,
+     50.2055
+    ],
+    [
+     21.8842,
+     50.343
+    ],
+    [
+     22.8573,
+     50.746
+    ],
+    [
+     23.6928,
+     51.3872
+    ],
+    [
+     24.334,
+     52.2227
+    ],
+    [
+     24.737,
+     53.1958
+    ]
+   ],
+   "tracks": true,
+   "vias": true,
+   "fills": true
+  },
+  {
+   "name": "R ground return",
+   "layers": [
+    "B.Cu"
+   ],
+   "outline": [
+    [
+     56.0,
+     4.0
+    ],
+    [
+     78.8,
+     4.0
+    ],
+    [
+     78.8,
+     117.0
+    ],
+    [
+     56.0,
+     117.0
+    ]
+   ],
+   "tracks": true,
+   "vias": false,
+   "fills": false
+  },
+  {
+   "name": "P2 tie slot",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "outline": [
+    [
+     55.54999999999999,
+     0.65
+    ],
+    [
+     58.65,
+     0.65
+    ],
+    [
+     58.65,
+     5.35
+    ],
+    [
+     55.54999999999999,
+     5.35
+    ]
+   ],
+   "tracks": true,
+   "vias": true,
+   "fills": false
+  },
+  {
+   "name": "P2 tie slot",
+   "layers": [
+    "F.Cu",
+    "B.Cu"
+   ],
+   "outline": [
+    [
+     75.95,
+     0.65
+    ],
+    [
+     79.05,
+     0.65
+    ],
+    [
+     79.05,
+     5.35
+    ],
+    [
+     75.95,
+     5.35
+    ]
+   ],
+   "tracks": true,
+   "vias": true,
+   "fills": false
+  },
+  {
+   "name": "Q2 tab nut",
+   "layers": [
+    "B.Cu"
+   ],
+   "outline": [
+    [
+     71.8745,
+     54.24
+    ],
+    [
+     71.737,
+     55.2842
+    ],
+    [
+     71.334,
+     56.2573
+    ],
+    [
+     70.6928,
+     57.0928
+    ],
+    [
+     69.8573,
+     57.734
+    ],
+    [
+     68.8842,
+     58.137
+    ],
+    [
+     67.84,
+     58.2745
+    ],
+    [
+     66.7958,
+     58.137
+    ],
+    [
+     65.8227,
+     57.734
+    ],
+    [
+     64.9872,
+     57.0928
+    ],
+    [
+     64.346,
+     56.2573
+    ],
+    [
+     63.943,
+     55.2842
+    ],
+    [
+     63.8055,
+     54.24
+    ],
+    [
+     63.943,
+     53.1958
+    ],
+    [
+     64.346,
+     52.2227
+    ],
+    [
+     64.9872,
+     51.3872
+    ],
+    [
+     65.8227,
+     50.746
+    ],
+    [
+     66.7958,
+     50.343
+    ],
+    [
+     67.84,
+     50.2055
+    ],
+    [
+     68.8842,
+     50.343
+    ],
+    [
+     69.8573,
+     50.746
+    ],
+    [
+     70.6928,
+     51.3872
+    ],
+    [
+     71.334,
+     52.2227
+    ],
+    [
+     71.737,
+     53.1958
+    ]
+   ],
+   "tracks": true,
+   "vias": true,
+   "fills": true
+  }
+ ],
+ "vias": [],
+ "tracks": [],
+ "rules": {},
+ "netclasses": {
+  "Supply": {
+   "track": 0.5,
+   "clearance": 0.3,
+   "via": [
+    1.0,
+    0.4
+   ],
+   "nets": [
+    "+3V3"
+   ]
+  }
+ },
+ "pour_net": "GND",
+ "pour_layers": [
+  "F.Cu",
+  "B.Cu"
+ ],
+ "spoke_lanes": true,
+ "dru_extra": "(rule \"top ground spokes\"\n  (layer F.Cu)\n  (condition \"A.NetName == 'GND' || B.NetName == 'GND'\")\n  (constraint min_resolved_spokes 1))\n(rule \"lane pad spokes F.Cu 3\"\n  (layer F.Cu)\n  (condition \"A.Type == 'Pad' && (A.memberOfFootprint('F1') || A.memberOfFootprint('F2')) && (A.NetName == 'G_FUSED' || A.NetName == 'G_IN' || A.NetName == 'R_FUSED' || A.NetName == 'R_IN')\")\n  (constraint min_resolved_spokes 3))\n(rule \"lane pad spokes F.Cu 4\"\n  (layer F.Cu)\n  (condition \"A.Type == 'Pad' && (A.memberOfFootprint('J1') || A.memberOfFootprint('J2') || A.memberOfFootprint('P1') || A.memberOfFootprint('P2')) && (A.NetName == 'G_IN' || A.NetName == 'G_OUT' || A.NetName == 'R_IN' || A.NetName == 'R_OUT')\")\n  (constraint min_resolved_spokes 4))\n(rule \"lane pad spokes B.Cu 4\"\n  (layer B.Cu)\n  (condition \"A.Type == 'Pad' && (A.memberOfFootprint('J1') || A.memberOfFootprint('J2') || A.memberOfFootprint('P1') || A.memberOfFootprint('P2')) && (A.NetName == 'GND')\")\n  (constraint min_resolved_spokes 4))\n",
+ "power_paths": [
+  {
+   "net": "G_IN",
+   "source": [
+    [
+     "J1",
+     "1"
+    ],
+    [
+     "J1",
+     "2"
+    ],
+    [
+     "J1",
+     "3"
+    ]
+   ],
+   "sink": [
+    [
+     "F1",
+     "1"
+    ]
+   ],
+   "amps": 12.5
+  },
+  {
+   "net": "G_FUSED",
+   "source": [
+    [
+     "F1",
+     "2"
+    ]
+   ],
+   "sink": [
+    [
+     "Q1",
+     "3"
+    ]
+   ],
+   "amps": 12.5
+  },
+  {
+   "net": "G_SW",
+   "source": [
+    [
+     "Q1",
+     "2"
+    ]
+   ],
+   "sink": [
+    [
+     "U1",
+     "4"
+    ]
+   ],
+   "amps": 12.5
+  },
+  {
+   "net": "G_OUT",
+   "source": [
+    [
+     "U1",
+     "5"
+    ]
+   ],
+   "sink": [
+    [
+     "P1",
+     "1"
+    ],
+    [
+     "P1",
+     "2"
+    ],
+    [
+     "P1",
+     "3"
+    ]
+   ],
+   "amps": 12.5
+  },
+  {
+   "net": "GND",
+   "source": [
+    [
+     "P1",
+     "4"
+    ],
+    [
+     "P1",
+     "5"
+    ],
+    [
+     "P1",
+     "6"
+    ],
+    [
+     "P1",
+     "7"
+    ],
+    [
+     "P1",
+     "8"
+    ]
+   ],
+   "sink": [
+    [
+     "J1",
+     "4"
+    ],
+    [
+     "J1",
+     "5"
+    ],
+    [
+     "J1",
+     "6"
+    ],
+    [
+     "J1",
+     "7"
+    ],
+    [
+     "J1",
+     "8"
+    ]
+   ],
+   "amps": 12.5
+  },
+  {
+   "net": "R_IN",
+   "source": [
+    [
+     "J2",
+     "1"
+    ],
+    [
+     "J2",
+     "2"
+    ],
+    [
+     "J2",
+     "3"
+    ]
+   ],
+   "sink": [
+    [
+     "F2",
+     "1"
+    ]
+   ],
+   "amps": 6.5
+  },
+  {
+   "net": "R_FUSED",
+   "source": [
+    [
+     "F2",
+     "2"
+    ]
+   ],
+   "sink": [
+    [
+     "Q2",
+     "3"
+    ]
+   ],
+   "amps": 6.5
+  },
+  {
+   "net": "R_SW",
+   "source": [
+    [
+     "Q2",
+     "2"
+    ]
+   ],
+   "sink": [
+    [
+     "U2",
+     "4"
+    ]
+   ],
+   "amps": 6.5
+  },
+  {
+   "net": "R_OUT",
+   "source": [
+    [
+     "U2",
+     "5"
+    ]
+   ],
+   "sink": [
+    [
+     "P2",
+     "1"
+    ],
+    [
+     "P2",
+     "2"
+    ],
+    [
+     "P2",
+     "3"
+    ]
+   ],
+   "amps": 6.5
+  },
+  {
+   "net": "GND",
+   "source": [
+    [
+     "P2",
+     "4"
+    ],
+    [
+     "P2",
+     "5"
+    ],
+    [
+     "P2",
+     "6"
+    ]
+   ],
+   "sink": [
+    [
+     "J2",
+     "4"
+    ],
+    [
+     "J2",
+     "5"
+    ],
+    [
+     "J2",
+     "6"
+    ],
+    [
+     "J2",
+     "7"
+    ],
+    [
+     "J2",
+     "8"
+    ]
+   ],
+   "amps": 6.5
+  }
+ ],
+ "copper_temp_c": 70.0,
+ "rise_c_max": 20.0,
+ "copper_pitch_mm": 0.4,
+ "title": "gpucycler-proto: GPU power cycler prototype, one channel",
+ "silk": [
+  {
+   "text": "J1 GPU 8-PIN IN",
+   "xy": [
+    19.3,
+    99.5
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "1-3 12V  4-8 GND",
+   "xy": [
+    19.3,
+    97.8
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "1",
+   "xy": [
+    10.4,
+    104.0
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "F1 20A ATO",
+   "xy": [
+    13.6,
+    85.65
+   ],
+   "rot": 90.0,
+   "side": "top"
+  },
+  {
+   "text": "U1",
+   "xy": [
+    39.7,
+    32.9
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "12V",
+   "xy": [
+    16.3,
+    2.6
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "GND",
+   "xy": [
+    26.3,
+    2.6
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "P1 GPU OUT",
+   "xy": [
+    16.3,
+    13.7
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "12V YEL | GND BLK",
+   "xy": [
+    22.3,
+    13.7
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "TP1 GND",
+   "xy": [
+    37.8,
+    11.8
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "GATE",
+   "xy": [
+    23.38,
+    68.3
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "J2 RISER 8-PIN IN",
+   "xy": [
+    66.3,
+    99.5
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "1-3 12V  4-8 GND",
+   "xy": [
+    66.3,
+    97.8
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "1",
+   "xy": [
+    57.4,
+    104.0
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "F2 10A ATO",
+   "xy": [
+    60.6,
+    85.65
+   ],
+   "rot": 90.0,
+   "side": "top"
+  },
+  {
+   "text": "U2",
+   "xy": [
+    86.7,
+    32.9
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "12V",
+   "xy": [
+    63.3,
+    2.6
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "GND",
+   "xy": [
+    71.3,
+    2.6
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "P2 RISER OUT",
+   "xy": [
+    61.3,
+    13.7
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "12V YEL | GND BLK",
+   "xy": [
+    67.3,
+    13.7
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "TP2 GND",
+   "xy": [
+    84.8,
+    11.8
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "GATE",
+   "xy": [
+    70.38,
+    68.3
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "1 ON: LOCKED ON",
+   "xy": [
+    91.5,
+    113.6
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "1 OFF: HOST CAN CUT",
+   "xy": [
+    91.5,
+    115.4
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "HOLD",
+   "xy": [
+    100.6,
+    72.2
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "USB \u2191",
+   "xy": [
+    113.62,
+    112.6
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "BLACKPILL F411",
+   "xy": [
+    113.62,
+    90.0
+   ],
+   "rot": 90.0,
+   "side": "top"
+  },
+  {
+   "text": "GND",
+   "xy": [
+    118.565,
+    107.46
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "3V3",
+   "xy": [
+    118.565,
+    104.92
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "PUMP",
+   "xy": [
+    118.09,
+    102.38
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "PERST",
+   "xy": [
+    117.615,
+    97.3
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "DIS",
+   "xy": [
+    118.565,
+    94.76
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "HOLD",
+   "xy": [
+    118.09,
+    89.68
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "SLOT",
+   "xy": [
+    118.09,
+    87.14
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "V_R",
+   "xy": [
+    118.565,
+    84.6
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "V_G",
+   "xy": [
+    118.565,
+    82.06
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "I_R",
+   "xy": [
+    118.565,
+    79.52
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "I_G",
+   "xy": [
+    118.565,
+    76.98
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "GND",
+   "xy": [
+    108.675,
+    64.28
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "3V3",
+   "xy": [
+    108.675,
+    61.74
+   ],
+   "rot": 0.0,
+   "side": "bottom"
+  },
+  {
+   "text": "GND",
+   "xy": [
+    112.0,
+    10.225
+   ],
+   "rot": 90.0,
+   "side": "top"
+  },
+  {
+   "text": "SLOT 3V3",
+   "xy": [
+    114.54,
+    12.6
+   ],
+   "rot": 90.0,
+   "side": "top"
+  },
+  {
+   "text": "PERST#",
+   "xy": [
+    117.08,
+    11.65
+   ],
+   "rot": 90.0,
+   "side": "top"
+  },
+  {
+   "text": "J5 PROBE",
+   "xy": [
+    122.0,
+    7.0
+   ],
+   "rot": 90.0,
+   "side": "top"
+  },
+  {
+   "text": "gpucycler-proto rev A  2026-12",
+   "xy": [
+    120.0,
+    49.0
+   ],
+   "rot": 0.0,
+   "side": "top"
+  },
+  {
+   "text": "2 layers  2 oz Cu  1.6 mm",
+   "xy": [
+    120.0,
+    47.2
+   ],
+   "rot": 0.0,
+   "side": "top"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+id = "vishay-bat85s"
+name = "Vishay BAT85S small-signal Schottky diode, 30 V, 200 mA, DO-35"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+The prototype's dead-man pump: two of them rectify the firmware's toggling pin into the hold capacitor that turns
+the OFF transistors on. Vishay's current part (document 85513); the DO-34 BAT85 is gone from Vishay's site and
+Nexperia's download is refused. VF max 240 mV at 0.1 mA, 320 mV at 1 mA; IR 2 uA at 25 V. Lie flat, 7.62 mm bend.
+"""
+
+[links]
+product = "https://www.vishay.com/en/product/85513/"
+
+[[datasheets]]
+title = "Vishay BAT85S small signal Schottky diode, document 85513 Rev 2.2, 07-Nov-2024"
+url = "https://www.vishay.com/docs/85513/bat85s.pdf"
+
+[model]
+source = "constructed"
+notes = "Covered by the PCB's envelope."
+
+[dims]
+body_length = { value = 3.9, evidence = "datasheet", source = "85513 p.2: 3.1-3.9, max used" }
+body_diameter = { value = 1.7, evidence = "datasheet", source = "85513 p.2: 1.3-1.7, max used" }
+lead_diameter = { value = 0.6, evidence = "datasheet", source = "85513 p.2: 0.4-0.6, max used" }
+vr = { value = 30.0, unit = "V", evidence = "datasheet", source = "85513 p.1" }
+vf_1ma = { value = 0.32, unit = "V", evidence = "datasheet", source = "85513 p.1: VF max 320 mV at 1 mA" }
+ir_max = { value = 2e-6, unit = "A", evidence = "datasheet", source = "85513 p.1: 2 uA at 25 V" }
+mass = { value = "", unit = "kg", evidence = "unknown" }

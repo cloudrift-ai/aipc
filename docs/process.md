@@ -56,8 +56,9 @@ Do not reinvent the plumbing in each script. The [hwkit](../hwkit) package at th
 | `hwkit.partdocs` | Generated library READMEs and index, and each build's part pages and index |
 | `hwkit.plates` | Read STL meshes, screen overhangs, center a plate, write 3MF and SVG previews |
 | `hwkit.printers` | Printers in `hwkit/printers/<id>/`: bed, OrcaSlicer base presets, shared profiles, G-code policy and materials |
+| `hwkit.pcb` | Circuit boards: `hwkit pcb` builds each `[[pcb]]` board in `build.toml` (place, route with Freerouting, finish, DRC, netlist read-back, copper check, Gerbers, BOM and placement, renders); `board` builds a board from a generator's JSON, `kicad` holds the shared KiCad helpers, `copper` solves each power path's current, `ipc` the IPC-2152 and IPC-2221 formulas, `fab` the assembly files ([docs/pcb.md](pcb.md)) |
 
-Commands (`hwkit <command>`, run inside a build folder; the root Makefile wraps them): `cad` and `plates` run the build's own generators named in its `build.toml` `[scripts]`; `render` ([renders.py](../hwkit/renders.py)), `check` ([check.py](../hwkit/check.py)), `datasheets` ([datasheets.py](../hwkit/datasheets.py)) and `slice` ([slicer.py](../hwkit/slicer.py)) are shared.
+Commands (`hwkit <command>`, run inside a build folder; the root Makefile wraps them): `cad` and `plates` run the build's own generators named in its `build.toml` `[scripts]`; `render` ([renders.py](../hwkit/renders.py)), `check` ([check.py](../hwkit/check.py)), `datasheets` ([datasheets.py](../hwkit/datasheets.py)), `slice` ([slicer.py](../hwkit/slicer.py)) and `pcb` ([pcb/build.py](../hwkit/pcb/build.py)) are shared.
 
 ## Adding a build
 

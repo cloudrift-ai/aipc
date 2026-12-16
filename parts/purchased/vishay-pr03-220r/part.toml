@@ -1,0 +1,32 @@
+id = "vishay-pr03-220r"
+name = "Vishay PR03 power metal film resistor, 220 ohm, 3 W, 5 %, axial"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+The prototype's output discharge load, one per lane, switched by a 2N3904 after power-off. 12.6 V across 220 ohm is
+57 mA and 0.72 W at the start (24 % of the 3 W rating), falling as the card's capacitors discharge
+(10 mF: tau 2.2 s, under 0.5 V in about 7 s). 220 ohm keeps the 2N3904 saturated (hFE 60 at 50 mA).
+Part number built from the datasheet's ordering scheme (p.3): PR03000202200JAC00 (PR03, Cu 0.78 mm leads, 220 ohm,
++-5 %, ammo); confirm it at a distributor before ordering. 3 W to 70 C, derated to 0 at 200 C; 60 K/W; Cu leads
+0.78 mm. Lie flat with the leads bent to 25.4 mm (Vishay's radial DC form uses the same span).
+"""
+
+[links]
+product = "https://www.vishay.com/en/product/28729/"
+
+[[datasheets]]
+title = "Vishay PR01, PR02, PR03 power metal film leaded resistors, document 28729, 08-Jul-2025"
+url = "https://www.vishay.com/docs/28729/pr010203.pdf"
+
+[model]
+source = "constructed"
+notes = "Dimensioned envelope: cylindrical body and two leads bent down."
+
+[dims]
+body_length = { value = 16.7, evidence = "datasheet", source = "28729 p.16: L1 max 16.7" }
+body_diameter = { value = 5.2, evidence = "datasheet", source = "28729 p.16: D max 5.2" }
+lead_diameter = { value = 0.83, evidence = "datasheet", source = "28729 p.16: 0.78 +-0.05 (Cu), max used" }
+lead_pitch = { value = 25.4, evidence = "allowance", source = "our bend; 28729 p.2 radial DC form for Cu 0.78 leads uses 25.4 mm" }
+power = { value = 3.0, unit = "W", evidence = "datasheet", source = "28729 p.1: P70 3 W (Cu leads)" }
+resistance = { value = 220.0, unit = "ohm", evidence = "datasheet", source = "ordering code 2200 (p.3 scheme)" }
+mass = { value = 0.00119, unit = "kg", evidence = "datasheet", source = "28729 p.16: 1192 mg (Cu 0.78)" }

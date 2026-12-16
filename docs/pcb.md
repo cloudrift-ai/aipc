@@ -141,6 +141,8 @@ The build checks the spacing rules automatically: courtyard rules in the board's
 ## Process for this repo
 
 1. **Source of truth.** The build's generator holds the placement and the netlist, and checks the netlist against the firmware's pins. The PCB script (for example [make_pcb.py](../projects/fanctl/pcb/make_pcb.py)) builds, routes and checks the KiCad board from that. Never edit the board in KiCad by hand: change the generator or the script and rebuild. There is no schematic.
+   - The shared pipeline is [hwkit/pcb](../hwkit/pcb): `hwkit pcb [board]` (or `make pcb BUILD=<build>`) runs every `[[pcb]]` board in the build's `build.toml`: place, Freerouting on the signal nets only, finish (import, pour fills, ground stitching), DRC, netlist read-back, the copper check, Gerbers, BOM and placement files for fab-assembled boards, and renders. [hwkit/pcb/board.py](../hwkit/pcb/board.py) builds a board from a generator's JSON (components, pads and nets, pours, keep-outs, power paths); a board with special needs keeps its own script on the shared helpers in [hwkit/pcb/kicad.py](../hwkit/pcb/kicad.py), as fanctl does.
+   - The copper check ([hwkit/pcb/copper.py](../hwkit/pcb/copper.py)) solves each power path's current in the routed copper. It reports the path's resistance, drop and loss, the narrowest section (the shortest equipotential cut away from the terminals) with its IPC-2152 rise, and the current in each via. A path whose rise passes the board's limit, or a via carrying more than one barrel's IPC-2152 current, fails the build.
 2. **Library entry.** The board is a fabricated part: `parts/fabricated/<id>/part.toml` with its outline, holes, copper weight and mass, referenced from the build. Its values are `allowance` until a made board is measured.
 3. **Commit:**
    - the `.kicad_pcb` and `.kicad_pro`, the check report (for example `pcb-report.json`), the fab zip and the renders.
@@ -149,6 +151,7 @@ The build checks the spacing rules automatically: courtyard rules in the board's
 4. **Required checks**, all automatic, all failing the build:
    - the generator's assertions (grid, nets, firmware pins, enclosure fit) and the PCB script's (every pad on its hole with its net, power widths, copper loss);
    - **DRC against the fab's rules.** Set the board constraints (or a `.kicad_dru` file) to the house rules above, then run `kicad-cli pcb drc --refill-zones --severity-all --exit-code-violations`. KiCad's defaults (0.8 mm text, 0.1 mm via ring, no silk-to-pad clearance) pass boards the fab rejects. Require zero errors and zero unconnected items; fix each warning, or justify it in writing in the script. No check is set to ignore without a reason.
+   - **Prove the rules file loads.** KiCad drops a `.kicad_dru` it can't parse without a word, and the DRC then passes without any of the board's own rules. For example, `(constraint min_resolved_spokes (min 2))` drops the whole file: the count is bare, `(constraint min_resolved_spokes 2)`. `hwkit pcb` runs a copy of the board whose rules end in a rule every track breaks, and fails if no track does.
    - **Assembly spacing** (see Layout for soldering and assembly): courtyard gaps in the board's `.kicad_dru`, and courtyards inside the board edge.
    - **An independent netlist read-back.** Export the routed board's netlist (`kicad-cli pcb export ipcd356`) and compare every pad's net with the generator's netlist, in code separate from the PCB script. DRC only proves the copper matches the nets the script assigned.
    - **Pin maps checked against datasheets.** The map from a part's pins to KiCad's pad numbers (for example a TO-92's E-B-C) is code, not evidence. Check each against the part's datasheet once and note the source beside it.
@@ -164,6 +167,21 @@ The build checks the spacing rules automatically: courtyard rules in the board's
    5. Fit the MCU and measure again. Then add one load at a time, measuring its current.
    6. Run the full load for 30 minutes and measure the temperature of the connectors, tracks and regulator.
    7. Record each result as `measured` in the part spec, with the date, and in the build's `pcb/README.md`.
+
+## Fab-assembled multilayer boards
+
+Proposed for boards the fab assembles: four or more layers, surface-mount parts placed and reflowed by the fab, through-hole connectors soldered by the fab. The rest of this file still applies, except as below; the first board drawn to it is the GPU power cycler's product board, a draft for now ([projects/gpucycler/pcb/README.md](../projects/gpucycler/pcb/README.md)), whose design notes record its exceptions.
+
+- **Parts.** Surface-mount first, from the fab's assembly library where a stocked part does the job; the hand-soldering limits (no QFN, nothing under 0805) don't apply. Every part still needs a library spec with its maker's part number; the generator writes the BOM and the placement file from it, one pair per population variant.
+- **Rules.** The fab's limits for the copper weight ordered, with margin: for 2 oz outer copper at JLCPCB, 0.16 mm track and gap at the limit, so 0.2 mm tracks and gaps on fine-pitch parts and the house rules elsewhere. Vias at least 0.8 mm on a 0.35 mm drill (a 0.225 mm ring, against 0.254 mm for 2 oz: check the fab's table for the plating it adds). Silkscreen as for hand-soldered boards.
+- **Spacing.** Courtyards 0.25 mm apart, and 1 mm around parts over 8 mm. Through-hole connectors that a person plugs keep 1 mm round their bodies for fingers and plug latches.
+- **Stackup.** Power copper on the outer layer and repeated on an inner layer, joined by via arrays beside each device; a solid ground plane on the layer next to the power layer; signals on the outer layers only (the inner layers closed to the router). The board's copper weight and stackup go in the order settings and the part spec.
+- **Ground fan-out.** Each surface-mount ground pad gets its own via to the ground plane beside the pad (`fanout` in the generator's JSON). The router never routes the pour net.
+- **Pad connections.** Pours meet surface-mount power pads solidly. Through-hole power pins on 3 mm pitch leave no room for spokes that carry their current, so they connect solidly too, and the order asks the fab to solder them with preheat (selective or wave). Record this on the board.
+- **Paste and fiducials.** Paste layers in the zip. Three global fiducials, or the fab's own tooling holes, as the fab asks.
+- **Assembly review.** Before ordering, check each part's rotation and polarity in the fab's placement preview, not only in KiCad; record any rotation offset in the generator (`cpl_rotation`), never in the CSV.
+- **Test.** Bed-of-nails test pads (1.5 mm, on the bottom, no paste) on each rail, each enable and fault line and the programming port. Firmware self-test and calibration in production (the build's bring-up notes).
+- **EMC.** A solid ground plane under every signal, the USB pair routed together over it with its ESD array at the connector, and every cable's ground returned at its connector.
 
 ## Review checklist
 

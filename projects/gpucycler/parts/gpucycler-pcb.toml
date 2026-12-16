@@ -1,0 +1,8 @@
+part = "fabricated/gpucycler-pcb"
+role = "the product board's circuit board"
+status = "design"
+quantity = 1
+systems = ["cycler"]
+
+[assembly]
+match = ["^prod_pcb$"]

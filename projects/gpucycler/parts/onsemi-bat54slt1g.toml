@@ -1,0 +1,8 @@
+part = "purchased/onsemi-bat54slt1g"
+role = "product board: the dead-man charge pumps' diode pairs, one per channel"
+status = "design"
+quantity = 2
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-pcb"

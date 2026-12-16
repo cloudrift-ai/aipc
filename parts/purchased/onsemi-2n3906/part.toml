@@ -1,0 +1,36 @@
+id = "onsemi-2n3906"
+name = "onsemi 2N3906 PNP general-purpose transistor, TO-92 (2N3906TA, formed leads)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+The prototype's OFF switch, one per lane: emitter on the lane's fused input, collector on the P-FET's gate, so
+when it conducts it pulls the gate to the source and the lane turns off. Its base is pulled to the emitter by
+100 k and pulled down through 100 k by the lane's 2N3904 only while the dead-man pump runs.
+
+Buy 2N3906TA (formed leads at 2.54 mm) or 2N3906BU (straight, 1.27 mm). onsemi lists 2N3906BU, TA, TAR, TF and
+TFR as active; the legacy 2N3906, 2N3906G and RLRA orderables are obsolete (product pages, checked 2026-12-15).
+Pinout: 1 emitter, 2 base, 3 collector, with the flat face toward you and the leads down (Fig. 16).
+"""
+
+[links]
+product = "https://www.onsemi.com/products/discrete-power-modules/general-purpose-and-low-vcesat-transistors/2N3906T"
+
+[[datasheets]]
+title = "2N3906 / MMBT3906 / PZT3906 PNP general-purpose amplifier, Fairchild Rev 1.2.2 (onsemi)"
+url = "https://www.onsemi.com/download/data-sheet/pdf/2n3906-d.pdf"
+
+[model]
+source = "constructed"
+notes = "Dimensioned envelope: TO-92 body and three leads."
+
+[dims]
+body_width = { value = 5.20, evidence = "datasheet", source = "Rev 1.2.2 p.7 Fig. 16: 4.32-5.20, max used" }
+body_height = { value = 5.33, evidence = "datasheet", source = "p.7 Fig. 16: 4.32-5.33, max used" }
+body_thickness = { value = 4.19, evidence = "datasheet", source = "p.7 Fig. 16: 3.05-4.19, max used" }
+lead_pitch_formed = { value = 2.54, evidence = "datasheet", source = "p.8 Fig. 17 (TA): 2.40-2.80, 2.54 nominal" }
+lead_width = { value = 0.56, evidence = "datasheet", source = "p.7 Fig. 16: 0.36-0.56, max used" }
+lead_thickness = { value = 0.52, evidence = "datasheet", source = "p.7 Fig. 16: 0.30-0.52, max used" }
+vceo = { value = 40.0, unit = "V", evidence = "datasheet", source = "p.2 abs max: -40 V" }
+ic_max = { value = 0.2, unit = "A", evidence = "datasheet", source = "p.2 abs max: -200 mA" }
+hfe_min_1ma = { value = 80, unit = "", evidence = "datasheet", source = "p.3: hFE >= 80 at -1 mA, VCE -1 V" }
+mass = { value = "", unit = "kg", evidence = "unknown" }

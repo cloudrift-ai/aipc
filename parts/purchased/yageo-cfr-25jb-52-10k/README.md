@@ -41,6 +41,7 @@ Sep. 27, 2023, V.2, hosted by SparkFun.
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
 | [fanctl](../../../projects/fanctl/parts/yageo-cfr-25jb-52-10k.md) | 4 | selected | tach pull-ups R5-R8 to 3.3 V |
+| [gpucycler](../../../projects/gpucycler/parts/yageo-cfr-25jb-52-10k.md) | 3 | design | prototype: the voltage dividers' bottom |
 
 ## Model
 

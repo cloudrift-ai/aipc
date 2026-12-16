@@ -1,0 +1,8 @@
+part = "purchased/allegro-acs773lcb-050b-pff"
+role = "prototype: each lane's current sensor, in series after the switch"
+status = "design"
+quantity = 2
+systems = ["cycler"]
+
+[assembly]
+match = ["^proto_U\\d+_hall$"]

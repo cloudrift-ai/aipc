@@ -1,0 +1,8 @@
+part = "purchased/sullins-pptc201lfbn-rc"
+role = "prototype: the two sockets the BlackPill plugs into"
+status = "design"
+quantity = 2
+systems = ["cycler"]
+
+[assembly]
+match = ["^proto_J[34]_socket$"]

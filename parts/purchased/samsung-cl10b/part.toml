@@ -1,0 +1,50 @@
+id = "samsung-cl10b"
+name = "Samsung CL10B series MLCC, 0603, X7R, +-10 % (68 nF and 100 nF 50 V, 1 uF 25 V)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+One spec for the series: the board picks the values ([series] below). Samsung publishes each part's data sheet as a
+Component Library page (data sheet version 5.0) rather than a PDF; the base part number there drops the last
+letter, the packaging code. X7R: -55 to +125 C, +-15 % over temperature (EIA). All three parts were "Mass
+Production" on Samsung's product pages (checked 2026-12-15).
+
+Values the product board uses: 68 nF 50 V CL10B683KB8NNNC; 100 nF 50 V CL10B104KB8NNNC; 1 uF 25 V CL10B105KA8NNNC.
+Availability (checked 2026-12-15): CL10B104KB8NNNC and CL10B105KA8NNNC stocked at LCSC; CL10B683KB8NNNC not looked
+up. Size for all three: 1.60 +-0.10 x 0.80 +-0.10 x 0.80 +-0.10 mm. X7R loses capacitance with DC bias, most in the
+1 uF part: check Samsung's DC-bias curve where the value matters.
+"""
+
+[links]
+kicad_footprint = "Capacitor_SMD:C_0603_1608Metric (KiCad standard library)"
+
+[[datasheets]]
+title = "Samsung CL10B683KB8NNN data sheet (Component Library, version 5.0)"
+url = "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL10B683KB8NNN"
+
+[[datasheets]]
+title = "Samsung CL10B104KB8NNN data sheet (Component Library, version 5.0)"
+url = "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL10B104KB8NNN"
+
+[[datasheets]]
+title = "Samsung CL10B105KA8NNN data sheet (Component Library, version 5.0)"
+url = "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL10B105KA8NNN"
+
+[model]
+source = "constructed"
+notes = "Covered by the product board's envelope."
+
+[series]
+# capacitance in F, rated voltage in V -> manufacturer part number (Samsung data sheet, version 5.0)
+parts = [
+  { value = 68e-9, voltage = 50.0, mpn = "CL10B683KB8NNNC" },
+  { value = 100e-9, voltage = 50.0, mpn = "CL10B104KB8NNNC" },
+  { value = 1e-6, voltage = 25.0, mpn = "CL10B105KA8NNNC" },
+]
+
+[dims]
+voltage_min = { value = 25.0, unit = "V", evidence = "datasheet", source = "Samsung CL10B105KA8NNN data sheet: 25 V (the 68 nF and 100 nF parts are 50 V)" }
+tolerance = { value = 10.0, unit = "%", evidence = "datasheet", source = "Samsung CL10B data sheets: K = +-10 %" }
+body_length = { value = 1.60, evidence = "datasheet", source = "Samsung CL10B data sheets: 1.60 +-0.10" }
+body_width = { value = 0.80, evidence = "datasheet", source = "Samsung CL10B data sheets: 0.80 +-0.10" }
+height = { value = 0.80, evidence = "datasheet", source = "Samsung CL10B data sheets: 0.80 +-0.10" }
+mass = { value = "", unit = "kg", evidence = "unknown" }

@@ -1,0 +1,8 @@
+part = "purchased/yageo-cfr-25jb-52-1m"
+role = "prototype: reads the dead-man hold node into the module ADC, too weak to charge it"
+status = "design"
+quantity = 1
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-proto-pcb"

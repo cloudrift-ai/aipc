@@ -1,0 +1,341 @@
+{
+  "status": "design; nothing bought or built. Every value from a part spec carries that spec's evidence; the GPU-side figures (input capacitance, transients) are allowances until the prototype measures them.",
+  "prototype": {
+    "allowances": {
+      "card_input_capacitance_f": 0.01,
+      "ambient_c": 45.0,
+      "gate_plateau_v": 3.5,
+      "pump_hold_v": 2.3
+    },
+    "spokes": [
+      {
+        "ref": "J1",
+        "net": "GND",
+        "layer": "B.Cu",
+        "spoke": 0.8,
+        "spokes": 4,
+        "pads": 5,
+        "lane": "G",
+        "amps_per_pad": 2.5,
+        "spoke_total_mm": 3.2,
+        "ipc2152_width_mm": 0.87
+      },
+      {
+        "ref": "J1",
+        "net": "G_IN",
+        "layer": "F.Cu",
+        "spoke": 1.5,
+        "spokes": 4,
+        "pads": 3,
+        "lane": "G",
+        "amps_per_pad": 4.17,
+        "spoke_total_mm": 6.0,
+        "ipc2152_width_mm": 2.36
+      },
+      {
+        "ref": "F1",
+        "net": "G_FUSED",
+        "layer": "F.Cu",
+        "spoke": 2.0,
+        "spokes": 3,
+        "pads": 2,
+        "lane": "G",
+        "amps_per_pad": 6.25,
+        "spoke_total_mm": 6.0,
+        "ipc2152_width_mm": 5.24
+      },
+      {
+        "ref": "F1",
+        "net": "G_IN",
+        "layer": "F.Cu",
+        "spoke": 2.0,
+        "spokes": 3,
+        "pads": 2,
+        "lane": "G",
+        "amps_per_pad": 6.25,
+        "spoke_total_mm": 6.0,
+        "ipc2152_width_mm": 5.24
+      },
+      {
+        "ref": "P1",
+        "net": "GND",
+        "layer": "B.Cu",
+        "spoke": 0.8,
+        "spokes": 4,
+        "pads": 5,
+        "lane": "G",
+        "amps_per_pad": 2.5,
+        "spoke_total_mm": 3.2,
+        "ipc2152_width_mm": 0.87
+      },
+      {
+        "ref": "P1",
+        "net": "G_OUT",
+        "layer": "F.Cu",
+        "spoke": 1.5,
+        "spokes": 4,
+        "pads": 3,
+        "lane": "G",
+        "amps_per_pad": 4.17,
+        "spoke_total_mm": 6.0,
+        "ipc2152_width_mm": 2.36
+      },
+      {
+        "ref": "J2",
+        "net": "GND",
+        "layer": "B.Cu",
+        "spoke": 0.8,
+        "spokes": 4,
+        "pads": 5,
+        "lane": "R",
+        "amps_per_pad": 1.3,
+        "spoke_total_mm": 3.2,
+        "ipc2152_width_mm": 0.24
+      },
+      {
+        "ref": "J2",
+        "net": "R_IN",
+        "layer": "F.Cu",
+        "spoke": 1.5,
+        "spokes": 4,
+        "pads": 3,
+        "lane": "R",
+        "amps_per_pad": 2.17,
+        "spoke_total_mm": 6.0,
+        "ipc2152_width_mm": 0.65
+      },
+      {
+        "ref": "F2",
+        "net": "R_FUSED",
+        "layer": "F.Cu",
+        "spoke": 2.0,
+        "spokes": 3,
+        "pads": 2,
+        "lane": "R",
+        "amps_per_pad": 3.25,
+        "spoke_total_mm": 6.0,
+        "ipc2152_width_mm": 1.45
+      },
+      {
+        "ref": "F2",
+        "net": "R_IN",
+        "layer": "F.Cu",
+        "spoke": 2.0,
+        "spokes": 3,
+        "pads": 2,
+        "lane": "R",
+        "amps_per_pad": 3.25,
+        "spoke_total_mm": 6.0,
+        "ipc2152_width_mm": 1.45
+      },
+      {
+        "ref": "P2",
+        "net": "GND",
+        "layer": "B.Cu",
+        "spoke": 0.8,
+        "spokes": 4,
+        "pads": 3,
+        "lane": "R",
+        "amps_per_pad": 2.17,
+        "spoke_total_mm": 3.2,
+        "ipc2152_width_mm": 0.65
+      },
+      {
+        "ref": "P2",
+        "net": "R_OUT",
+        "layer": "F.Cu",
+        "spoke": 1.5,
+        "spokes": 4,
+        "pads": 3,
+        "lane": "R",
+        "amps_per_pad": 2.17,
+        "spoke_total_mm": 6.0,
+        "ipc2152_width_mm": 0.65
+      }
+    ],
+    "soft_start": {
+      "slope_v_per_ms": 0.85,
+      "ramp_ms": 14.1,
+      "inrush_a_at_card_c": 8.5,
+      "pfet_ramp_energy_j": 0.72
+    },
+    "off_chain": {
+      "pnp_base_ma": 0.119,
+      "npn_collector_ma": 0.126,
+      "npn_base_ua": 16.0,
+      "gate_pull_up_ma_min": 9.52,
+      "turn_off_ms": 0.138
+    },
+    "dead_man": {
+      "hold_v": 2.3,
+      "release_ms": 53.1
+    },
+    "lanes": {
+      "G": {
+        "amps": 12.5,
+        "fuse": "littelfuse-0287020",
+        "fuse_derated_a": 15.0,
+        "pfet_w": 1.5,
+        "pfet_tj_c": 104.8,
+        "inrush_i2t_a2s": 1.02,
+        "fuse_melting_i2t_a2s": 520.0,
+        "discharge": {
+          "peak_a": 0.057,
+          "peak_w": 0.72,
+          "tau_s": 2.2,
+          "to_0v5_s": 7.1
+        },
+        "hall_v_at_lane_a": 0.33
+      },
+      "R": {
+        "amps": 6.5,
+        "fuse": "littelfuse-0287010",
+        "fuse_derated_a": 8.0,
+        "pfet_w": 0.4,
+        "pfet_tj_c": 61.2,
+        "inrush_i2t_a2s": 1.02,
+        "fuse_melting_i2t_a2s": 115.0,
+        "discharge": {
+          "peak_a": 0.057,
+          "peak_w": 0.72,
+          "tau_s": 2.2,
+          "to_0v5_s": 7.1
+        },
+        "hall_v_at_lane_a": 0.172
+      }
+    },
+    "adc": {
+      "vout_divider_reads_v_at_12v6": 1.145,
+      "hall_zero_v": 1.65,
+      "hall_full_scale_v": [
+        0.33,
+        2.97
+      ]
+    },
+    "supply_3v3_ma": 60.0
+  },
+  "product": {
+    "lanes": {
+      "P12": {
+        "devices": 3,
+        "rimon_ohm": 549.0,
+        "rilim_ohm": 604.0,
+        "rated_a": 50.0,
+        "iocp_a": [
+          93.9,
+          100.6,
+          107.8
+        ],
+        "fast_trip_min_a": 174.7,
+        "cem_excursion_at_min_blanking_a": 89.9,
+        "cem_peak_100us_a": 150.0,
+        "soft_start_ms": 20.4,
+        "inrush_a_at_card_c": 6.18,
+        "soa_w_sqrt_s": 1.85,
+        "qod_to_vfb_s_at_card_c": 2.9,
+        "efuse_w_each": 0.278,
+        "efuse_tj_c": 50.5
+      },
+      "P8": {
+        "devices": 1,
+        "rimon_ohm": 1820.0,
+        "rilim_ohm": 665.0,
+        "rated_a": 12.5,
+        "iocp_a": [
+          28.3,
+          30.3,
+          32.5
+        ],
+        "fast_trip_min_a": 52.7,
+        "cem_excursion_at_min_blanking_a": 22.5,
+        "cem_peak_100us_a": 37.5,
+        "soft_start_ms": 20.4,
+        "inrush_a_at_card_c": 6.18,
+        "soa_w_sqrt_s": 5.56,
+        "qod_to_vfb_s_at_card_c": 8.7,
+        "efuse_w_each": 0.156,
+        "efuse_tj_c": 48.1
+      },
+      "S": {
+        "devices": 1,
+        "rimon_ohm": 1820.0,
+        "rilim_ohm": 665.0,
+        "rated_a": 12.5,
+        "iocp_a": [
+          28.3,
+          30.3,
+          32.5
+        ],
+        "fast_trip_min_a": 52.7,
+        "cem_excursion_at_min_blanking_a": 22.5,
+        "cem_peak_100us_a": 37.5,
+        "soft_start_ms": 20.4,
+        "inrush_a_at_card_c": 6.18,
+        "soa_w_sqrt_s": 5.56,
+        "qod_to_vfb_s_at_card_c": 8.7,
+        "efuse_w_each": 0.156,
+        "efuse_tj_c": 48.1
+      },
+      "R": {
+        "devices": 1,
+        "rimon_ohm": 4530.0,
+        "rilim_ohm": 1650.0,
+        "rated_a": 6.5,
+        "iocp_a": [
+          11.4,
+          12.2,
+          13.1
+        ],
+        "fast_trip_min_a": 21.2,
+        "cem_excursion_at_min_blanking_a": 9.8,
+        "cem_peak_100us_a": 14.8,
+        "soft_start_ms": 20.4,
+        "inrush_a_at_card_c": 6.18,
+        "soa_w_sqrt_s": 5.56,
+        "qod_to_vfb_s_at_card_c": 8.7,
+        "efuse_w_each": 0.042,
+        "efuse_tj_c": 45.8
+      }
+    },
+    "blanking_ms": [
+      25.5,
+      102.1
+    ],
+    "viref_v": [
+      0.967,
+      1.004,
+      1.043
+    ],
+    "hold_sense_max_v": 0.306,
+    "en_off_v": [
+      0.838,
+      0.898
+    ],
+    "en_clear_v": 0.0001,
+    "dead_man_release_ms": [
+      110.9,
+      287.4
+    ],
+    "adc_v": {
+      "imon_at_iocp": 1.004,
+      "imon_at_fast_trip_max": 2.23,
+      "vout_at_12v6": 1.145,
+      "vout_at_tvs_clamp": 1.81
+    },
+    "logic_supply": {
+      "i_3v3_ma": 32.8,
+      "ldo_w": 0.305,
+      "ldo_tj_c": 66.4
+    },
+    "allowances": {
+      "card_input_capacitance_f": 0.01,
+      "ambient_c": 45.0,
+      "v3v3_band": [
+        3.234,
+        3.3659999999999997
+      ],
+      "riser_3v3_a": 1.0,
+      "pump_hold_v": 2.4
+    }
+  }
+}

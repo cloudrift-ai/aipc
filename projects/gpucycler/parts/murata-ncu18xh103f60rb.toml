@@ -1,0 +1,8 @@
+part = "purchased/murata-ncu18xh103f60rb"
+role = "product board: the 12V-2x6 connector thermistors, one per channel"
+status = "design"
+quantity = 2
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-pcb"

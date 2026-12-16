@@ -1,0 +1,46 @@
+id = "microchip-mcp1792-3302h-db"
+name = "Microchip MCP1792-3302H/DB 55 V, 100 mA, 3.3 V LDO, SOT-223-3"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Data sheet DS20006229D (MCP1792/3). microchip.com refuses scripted downloads; the copy read is LCSC's unaltered copy
+of Microchip's PDF. MCP1792-3302H/DB is the tube part; MCP1792T-3302H/DB is tape and reel (p.31). Availability
+(checked 2026-12-15): stocked at LCSC (thin) and at DigiKey.
+
+Operating input 4.5-55 V, 70 V absolute maximum (transients) (p.1, p.3); 100 mA continuous, foldback corner 230 typ
+/ 370 mA max, 10 mA into a short (p.3). VOUT +-2 % (-40 to 85 C), +-3 % to 150 C. UVLO 2.7 V rising, 2.4 V falling
+(p.4). Thermal shutdown 175 C, 15 C hysteresis (p.5). The MCP1792 has no shutdown pin (that is the MCP1793).
+Capacitors (4.2-4.3 p.13): COUT 2.2 uF ceramic or more for stability (3.3 uF recommended for transients), X7R or
+X8R, low ESR; CIN 2.2-10 uF ceramic rated for the input voltage after DC-bias derating. The electrical tables use
+CIN = COUT = 2.2 uF X7R.
+Pinout SOT-223-3 (DB, p.2): 1 VIN, 2 GND, 3 VOUT, tab GND. Package C04-032B (p.20): 6.5 x 3.5 mm body, 7.0 mm over
+the leads, 1.80 mm max, 2.30 pitch. Land pattern C04-2032A (p.21): pads 0.95 x 1.90 max at 2.30 pitch, tab pad
+3.25 max wide, 6.10 between pad rows.
+Heat at 12 V in: (12 - 3.3) V x I_out; 0.44 W at 50 mA is about 30 C over ambient at 70 C/W.
+"""
+
+[links]
+product = "https://www.microchip.com/en-us/product/MCP1792"
+kicad_footprint = "Package_TO_SOT_SMD:SOT-223-3_TabPin2 (KiCad standard library)"
+
+[[datasheets]]
+title = "Microchip DS20006229D, MCP1792/3 100 mA high-voltage automotive LDO (LCSC-hosted copy)"
+url = "https://datasheet.lcsc.com/datasheet/pdf/9d567c98b2b7b6405623dfe738c2e006.pdf?productCode=C638614"
+
+[model]
+source = "constructed"
+notes = "Covered by the product board's envelope."
+
+[dims]
+vin_max = { value = 55.0, unit = "V", evidence = "datasheet", source = "DS20006229D p.3: operating VIN 4.5-55 V" }
+vin_abs_max = { value = 70.0, unit = "V", evidence = "datasheet", source = "DS20006229D p.3 absolute maximum: input voltage +70 V" }
+vin_min = { value = 4.5, unit = "V", evidence = "datasheet", source = "DS20006229D p.3: operating VIN 4.5-55 V" }
+vout = { value = 3.3, unit = "V", evidence = "datasheet", source = "DS20006229D p.31 ordering: output code 33 = 3.3 V; +-2 % at -40 to 85 C (p.3)" }
+iout_max = { value = 0.1, unit = "A", evidence = "datasheet", source = "DS20006229D p.3: maximum continuous output current 100 mA min" }
+dropout_max = { value = 0.4, unit = "V", evidence = "datasheet", source = "DS20006229D p.4: 250 typ, 400 max mV at 100 mA, -40 to 85 C (1200 mV max at -40 to 150 C)" }
+iq_typ = { value = 25e-6, unit = "A", evidence = "datasheet", source = "DS20006229D p.3: IQ 25 typ, 45 max uA at no load" }
+theta_ja = { value = 70.0, unit = "C/W", evidence = "datasheet", source = "DS20006229D p.5: SOT-223-3 RthJA 70 C/W, JEDEC 4-layer board, 1 oz copper" }
+tj_max = { value = 150.0, unit = "C", evidence = "datasheet", source = "DS20006229D p.3: operating junction -40 to +150 C (175 C absolute maximum)" }
+cin_min = { value = 2.2e-6, unit = "F", evidence = "datasheet", source = "DS20006229D 4.3 p.13: CIN 2.2-10 uF ceramic" }
+cout_min = { value = 2.2e-6, unit = "F", evidence = "datasheet", source = "DS20006229D 4.2 p.13: COUT 2.2 uF minimum ceramic for stability, 3.3 uF recommended" }
+mass = { value = "", unit = "kg", evidence = "unknown" }

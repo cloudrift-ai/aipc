@@ -1,0 +1,8 @@
+part = "purchased/pcie-6pin-extension-cable"
+role = "prototype: the riser lane's output pigtail (cut extension, female end to the riser's 6-pin header)"
+status = "design"
+quantity = 1
+systems = ["cycler"]
+
+[assembly]
+not_modeled = "flexible cable"

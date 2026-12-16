@@ -12,7 +12,7 @@ define hwkit
 	@for b in $(BUILD); do echo "== $$b: hwkit $(1)"; (cd projects/$$b && $(HWKIT) $(1)) || exit 1; done
 endef
 
-.PHONY: help setup lint format test all cad render check datasheets plates gcode clean-gcode clean
+.PHONY: help setup lint format test all cad render check datasheets plates gcode pcb clean-gcode clean
 # The slicer updates one shared print/gcode/manifest.json per build.
 .NOTPARALLEL:
 
@@ -30,6 +30,7 @@ help:
 	@echo "make datasheets  - download the datasheets of each build's parts into parts/*/*/datasheets/ (not committed)"
 	@echo "make plates      - pack the printed parts into print plates (3MF) in print/"
 	@echo "make gcode       - slice the plates with OrcaSlicer into print/gcode/ (not committed); PLATES=\"<plate> ...\" for some"
+	@echo "make pcb         - build, route, check and export the PCBs of builds with [[pcb]] boards (KiCad 10, Freerouting); BOARDS=\"<board> ...\" for some"
 	@echo "make clean-gcode - delete generated G-code"
 	@echo "Override slicer detection with ORCA=\"<command>\" (OrcaSlicer 2.5.x; base presets vendored in hwkit/printers/)."
 
@@ -75,6 +76,10 @@ plates: setup
 
 gcode: setup
 	$(call hwkit,slice $(PLATES))
+
+# Only the builds that have [[pcb]] boards in build.toml.
+pcb: setup
+	@for b in $(BUILD); do if grep -q '^\[\[pcb\]\]' projects/$$b/build.toml; then echo "== $$b: hwkit pcb"; (cd projects/$$b && $(HWKIT) pcb $(BOARDS)) || exit 1; fi; done
 
 clean-gcode:
 	rm -rf $(addprefix projects/,$(addsuffix /print/gcode,$(BUILD)))

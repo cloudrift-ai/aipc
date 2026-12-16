@@ -1,0 +1,8 @@
+part = "purchased/onsemi-2n3906"
+role = "prototype: each lane's OFF switch, pulling the P-FET's gate to its source"
+status = "design"
+quantity = 2
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-proto-pcb"

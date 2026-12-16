@@ -1,0 +1,8 @@
+part = "purchased/yageo-cfr-25jb-52-10k"
+role = "prototype: the voltage dividers' bottom"
+status = "design"
+quantity = 3
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-proto-pcb"

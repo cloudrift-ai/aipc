@@ -1,0 +1,8 @@
+part = "purchased/tdk-fg18x7r1e105k"
+role = "prototype: the dead-man pump's hold capacitor"
+status = "design"
+quantity = 1
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-proto-pcb"

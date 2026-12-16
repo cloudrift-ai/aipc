@@ -1,0 +1,8 @@
+part = "purchased/vishay-bat85s"
+role = "prototype: the dead-man pump's clamp and rectifier"
+status = "design"
+quantity = 2
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-proto-pcb"

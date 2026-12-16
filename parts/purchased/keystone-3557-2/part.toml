@@ -1,0 +1,36 @@
+id = "keystone-3557-2"
+name = "Keystone 3557-2 PCB fuse holder for ATO/ATC blade fuses, 30 A"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+The prototype's lane fuse holder, one per lane, right after each input header. Four pins on a 13.5 x 3.4 mm
+rectangle: each end clip has two pins. UL 30 A at 500 V AC; nylon 4/6 UL 94V-0; -50 to +145 C.
+The recommended hole (1.6 mm) is barely larger than the 1.57 mm pin; with the 0.41 mm contact stock the pin's
+diagonal is about 1.62 mm (derived). Keystone's own recommendation wins (docs/pcb.md), but dry-fit one holder in a
+test board before ordering, and enlarge the holes if it doesn't seat. Installed with the fuse it stands about
+19-20 mm tall, so the 2 mm tall-part spacing applies.
+keyelco.com's product pages refuse automated fetches; the catalog page below is Keystone's own PDF.
+"""
+
+[links]
+product = "https://www.keyelco.com/product.cfm/product_id/783"
+
+[[datasheets]]
+title = "Keystone catalog M65 p.41, standard automotive blade fuse clips and holders"
+url = "https://www.keyelco.com/userAssets/file/M65p41.pdf"
+
+[model]
+source = "constructed"
+notes = "Dimensioned envelope: holder body with a fitted ATO fuse."
+
+[dims]
+body_length = { value = 19.8, evidence = "datasheet", source = "M65 p.41: 0.780 in" }
+body_width = { value = 6.8, evidence = "datasheet", source = "M65 p.41: 0.265 in" }
+body_height = { value = 7.4, evidence = "datasheet", source = "M65 p.41: 0.290 in" }
+pin_spacing_long = { value = 13.5, evidence = "datasheet", source = "M65 p.41: 0.530 in between the clips' pins" }
+pin_spacing_cross = { value = 3.4, evidence = "datasheet", source = "M65 p.41: 0.134 in across each clip" }
+pcb_hole_diameter = { value = 1.6, evidence = "datasheet", source = "M65 p.41 mounting detail: 0.063 in, 4 places" }
+pin_width = { value = 1.57, evidence = "datasheet", source = "M65 p.41: 0.062 in" }
+current = { value = 30.0, unit = "A", evidence = "datasheet", source = "M65 p.41: UL 30 A" }
+installed_height = { value = 20.0, evidence = "allowance", source = "holder 7.4 mm plus the fuse body seated in it (derived, not dimensioned)" }
+mass = { value = "", unit = "kg", evidence = "unknown" }

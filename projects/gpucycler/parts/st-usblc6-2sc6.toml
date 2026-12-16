@@ -1,0 +1,8 @@
+part = "purchased/st-usblc6-2sc6"
+role = "product board: ESD protection on the USB data lines and VBUS"
+status = "design"
+quantity = 1
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-pcb"

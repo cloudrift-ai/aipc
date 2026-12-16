@@ -1,0 +1,32 @@
+id = "grayhill-78b02st"
+name = "Grayhill 78B02ST 2-position SPST DIP switch, through-hole, raised slides, sealed"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+The prototype's lock-on switch. Position 1 sits in series between the controller's pump pin and the dead-man pump:
+switch open, the firmware can't reach the pump, so the channel is locked on. The controller reads the far side of
+the switch on a second pin to report the lock. Position 2 is spare.
+Ships with the slides ON. 150 mA at 30 V DC switching, 4 A carry; contact resistance 30 mOhm initial.
+"""
+
+[links]
+product = "https://grayhill.com/products/switches/dip-switches/78-series/"
+
+[[datasheets]]
+title = "Grayhill Series 78 thru-hole DIP switch, SPST to 4PST slide, Rev 2025/11"
+url = "https://grayhill.com/wp-content/uploads/media/78-datasheet.pdf"
+
+[model]
+source = "constructed"
+notes = "Covered by the PCB's envelope."
+
+[dims]
+pitch = { value = 2.54, evidence = "datasheet", source = "78 datasheet p.1: 0.100 +-0.005 in" }
+row_spacing = { value = 7.62, evidence = "datasheet", source = "78 datasheet p.1: 0.300 +0.030/-0.000 in" }
+body_length = { value = 7.1, evidence = "datasheet", source = "78 datasheet p.2: 0.280 in (2 positions)" }
+body_width = { value = 9.65, evidence = "datasheet", source = "78 datasheet p.1: 0.380 in" }
+body_height = { value = 7.49, evidence = "datasheet", source = "78 datasheet p.2: 0.295 in over the raised slide" }
+pin_width = { value = 0.51, evidence = "datasheet", source = "78 datasheet p.1: 0.020 in" }
+pin_thickness = { value = 0.30, evidence = "datasheet", source = "78 datasheet p.1: 0.012 in" }
+switching_current = { value = 0.15, unit = "A", evidence = "datasheet", source = "78 datasheet p.2: 150 mA at 30 V DC" }
+mass = { value = "", unit = "kg", evidence = "unknown" }

@@ -1,0 +1,27 @@
+id = "pcie-12v2x6-extension-cable"
+name = "12V-2x6 extension cable, 16 AWG, cut to make the product board's GPU output pigtails"
+category = "purchased"
+evidence = "listing"
+no_datasheet_reason = "Generic cable: any 12V-2x6 extension with 16 AWG power wires and four sideband wires; the board uses its female (GPU-side) end only."
+notes = """
+Output pigtail source for the product board: cut a 12V-2x6 extension and keep its female end, which plugs into the
+GPU's 12V-2x6 header. Strip the cut end and solder the twelve power wires and the four sideband wires into the
+board's pigtail holes. The 12V-2x6 changes from 12VHPWR are in the header (longer power pins, shorter sideband
+pins, marked H++; Intel ATX 3.1 design guide 336521 p.61): check that the extension's female end seats fully on the
+GPU's header and latches. Check that all four sideband wires are present (S1-S4), not only the two sense lines.
+16 AWG: 1.3 mm conductor, about 2.2-2.5 mm over the insulation; the sideband wires' gauge depends on the cable.
+Check the gauge printed on the jacket, and the pinout with a meter (12 V on pins 1-6, ground on 7-12, S1-S4
+straight through) before soldering.
+"""
+
+[model]
+source = "constructed"
+notes = "Not modelled: flexible cable."
+
+[dims]
+wire_awg = { value = 16, unit = "AWG", evidence = "listing", source = "the seller's listing of the cable bought (required: 16 AWG power wires); check the jacket print" }
+power_wires = { value = 12, unit = "count", evidence = "standard", source = "Intel ATX 3.1 design guide 336521 Rev 2.1a Table 5-7: 12V-2x6 pins 1-6 +12 V, 7-12 COM" }
+sideband_wires = { value = 4, unit = "count", evidence = "standard", source = "Intel ATX 3.1 design guide 336521 Rev 2.1a Table 5-7: sideband S1-S4" }
+sideband_wire_awg = { value = "", unit = "AWG", evidence = "unknown", note = "depends on the cable bought" }
+conductor_diameter = { value = 1.5, evidence = "allowance", note = "16 AWG stranded, about 1.3 mm solid equivalent; holes sized for 1.5 mm" }
+mass = { value = "", unit = "kg", evidence = "unknown" }

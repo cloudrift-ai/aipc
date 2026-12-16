@@ -1,0 +1,75 @@
+id = "molex-455860005"
+name = "Molex 45586-0005 Mini-Fit Jr. PCI Express 8-circuit right-angle header (2 x 4, 4.20 mm)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+The PCIe 8-pin input on both boards: on the prototype the GPU lead's input and the riser feed; on the product board
+each 8-pin lane's input (B and C on each channel) and the board's riser feed. The PSU's own 6+2 cable plugs in
+unchanged. PCIe ("special polarization") keying, so an EPS/CPU 8-pin plug can't mate.
+
+Pin map (Intel ATX 3.1 design guide 336521 Rev 2.1a Table 5-5 p.58, PCIe CEM numbering): 1, 2, 3 +12 V; 4 SENSE1;
+5 COM; 6 SENSE0; 7, 8 COM. The PSU's cable ties both sense lines to ground, so on these boards pins 4-8 are all
+ground. Molex's circuit numbers are the CEM numbers: on 455860000-SD the latch sits over circuits 5-8, on the side
+away from the PCB, and PCIe cables carry their ground wires on the latch side (secondary sources; checked against
+the drawing's front view). So the +12 V row (1-3) is the tail row nearer the board edge. Check one real header and
+one PSU cable with a meter before the first power-up.
+
+Sales drawing 455860000-SD rev A4 (2024-05-24): 4.20 mm pitch in both directions, Ø1.80 +-0.05 contact holes,
+Ø3.00 +-0.05 peg holes on the line coaxial with the outer columns, 7.30 mm from the peg line to the near tail row.
+Mating face flush with the board edge puts the peg line 6.6 mm from the edge (peg 6.6 mm behind the mating face).
+Housing 18.0 mm wide, 12.8 mm deep, top about 10.0 mm above the board, latch away from the board.
+Ratings (PS-5556-001 rev H2 Table 3): brass terminals, 16/18 AWG, 30 C rise: 7 A per contact with 7-10 circuits
+energized; ATX 3.1 gives 7.0 A per pin for the 2 x 4 with all 8 energized. 30 mating cycles. Nylon UL 94V-0.
+Drawing note 6: not designed for current sharing; note 9: don't mate or unmate live.
+
+molex.com refuses scripted downloads: the drawing and specs were read in a browser at the URLs below.
+KiCad has no footprint for it (its 5569 Mini-Fit footprints put the rows 5.5 mm apart), so the boards' generator
+draws it from the dims below.
+"""
+
+[links]
+product = "https://www.molex.com/en-us/products/part-detail/455860005"
+
+[[datasheets]]
+title = "Molex sales drawing 455860000-SD rev A4, 8 ckt RA header, special polarization, Mini-Fit Jr."
+url = "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/455/45586/455860005_sd.pdf"
+
+[[datasheets]]
+title = "Molex PS-5556-001 rev H2, Mini-Fit Jr. connector system product specification"
+url = "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/555/5556/PS-5556-001-001.pdf"
+
+[[datasheets]]
+title = "Intel ATX 3.1 design guide 336521 Rev 2.1a (PCIe 2 x 4 pin assignment, Table 5-5)"
+url = "https://cdrdv2-public.intel.com/336521/336521_336521_ATX_3.1_Design_Guide_2.1a.pdf"
+
+[model]
+source = "constructed"
+notes = "Dimensioned envelope: housing and a mated plug, from the dims below."
+
+[pcb]
+# Pin map and land pattern, drawn by the generator (frame: x along the board edge, +y into the board, edge at y = 0,
+# viewed from the component side; Molex 455860000-SD recommended PCB layout).
+pins_12v = [1, 2, 3]
+pins_12v_row = 1
+circuit_x = { "1" = 6.30, "2" = 2.10, "3" = -2.10, "4" = -6.30, "5" = 6.30, "6" = 2.10, "7" = -2.10, "8" = -6.30 }
+
+[dims]
+pitch = { value = 4.20, evidence = "datasheet", source = "455860000-SD: 4.20 +-0.10 non-accumulative" }
+row_pitch = { value = 4.20, evidence = "datasheet", source = "455860000-SD recommended PCB layout: rows 4.20 +-0.10" }
+hole_diameter = { value = 1.80, evidence = "datasheet", source = "455860000-SD: contact holes 1.80 +-0.05" }
+peg_hole_diameter = { value = 3.00, evidence = "datasheet", source = "455860000-SD: peg holes 3.00 +-0.05" }
+peg_to_near_row = { value = 7.30, evidence = "datasheet", source = "455860000-SD: 7.30 +-0.08 from the peg line to the near contact row" }
+face_to_peg = { value = 6.6, evidence = "datasheet", source = "455860000-SD side view: peg centre 6.6 behind the mating face" }
+tail_row_to_face = { value = 13.9, evidence = "datasheet", source = "455860000-SD: 6.6 face to peg + 7.30 peg to near row (derived sum)" }
+body_width = { value = 18.0, evidence = "datasheet", source = "455860000-SD front view: 18.00" }
+body_depth = { value = 12.8, evidence = "datasheet", source = "455860000-SD side view: 12.8 from the mating face" }
+body_height = { value = 10.0, evidence = "datasheet", source = "455860000-SD: 9.6 housing plus 0.40 standoff (derived)" }
+contact_current = { value = 7.0, unit = "A", evidence = "datasheet", source = "PS-5556-001 rev H2 Table 3: 7 A, 7-10 circuits, 16/18 AWG, 30 C rise; ATX 3.1 p.57" }
+mating_cycles = { value = 30, unit = "count", evidence = "datasheet", source = "PS-5556-001 rev H2 sec. 4.5" }
+mass = { value = "", unit = "kg", evidence = "unknown" }
+
+[[provides]]
+type = "pcie-8pin"
+count = 1
+evidence = "datasheet"
+note = "accepts a PSU 6+2 PCIe plug"

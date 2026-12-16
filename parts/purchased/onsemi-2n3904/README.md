@@ -47,6 +47,7 @@ Mass is not published in either datasheet or on the product page.
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
 | [fanctl](../../../projects/fanctl/parts/onsemi-2n3904.md) | 4 | selected | one per channel: pulls the fan's PWM line low; off means full speed |
+| [gpucycler](../../../projects/gpucycler/parts/onsemi-2n3904.md) | 5 | design | prototype: the OFF drivers (one per lane, from the dead-man pump), the discharge switches and the PERST# hold |
 
 ## Model
 

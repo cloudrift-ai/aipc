@@ -1,0 +1,31 @@
+id = "tdk-fg18x7r1e105k"
+name = "TDK FG18X7R1E105KRT06 radial MLCC, X7R, 1 uF, 25 V, 2.5 mm lead pitch"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Through-hole ceramic capacitor for the prototype: the dead-man pump's hold capacitor. X7R, +-10 %, dipped, leads 0.5 mm on a 2.5 mm pitch
+(taped parts hold the pitch, 2.5 +0.5/-0.2 mm); body 4.0 x 5.5 x 2.5 mm max; -55 to +125 C.
+product.tdk.com refuses automated downloads; the values were read from the LCSC-hosted copy of TDK's catalog
+(November 2024) and must be re-checked against product.tdk.com.
+"""
+
+[links]
+product = "https://product.tdk.com/en/search/capacitor/ceramic/lead-mlcc/info?part_no=FG18X7R1E105KRT06"
+
+[[datasheets]]
+title = "TDK MLCC with dipped radial lead FG series catalog, November 2024 (LCSC-hosted copy)"
+url = "https://atta.szlcsc.com/upload/public/pdf/source/20241219/1CD53C8E328EBA43892A13D0D0F842A2.pdf"
+
+[model]
+source = "constructed"
+notes = "Covered by the PCB's envelope."
+
+[dims]
+capacitance = { value = 1e-6, unit = "F", evidence = "datasheet", source = "TDK FG catalog p.35 (FG18 list)" }
+voltage = { value = 25.0, unit = "V", evidence = "datasheet", source = "TDK FG catalog p.35" }
+body_width = { value = 4.0, evidence = "datasheet", source = "TDK FG catalog p.32: 4.0 max" }
+body_height = { value = 5.5, evidence = "datasheet", source = "TDK FG catalog p.32: 5.5 max" }
+body_thickness = { value = 2.5, evidence = "datasheet", source = "TDK FG catalog p.32: 2.5 max" }
+lead_pitch = { value = 2.5, evidence = "datasheet", source = "TDK FG catalog p.42 taping: 2.5 +0.5/-0.2" }
+lead_diameter = { value = 0.6, evidence = "datasheet", source = "TDK FG catalog p.32: 0.5 +0.10/-0.03, max used" }
+mass = { value = "", unit = "kg", evidence = "unknown" }

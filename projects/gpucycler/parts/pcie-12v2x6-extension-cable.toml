@@ -1,0 +1,8 @@
+part = "purchased/pcie-12v2x6-extension-cable"
+role = "product board: each channel's 12V-2x6 GPU output pigtail (cut extension, female end to the card)"
+status = "design"
+quantity = 2
+systems = ["cycler"]
+
+[assembly]
+not_modeled = "flexible cable"

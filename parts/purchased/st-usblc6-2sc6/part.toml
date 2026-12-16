@@ -1,0 +1,36 @@
+id = "st-usblc6-2sc6"
+name = "ST USBLC6-2SC6 two-line USB ESD protection with VBUS clamp, SOT23-6L"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+Datasheet DS4260 Rev 7 (Dec 2021). Marking UL26. Availability (checked 2026-12-15): stocked at LCSC and DigiKey.
+
+Pinout (p.1): 1 I/O1, 2 GND, 3 I/O2, 4 I/O2, 5 VBUS, 6 I/O1. Pins 1/6 and 3/4 are the same line (flow-through):
+route D+ through 1 to 6 and D- through 3 to 4 (or the other way), GND to the plane, VBUS to the USB 5 V with 100 nF
+to GND (Fig. 13 p.9, Fig. 17 p.11). VBUS is the clamp reference (VBR 6 V min, VRM 5.25 V): tie it to the
+connector's VBUS, never to 12 V. Place it next to the connector with short tracks (2.3 p.6).
+Clamping (Table 2 p.2, 8/20 us, I/O to GND): 12 V max at 1 A, 17 V at 5 A. IEC 61000-4-2 level 4: 15 kV air, 8 kV
+contact (p.1). Package (Table 3 p.12): 2.8-3.05 x 1.5-1.75 mm body, 2.6-3.0 over the leads, 1.45 max. Footprint
+(Fig. 19 p.13): pads 0.60 x 1.20, 0.95 pitch, 2.30 between pad-row centres.
+"""
+
+[links]
+product = "https://www.st.com/en/protections-and-emi-filters/usblc6-2.html"
+kicad_footprint = "Package_TO_SOT_SMD:SOT-23-6 (KiCad standard library)"
+
+[[datasheets]]
+title = "ST DS4260 Rev 7, USBLC6-2 very low capacitance ESD protection"
+url = "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+
+[model]
+source = "constructed"
+notes = "Covered by the product board's envelope."
+
+[dims]
+vrwm = { value = 5.25, unit = "V", evidence = "datasheet", source = "DS4260 Rev 7 Table 2 p.2: IRM 10 typ / 150 max nA at VRM 5.25 V" }
+vbr_min = { value = 6.0, unit = "V", evidence = "datasheet", source = "DS4260 Rev 7 Table 2 p.2: VBR 6 V min at 1 mA (VBUS to GND)" }
+vcl_max_1a = { value = 12.0, unit = "V", evidence = "datasheet", source = "DS4260 Rev 7 Table 2 p.2: VCL 12 V max at 1 A, 8/20 us, I/O to GND" }
+line_capacitance = { value = 2.5e-12, unit = "F", evidence = "datasheet", source = "DS4260 Rev 7 Table 2 p.2: C(I/O-GND) 2.5 typ, 3.5 max pF at VR 1.65 V" }
+line_capacitance_max = { value = 3.5e-12, unit = "F", evidence = "datasheet", source = "DS4260 Rev 7 Table 2 p.2: C(I/O-GND) 3.5 pF max" }
+height = { value = 1.45, evidence = "datasheet", source = "DS4260 Rev 7 Table 3 p.12: A 1.45 max" }
+mass = { value = "", unit = "kg", evidence = "unknown" }

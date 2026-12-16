@@ -1,0 +1,8 @@
+part = "purchased/grayhill-78b02st"
+role = "prototype: the lock-on switch (position 1 open: the channel can't be turned off)"
+status = "design"
+quantity = 1
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-proto-pcb"

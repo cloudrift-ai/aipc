@@ -1,0 +1,495 @@
+{
+  "date": "2026-12-15",
+  "summary": {
+    "PROVISIONAL": 1,
+    "PASS": 2,
+    "BLOCKED": 3
+  },
+  "lint": [],
+  "assembly_errors": [],
+  "checks": [
+    {
+      "type": "usb-host-port",
+      "systems": [
+        "cycler"
+      ],
+      "requirers": [
+        "gct-usb4105-gf-a-120",
+        "weact-blackpill-f411"
+      ],
+      "providers": [
+        "system"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 2 x usb-host-port, have 2",
+      "weak_evidence": [
+        "system:usb-host-port(assumed)"
+      ]
+    },
+    {
+      "type": "pin-socket-1x20",
+      "systems": [
+        "cycler"
+      ],
+      "requirers": [
+        "weact-blackpill-f411"
+      ],
+      "providers": [
+        "sullins-pptc201lfbn-rc",
+        "weact-blackpill-f411"
+      ],
+      "rule": "value",
+      "status": "PASS",
+      "detail": "weact-blackpill-f411 needs 1 x 20, 2.54 mm; provided by sullins-pptc201lfbn-rc, weact-blackpill-f411",
+      "note": "",
+      "weak_evidence": []
+    },
+    {
+      "type": "pin-socket-1x20",
+      "systems": [
+        "cycler"
+      ],
+      "requirers": [
+        "weact-blackpill-f411"
+      ],
+      "providers": [
+        "sullins-pptc201lfbn-rc",
+        "weact-blackpill-f411"
+      ],
+      "rule": "count",
+      "status": "PASS",
+      "detail": "need 2 x pin-socket-1x20=1 x 20, 2.54 mm, have 4",
+      "weak_evidence": []
+    }
+  ],
+  "coverage": [
+    {
+      "part": "pcie-12v2x6-extension-cable",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: flexible cable"
+    },
+    {
+      "part": "pcie-6pin-extension-cable",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: flexible cable"
+    },
+    {
+      "part": "pcie-8pin-extension-cable",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: flexible cable"
+    }
+  ],
+  "renders": [],
+  "datasheets": [
+    {
+      "part": "allegro-acs773lcb-050b-pff",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.allegromicro.com/-/media/files/datasheets/acs773-datasheet.pdf (run make datasheets)"
+    },
+    {
+      "part": "aos-ao3400a",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.aosmd.com/res/datasheets/AO3400A.pdf (run make datasheets)"
+    },
+    {
+      "part": "aos-ao3400a",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.aosmd.com/res/packaging_information/SOT23.pdf (run make datasheets)"
+    },
+    {
+      "part": "cts-219-2mstr",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.ctscorp.com/Files/DataSheets/Switches/DIP-Switches/CTS-Switches-DIP-219-Series-Datasheet.pdf (run make datasheets)"
+    },
+    {
+      "part": "everlight-19-217-ghc-yr1s2-6t",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://everlightamericas.com/datasheets/19-217-GHC-YR1S2-6T.pdf (run make datasheets)"
+    },
+    {
+      "part": "gct-usb4105-gf-a-120",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://gct.co/files/drawings/usb4105.pdf (run make datasheets)"
+    },
+    {
+      "part": "grayhill-78b02st",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://grayhill.com/wp-content/uploads/media/78-datasheet.pdf (run make datasheets)"
+    },
+    {
+      "part": "keystone-3557-2",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.keyelco.com/userAssets/file/M65p41.pdf (run make datasheets)"
+    },
+    {
+      "part": "littelfuse-0287010",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://atta.szlcsc.com/upload/public/pdf/source/20241219/91E04417F12BBD778DD48F2D605DED7D.pdf (run make datasheets)"
+    },
+    {
+      "part": "littelfuse-0287020",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://atta.szlcsc.com/upload/public/pdf/source/20241219/91E04417F12BBD778DD48F2D605DED7D.pdf (run make datasheets)"
+    },
+    {
+      "part": "littelfuse-smdj12a",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.littelfuse.com/assetdocs/littelfuse-tvs-diode-smdj-datasheet?assetguid=2d9772b3-822b-4362-914d-b74e0a706638 (run make datasheets)"
+    },
+    {
+      "part": "microchip-mcp1792-3302h-db",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://datasheet.lcsc.com/datasheet/pdf/9d567c98b2b7b6405623dfe738c2e006.pdf?productCode=C638614 (run make datasheets)"
+    },
+    {
+      "part": "molex-2191160161",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/219/219116/2191160161_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-2191160161",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdrdv2-public.intel.com/336521/336521_336521_ATX_3.1_Design_Guide_2.1a.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-455580003",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/455/45558/455580003_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-455580003",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/455/45558/PS-45558-001-001.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-455580003",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/555/5556/PS-5556-001-001.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-455580003",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdrdv2-public.intel.com/336521/336521_336521_ATX_3.1_Design_Guide_2.1a.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-455860005",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/455/45586/455860005_sd.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-455860005",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/productspecificationpdf/555/5556/PS-5556-001-001.pdf (run make datasheets)"
+    },
+    {
+      "part": "molex-455860005",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdrdv2-public.intel.com/336521/336521_336521_ATX_3.1_Design_Guide_2.1a.pdf (run make datasheets)"
+    },
+    {
+      "part": "murata-ncu18xh103f60rb",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://pim.murata.com/asset/pim4/ntcForTemperatureSensor/SPEC_NCU18_PDF_NTCFORTEMPERATURESENSOR?lastModifiedDatetime=20261008152947 (run make datasheets)"
+    },
+    {
+      "part": "murata-ncu18xh103f60rb",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://pim.murata.com/asset/pim4/ntcForTemperatureSensor/NTHCG251_TXT_NTCFORTEMPERATURESENSOR?lastModifiedDatetime=20260108164715 (run make datasheets)"
+    },
+    {
+      "part": "onsemi-2n3906",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.onsemi.com/download/data-sheet/pdf/2n3906-d.pdf (run make datasheets)"
+    },
+    {
+      "part": "onsemi-bat54slt1g",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.onsemi.com/download/data-sheet/pdf/bat54slt1-d.pdf (run make datasheets)"
+    },
+    {
+      "part": "pcie-12v2x6-extension-cable",
+      "status": "BLOCKED",
+      "detail": "Generic cable: any 12V-2x6 extension with 16 AWG power wires and four sideband wires; the board uses its female (GPU-side) end only."
+    },
+    {
+      "part": "pcie-6pin-extension-cable",
+      "status": "BLOCKED",
+      "detail": "Generic cable: any PCIe 6-pin extension with 16 AWG wire and Molex Mini-Fit Jr. compatible housings; the board uses its female (GPU-side) end only."
+    },
+    {
+      "part": "pcie-8pin-extension-cable",
+      "status": "BLOCKED",
+      "detail": "Generic cable: any PCIe 8-pin extension with 16 AWG wire and Molex Mini-Fit Jr. compatible housings; the board uses its female (GPU-side) end only."
+    },
+    {
+      "part": "samsung-cl10b",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL10B683KB8NNN (run make datasheets)"
+    },
+    {
+      "part": "samsung-cl10b",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL10B104KB8NNN (run make datasheets)"
+    },
+    {
+      "part": "samsung-cl10b",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL10B105KA8NNN (run make datasheets)"
+    },
+    {
+      "part": "samsung-cl21b",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21B225KAFNNN (run make datasheets)"
+    },
+    {
+      "part": "samsung-cl21b",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21B475KAFNNN (run make datasheets)"
+    },
+    {
+      "part": "st-stm32f072rbt6",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.st.com/resource/en/datasheet/stm32f072rb.pdf (run make datasheets)"
+    },
+    {
+      "part": "st-stm32f072rbt6",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.st.com/resource/en/reference_manual/rm0091-stm32f0x1stm32f0x2stm32f0x8-advanced-armbased-32bit-mcus-stmicroelectronics.pdf (run make datasheets)"
+    },
+    {
+      "part": "st-stm32f072rbt6",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.st.com/resource/en/application_note/an2606-introduction-to-system-memory-boot-mode-on-stm32-mcus-stmicroelectronics.pdf (run make datasheets)"
+    },
+    {
+      "part": "st-usblc6-2sc6",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.st.com/resource/en/datasheet/usblc6-2.pdf (run make datasheets)"
+    },
+    {
+      "part": "sullins-pptc201lfbn-rc",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.sullinscorp.com/wp-content/uploads/2018/10/2019-CATALOG.pdf (run make datasheets)"
+    },
+    {
+      "part": "tdk-fg18x7r1e105k",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://atta.szlcsc.com/upload/public/pdf/source/20241219/1CD53C8E328EBA43892A13D0D0F842A2.pdf (run make datasheets)"
+    },
+    {
+      "part": "tdk-fg18x7r1h104k",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://atta.szlcsc.com/upload/public/pdf/source/20241219/1CD53C8E328EBA43892A13D0D0F842A2.pdf (run make datasheets)"
+    },
+    {
+      "part": "ti-tps259850rqpr",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.ti.com/lit/ds/symlink/tps25985.pdf (run make datasheets)"
+    },
+    {
+      "part": "vishay-bat85s",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.vishay.com/docs/85513/bat85s.pdf (run make datasheets)"
+    },
+    {
+      "part": "vishay-pr03-220r",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.vishay.com/docs/28729/pr010203.pdf (run make datasheets)"
+    },
+    {
+      "part": "vishay-sup60061el",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.vishay.com/docs/63020/sup60061el.pdf (run make datasheets)"
+    },
+    {
+      "part": "vishay-v15p45-m3-86a",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.vishay.com/docs/89342/v15p45.pdf (run make datasheets)"
+    },
+    {
+      "part": "weact-blackpill-f411",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://raw.githubusercontent.com/WeActStudio/WeActStudio.MiniSTM32F4x1/master/Hardware/MiniF4x1Cx_V31%20SchDoc.pdf (run make datasheets)"
+    },
+    {
+      "part": "weact-blackpill-f411",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.st.com/resource/en/datasheet/stm32f411ce.pdf (run make datasheets)"
+    },
+    {
+      "part": "yageo-cfr-25jb-52-100k",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn.sparkfun.com/assets/a/9/3/0/e/yageo-cfr_datasheet.pdf (run make datasheets)"
+    },
+    {
+      "part": "yageo-cfr-25jb-52-1m",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://cdn.sparkfun.com/assets/a/9/3/0/e/yageo-cfr_datasheet.pdf (run make datasheets)"
+    },
+    {
+      "part": "yageo-rc0603fr-07",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.yageogroup.com/content/datasheet/asset/file/pyu-rc_group_51_rohs_l (run make datasheets)"
+    }
+  ],
+  "weak_evidence_dims": {
+    "aos-ao3400a": {
+      "datasheet": 11,
+      "unknown": 1
+    },
+    "cts-219-2mstr": {
+      "datasheet": 8,
+      "unknown": 1
+    },
+    "everlight-19-217-ghc-yr1s2-6t": {
+      "datasheet": 8,
+      "unknown": 1
+    },
+    "gct-usb4105-gf-a-120": {
+      "datasheet": 8,
+      "unknown": 1
+    },
+    "gpucycler-pcb": {
+      "unknown": 3,
+      "allowance": 3
+    },
+    "gpucycler-proto-pcb": {
+      "allowance": 6,
+      "assumed": 1
+    },
+    "grayhill-78b02st": {
+      "datasheet": 8,
+      "unknown": 1
+    },
+    "keystone-3557-2": {
+      "datasheet": 8,
+      "allowance": 1,
+      "unknown": 1
+    },
+    "microchip-mcp1792-3302h-db": {
+      "datasheet": 11,
+      "unknown": 1
+    },
+    "molex-2191160161": {
+      "datasheet": 16,
+      "assumed": 2,
+      "standard": 1,
+      "unknown": 1
+    },
+    "molex-455580003": {
+      "datasheet": 12,
+      "unknown": 1
+    },
+    "molex-455860005": {
+      "datasheet": 12,
+      "unknown": 1
+    },
+    "murata-ncu18xh103f60rb": {
+      "datasheet": 11,
+      "unknown": 1
+    },
+    "onsemi-2n3904": {
+      "datasheet": 17,
+      "unknown": 1
+    },
+    "onsemi-2n3906": {
+      "datasheet": 9,
+      "unknown": 1
+    },
+    "onsemi-bat54slt1g": {
+      "datasheet": 7,
+      "unknown": 1
+    },
+    "pcie-12v2x6-extension-cable": {
+      "listing": 1,
+      "standard": 2,
+      "unknown": 2,
+      "allowance": 1
+    },
+    "pcie-6pin-extension-cable": {
+      "assumed": 1,
+      "allowance": 1,
+      "unknown": 1
+    },
+    "pcie-8pin-extension-cable": {
+      "assumed": 1,
+      "allowance": 1,
+      "unknown": 1
+    },
+    "samsung-cl10b": {
+      "datasheet": 5,
+      "unknown": 1
+    },
+    "samsung-cl21b": {
+      "datasheet": 5,
+      "unknown": 1
+    },
+    "st-stm32f072rbt6": {
+      "datasheet": 10,
+      "unknown": 1
+    },
+    "st-usblc6-2sc6": {
+      "datasheet": 6,
+      "unknown": 1
+    },
+    "sullins-pptc201lfbn-rc": {
+      "datasheet": 8,
+      "unknown": 1
+    },
+    "tdk-fg18x7r1e105k": {
+      "datasheet": 7,
+      "unknown": 1
+    },
+    "tdk-fg18x7r1h104k": {
+      "datasheet": 7,
+      "unknown": 1
+    },
+    "ti-tps259850rqpr": {
+      "datasheet": 64,
+      "unknown": 1
+    },
+    "vishay-bat85s": {
+      "datasheet": 6,
+      "unknown": 1
+    },
+    "vishay-pr03-220r": {
+      "datasheet": 6,
+      "allowance": 1
+    },
+    "vishay-sup60061el": {
+      "datasheet": 18,
+      "unknown": 1
+    },
+    "weact-blackpill-f411": {
+      "datasheet": 9,
+      "unknown": 1
+    },
+    "yageo-cfr-25jb-52-100k": {
+      "datasheet": 8,
+      "allowance": 1,
+      "unknown": 1
+    },
+    "yageo-cfr-25jb-52-10k": {
+      "datasheet": 8,
+      "allowance": 1,
+      "unknown": 1
+    },
+    "yageo-cfr-25jb-52-1k": {
+      "datasheet": 8,
+      "allowance": 1,
+      "unknown": 1
+    },
+    "yageo-cfr-25jb-52-1m": {
+      "datasheet": 8,
+      "allowance": 1,
+      "unknown": 1
+    },
+    "yageo-rc0603fr-07": {
+      "datasheet": 7,
+      "unknown": 1
+    }
+  },
+  "unspecified_parts": [],
+  "planned_parts": []
+}

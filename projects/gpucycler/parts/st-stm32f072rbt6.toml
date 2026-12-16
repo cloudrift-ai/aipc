@@ -1,0 +1,8 @@
+part = "purchased/st-stm32f072rbt6"
+role = "product board: the controller (USB to the host, ADC on every lane, the channels' dead-man pumps)"
+status = "design"
+quantity = 1
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-pcb"

@@ -1,0 +1,8 @@
+part = "purchased/molex-22-05-7038"
+role = "prototype: the probe header (ground, the riser's slot 3.3 V, PERST# hold)"
+status = "design"
+quantity = 1
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-proto-pcb"

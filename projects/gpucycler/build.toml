@@ -1,0 +1,34 @@
+# Build settings read by the shared hwkit library (../../hwkit).
+
+name = "GPU power cycler"
+title = "USB-controlled 12 V power cycler for GPUs on cabled risers (prototype and product boards)"
+assembly_step = "models/gpucycler-assembly.step"
+printer = "qidi-x-plus"
+
+[render]
+system_sheets = []
+
+[compat]
+# Items in system.toml without `systems` belong to this system.
+default_system = "cycler"
+
+# Build-specific generators, run by `hwkit cad` and `hwkit plates`.
+[scripts]
+cad = "cad/boards.py"
+plates = "cad/print_jobs.py"
+
+# The prototype board, built by `hwkit pcb` (make pcb BUILD=gpucycler; needs KiCad 10 and the Freerouting CLI, see
+# pcb/README.md).
+[[pcb]]
+name = "gpucycler-proto"
+dir = "pcb/proto"
+script = "pcb/proto/make_pcb.py"
+input = "models/proto-pcb-input.json"
+copper = 2
+# "footprint not in a library": the generator draws the connectors, the fuse holder and the pigtail pads itself.
+allow = ["lib_footprint_issues"]
+
+# The product board (pcb/product, models/product-pcb-input.json) is a draft: placed, not routed, and not built by
+# `make pcb` until it is taken up again (pcb/README.md). Its entry then is: name "gpucycler", dir "pcb/product",
+# script "pcb/product/make_pcb.py", input "models/product-pcb-input.json", copper 4, allow lib_footprint_issues,
+# assembly true.

@@ -16,3 +16,13 @@ default_system = "controller"
 [scripts]
 cad = "cad/board.py"
 plates = "cad/print_jobs.py"
+
+# The PCB, built by `hwkit pcb` (make pcb BUILD=fanctl; needs KiCad 10 and the Freerouting CLI, see pcb/README.md).
+[[pcb]]
+name = "fanctl"
+dir = "pcb"
+script = "pcb/make_pcb.py"
+input = "models/pcb-input.json"
+copper = 2
+# "footprint not in a library": make_pcb.py builds the right-angle KK footprints itself; there is no library.
+allow = ["lib_footprint_issues"]

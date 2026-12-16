@@ -1,0 +1,46 @@
+id = "allegro-acs773lcb-050b-pff"
+name = "Allegro ACS773LCB-050B-PFF-T Hall-effect current sensor, +-50 A, 3.3 V, 200 kHz, CB package"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+The prototype's current sensor, one per lane, in series after the switch: the lane current runs through its
+100 uOhm leadframe (pads 4 to 5). The 3.3 V member of the CB family (there is no 3.3 V ACS772). Output VCC/2 at zero
+current, 26.4 mV/A at 3.3 V (ratiometric), so +-50 A spans 0.33-2.97 V: straight into the STM32's 3.3 V ADC.
+200 kHz bandwidth (2.5 us response) catches the cards' current transients and the soft-start inrush.
+
+Accuracy (ACS773-DS Rev 15 p.8, X050B): sensitivity error +-1 % at 25 C, total output error +-1.5 % max from 25 to
+150 C; offset +-8 mV (0.3 A). Noise 3.2 mVrms (about 0.12 A rms) at full bandwidth. Supply 3.0-3.6 V, 10 mA typ,
+15 mA max. Pinout (p.6): 1 VCC, 2 GND, 3 VIOUT, 4 IP+, 5 IP-; the output rises for current from 4 to 5.
+In the PFF leadform the body lies flat on the board; the PCB pattern (p.29) has the three signal holes at 1.91 mm
+and two slotted primary pads 21.4 mm from them, matching KiCad's Allegro_CB_PFF footprint.
+Isolation 4800 V rms (irrelevant at 12 V). DigiKey lists it as active (snapshot 2026-12-15).
+"""
+
+[links]
+product = "https://www.allegromicro.com/en/products/sense/current-sensor-ics/integrated-current-sensors/acs773"
+
+[[datasheets]]
+title = "Allegro ACS773 datasheet, ACS773-DS Rev 15, March 17 2025"
+url = "https://www.allegromicro.com/-/media/files/datasheets/acs773-datasheet.pdf"
+
+[model]
+source = "constructed"
+notes = "Dimensioned envelope: the 10 x 13 x 7 mm body lying flat and the primary terminals."
+
+[dims]
+body_length = { value = 13.0, evidence = "datasheet", source = "ACS773-DS Rev 15 p.29 Fig. 12 (PFF): 13.00 +-0.10" }
+body_width = { value = 10.0, evidence = "datasheet", source = "p.29 Fig. 12: 10.00 +-0.10" }
+body_thickness = { value = 7.0, evidence = "datasheet", source = "p.29 Fig. 12: 7.00 +-0.10" }
+signal_pitch = { value = 1.91, evidence = "datasheet", source = "p.29 PCB layout reference view: 1.91 mm" }
+signal_hole = { value = 0.8, evidence = "datasheet", source = "p.29 PCB layout: 0.8 mm holes, 1.5 mm pads" }
+primary_row_offset = { value = 21.4, evidence = "datasheet", source = "p.29: primary slot row to signal-pin row 21.4 mm" }
+primary_offset = { value = 5.0, evidence = "datasheet", source = "p.29: each primary slot centred 5.0 mm off the signal-pin centreline (read from the drawing)" }
+sensitivity = { value = 0.0264, unit = "V/A", evidence = "datasheet", source = "p.8 X050B: 26.4 x VCC/3.3 mV/A" }
+range = { value = 50.0, unit = "A", evidence = "datasheet", source = "p.8 X050B: -50 to +50 A" }
+bandwidth = { value = 200000.0, unit = "Hz", evidence = "datasheet", source = "p.7: 200 kHz internal, -3 dB" }
+total_error = { value = 1.5, unit = "%", evidence = "datasheet", source = "p.8: +-1.5 % max, 25-150 C" }
+offset_error = { value = 0.008, unit = "V", evidence = "datasheet", source = "p.8: electrical offset +-8 mV max, 25-150 C" }
+noise_rms = { value = 0.0032, unit = "V", evidence = "datasheet", source = "p.8: 3.2 mVrms typ at 25 C, CL 1 nF" }
+supply_current = { value = 0.015, unit = "A", evidence = "datasheet", source = "p.7: 10 typ, 15 max mA" }
+primary_resistance = { value = 0.0001, unit = "ohm", evidence = "datasheet", source = "p.5: 100 uOhm typ at 25 C" }
+mass = { value = 0.00463, unit = "kg", evidence = "datasheet", source = "p.29: 4.63 g typ" }

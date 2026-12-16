@@ -7,6 +7,8 @@
     hwkit datasheets [--refresh] [id ...]
                               download each part's datasheets (gitignored)
     hwkit slice [plate ...]   slice the plates with OrcaSlicer into print/gcode/ (gitignored)
+    hwkit pcb [board ...]     build, route, check and export the build's PCBs (build.toml [[pcb]]; needs KiCad 10
+                              and the Freerouting CLI, so `make all` doesn't run it)
 
 The root Makefile wraps these: `make all BUILD=aipc`.
 """
@@ -16,7 +18,7 @@ from __future__ import annotations
 import runpy
 import sys
 
-COMMANDS = ("cad", "plates", "render", "check", "datasheets", "slice")
+COMMANDS = ("cad", "plates", "render", "check", "datasheets", "slice", "pcb")
 
 
 def _run_build_script(kind: str, args: list[str]) -> int:
@@ -54,6 +56,10 @@ def main(argv: list[str] | None = None) -> int:
 
         datasheets.main(args)
         return 0
+    if command == "pcb":
+        from .pcb import build
+
+        return build.main(args)
     from . import slicer
 
     slicer.main(args)

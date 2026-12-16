@@ -96,6 +96,7 @@ page from the Wayback Machine copy of 2026-05-15.
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
 | [fanctl](../../../projects/fanctl/parts/molex-22-05-7038.md) | 2 | selected | two right-angle 3-pin temperature-probe headers on the board's back edge, facing out through the back wall |
+| [gpucycler](../../../projects/gpucycler/parts/molex-22-05-7038.md) | 1 | design | prototype: the probe header (ground, the riser's slot 3.3 V, PERST# hold) |
 
 ## Model
 

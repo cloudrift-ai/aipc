@@ -1,0 +1,8 @@
+part = "purchased/onsemi-2n3904"
+role = "prototype: the OFF drivers (one per lane, from the dead-man pump), the discharge switches and the PERST# hold"
+status = "design"
+quantity = 5
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-proto-pcb"

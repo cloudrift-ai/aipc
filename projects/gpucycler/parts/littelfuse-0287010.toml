@@ -1,0 +1,8 @@
+part = "purchased/littelfuse-0287010"
+role = "prototype: the riser lane's 10 A fuse"
+status = "design"
+quantity = 1
+systems = ["cycler"]
+
+[assembly]
+match = ["^proto_F\\d+_fuse_littelfuse-0287010$"]

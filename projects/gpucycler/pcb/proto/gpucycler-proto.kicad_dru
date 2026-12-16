@@ -1,0 +1,23 @@
+(version 1)
+# Generated from docs/pcb.md's assembly spacing rules by the board's PCB script. Don't edit.
+(rule "assembly gap"
+  (constraint courtyard_clearance (min 1.0mm)))
+(rule "tall part gap: F1, F2, J1, J2, J3, J4"
+  (condition "A.Reference == 'F1' || B.Reference == 'F1' || A.Reference == 'F2' || B.Reference == 'F2' || A.Reference == 'J1' || B.Reference == 'J1' || A.Reference == 'J2' || B.Reference == 'J2' || A.Reference == 'J3' || B.Reference == 'J3' || A.Reference == 'J4' || B.Reference == 'J4'")
+  (constraint courtyard_clearance (min 2.0mm)))
+(rule "top ground spokes"
+  (layer F.Cu)
+  (condition "A.NetName == 'GND' || B.NetName == 'GND'")
+  (constraint min_resolved_spokes 1))
+(rule "lane pad spokes F.Cu 3"
+  (layer F.Cu)
+  (condition "A.Type == 'Pad' && (A.memberOfFootprint('F1') || A.memberOfFootprint('F2')) && (A.NetName == 'G_FUSED' || A.NetName == 'G_IN' || A.NetName == 'R_FUSED' || A.NetName == 'R_IN')")
+  (constraint min_resolved_spokes 3))
+(rule "lane pad spokes F.Cu 4"
+  (layer F.Cu)
+  (condition "A.Type == 'Pad' && (A.memberOfFootprint('J1') || A.memberOfFootprint('J2') || A.memberOfFootprint('P1') || A.memberOfFootprint('P2')) && (A.NetName == 'G_IN' || A.NetName == 'G_OUT' || A.NetName == 'R_IN' || A.NetName == 'R_OUT')")
+  (constraint min_resolved_spokes 4))
+(rule "lane pad spokes B.Cu 4"
+  (layer B.Cu)
+  (condition "A.Type == 'Pad' && (A.memberOfFootprint('J1') || A.memberOfFootprint('J2') || A.memberOfFootprint('P1') || A.memberOfFootprint('P2')) && (A.NetName == 'GND')")
+  (constraint min_resolved_spokes 4))

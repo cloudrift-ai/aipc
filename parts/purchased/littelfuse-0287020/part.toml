@@ -1,0 +1,32 @@
+id = "littelfuse-0287020"
+name = "Littelfuse 0287020.PXCN ATOF blade fuse, 20 A, 32 V DC"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+The prototype's fuse for the 8-pin GPU lane, in a Keystone 3557-2 holder. ATOF (287 series) replaces the obsolete ATO 257
+series. Opening time 0.15-5 s at 200 %, 0.08-0.5 s at 350 %; 1000 A interrupting rating at 32 V DC. Derating
+(20 % margin): 18 A at 20 C, 15 A at 65 C, 14 A at 85 C. The cards' millisecond transients are far below its melting I2t.
+
+littelfuse.com refuses automated downloads; the values were read from the LCSC-hosted copy of Littelfuse's datasheet
+(revised 09/27/2024) and must be re-checked against littelfuse.com.
+"""
+
+[links]
+product = "https://www.littelfuse.com/products/fuses-overcurrent-protection/fuses/automotive-fuses/blade-fuses-shunt/atof/287"
+
+[[datasheets]]
+title = "Littelfuse ATOF series blade fuses, rated 32 V, revised 09/27/2024 (LCSC-hosted copy)"
+url = "https://atta.szlcsc.com/upload/public/pdf/source/20241219/91E04417F12BBD778DD48F2D605DED7D.pdf"
+
+[model]
+source = "constructed"
+notes = "Covered by the holder's envelope."
+
+[dims]
+rating = { value = 20.0, unit = "A", evidence = "datasheet", source = "ATOF datasheet p.1 ordering information" }
+voltage = { value = 32.0, unit = "V", evidence = "datasheet", source = "ATOF datasheet p.1: 32 V DC" }
+cold_resistance = { value = 3.38e-3, unit = "ohm", evidence = "datasheet", source = "ATOF datasheet p.2 ratings: typical cold resistance" }
+melting_i2t = { value = 520.0, unit = "A2s", evidence = "datasheet", source = "ATOF datasheet p.2: typical I2t from breaking tests" }
+body_width = { value = 19.1, evidence = "datasheet", source = "ATOF datasheet p.2 dimensions" }
+body_height = { value = 18.8, evidence = "datasheet", source = "ATOF datasheet p.2 dimensions" }
+mass = { value = 0.0014, unit = "kg", evidence = "datasheet", source = "ATOF datasheet p.1: 1.4 g" }

@@ -1,0 +1,8 @@
+part = "purchased/vishay-sup60061el"
+role = "prototype: each lane's high-side P-channel switch (gate pulled to ground: on whenever its lead is live)"
+status = "design"
+quantity = 2
+systems = ["cycler"]
+
+[assembly]
+match = ["^proto_Q\\d+_pfet$"]

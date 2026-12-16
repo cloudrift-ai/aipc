@@ -1,0 +1,495 @@
+{
+ "board_mm": [
+  136.0,
+  120.0
+ ],
+ "layers": 2,
+ "copper_oz": {
+  "F.Cu": 2.0,
+  "B.Cu": 2.0
+ },
+ "rules": {
+  "track": 0.3,
+  "clearance": 0.25,
+  "via": [
+   1.0,
+   0.4
+  ],
+  "edge_clearance": 0.5,
+  "min": {
+   "m_TrackMinWidth": 0.25,
+   "m_MinClearance": 0.25,
+   "m_ViasMinAnnularWidth": 0.3,
+   "m_ViasMinSize": 1.0,
+   "m_MinThroughDrill": 0.4,
+   "m_HoleToHoleMin": 0.5,
+   "m_HoleClearance": 0.25
+  }
+ },
+ "vias": 298,
+ "pour_net_stitching_vias": 295,
+ "pour_pieces": 17,
+ "pour_min_ties": 2,
+ "pour_scraps_masked": [
+  [
+   "F.Cu",
+   [
+    38.0,
+    96.4
+   ],
+   1.2
+  ],
+  [
+   "F.Cu",
+   [
+    41.8,
+    96.4
+   ],
+   0.3
+  ],
+  [
+   "F.Cu",
+   [
+    78.1,
+    68.3
+   ],
+   16.1
+  ],
+  [
+   "F.Cu",
+   [
+    82.3,
+    79.5
+   ],
+   9.7
+  ],
+  [
+   "F.Cu",
+   [
+    98.3,
+    96.6
+   ],
+   0.5
+  ],
+  [
+   "F.Cu",
+   [
+    103.4,
+    39.9
+   ],
+   6.3
+  ]
+ ],
+ "dangling_router_vias_removed": 0,
+ "necked_tracks_widened": 0,
+ "signal_tracks_mm": {
+  "+3V3": 207.9,
+  "DIS": 319.4,
+  "G_DB": 11.7,
+  "G_DIS": 8.4,
+  "G_GATE": 35.9,
+  "G_NB": 9.9,
+  "G_NC": 7.0,
+  "G_PB": 15.2,
+  "HOLD_SNS": 56.8,
+  "I_G": 180.0,
+  "I_R": 56.0,
+  "PERST_B": 21.0,
+  "PERST_DRV": 77.5,
+  "PERST_HOLD": 14.5,
+  "PUMP": 67.7,
+  "PUMP_AC": 22.2,
+  "PUMP_HOLD": 128.7,
+  "PUMP_R": 20.8,
+  "R_DB": 11.7,
+  "R_DIS": 8.4,
+  "R_GATE": 35.9,
+  "R_NB": 9.9,
+  "R_NC": 7.0,
+  "R_PB": 27.5,
+  "SLOT_3V3": 28.9,
+  "SLOT_ADC": 60.7,
+  "V_G": 198.1,
+  "V_R": 85.9
+ },
+ "copper": {
+  "temp_c": 70.0,
+  "rise_c_max": 20.0,
+  "via_plating_mm": 0.018,
+  "worst_rise_c": 17.2,
+  "worst_barrel_amps": 0.46,
+  "barrel_limit_amps": 2.08,
+  "total_loss_w": 0.269,
+  "paths": [
+   {
+    "net": "G_IN",
+    "amps": 12.5,
+    "ohm": 0.000247,
+    "drop_v": 0.0031,
+    "loss_w": 0.039,
+    "layers": {
+     "F.Cu": {
+      "narrowest_mm": 4.15,
+      "rise_c": 76.5
+     }
+    },
+    "narrowest_section": {
+     "width_mm_at_oz": 19.2,
+     "oz": 2.0,
+     "per_layer_mm": {
+      "F.Cu": 19.2,
+      "B.Cu": 0.0
+     },
+     "rise_c": 10.7,
+     "ipc2152_width_mm": 11.28,
+     "area_mm2": 1.344
+    },
+    "barrels": 5,
+    "max_barrel_amps": 0.0,
+    "max_barrel": "pad J1-1 at (13.0, 106.1)",
+    "barrel_limit_amps": 4.41,
+    "from": [
+     "J1",
+     "1"
+    ],
+    "to": [
+     "F1",
+     "1"
+    ]
+   },
+   {
+    "net": "G_FUSED",
+    "amps": 12.5,
+    "ohm": 0.000161,
+    "drop_v": 0.002,
+    "loss_w": 0.025,
+    "layers": {
+     "F.Cu": {
+      "narrowest_mm": 5.34,
+      "rise_c": 52.6
+     }
+    },
+    "narrowest_section": {
+     "width_mm_at_oz": 12.8,
+     "oz": 2.0,
+     "per_layer_mm": {
+      "F.Cu": 12.8,
+      "B.Cu": 0.0
+     },
+     "rise_c": 17.2,
+     "ipc2152_width_mm": 11.28,
+     "area_mm2": 0.896
+    },
+    "barrels": 5,
+    "max_barrel_amps": 0.0,
+    "max_barrel": "pad Q3-1 at (28.3, 80.1)",
+    "barrel_limit_amps": 2.93,
+    "from": [
+     "F1",
+     "2"
+    ],
+    "to": [
+     "Q1",
+     "3"
+    ]
+   },
+   {
+    "net": "G_SW",
+    "amps": 12.5,
+    "ohm": 0.000195,
+    "drop_v": 0.0024,
+    "loss_w": 0.03,
+    "layers": {
+     "F.Cu": {
+      "narrowest_mm": 9.32,
+      "rise_c": 25.3
+     }
+    },
+    "narrowest_section": {
+     "width_mm_at_oz": 19.6,
+     "oz": 2.0,
+     "per_layer_mm": {
+      "F.Cu": 19.6,
+      "B.Cu": 0.0
+     },
+     "rise_c": 10.5,
+     "ipc2152_width_mm": 11.28,
+     "area_mm2": 1.372
+    },
+    "barrels": 3,
+    "max_barrel_amps": 0.0,
+    "max_barrel": "pad C1-1 at (29.3, 61.9)",
+    "barrel_limit_amps": 3.02,
+    "from": [
+     "Q1",
+     "2"
+    ],
+    "to": [
+     "U1",
+     "4"
+    ]
+   },
+   {
+    "net": "G_OUT",
+    "amps": 12.5,
+    "ohm": 0.000228,
+    "drop_v": 0.0029,
+    "loss_w": 0.036,
+    "layers": {
+     "F.Cu": {
+      "narrowest_mm": 7.48,
+      "rise_c": 33.4
+     }
+    },
+    "narrowest_section": {
+     "width_mm_at_oz": 22.0,
+     "oz": 2.0,
+     "per_layer_mm": {
+      "F.Cu": 22.0,
+      "B.Cu": 0.0
+     },
+     "rise_c": 9.2,
+     "ipc2152_width_mm": 11.28,
+     "area_mm2": 1.54
+    },
+    "barrels": 6,
+    "max_barrel_amps": 0.0,
+    "max_barrel": "pad R14-1 at (23.3, 17.5)",
+    "barrel_limit_amps": 2.93,
+    "from": [
+     "U1",
+     "5"
+    ],
+    "to": [
+     "P1",
+     "1"
+    ]
+   },
+   {
+    "net": "GND",
+    "amps": 12.5,
+    "ohm": 0.000498,
+    "drop_v": 0.0062,
+    "loss_w": 0.078,
+    "layers": {
+     "F.Cu": {
+      "narrowest_mm": 14.67,
+      "rise_c": 14.6
+     },
+     "B.Cu": {
+      "narrowest_mm": 17.1,
+      "rise_c": 12.3
+     }
+    },
+    "narrowest_section": {
+     "width_mm_at_oz": 51.6,
+     "oz": 2.0,
+     "per_layer_mm": {
+      "F.Cu": 5.6,
+      "B.Cu": 46.0
+     },
+     "rise_c": 3.6,
+     "ipc2152_width_mm": 11.28,
+     "area_mm2": 3.612
+    },
+    "barrels": 336,
+    "max_barrel_amps": 0.46,
+    "max_barrel": "via at (47.5, 32.5)",
+    "barrel_limit_amps": 2.08,
+    "from": [
+     "P1",
+     "4"
+    ],
+    "to": [
+     "J1",
+     "4"
+    ]
+   },
+   {
+    "net": "R_IN",
+    "amps": 6.5,
+    "ohm": 0.000263,
+    "drop_v": 0.0017,
+    "loss_w": 0.011,
+    "layers": {
+     "F.Cu": {
+      "narrowest_mm": 3.42,
+      "rise_c": 18.1
+     }
+    },
+    "narrowest_section": {
+     "width_mm_at_oz": 16.8,
+     "oz": 2.0,
+     "per_layer_mm": {
+      "F.Cu": 16.8,
+      "B.Cu": 0.0
+     },
+     "rise_c": 3.0,
+     "ipc2152_width_mm": 3.14,
+     "area_mm2": 1.176
+    },
+    "barrels": 5,
+    "max_barrel_amps": 0.0,
+    "max_barrel": "pad F2-1 at (64.6, 92.4)",
+    "barrel_limit_amps": 4.41,
+    "from": [
+     "J2",
+     "1"
+    ],
+    "to": [
+     "F2",
+     "1"
+    ]
+   },
+   {
+    "net": "R_FUSED",
+    "amps": 6.5,
+    "ohm": 0.000161,
+    "drop_v": 0.001,
+    "loss_w": 0.007,
+    "layers": {
+     "F.Cu": {
+      "narrowest_mm": 5.34,
+      "rise_c": 10.7
+     }
+    },
+    "narrowest_section": {
+     "width_mm_at_oz": 12.8,
+     "oz": 2.0,
+     "per_layer_mm": {
+      "F.Cu": 12.8,
+      "B.Cu": 0.0
+     },
+     "rise_c": 4.0,
+     "ipc2152_width_mm": 3.14,
+     "area_mm2": 0.896
+    },
+    "barrels": 5,
+    "max_barrel_amps": 0.0,
+    "max_barrel": "pad Q6-1 at (75.3, 80.1)",
+    "barrel_limit_amps": 2.93,
+    "from": [
+     "F2",
+     "2"
+    ],
+    "to": [
+     "Q2",
+     "3"
+    ]
+   },
+   {
+    "net": "R_SW",
+    "amps": 6.5,
+    "ohm": 0.000198,
+    "drop_v": 0.0013,
+    "loss_w": 0.008,
+    "layers": {
+     "F.Cu": {
+      "narrowest_mm": 9.24,
+      "rise_c": 5.7
+     }
+    },
+    "narrowest_section": {
+     "width_mm_at_oz": 18.0,
+     "oz": 2.0,
+     "per_layer_mm": {
+      "F.Cu": 18.0,
+      "B.Cu": 0.0
+     },
+     "rise_c": 2.8,
+     "ipc2152_width_mm": 3.14,
+     "area_mm2": 1.26
+    },
+    "barrels": 3,
+    "max_barrel_amps": 0.0,
+    "max_barrel": "pad C3-1 at (76.3, 61.9)",
+    "barrel_limit_amps": 3.02,
+    "from": [
+     "Q2",
+     "2"
+    ],
+    "to": [
+     "U2",
+     "4"
+    ]
+   },
+   {
+    "net": "R_OUT",
+    "amps": 6.5,
+    "ohm": 0.000263,
+    "drop_v": 0.0017,
+    "loss_w": 0.011,
+    "layers": {
+     "F.Cu": {
+      "narrowest_mm": 6.47,
+      "rise_c": 8.6
+     }
+    },
+    "narrowest_section": {
+     "width_mm_at_oz": 15.2,
+     "oz": 2.0,
+     "per_layer_mm": {
+      "F.Cu": 15.2,
+      "B.Cu": 0.0
+     },
+     "rise_c": 3.3,
+     "ipc2152_width_mm": 3.14,
+     "area_mm2": 1.064
+    },
+    "barrels": 6,
+    "max_barrel_amps": 0.0,
+    "max_barrel": "pad R24-1 at (70.3, 23.5)",
+    "barrel_limit_amps": 2.93,
+    "from": [
+     "U2",
+     "5"
+    ],
+    "to": [
+     "P2",
+     "1"
+    ]
+   },
+   {
+    "net": "GND",
+    "amps": 6.5,
+    "ohm": 0.00056,
+    "drop_v": 0.0036,
+    "loss_w": 0.024,
+    "layers": {
+     "F.Cu": {
+      "narrowest_mm": 20.62,
+      "rise_c": 2.4
+     },
+     "B.Cu": {
+      "narrowest_mm": 11.57,
+      "rise_c": 4.5
+     }
+    },
+    "narrowest_section": {
+     "width_mm_at_oz": 39.2,
+     "oz": 2.0,
+     "per_layer_mm": {
+      "F.Cu": 0.0,
+      "B.Cu": 39.2
+     },
+     "rise_c": 1.2,
+     "ipc2152_width_mm": 3.14,
+     "area_mm2": 2.744
+    },
+    "barrels": 336,
+    "max_barrel_amps": 0.38,
+    "max_barrel": "pad J4-19 at (106.0, 64.28)",
+    "barrel_limit_amps": 2.08,
+    "from": [
+     "P2",
+     "4"
+    ],
+    "to": [
+     "J2",
+     "4"
+    ]
+   }
+  ],
+  "basis": "2D finite-difference solve of the poured copper (hwkit.pcb.copper) at the path's continuous current. The narrowest section is the shortest iso-potential contour (all the current crosses it), its IPC-2152 rise taken as an isolated conductor of that width (conservative inside a pour). Pad lands reach 1 mm past the pad, over the thermal-relief spokes, which the generator sizes by docs/pcb.md's spoke rule"
+ }
+}

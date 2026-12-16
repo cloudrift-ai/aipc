@@ -1,0 +1,45 @@
+id = "samsung-cl21b"
+name = "Samsung CL21B series MLCC, 0805, X7R, +-10 %, 25 V (2.2 uF and 4.7 uF)"
+category = "purchased"
+evidence = "datasheet"
+notes = """
+One spec for the series: the board picks the values ([series] below). Samsung Component Library data sheets
+(version 5.0); the base part number there drops the last letter, the packaging code. X7R: -55 to
++125 C, +-15 % over temperature (EIA). No 25 V X7R part in 0603 at 2.2 uF or 4.7 uF was found, hence 0805.
+
+Values the product board uses: 2.2 uF 25 V CL21B225KAFNNNE; 4.7 uF 25 V CL21B475KAFNNNE. Status (Samsung product
+pages, checked 2026-12-15): CL21B475KAFNNN in mass production; CL21B225KAFNNN is NRND, and Samsung's suggested
+CL21B225KAQNNN has no data sheet record yet. Availability (checked 2026-12-15): both stocked at LCSC. Size:
+2.00 +-0.10 x 1.25 +-0.10 x 1.25 +-0.10 mm. X7R loses much of its capacitance with DC bias at 12 V: check Samsung's
+DC-bias curve where the value matters.
+"""
+
+[links]
+kicad_footprint = "Capacitor_SMD:C_0805_2012Metric (KiCad standard library)"
+
+[[datasheets]]
+title = "Samsung CL21B225KAFNNN data sheet (Component Library, version 5.0)"
+url = "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21B225KAFNNN"
+
+[[datasheets]]
+title = "Samsung CL21B475KAFNNN data sheet (Component Library, version 5.0)"
+url = "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21B475KAFNNN"
+
+[model]
+source = "constructed"
+notes = "Covered by the product board's envelope."
+
+[series]
+# capacitance in F, rated voltage in V -> manufacturer part number
+parts = [
+  { value = 2.2e-6, voltage = 25.0, mpn = "CL21B225KAFNNNE" },
+  { value = 4.7e-6, voltage = 25.0, mpn = "CL21B475KAFNNNE" },
+]
+
+[dims]
+voltage_min = { value = 25.0, unit = "V", evidence = "datasheet", source = "Samsung CL21B225KAFNNN and CL21B475KAFNNN data sheets: 25 V" }
+tolerance = { value = 10.0, unit = "%", evidence = "datasheet", source = "Samsung CL21B data sheets: K = +-10 %" }
+body_length = { value = 2.00, evidence = "datasheet", source = "Samsung CL21B data sheets: 2.00 +-0.10" }
+body_width = { value = 1.25, evidence = "datasheet", source = "Samsung CL21B data sheets: 1.25 +-0.10" }
+height = { value = 1.25, evidence = "datasheet", source = "Samsung CL21B data sheets: 1.25 +-0.10" }
+mass = { value = "", unit = "kg", evidence = "unknown" }

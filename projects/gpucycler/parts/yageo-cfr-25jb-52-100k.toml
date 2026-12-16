@@ -1,0 +1,8 @@
+part = "purchased/yageo-cfr-25jb-52-100k"
+role = "prototype: gate pull-downs, the OFF chain's base resistors and the voltage dividers' top"
+status = "design"
+quantity = 12
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-proto-pcb"

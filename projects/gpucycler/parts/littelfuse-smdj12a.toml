@@ -1,0 +1,8 @@
+part = "purchased/littelfuse-smdj12a"
+role = "product board: the input TVS diodes on the 12 V inputs"
+status = "design"
+quantity = 5
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-pcb"

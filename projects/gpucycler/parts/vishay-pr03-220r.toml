@@ -1,0 +1,8 @@
+part = "purchased/vishay-pr03-220r"
+role = "prototype: each lane's output discharge load"
+status = "design"
+quantity = 2
+systems = ["cycler"]
+
+[assembly]
+match = ["^proto_R\\d+_discharge_resistor$"]

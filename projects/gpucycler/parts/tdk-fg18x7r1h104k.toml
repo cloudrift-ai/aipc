@@ -1,0 +1,8 @@
+part = "purchased/tdk-fg18x7r1h104k"
+role = "prototype: the gate soft-start capacitors, the pump's coupling capacitor and the Hall sensors' bypass"
+status = "design"
+quantity = 5
+systems = ["cycler"]
+
+[assembly]
+covered_by = "gpucycler-proto-pcb"

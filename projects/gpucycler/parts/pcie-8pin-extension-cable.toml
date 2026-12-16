@@ -1,0 +1,8 @@
+part = "purchased/pcie-8pin-extension-cable"
+role = "prototype: the GPU lane's output pigtail (cut extension, female end to the card)"
+status = "design"
+quantity = 1
+systems = ["cycler"]
+
+[assembly]
+not_modeled = "flexible cable"
