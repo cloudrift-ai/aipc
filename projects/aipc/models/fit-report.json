@@ -1443,7 +1443,7 @@
     "ten selected GPU posts need ten14mm Wurth970140324 M3 female bases and M3x8 lower screws (3.48mm nominal engagement,1.52mm nominal gap to owner-reported9mm stud); plastic does not carry their clamp load. Eight selectable slots per board do not require populating all16. Verify fixed OBT nut height with seated card; PCIE1 high-X positions are unverified envelope-derived points near I/O, not manufacturer holes. Ten replacement14mm bases are required; ten rods total (six previously ordered, four additional). Both add-in NICs and risers are deferred",
     "ground each motherboard with a metal lead from a standoff to the steel shelf; printed adapters are insulating",
     "Kenshin's AC plug survey volume assumes a side/upward exit inside the bracket window at the HX1200i's -X face; verify the actual inlet and bend",
-    "Berserk AC goes down through a slot behind its PSU and leaves under the deck through a notch in the rear lip; Kenshin AC leaves straight out the rear; the three Ethernet cords go down through one hole behind Berserk's I/O to keystone couplers behind the front lip. The BMC and Kenshin LAN port positions, the holder's mounting side and the coupler and plug sizes are allowances: survey them before cutting, and fit edge trim in every opening",
+    "Berserk AC goes down through a slot behind its PSU and leaves under the deck through a notch in the rear lip; Kenshin AC leaves straight out the rear; the three Ethernet cords go down through one hole behind Berserk's I/O to keystone couplers behind the front lip, and Kenshin's two USB cables share that hole to round ports in the lip. The BMC, Kenshin LAN and Kenshin USB port positions, the holder's mounting side and the coupler, USB port and plug sizes are allowances: survey them before cutting, and fit edge trim in every opening",
     "PETG parts, drilled nominal1.52mm shelf joints, cooling and power have not had a sustained loaded test; generated G-code remains a fit prototype"
   ],
   "clearances_mm": {
@@ -1983,6 +1983,26 @@
       "note": "allowance: X870E Aorus Pro LAN port near the front end of Kenshin's +X-facing I/O, position not surveyed; down-angled plug"
     },
     {
+      "name": "Kenshin USB 1 angled plug",
+      "x": 398.0,
+      "y": 452.0,
+      "z": 25,
+      "w": 24.0,
+      "d": 18.0,
+      "h": 30.0,
+      "note": "allowance: a USB-A port on Kenshin's +X-facing I/O, position not surveyed; 90-degree plug or adapter"
+    },
+    {
+      "name": "Kenshin USB 2 angled plug",
+      "x": 398.0,
+      "y": 478.0,
+      "z": 25,
+      "w": 24.0,
+      "d": 18.0,
+      "h": 30.0,
+      "note": "allowance: a USB-A port on Kenshin's +X-facing I/O, position not surveyed; 90-degree plug or adapter"
+    },
+    {
       "name": "Kenshin 24-pin survey",
       "x": 153.656,
       "y": 405.78,
@@ -2201,7 +2221,7 @@
     "status": "selected by owner; not purchased or physically fitted",
     "factory_slide_internal_geometry_verified": false,
     "physical_fit_verified": false,
-    "static_boolean_pairs_checked": 1,
+    "static_boolean_pairs_checked": 3,
     "continuous_travel_envelope_pairs_checked": 0,
     "travel_check_scope": "Illustrative outer rails and brackets only; actual bearings, stops, rack posts, doors and moving-load capacity unmeasured. Disconnect fixed-rack duct, power and data before extension.",
     "custom_rail_shims": "none; factory matched slides replace the King Slide adaptation",
@@ -3370,6 +3390,110 @@
       ],
       "note": "From the down-angled plug at Kenshin's I/O (an allowance), down to the deck, forward and left to the Ethernet hole, forward under the deck to keystone 3.",
       "polyline_length_mm": 448.4
+    },
+    "Kenshin USB 1": {
+      "od_mm": 6.0,
+      "points_mm": [
+        [
+          416.0,
+          461.0,
+          25
+        ],
+        [
+          416.0,
+          461.0,
+          11.0
+        ],
+        [
+          416.0,
+          391.0,
+          11.0
+        ],
+        [
+          350.0,
+          391.0,
+          11.0
+        ],
+        [
+          350.0,
+          391.0,
+          -28.0
+        ],
+        [
+          260.0,
+          391.0,
+          -28.0
+        ],
+        [
+          260.0,
+          81.52000000000001,
+          -28.0
+        ],
+        [
+          260.0,
+          51.52,
+          -19.810000000000002
+        ],
+        [
+          260.0,
+          41.52,
+          -19.810000000000002
+        ]
+      ],
+      "note": "From the 90-degree plug at Kenshin's I/O (an allowance), forward over the Ethernet cord, down through the Ethernet hole, under the Ethernet cords and forward to the round port in the front lip.",
+      "polyline_length_mm": 629.58
+    },
+    "Kenshin USB 2": {
+      "od_mm": 6.0,
+      "points_mm": [
+        [
+          404.0,
+          487.0,
+          25
+        ],
+        [
+          404.0,
+          487.0,
+          11.0
+        ],
+        [
+          404.0,
+          404.5,
+          11.0
+        ],
+        [
+          357.5,
+          404.5,
+          11.0
+        ],
+        [
+          357.5,
+          404.5,
+          -28.0
+        ],
+        [
+          212.0,
+          404.5,
+          -28.0
+        ],
+        [
+          212.0,
+          81.52000000000001,
+          -28.0
+        ],
+        [
+          212.0,
+          51.52,
+          -19.810000000000002
+        ],
+        [
+          212.0,
+          41.52,
+          -19.810000000000002
+        ]
+      ],
+      "note": "From the 90-degree plug at Kenshin's I/O (an allowance), forward over the Ethernet cord, down through the Ethernet hole, under the Ethernet cords and forward to the round port in the front lip.",
+      "polyline_length_mm": 691.58
     },
     "MI50 PCIE1 power": {
       "od_mm": 10,

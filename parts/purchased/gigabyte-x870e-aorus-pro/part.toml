@@ -56,6 +56,13 @@ count = 4
 evidence = "assumed"
 
 [[provides]]
+type = "usb-a-port"
+value = "USB 5 Gbps"
+count = 7
+evidence = "datasheet"
+note = "rev 1.0 spec page, back panel: 3 x USB 3.2 Gen 2 (10 Gbps, red) and 4 x USB 3.2 Gen 1 Type-A; the 2 x USB 2.0 ports are not counted. The board revision is not yet confirmed on the PCB"
+
+[[provides]]
 type = "thermistor-header"
 value = "2-pin 10K NTC"
 count = 2

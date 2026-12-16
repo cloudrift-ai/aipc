@@ -60,6 +60,11 @@ match = ["^(Berserk|Kenshin)_Ethernet(_BMC)?_RJ45_"]
 reason = "RJ45 plug, boot and cable bend at each board port"
 
 [[keepouts]]
+id = "kenshin-usb-cables"
+match = ["^Kenshin_USB_\\d_(angled_plug|survey_segment_\\d+)$"]
+reason = "the front-lip USB ports' own cables and 90-degree plugs, from Kenshin's rear I/O under the deck to the lip"
+
+[[keepouts]]
 id = "berserk-riser-sata-plug"
 match = ["^Berserk_riser_SATA_power_plug$"]
 reason = "right-angle SATA power plug on Berserk's NIC riser; the Hercules cable itself is not routed"

@@ -13,11 +13,11 @@
       ],
       "slot_axis": null,
       "notch_to_bottom_edge": false,
-      "cables": 3,
-      "fill": 0.165,
+      "cables": 5,
+      "fill": 0.275,
       "plug_fed_through_mm": [
-        14.0,
-        12.0
+        18.0,
+        9.0
       ],
       "tool": "1-1/8 in step drill",
       "verified": false
@@ -71,18 +71,21 @@
         -19.81
       ],
       "size_mm": [
-        24.0,
-        24.0
+        22.22,
+        22.22
       ],
       "slot_axis": null,
       "notch_to_bottom_edge": false,
       "cables": 0,
       "fill": 0.0,
-      "plug_fed_through_mm": null,
-      "tool": "24 mm (15/16 in) step drill",
+      "plug_fed_through_mm": [
+        14.0,
+        12.0
+      ],
+      "tool": "7/8 in step drill",
       "verified": false,
-      "pattern": "keystone holder 1 (D-type cut-out)",
-      "pattern_least_web_mm": 1.61
+      "pattern": "keystone holder 1 (D-type screw pattern)",
+      "pattern_least_web_mm": 2.49
     },
     {
       "name": "keystone hole 1 M3 right",
@@ -102,8 +105,8 @@
       "plug_fed_through_mm": null,
       "tool": "3.4 mm drill",
       "verified": false,
-      "pattern": "keystone holder 1 (D-type cut-out)",
-      "pattern_least_web_mm": 1.61
+      "pattern": "keystone holder 1 (D-type screw pattern)",
+      "pattern_least_web_mm": 2.49
     },
     {
       "name": "keystone hole 1 M3 left",
@@ -123,8 +126,8 @@
       "plug_fed_through_mm": null,
       "tool": "3.4 mm drill",
       "verified": false,
-      "pattern": "keystone holder 1 (D-type cut-out)",
-      "pattern_least_web_mm": 1.61
+      "pattern": "keystone holder 1 (D-type screw pattern)",
+      "pattern_least_web_mm": 2.49
     },
     {
       "name": "keystone hole 2 in the front lip",
@@ -134,18 +137,21 @@
         -19.81
       ],
       "size_mm": [
-        24.0,
-        24.0
+        22.22,
+        22.22
       ],
       "slot_axis": null,
       "notch_to_bottom_edge": false,
       "cables": 0,
       "fill": 0.0,
-      "plug_fed_through_mm": null,
-      "tool": "24 mm (15/16 in) step drill",
+      "plug_fed_through_mm": [
+        14.0,
+        12.0
+      ],
+      "tool": "7/8 in step drill",
       "verified": false,
-      "pattern": "keystone holder 2 (D-type cut-out)",
-      "pattern_least_web_mm": 1.61
+      "pattern": "keystone holder 2 (D-type screw pattern)",
+      "pattern_least_web_mm": 2.49
     },
     {
       "name": "keystone hole 2 M3 right",
@@ -165,8 +171,8 @@
       "plug_fed_through_mm": null,
       "tool": "3.4 mm drill",
       "verified": false,
-      "pattern": "keystone holder 2 (D-type cut-out)",
-      "pattern_least_web_mm": 1.61
+      "pattern": "keystone holder 2 (D-type screw pattern)",
+      "pattern_least_web_mm": 2.49
     },
     {
       "name": "keystone hole 2 M3 left",
@@ -186,8 +192,8 @@
       "plug_fed_through_mm": null,
       "tool": "3.4 mm drill",
       "verified": false,
-      "pattern": "keystone holder 2 (D-type cut-out)",
-      "pattern_least_web_mm": 1.61
+      "pattern": "keystone holder 2 (D-type screw pattern)",
+      "pattern_least_web_mm": 2.49
     },
     {
       "name": "keystone hole 3 in the front lip",
@@ -197,18 +203,21 @@
         -19.81
       ],
       "size_mm": [
-        24.0,
-        24.0
+        22.22,
+        22.22
       ],
       "slot_axis": null,
       "notch_to_bottom_edge": false,
       "cables": 0,
       "fill": 0.0,
-      "plug_fed_through_mm": null,
-      "tool": "24 mm (15/16 in) step drill",
+      "plug_fed_through_mm": [
+        14.0,
+        12.0
+      ],
+      "tool": "7/8 in step drill",
       "verified": false,
-      "pattern": "keystone holder 3 (D-type cut-out)",
-      "pattern_least_web_mm": 1.61
+      "pattern": "keystone holder 3 (D-type screw pattern)",
+      "pattern_least_web_mm": 2.49
     },
     {
       "name": "keystone hole 3 M3 right",
@@ -228,8 +237,8 @@
       "plug_fed_through_mm": null,
       "tool": "3.4 mm drill",
       "verified": false,
-      "pattern": "keystone holder 3 (D-type cut-out)",
-      "pattern_least_web_mm": 1.61
+      "pattern": "keystone holder 3 (D-type screw pattern)",
+      "pattern_least_web_mm": 2.49
     },
     {
       "name": "keystone hole 3 M3 left",
@@ -249,15 +258,65 @@
       "plug_fed_through_mm": null,
       "tool": "3.4 mm drill",
       "verified": false,
-      "pattern": "keystone holder 3 (D-type cut-out)",
-      "pattern_least_web_mm": 1.61
+      "pattern": "keystone holder 3 (D-type screw pattern)",
+      "pattern_least_web_mm": 2.49
+    },
+    {
+      "name": "USB port hole 1 in the front lip",
+      "face": "front_fold",
+      "centre_mm": [
+        260.0,
+        -19.81
+      ],
+      "size_mm": [
+        22.22,
+        22.22
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 0,
+      "fill": 0.0,
+      "plug_fed_through_mm": null,
+      "tool": "7/8 in step drill",
+      "verified": false
+    },
+    {
+      "name": "USB port hole 2 in the front lip",
+      "face": "front_fold",
+      "centre_mm": [
+        212.0,
+        -19.81
+      ],
+      "size_mm": [
+        22.22,
+        22.22
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 0,
+      "fill": 0.0,
+      "plug_fed_through_mm": null,
+      "tool": "7/8 in step drill",
+      "verified": false
     }
   ],
+  "usb": {
+    "ports": 2,
+    "system": "kenshin",
+    "cable_needed_mm": [
+      694,
+      756
+    ],
+    "cable_length_mm": 1000.0,
+    "bezel_projection_mm": 4.0
+  },
   "routes": {
     "Berserk AC": 723.9,
     "Berserk Ethernet": 514.1,
     "Berserk Ethernet BMC": 482.1,
-    "Kenshin Ethernet": 448.4
+    "Kenshin Ethernet": 448.4,
+    "Kenshin USB 1": 629.6,
+    "Kenshin USB 2": 691.6
   },
   "on_top": {
     "Berserk PSU leads (MI50, 24-pin, EPS)": "the Hercules' modular face is at the deck front under the H115i",
@@ -267,5 +326,5 @@
   },
   "front_patch_plug_projection_mm": 26.0,
   "edge_protection": "edge trim or grommet in every opening; not chosen (EDGE_TRIM allowance)",
-  "basis": "BMC and Kenshin LAN port positions, holder side, coupler, plug and cord sizes are allowances; survey before cutting"
+  "basis": "BMC, Kenshin LAN and Kenshin USB port positions, holder side, coupler, USB port, plug and cord sizes are allowances; survey before cutting"
 }

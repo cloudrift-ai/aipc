@@ -255,6 +255,9 @@ parts = [
 ]
 # Kenshin's I/O faces +X at the right deck edge; its LAN plug is an allowance at the I/O's front end.
 KENSHIN_ETH_X0, KENSHIN_ETH_Y = 398.0, 425.0
+USB = spec.get("generic-usb3-panel-port-22mm")
+KENSHIN_USB_Y = (452.0, 478.0)  # two USB-A plugs behind the LAN plug on the same I/O (allowance, not surveyed)
+assert USB.dim("plug_angled_projection") <= SHELF_W - KENSHIN_ETH_X0, "USB plugs must stay inside the shelf's right edge"
 connectors = [
     *(Box(f"MI50 {slot} angled PCIe plug target {n}", x + 25, GPU_FRONT_Y - bp.PLUG_PROJECTION,
           z, 15, bp.PLUG_PROJECTION, 22,
@@ -270,6 +273,9 @@ connectors = [
         "allowance: H12D BMC management port beside the LAN ports, position not surveyed"),
     Box("Kenshin Ethernet RJ45 down-angle plug", KENSHIN_ETH_X0, KENSHIN_ETH_Y, 25, SHELF_W - KENSHIN_ETH_X0,
         15, 30, "allowance: X870E Aorus Pro LAN port near the front end of Kenshin's +X-facing I/O, position not surveyed; down-angled plug"),
+    *(Box(f"Kenshin USB {i} angled plug", KENSHIN_ETH_X0, y, 25, USB.dim("plug_angled_projection"), USB.dim("plug_width"),
+          USB.dim("plug_angled_drop"), "allowance: a USB-A port on Kenshin's +X-facing I/O, position not surveyed; 90-degree plug or adapter")
+      for i, y in enumerate(KENSHIN_USB_Y, 1)),
     Box("Kenshin 24-pin survey", 278 - K_LEFT_SHIFT, REAR_Y, 14, 50, 74, 58,
         "conservative reserve starts at PCB front edge; official board diagram shows header close to edge; survey latch and cable projection"),
     # Owner's 2026-11-16 mock-up: the ConnectX card sits in the next slot behind
@@ -1120,6 +1126,11 @@ FEED_HOLE_D = 1.125 * 25.4  # 1-1/8 in step drill
 ETH_OD = CORDS.dim("cord_od")
 KEY_X = (298.0, 330.0, 362.0)  # keystone holders behind the front lip, in the free strip between the H115i anchors
 KEY_Z = -(SHELF_T + FOLD_H) / 2  # middle of the lip's flat
+# The holder sits behind the lip, so the lip hole only has to pass the plug and its boot, not the holder: 7/8 in on
+# the owner's step bit instead of Delock's 24 mm D-type cut-out, which leaves more steel round the screw holes.
+# Holds only if the holder has no boss that goes into the hole: check one before drilling.
+KEY_HOLE_D = 0.875 * 25.4
+assert KEY_HOLE_D <= HOLDER.dim("panel_cutout") and KEY_HOLE_D < min(HOLDER.dim("plate_length"), HOLDER.dim("plate_width"))
 ETH_HOLE_XY = (350.0, 400.0)  # behind Berserk's I/O, in front of Kenshin's rail
 ETH_DROPS = [(344.0, 396.0), (350.0, 406.0), (356.0, 396.0)]  # cord centres in the hole: LAN, BMC, Kenshin
 AC_SLOT_XY, AC_SLOT_LEN = (22.0, 335.0), 55.0  # behind the Hercules bracket, left of the GPU rest
@@ -1128,7 +1139,9 @@ REAR_PLUG_Y = SHELF_T + COUPLER.dim("length") + CORDS.dim("plug_boot_length")  #
 eth_plug = (CORDS.dim("plug_boot_width"), CORDS.dim("plug_boot_height"))
 cable_openings = [
     deck_openings.Opening("Ethernet hole behind Berserk's I/O", "deck", *ETH_HOLE_XY, FEED_HOLE_D, FEED_HOLE_D,
-                          cables=(ETH_OD,) * 3, plug=eth_plug, tool="1-1/8 in step drill"),
+                          cables=(ETH_OD,) * 3 + (USB.dim("cable_od"),) * 2,
+                          plug=max(eth_plug, (USB.dim("plug_width"), USB.dim("plug_thickness")), key=lambda p: math.hypot(*p)),
+                          tool="1-1/8 in step drill"),
     deck_openings.Opening("AC slot behind Berserk's PSU", "deck", *AC_SLOT_XY, AC_SLOT_LEN, FEED_HOLE_D, axis="y",
                           cables=(AC_CORDS.dim("cord_od"),),
                           plug=(AC_CORDS.dim("c13_plug_width"), AC_CORDS.dim("c13_plug_thickness")),
@@ -1138,14 +1151,28 @@ cable_openings = [
 ]
 for i, x in enumerate(KEY_X, 1):
     cable_openings.append(deck_openings.Opening(
-        f"keystone hole {i} in the front lip", "front_fold", x, KEY_Z, HOLDER.dim("panel_cutout"), HOLDER.dim("panel_cutout"),
-        tool="24 mm (15/16 in) step drill", group=f"keystone holder {i} (D-type cut-out)"))
+        f"keystone hole {i} in the front lip", "front_fold", x, KEY_Z, KEY_HOLE_D, KEY_HOLE_D, plug=eth_plug,
+        tool="7/8 in step drill", group=f"keystone holder {i} (D-type screw pattern)"))
     for sx, sz in ((1, 1), (-1, -1)):  # the holder's two M3 screws, on a diagonal
         cable_openings.append(deck_openings.Opening(
             f"keystone hole {i} M3 {'right' if sx > 0 else 'left'}", "front_fold",
             x + sx * HOLDER.dim("screw_pitch_long") / 2, KEY_Z + sz * HOLDER.dim("screw_pitch_short") / 2,
-            HOLDER.dim("screw_hole"), HOLDER.dim("screw_hole"), tool="3.4 mm drill", group=f"keystone holder {i} (D-type cut-out)"))
-UNDER_DECK_ROUTES = ("Berserk AC", "Berserk Ethernet", "Berserk Ethernet BMC", "Kenshin Ethernet")
+            HOLDER.dim("screw_hole"), HOLDER.dim("screw_hole"), tool="3.4 mm drill", group=f"keystone holder {i} (D-type screw pattern)"))
+# Kenshin's two front USB-A ports: round 22 mm ports with a nut, each in one 7/8 in hole, left of the keystones. They
+# straddle the H115i frame bolt at X236, whose nut hangs behind the lip. Their cables lie above the Ethernet cords on
+# the deck, share the Ethernet hole and cross below the cords under the deck.
+USB_X = (260.0, 212.0)
+USB_DROPS = [(350.0, 391.0), (357.5, 404.5)]  # cable centres in the Ethernet hole
+USB_LANES = (416.0, 404.0)  # X of each cable on the deck beside Kenshin's I/O, so that they do not cross
+USB_TOP_Z, USB_PAN_Z = 11.0, -28.0  # cable centres on the deck and under it
+USB_REAR_Y = SHELF_T + USB.dim("body_depth")
+USB_BOLT_CLEAR = 6.0  # washer radius of a shelf bolt under the deck
+assert SHELF_T <= USB.dim("panel_thickness_max") and USB.dim("thread_od") <= KEY_HOLE_D < USB.dim("bezel_od") - 4
+assert math.hypot(USB.dim("plug_width"), USB.dim("plug_thickness")) <= KEY_HOLE_D, "USB plug must pass the bare lip hole"
+for i, x in enumerate(USB_X, 1):
+    cable_openings.append(deck_openings.Opening(
+        f"USB port hole {i} in the front lip", "front_fold", x, KEY_Z, KEY_HOLE_D, KEY_HOLE_D, tool="7/8 in step drill"))
+UNDER_DECK_ROUTES = ("Berserk AC", "Berserk Ethernet", "Berserk Ethernet BMC", "Kenshin Ethernet", "Kenshin USB 1", "Kenshin USB 2")
 
 
 def ethernet_route(start, rise_y, rise_z, n):
@@ -1154,6 +1181,15 @@ def ethernet_route(start, rise_y, rise_z, n):
     pts = [start, (start[0], rise_y, rise_z), (hx, rise_y, rise_z), (hx, hy, rise_z), (hx, hy, KEY_Z),
            (KEY_X[n], hy, KEY_Z), (KEY_X[n], REAR_PLUG_Y, KEY_Z)]
     return [pt for i, pt in enumerate(pts) if i == 0 or math.dist(pt, pts[i - 1]) > 1e-6]
+
+
+def usb_route(n):
+    """Kenshin's n-th USB plug to the rear of its port in the lip, through the Ethernet hole and under the deck."""
+    plug = next(b for b in connectors if b.name == f"Kenshin USB {n + 1} angled plug")
+    lane, (hx, hy), px = USB_LANES[n], USB_DROPS[n], USB_X[n]
+    y = plug.y + plug.d / 2
+    return [(lane, y, plug.z), (lane, y, USB_TOP_Z), (lane, hy, USB_TOP_Z), (hx, hy, USB_TOP_Z), (hx, hy, USB_PAN_Z),
+            (px, hy, USB_PAN_Z), (px, USB_REAR_Y + 40, USB_PAN_Z), (px, USB_REAR_Y + 10, KEY_Z), (px, USB_REAR_Y, KEY_Z)]
 
 
 _bmc = next(b for b in connectors if b.name == "Berserk Ethernet BMC RJ45 boot + bend")
@@ -1179,6 +1215,9 @@ cable_routes = {
     "Kenshin Ethernet": {"od_mm": ETH_OD, "points_mm": [(_keth.x+12, _keth.y+_keth.d/2, _keth.z),
             *ethernet_route((_keth.x+12, _keth.y+_keth.d/2, ETH_OD/2+1), ETH_DROPS[2][1], ETH_OD/2+1, 2)[1:]],
         "note":"From the down-angled plug at Kenshin's I/O (an allowance), down to the deck, forward and left to the Ethernet hole, forward under the deck to keystone 3."},
+    **{f"Kenshin USB {n+1}": {"od_mm": USB.dim("cable_od"), "points_mm": usb_route(n),
+        "note": "From the 90-degree plug at Kenshin's I/O (an allowance), forward over the Ethernet cord, down through the Ethernet hole, under the Ethernet cords and forward to the round port in the front lip."}
+       for n in range(2)},
     **{f"MI50 {slot} power": {"od_mm": 10,
         "points_mm": [(x+32,GPU_FRONT_Y-12,105),(x+32,GPU_FRONT_Y-12,210),
                       (111-index*12,GPU_FRONT_Y-12,210),(70-index*12,5,210),(70-index*12,5,110)],
@@ -1211,6 +1250,8 @@ for label, route in cable_routes.items():
             "Berserk Ethernet": {"Berserk Ethernet RJ45 boot + bend"},
             "Berserk Ethernet BMC": {"Berserk Ethernet BMC RJ45 boot + bend"},
             "Kenshin Ethernet": {"Kenshin Ethernet RJ45 down-angle plug"},
+            "Kenshin USB 1": {"Kenshin USB 1 angled plug"},
+            "Kenshin USB 2": {"Kenshin USB 2 angled plug"},
             "QSFP28 DAC": {"QSFP28 DAC Berserk plug"},
             "Berserk SFF-8643 cable": {"Berserk SFF-8643 riser plug", "Berserk SFF-8643 H12D plug"},
         }.get(label, set())
@@ -1633,11 +1674,28 @@ for i, x in enumerate(KEY_X, 1):
                                                          CORDS.dim("plug_boot_length"), ph, "").shape()
     proj = CORDS.dim("down_angle_projection")
     under_parts[f"Front_lip_front_patch_plug_{i}"] = Box("", x-pw/2, -proj, KEY_Z-ph/2, pw, proj, ph, "").shape()
+for i, x in enumerate(USB_X, 1):  # bezel in front of the lip, threaded body through it, nut behind it
+    port = cq.Workplane("XZ", origin=(x, 0, KEY_Z)).circle(USB.dim("bezel_od") / 2).extrude(USB.dim("bezel_projection"))
+    port = port.union(cq.Workplane("XZ", origin=(x, 0, KEY_Z)).circle(USB.dim("thread_od") / 2).extrude(-USB_REAR_Y))
+    port = port.union(cq.Workplane("XZ", origin=(x, SHELF_T, KEY_Z)).circle(USB.dim("bezel_od") / 2).extrude(-USB.dim("nut_thickness")))
+    assert port.val().isValid() and len(port.solids().vals()) == 1
+    for site in all_shelf_holes:  # the shelf bolts' washers and nuts hang behind the lip
+        hx, hy = site["center_xy_mm"]
+        assert hy - USB_BOLT_CLEAR > USB_REAR_Y or abs(hx - x) > USB.dim("thread_od") / 2 + USB_BOLT_CLEAR, (i, "USB port under a shelf bolt", site)
+    under_parts[f"Front_lip_USB_port_{i}"] = port
+for (na, a), (nb, b) in combinations(under_parts.items(), 2):
+    assert a.val().intersect(b.val()).Volume() < .01, (na, nb)
 for name, shape in under_parts.items():
     deck_openings.check_under_deck(name, shape.val(), SHELF_W, SHELF_D, FOLD_H)
     assert shape.val().intersect(shelf_deck.val()).Volume() < .01, (name, "deck")
 under_routes = {label: deck_openings.tube(cable_routes[label]["points_mm"], cable_routes[label]["od_mm"])
                 for label in UNDER_DECK_ROUTES}
+for (la, a), (lb, b) in combinations(under_routes.items(), 2):
+    if not (la.startswith("Kenshin USB") or lb.startswith("Kenshin USB")):
+        continue  # the Ethernet cords cross each other above the hole, where they are free to lie over one another
+    assert a.val().intersect(b.val()).Volume() < .01, (la, lb, "cables through each other")
+usb_needed = [cable_routes[f"Kenshin USB {n}"]["polyline_length_mm"] + USB.dim("plug_angled_projection") + USB.dim("body_depth") for n in (1, 2)]
+assert max(usb_needed) * 1.1 <= USB.dim("cable_length"), ("USB cable length", usb_needed)
 for label, bundle in under_routes.items():
     assert bundle.val().intersect(shelf_deck.val()).Volume() < .01, (label, "cable through the steel deck")
     deck_openings.check_under_deck(label, bundle.val(), SHELF_W, SHELF_D, FOLD_H)
@@ -1661,6 +1719,8 @@ for name, shape in under_parts.items():
     assembly.add(shape, name=name, color=cq.Color(.12, .12, .12) if "holder" in name else cq.Color(.85, .85, .8))
 under_deck_report = {
     "openings": opening_report,
+    "usb": {"ports": len(USB_X), "system": "kenshin", "cable_needed_mm": [round(v) for v in usb_needed],
+            "cable_length_mm": USB.dim("cable_length"), "bezel_projection_mm": USB.dim("bezel_projection")},
     "routes": {label: round(deck_openings.path_length(cable_routes[label]["points_mm"]), 1) for label in UNDER_DECK_ROUTES},
     "on_top": {"Berserk PSU leads (MI50, 24-pin, EPS)": "the Hercules' modular face is at the deck front under the H115i",
                "Kenshin PSU leads": "short runs from the HX1200i beside its own board",
@@ -1668,7 +1728,7 @@ under_deck_report = {
                "QSFP28 DAC, SFF-8643": "board to board over the top; under the deck they would need two more holes and longer cables"},
     "front_patch_plug_projection_mm": CORDS.dim("down_angle_projection"),
     "edge_protection": "edge trim or grommet in every opening; not chosen (EDGE_TRIM allowance)",
-    "basis": "BMC and Kenshin LAN port positions, holder side, coupler, plug and cord sizes are allowances; survey before cutting",
+    "basis": "BMC, Kenshin LAN and Kenshin USB port positions, holder side, coupler, USB port, plug and cord sizes are allowances; survey before cutting",
 }
 (OUT / "under-deck-report.json").write_text(json.dumps(under_deck_report, indent=2) + "\n")
 cq.exporters.export(shelf_deck, str(OUT / "rsus1931bk1-drill-plan-deck.step"))
@@ -2320,7 +2380,7 @@ assert hole_alignment["PSU_rear_thread_marks"] == 4
         "ten selected GPU posts need ten14mm Wurth970140324 M3 female bases and M3x8 lower screws (3.48mm nominal engagement,1.52mm nominal gap to owner-reported9mm stud); plastic does not carry their clamp load. Eight selectable slots per board do not require populating all16. Verify fixed OBT nut height with seated card; PCIE1 high-X positions are unverified envelope-derived points near I/O, not manufacturer holes. Ten replacement14mm bases are required; ten rods total (six previously ordered, four additional). Both add-in NICs and risers are deferred",
         "ground each motherboard with a metal lead from a standoff to the steel shelf; printed adapters are insulating",
         "Kenshin's AC plug survey volume assumes a side/upward exit inside the bracket window at the HX1200i's -X face; verify the actual inlet and bend",
-        "Berserk AC goes down through a slot behind its PSU and leaves under the deck through a notch in the rear lip; Kenshin AC leaves straight out the rear; the three Ethernet cords go down through one hole behind Berserk's I/O to keystone couplers behind the front lip. The BMC and Kenshin LAN port positions, the holder's mounting side and the coupler and plug sizes are allowances: survey them before cutting, and fit edge trim in every opening",
+        "Berserk AC goes down through a slot behind its PSU and leaves under the deck through a notch in the rear lip; Kenshin AC leaves straight out the rear; the three Ethernet cords go down through one hole behind Berserk's I/O to keystone couplers behind the front lip, and Kenshin's two USB cables share that hole to round ports in the lip. The BMC, Kenshin LAN and Kenshin USB port positions, the holder's mounting side and the coupler, USB port and plug sizes are allowances: survey them before cutting, and fit edge trim in every opening",
         "PETG parts, drilled nominal1.52mm shelf joints, cooling and power have not had a sustained loaded test; generated G-code remains a fit prototype",
     ],
     "clearances_mm": clearances,

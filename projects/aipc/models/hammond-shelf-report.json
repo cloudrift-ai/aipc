@@ -24,7 +24,7 @@
   "status": "selected by owner; not purchased or physically fitted",
   "factory_slide_internal_geometry_verified": false,
   "physical_fit_verified": false,
-  "static_boolean_pairs_checked": 1,
+  "static_boolean_pairs_checked": 3,
   "continuous_travel_envelope_pairs_checked": 0,
   "travel_check_scope": "Illustrative outer rails and brackets only; actual bearings, stops, rack posts, doors and moving-load capacity unmeasured. Disconnect fixed-rack duct, power and data before extension.",
   "custom_rail_shims": "none; factory matched slides replace the King Slide adaptation",

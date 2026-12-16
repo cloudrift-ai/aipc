@@ -1,0 +1,8 @@
+part = "purchased/generic-usb3-panel-port-22mm"
+role = "Kenshin's two front USB-A ports in the shelf's front lip, cabled under the deck to the board's rear I/O"
+status = "candidate"
+quantity = 2
+systems = ["kenshin"]
+
+[assembly]
+match = ["^Front_lip_USB_port_\\d$"]

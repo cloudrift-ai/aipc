@@ -13,7 +13,9 @@ series) panel cut-out: a round hole of about 24 mm and two M3 screws. AIPC
 mounts three behind the shelf's front lip, each holding a Cat6A keystone coupler.
 The datasheet gives the outline (31 x 26 x 9.8 mm) and the 24 x 19 mm D-type
 screw pattern but not which side the plate goes on; the layout assumes it sits
-behind the lip with the coupler's face at the hole. Check on the part.
+behind the lip with the coupler's face at the hole, so AIPC drills a 7/8 in
+hole that passes only the plug, not the 24 mm cut-out. Check on the part that
+the plate sits flat behind a 7/8 in hole (no boss).
 
 ![Part views](render.png)
 

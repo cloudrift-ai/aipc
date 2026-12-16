@@ -2,7 +2,7 @@
   "date": "2026-12-15",
   "summary": {
     "BLOCKED": 19,
-    "PROVISIONAL": 60,
+    "PROVISIONAL": 62,
     "PASS": 15
   },
   "lint": [],
@@ -149,7 +149,7 @@
       ],
       "rule": "budget",
       "status": "BLOCKED",
-      "detail": "load 18.3 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb']",
+      "detail": "load 18.4 kg of 39.0 kg x derate 1.0 = 39.0 kg (47% of rating); unknown load for ['amd-instinct-mi50-32gb']",
       "contributors": [
         "amd-epyc-7702p",
         "amd-instinct-mi50-32gb",
@@ -170,6 +170,7 @@
         "fasteners",
         "generic-cat6a-keystone-coupler",
         "generic-cat6a-patch-cords",
+        "generic-usb3-panel-port-22mm",
         "gigabyte-x870e-aorus-pro",
         "gpu_exhaust_fan_flange",
         "gpu_rest",
@@ -217,6 +218,7 @@
         "fasteners:shelf-load(assumed)",
         "generic-cat6a-keystone-coupler:shelf-load(assumed)",
         "generic-cat6a-patch-cords:shelf-load(assumed)",
+        "generic-usb3-panel-port-22mm:shelf-load(assumed)",
         "gigabyte-x870e-aorus-pro:shelf-load(assumed)",
         "gpu_exhaust_fan_flange:shelf-load(allowance)",
         "gpu_rest:shelf-load(allowance)",
@@ -1442,6 +1444,43 @@
       ]
     },
     {
+      "type": "usb-a-port",
+      "systems": [
+        "kenshin"
+      ],
+      "requirers": [
+        "generic-usb3-panel-port-22mm"
+      ],
+      "providers": [
+        "gigabyte-x870e-aorus-pro"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "generic-usb3-panel-port-22mm needs USB 5 Gbps; provided by gigabyte-x870e-aorus-pro",
+      "note": "",
+      "weak_evidence": [
+        "generic-usb3-panel-port-22mm:usb-a-port(allowance)"
+      ]
+    },
+    {
+      "type": "usb-a-port",
+      "systems": [
+        "kenshin"
+      ],
+      "requirers": [
+        "generic-usb3-panel-port-22mm"
+      ],
+      "providers": [
+        "gigabyte-x870e-aorus-pro"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 2 x usb-a-port=usb 5 gbps, have 7",
+      "weak_evidence": [
+        "generic-usb3-panel-port-22mm:usb-a-port(allowance)"
+      ]
+    },
+    {
       "type": "cooler-mount",
       "systems": [
         "kenshin"
@@ -1754,7 +1793,53 @@
       "detail": "geometry conflict in the layout: unresolved: the photo-estimated H12D SFF-8643 ports sit under the GPU tails; locate the ports and measure the tail underside, or use a low-profile/right-angle plug, before the GPU upgrade"
     }
   ],
-  "renders": [],
+  "renders": [
+    "ac-power-cords: render.png missing or older than its model (run make render)",
+    "amd-epyc-7702p: render.png missing or older than its model (run make render)",
+    "amd-instinct-mi50-32gb: render.png missing or older than its model (run make render)",
+    "atx_mobo_adapter_front: render.png missing or older than its model (run make render)",
+    "atx_mobo_adapter_rail: render.png missing or older than its model (run make render)",
+    "berserk_nic_holder: render.png missing or older than its model (run make render)",
+    "corsair-h115i: render.png missing or older than its model (run make render)",
+    "corsair-hx1200i: render.png missing or older than its model (run make render)",
+    "delock-86275: render.png missing or older than its model (run make render)",
+    "fan120_aio_center_spacer: render.png missing or older than its model (run make render)",
+    "fan120_aio_frame: render.png missing or older than its model (run make render)",
+    "fan140_aio_frame: render.png missing or older than its model (run make render)",
+    "fan140_aio_hose_brace: render.png missing or older than its model (run make render)",
+    "fasteners: render.png missing or older than its model (run make render)",
+    "flex-duct-6in: render.png missing or older than its model (run make render)",
+    "generic-cat6a-keystone-coupler: render.png missing or older than its model (run make render)",
+    "generic-cat6a-patch-cords: render.png missing or older than its model (run make render)",
+    "gigabyte-x870e-aorus-pro: render.png missing or older than its model (run make render)",
+    "gpu_exhaust_fan_flange: render.png missing or older than its model (run make render)",
+    "gpu_exhaust_roof_flange: render.png missing or older than its model (run make render)",
+    "gpu_rest: render.png missing or older than its model (run make render)",
+    "h12d_mobo_adapter_rail: render.png missing or older than its model (run make render)",
+    "huananzhi-h12d-8d: render.png missing or older than its model (run make render)",
+    "keystone-1451b: render.png missing or older than its model (run make render)",
+    "lian-li-ga2-lite-360: render.png missing or older than its model (run make render)",
+    "linkreal-lrfc6911n: render.png missing or older than its model (run make render)",
+    "mcmaster-53185k52: render.png missing or older than its model (run make render)",
+    "micron-3400-2tb: render.png missing or older than its model (run make render)",
+    "micron-3500-2tb: render.png missing or older than its model (run make render)",
+    "micron-mta36asf4g72pz-2g9: render.png missing or older than its model (run make render)",
+    "nvidia-mcx4131a-gcat: render.png missing or older than its model (run make render)",
+    "obt-pcie-support: render.png missing or older than its model (run make render)",
+    "pcie-8pin-90-adapter: render.png missing or older than its model (run make render)",
+    "psu_bracket: render.png missing or older than its model (run make render)",
+    "qsfp28-passive-dac: render.png missing or older than its model (run make render)",
+    "rack-cabinet: render.png missing or older than its model (run make render)",
+    "rosewill-hercules-1600: render.png missing or older than its model (run make render)",
+    "sanyo-denki-9gv1412p1g001: render.png missing or older than its model (run make render)",
+    "sff-8643-pcie-cable: render.png missing or older than its model (run make render)",
+    "silicone-gasket-2mm: render.png missing or older than its model (run make render)",
+    "tnut_fit_coupon: render.png missing or older than its model (run make render)",
+    "v100-tail-support: render.png missing or older than its model (run make render)",
+    "v100_gpu_shroud: render.png missing or older than its model (run make render)",
+    "wurth-970140324: render.png missing or older than its model (run make render)",
+    "zotac-rtx-5090-solid: render.png missing or older than its model (run make render)"
+  ],
   "datasheets": [
     {
       "part": "ac-power-cords",
@@ -1832,6 +1917,11 @@
       "detail": "Generic cords, not chosen yet; lengths come from the build's fit report."
     },
     {
+      "part": "generic-usb3-panel-port-22mm",
+      "status": "BLOCKED",
+      "detail": "Not chosen yet: any USB 5 Gbps A-female to A-male extension whose round M22 port fits a 22 mm hole will do. Measure the one bought before drilling."
+    },
+    {
       "part": "gigabyte-x870e-aorus-pro",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.gigabyte.com/Motherboard/X870E-AORUS-PRO-rev-10/sp (run make datasheets)"
@@ -1847,14 +1937,54 @@
       "detail": "not fetched locally: https://download.gigabyte.com/FileList/Manual/mb_manual_amd800-bios_e_20260512.pdf (run make datasheets)"
     },
     {
+      "part": "hammond-rsus1931bk1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.hammfg.com/dci/products/accessories/rsus (run make datasheets)"
+    },
+    {
+      "part": "hammond-rsus1931bk1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.hammfg.com/files/parts/pdf/RSUS1931BK1.pdf (run make datasheets)"
+    },
+    {
+      "part": "hammond-rsus1931bk1",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.hammfg.com/files/parts/bulletins/BUL87361.pdf (run make datasheets)"
+    },
+    {
       "part": "heat-set-insert-m4x8-1",
       "status": "BLOCKED",
       "detail": "Both makers publish the dimension table only on shop pages (3DJake); no manufacturer drawing found. The two tables agree."
     },
     {
+      "part": "huananzhi-h12d-8d",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.huananzhi.com/en/list_6/177.html (run make datasheets)"
+    },
+    {
+      "part": "huananzhi-h12d-8d",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.huananzhi.com/uploads/file/20260212/1770877734213650.pdf (run make datasheets)"
+    },
+    {
       "part": "keystone-1451b",
       "status": "BLOCKED",
       "detail": "Keystone's 1451 drawing was not reachable; the values come from Keystone's data as listed on GlobalSpec and DigiKey."
+    },
+    {
+      "part": "lian-li-ga2-lite-360",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://lian-li.com/product/ga-ii-lite/ (run make datasheets)"
+    },
+    {
+      "part": "linkreal-lrfc6911n",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://lr-link.com/products/lrfc6911.html (run make datasheets)"
+    },
+    {
+      "part": "mcmaster-53185k52",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.mcmaster.com/53185K52/ (run make datasheets)"
     },
     {
       "part": "micron-3400-2tb",
@@ -1865,6 +1995,16 @@
       "part": "micron-3500-2tb",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://static6.arrow.com/aropdfconversion/2547cff09287eb6bd4dacd83d5c50d725f96917/3500-nvme-ssd-product-brief.pdf (run make datasheets)"
+    },
+    {
+      "part": "micron-mta36asf4g72pz-2g9",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://www.micron.com/products/memory/dram-modules/rdimm (run make datasheets)"
+    },
+    {
+      "part": "nvidia-mcx4131a-gcat",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://networking-docs.nvidia.com/connectx4lxhw/specifications (run make datasheets)"
     },
     {
       "part": "obt-pcie-support",
@@ -1882,9 +2022,29 @@
       "detail": "No cable chosen yet. The plug and cable dimensions are generic QSFP28 allowances; replace them with the chosen cable's drawing (for example an NVIDIA MCP1600 100GbE passive DAC, which the ConnectX-4 Lx runs at 50GbE)."
     },
     {
+      "part": "rack-cabinet",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://sysracks.com/product/12u-35-depth-foor-standing-sound-proof-server-cabinet-sp-12-900/ (run make datasheets)"
+    },
+    {
+      "part": "rack-cabinet",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://office.sysracks.com/storage/files/files/2234/sysracks-soundproof-servrer-cabinet-manual.pdf (run make datasheets)"
+    },
+    {
+      "part": "rack-cabinet",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://office.sysracks.com/storage/files/files/2918/12u600x900-soundproof-1-1024x726.png (run make datasheets)"
+    },
+    {
       "part": "rosewill-hercules-1600",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.techpowerup.com/review/rosewill-hercules-1600/ (run make datasheets)"
+    },
+    {
+      "part": "samsung-990-pro-4tb",
+      "status": "PROVISIONAL",
+      "detail": "not fetched locally: https://semiconductor.samsung.com/consumer-storage/internal-ssd/990-pro/ (run make datasheets)"
     },
     {
       "part": "sanyo-denki-9gv1412p1g001",
@@ -1994,6 +2154,11 @@
     },
     "generic-cat6a-patch-cords": {
       "allowance": 5,
+      "assumed": 1
+    },
+    "generic-usb3-panel-port-22mm": {
+      "listing": 2,
+      "allowance": 10,
       "assumed": 1
     },
     "gigabyte-x870e-aorus-pro": {

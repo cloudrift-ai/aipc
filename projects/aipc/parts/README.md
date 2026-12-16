@@ -22,6 +22,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | [flex-duct-6in](flex-duct-6in.md) | 1 | candidate | berserk | provisional | GPU exhaust to cabinet ceiling |
 | [generic-cat6a-keystone-coupler](generic-cat6a-keystone-coupler.md) | 3 | candidate | berserk, kenshin | provisional | Ethernet feed-throughs in the front lip: Berserk LAN, Berserk BMC, Kenshin LAN |
 | [generic-cat6a-patch-cords](generic-cat6a-patch-cords.md) | 6 | candidate | berserk, kenshin | - | Ethernet: board ports to the front-lip couplers under the deck (3), couplers to the switch (3, down-angled) |
+| [generic-usb3-panel-port-22mm](generic-usb3-panel-port-22mm.md) | 2 | candidate | kenshin | provisional | Kenshin's two front USB-A ports in the shelf's front lip, cabled under the deck to the board's rear I/O |
 | [gigabyte-x870e-aorus-pro](gigabyte-x870e-aorus-pro.md) | 1 | owned | kenshin | provisional | Kenshin motherboard |
 | [hammond-rsus1931bk1](hammond-rsus1931bk1.md) | 1 | selected | shelf, rack | BLOCKED | sliding shelf carrying both PCs |
 | [heat-set-insert-m4x8-1](heat-set-insert-m4x8-1.md) | 4 | selected | berserk | provisional | four fan-screw threads in the GPU hood's fan panel |

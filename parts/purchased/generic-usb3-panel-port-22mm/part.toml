@@ -1,0 +1,40 @@
+id = "generic-usb3-panel-port-22mm"
+name = "Round 22 mm panel-mount USB 3.0 extension, USB-A female to USB-A male, 1 m"
+category = "purchased"
+evidence = "allowance"
+no_datasheet_reason = "Not chosen yet: any USB 5 Gbps A-female to A-male extension whose round M22 port fits a 22 mm hole will do. Measure the one bought before drilling."
+notes = """
+A push-button style port: a round threaded body with a bezel goes through one
+22 mm hole from the front and a nut holds it from behind; its cable ends in a
+USB-A plug. A 7/8 in (22.2 mm) step-drill hole fits it. Some versions have an
+M24 thread and need a 25 mm hole: do not buy those. The sizes come from retail
+listings of such ports or are allowances, not from one product's drawing.
+"""
+
+[model]
+source = "constructed"
+
+[dims]
+thread_od = { value = 22.0, evidence = "listing", source = "Newegg item 36F-015Z-00138 (round USB 3.0 A female to male coupler): 22 mm connector diameter, 22 / 22.5 mm panel cut-out" }
+panel_thickness_max = { value = 8.5, evidence = "listing", source = "Newegg item 36F-015Z-00138: panel no thicker than 8.5 mm" }
+bezel_od = { value = 29.5, evidence = "allowance", note = "Adafruit 4218, the same style of port with USB-C, is 29.5 mm across with its nut" }
+bezel_projection = { value = 4.0, evidence = "allowance", note = "panel face to the front of the bezel" }
+nut_thickness = { value = 5.0, evidence = "allowance" }
+body_depth = { value = 40.0, evidence = "allowance", note = "back of the panel to where the cable can bend, strain relief included" }
+cable_od = { value = 6.0, evidence = "allowance", note = "USB 3.0 cable, typical 5 to 6 mm" }
+cable_length = { value = 1000.0, evidence = "allowance", note = "the length to buy" }
+plug_width = { value = 18.0, evidence = "allowance", note = "USB-A plug overmold, the face fed through the holes" }
+plug_thickness = { value = 9.0, evidence = "allowance", note = "USB-A plug overmold" }
+plug_angled_projection = { value = 24.0, evidence = "allowance", note = "port face to the back of a 90-degree plug, or of a 90-degree adapter on a straight plug" }
+plug_angled_drop = { value = 30.0, evidence = "allowance", note = "height of the 90-degree plug body with its strain relief" }
+mass = { value = 0.06, unit = "kg", evidence = "assumed" }
+
+[[requires]]
+type = "usb-a-port"
+value = "USB 5 Gbps"
+count = 1
+
+[[provides]]
+type = "usb-a-panel-port"
+value = "USB 5 Gbps"
+count = 1

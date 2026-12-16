@@ -416,6 +416,20 @@
         "Front_lip_front_patch_plug_3"
       ]
     },
+    "generic-usb3-panel-port-22mm": {
+      "name": "Round 22 mm panel-mount USB 3.0 extension, USB-A female to USB-A male, 1 m",
+      "category": "purchased",
+      "quantity": 2,
+      "state": "modeled",
+      "instances": 2,
+      "expected_instances": 2,
+      "covered_by": null,
+      "not_modeled": null,
+      "instance_names": [
+        "Front_lip_USB_port_1",
+        "Front_lip_USB_port_2"
+      ]
+    },
     "gigabyte-x870e-aorus-pro": {
       "name": "Gigabyte X870E AORUS PRO (ATX)",
       "category": "purchased",
@@ -956,6 +970,26 @@
       "Berserk_Ethernet_RJ45_boot_+_bend",
       "Berserk_Ethernet_BMC_RJ45_boot_+_bend",
       "Kenshin_Ethernet_RJ45_down-angle_plug"
+    ],
+    "keepout:kenshin-usb-cables": [
+      "Kenshin_USB_1_angled_plug",
+      "Kenshin_USB_2_angled_plug",
+      "Kenshin_USB_1_survey_segment_1",
+      "Kenshin_USB_1_survey_segment_2",
+      "Kenshin_USB_1_survey_segment_3",
+      "Kenshin_USB_1_survey_segment_4",
+      "Kenshin_USB_1_survey_segment_5",
+      "Kenshin_USB_1_survey_segment_6",
+      "Kenshin_USB_1_survey_segment_7",
+      "Kenshin_USB_1_survey_segment_8",
+      "Kenshin_USB_2_survey_segment_1",
+      "Kenshin_USB_2_survey_segment_2",
+      "Kenshin_USB_2_survey_segment_3",
+      "Kenshin_USB_2_survey_segment_4",
+      "Kenshin_USB_2_survey_segment_5",
+      "Kenshin_USB_2_survey_segment_6",
+      "Kenshin_USB_2_survey_segment_7",
+      "Kenshin_USB_2_survey_segment_8"
     ],
     "keepout:kenshin-24pin-reserve": [
       "Kenshin_24-pin_survey"
