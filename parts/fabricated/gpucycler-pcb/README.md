@@ -16,19 +16,13 @@ gaps need a flat finish), from the Gerber zip in projects/gpucycler/pcb/product/
 pattern is drawn for a 1.57 +-0.05 mm board (Molex 2191160001-SD).
 The generator sets the length and width; they are left blank here until it does.
 
-![Part views](render.png)
-
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/gpucycler-pcb.md) | 1 | design | the product board's circuit board |
+- No build references this part.
 
 ## Model
 
-- [gpucycler-pcb.step](gpucycler-pcb.step)
 - Source: constructed. Board outline, modelled by the build's cad/ generator once the product board's 3D model is written.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

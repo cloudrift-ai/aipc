@@ -1,8 +1,0 @@
-part = "purchased/molex-455580003"
-role = "product board: the 6-pin PCIe riser outputs, one per channel"
-status = "design"
-quantity = 2
-systems = ["cycler"]
-
-[assembly]
-match = ["^prod_J\\d+_pcie6$"]

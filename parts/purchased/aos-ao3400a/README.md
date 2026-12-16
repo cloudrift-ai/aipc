@@ -21,14 +21,11 @@ the leads, 0.85-1.25 high; land pattern 0.80 x 0.80 pads at 0.95 from the centre
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/aos-ao3400a.md) | 6 | design | product board: per channel the OFF switch (gate on the dead-man pump), the latch-clear switch, and the PERST# hold (not fitted) |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

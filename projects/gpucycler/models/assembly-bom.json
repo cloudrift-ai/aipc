@@ -15,63 +15,6 @@
         "proto_U2_hall"
       ]
     },
-    "aos-ao3400a": {
-      "name": "Alpha & Omega AO3400A 30 V N-channel MOSFET, logic level, SOT-23",
-      "category": "purchased",
-      "quantity": 6,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 6,
-      "covered_by": "gpucycler-pcb",
-      "not_modeled": null,
-      "instance_names": []
-    },
-    "cts-219-2mstr": {
-      "name": "CTS 219-2MSTR 2-position SMD DIP switch, SPST, gull wing, sealed, tape and reel",
-      "category": "purchased",
-      "quantity": 1,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 1,
-      "covered_by": "gpucycler-pcb",
-      "not_modeled": null,
-      "instance_names": []
-    },
-    "everlight-19-217-ghc-yr1s2-6t": {
-      "name": "Everlight 19-217/GHC-YR1S2/6T green LED, InGaN, 0603",
-      "category": "purchased",
-      "quantity": 1,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 1,
-      "covered_by": "gpucycler-pcb",
-      "not_modeled": null,
-      "instance_names": []
-    },
-    "gct-usb4105-gf-a-120": {
-      "name": "GCT USB4105-GF-A-120 USB Type-C receptacle, USB 2.0, 16 contacts, SMT top mount, 1.20 mm shell stakes",
-      "category": "purchased",
-      "quantity": 1,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 1,
-      "covered_by": "gpucycler-pcb",
-      "not_modeled": null,
-      "instance_names": []
-    },
-    "gpucycler-pcb": {
-      "name": "GPU power cycler product PCB, 4-layer 2 oz, 1.6 mm FR-4, ENIG, fab-assembled",
-      "category": "fabricated",
-      "quantity": 1,
-      "state": "modeled",
-      "instances": 1,
-      "expected_instances": 1,
-      "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
-        "prod_pcb"
-      ]
-    },
     "gpucycler-proto-pcb": {
       "name": "GPU power cycler prototype PCB, 2-layer 2 oz, through-hole, 136 x 120 mm",
       "category": "fabricated",
@@ -136,42 +79,6 @@
         "proto_F1_fuse_littelfuse-0287020"
       ]
     },
-    "littelfuse-smdj12a": {
-      "name": "Littelfuse SMDJ12A 3000 W unidirectional TVS diode, 12 V stand-off, DO-214AB (SMC)",
-      "category": "purchased",
-      "quantity": 5,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 5,
-      "covered_by": "gpucycler-pcb",
-      "not_modeled": null,
-      "instance_names": []
-    },
-    "microchip-mcp1792-3302h-db": {
-      "name": "Microchip MCP1792-3302H/DB 55 V, 100 mA, 3.3 V LDO, SOT-223-3",
-      "category": "purchased",
-      "quantity": 1,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 1,
-      "covered_by": "gpucycler-pcb",
-      "not_modeled": null,
-      "instance_names": []
-    },
-    "molex-2191160161": {
-      "name": "Molex 219116-0161 Micro-Fit+ PCIe CEM 5 12V-2x6 right-angle header, 16 circuits (H++)",
-      "category": "purchased",
-      "quantity": 2,
-      "state": "modeled",
-      "instances": 2,
-      "expected_instances": 2,
-      "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
-        "prod_J1_12v2x6",
-        "prod_J6_12v2x6"
-      ]
-    },
     "molex-22-05-7038": {
       "name": "Molex 22-05-7038 KK 254 right-angle wafer with friction lock, 3 circuits, tin (AE-7395-3B)",
       "category": "purchased",
@@ -183,8 +90,8 @@
       "not_modeled": null,
       "instance_names": []
     },
-    "molex-455580003": {
-      "name": "Molex 45558-0003 Mini-Fit Jr. PCI Express 6-circuit right-angle header (2 x 3, 4.20 mm)",
+    "molex-455860005": {
+      "name": "Molex 45586-0005 Mini-Fit Jr. PCI Express 8-circuit right-angle header (2 x 4, 4.20 mm)",
       "category": "purchased",
       "quantity": 2,
       "state": "modeled",
@@ -193,41 +100,9 @@
       "covered_by": null,
       "not_modeled": null,
       "instance_names": [
-        "prod_J5_pcie6",
-        "prod_J10_pcie6"
-      ]
-    },
-    "molex-455860005": {
-      "name": "Molex 45586-0005 Mini-Fit Jr. PCI Express 8-circuit right-angle header (2 x 4, 4.20 mm)",
-      "category": "purchased",
-      "quantity": 9,
-      "state": "modeled",
-      "instances": 9,
-      "expected_instances": 9,
-      "covered_by": null,
-      "not_modeled": null,
-      "instance_names": [
         "proto_J1_pcie8_header",
-        "proto_J2_pcie8_header",
-        "prod_J2_pcie8",
-        "prod_J3_pcie8",
-        "prod_J4_pcie8",
-        "prod_J7_pcie8",
-        "prod_J8_pcie8",
-        "prod_J9_pcie8",
-        "prod_J11_pcie8"
+        "proto_J2_pcie8_header"
       ]
-    },
-    "murata-ncu18xh103f60rb": {
-      "name": "Murata NCU18XH103F60RB NTC thermistor, 10 kOhm +-1 %, B25/50 3380 K +-1 %, 0603",
-      "category": "purchased",
-      "quantity": 2,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 2,
-      "covered_by": "gpucycler-pcb",
-      "not_modeled": null,
-      "instance_names": []
     },
     "onsemi-2n3904": {
       "name": "onsemi 2N3904 NPN general-purpose transistor, TO-92 (2N3904BU / 2N3904TA)",
@@ -251,28 +126,6 @@
       "not_modeled": null,
       "instance_names": []
     },
-    "onsemi-bat54slt1g": {
-      "name": "onsemi BAT54SLT1G dual series Schottky diode, 30 V, 200 mA, SOT-23",
-      "category": "purchased",
-      "quantity": 2,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 2,
-      "covered_by": "gpucycler-pcb",
-      "not_modeled": null,
-      "instance_names": []
-    },
-    "pcie-12v2x6-extension-cable": {
-      "name": "12V-2x6 extension cable, 16 AWG, cut to make the product board's GPU output pigtails",
-      "category": "purchased",
-      "quantity": 2,
-      "state": "not_modeled",
-      "instances": 0,
-      "expected_instances": 2,
-      "covered_by": null,
-      "not_modeled": "flexible cable",
-      "instance_names": []
-    },
     "pcie-6pin-extension-cable": {
       "name": "PCIe 6-pin extension cable, 16 AWG, cut to make the output pigtails",
       "category": "purchased",
@@ -293,50 +146,6 @@
       "expected_instances": 1,
       "covered_by": null,
       "not_modeled": "flexible cable",
-      "instance_names": []
-    },
-    "samsung-cl10b": {
-      "name": "Samsung CL10B series MLCC, 0603, X7R, +-10 % (68 nF and 100 nF 50 V, 1 uF 25 V)",
-      "category": "purchased",
-      "quantity": 31,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 31,
-      "covered_by": "gpucycler-pcb",
-      "not_modeled": null,
-      "instance_names": []
-    },
-    "samsung-cl21b": {
-      "name": "Samsung CL21B series MLCC, 0805, X7R, +-10 %, 25 V (2.2 uF and 4.7 uF)",
-      "category": "purchased",
-      "quantity": 15,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 15,
-      "covered_by": "gpucycler-pcb",
-      "not_modeled": null,
-      "instance_names": []
-    },
-    "st-stm32f072rbt6": {
-      "name": "ST STM32F072RBT6 Cortex-M0 MCU, 128 KB flash, crystal-less USB FS, LQFP64 10 x 10 mm",
-      "category": "purchased",
-      "quantity": 1,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 1,
-      "covered_by": "gpucycler-pcb",
-      "not_modeled": null,
-      "instance_names": []
-    },
-    "st-usblc6-2sc6": {
-      "name": "ST USBLC6-2SC6 two-line USB ESD protection with VBUS clamp, SOT23-6L",
-      "category": "purchased",
-      "quantity": 1,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 1,
-      "covered_by": "gpucycler-pcb",
-      "not_modeled": null,
       "instance_names": []
     },
     "sullins-pptc201lfbn-rc": {
@@ -372,17 +181,6 @@
       "instances": 0,
       "expected_instances": 5,
       "covered_by": "gpucycler-proto-pcb",
-      "not_modeled": null,
-      "instance_names": []
-    },
-    "ti-tps259850rqpr": {
-      "name": "TI TPS259850RQPR 4.5-16 V, 0.59 mOhm, 60 A latch-off eFuse, VQFN-HR-26 (RQP0026A)",
-      "category": "purchased",
-      "quantity": 10,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 10,
-      "covered_by": "gpucycler-pcb",
       "not_modeled": null,
       "instance_names": []
     },
@@ -424,17 +222,6 @@
         "proto_Q1_pfet",
         "proto_Q2_pfet"
       ]
-    },
-    "vishay-v15p45-m3-86a": {
-      "name": "Vishay V15P45-M3/86A 45 V, 15 A TMBS Schottky rectifier, SMPC (TO-277A)",
-      "category": "purchased",
-      "quantity": 6,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 6,
-      "covered_by": "gpucycler-pcb",
-      "not_modeled": null,
-      "instance_names": []
     },
     "weact-blackpill-f411": {
       "name": "WeAct Studio BlackPill V3.1, STM32F411CEU6 module with USB-C",
@@ -490,17 +277,6 @@
       "instances": 0,
       "expected_instances": 1,
       "covered_by": "gpucycler-proto-pcb",
-      "not_modeled": null,
-      "instance_names": []
-    },
-    "yageo-rc0603fr-07": {
-      "name": "Yageo RC0603FR-07 series thick-film chip resistors, 0603, 1 %, 1/10 W",
-      "category": "purchased",
-      "quantity": 66,
-      "state": "covered",
-      "instances": 0,
-      "expected_instances": 66,
-      "covered_by": "gpucycler-pcb",
       "not_modeled": null,
       "instance_names": []
     }

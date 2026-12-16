@@ -37,7 +37,7 @@ draws it from the dims below.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/molex-455860005.md) | 9 | design | 8-pin PCIe headers: the prototype's GPU lead and riser feed; the product board's P-lane 8-pin alternative, S lane in and out per channel and the shared riser input |
+| [gpucycler](../../../projects/gpucycler/parts/molex-455860005.md) | 2 | design | 8-pin PCIe inputs: the prototype's GPU lead and riser feed |
 
 ## Model
 

@@ -1,8 +1,0 @@
-part = "purchased/ti-tps259850rqpr"
-role = "product board: each lane's latch-off eFuse (switch, breaker, soft start, current monitor, output discharge)"
-status = "design"
-quantity = 10
-systems = ["cycler"]
-
-[assembly]
-covered_by = "gpucycler-pcb"

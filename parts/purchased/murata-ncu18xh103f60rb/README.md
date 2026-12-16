@@ -26,14 +26,11 @@ the gap in range but pads larger than Murata's; Murata warns large lands raise t
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/murata-ncu18xh103f60rb.md) | 2 | design | product board: the 12V-2x6 connector thermistors, one per channel |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

@@ -1,16 +1,18 @@
-"""GPU power cycler: both boards' placement, netlist, design checks, 3D models and reports.
+"""GPU power cycler: the prototype's placement, netlist, design checks, 3D model and reports, and the product draft's.
 
 Run with ``hwkit cad`` (``make cad BUILD=gpucycler``). Writes:
 
-- models/proto-pcb-input.json and models/product-pcb-input.json: each board's components, footprints, positions,
-  pad nets, pours, keep-outs and power paths, which pcb/<board>/make_pcb.py builds in KiCad (``hwkit pcb``);
-- models/gpucycler-assembly.step: both boards with their connectors and tall parts, side by side;
-- models/gpucycler-report.json: the electrical design checks below, with their inputs.
+- models/proto-pcb-input.json: the prototype's components, footprints, positions, pad nets, pours, keep-outs and
+  power paths, which pcb/proto/make_pcb.py builds in KiCad (``hwkit pcb``);
+- models/product-pcb-input.json: the same for the product draft (not built for now; its parts come from the
+  library, not this build's parts/);
+- models/gpucycler-assembly.step: the prototype with its connectors and tall parts;
+- models/gpucycler-report.json: the electrical design checks (cad/design.py), with their inputs.
 
-The design checks assert on: every eFuse lane's breaker, fast-trip and blanking settings against the PCIe CEM
-excursion curve and the connector ratings; the soft start's slope, inrush and SOA; the dead-man pump's hold and
-release times; the discharge time and the discharge resistor's pulse rating; the ADC ranges; the logic LDO's heat;
-the prototype's P-FET gate drive, soft start and heat; and the board's copper loss at each population's load.
+The prototype's checks: its P-FET gate drive, soft start and heat, fuse derating and I2t, Hall range, discharge
+transistor, OFF chain, dead-man release and hold sense, and each lane pad's thermal spokes. The draft's: every eFuse
+lane's breaker, fast trip and blanking against the PCIe CEM excursion limits, the soft start's SOA, the EN levels,
+the dead-man release, the ADC ranges and the logic regulator's heat.
 """
 
 from __future__ import annotations
@@ -44,20 +46,19 @@ if product:
     prod_board.write_input(OUT / "product-pcb-input.json", "projects/gpucycler/cad/boards.py (product.py)",
                            product.pcb_extra(prod_board, prod_info))
 
-# --- Quantities: each part placed on the boards (one prototype and one product board, every footprint fitted) must
-# match the build's parts/<id>.toml, so the parts list and the boards can't drift apart.
+# --- Quantities: each part placed on the prototype must match the build's parts/<id>.toml, so the parts list and
+# the board can't drift apart. The product draft isn't being built: its parts come from the library, not parts/.
 placed: dict[str, int] = {}
-for board in [proto_board] + ([prod_board] if product else []):
-    for c in board.comps:
-        placed[c.part] = placed.get(c.part, 0) + 1
+for c in proto_board.comps:
+    placed[c.part] = placed.get(c.part, 0) + 1
 build_parts = spec.load_all()
 wrong = {pid: (n, build_parts[pid].data.get("quantity")) for pid, n in placed.items()
          if pid in build_parts and build_parts[pid].data.get("quantity") != n}
 assert not wrong, ("parts/<id>.toml quantity differs from the boards (placed, listed)", wrong)
 
-# --- 3D assembly: the two boards side by side, each with its connectors and tall parts ---------------------------
+# --- 3D assembly: the prototype with its connectors and tall parts (the product draft isn't built) ----------------
 assembly = cq.Assembly(name="gpucycler")
-shapes = proto.model(proto_board, origin=(0.0, 0.0)) + (product.model(prod_board, origin=(proto.L + 30.0, 0.0)) if product else [])
+shapes = proto.model(proto_board, origin=(0.0, 0.0))
 for shape, name, color in shapes:
     assembly.add(shape, name=name, color=color)
 assembly.save(str(paths.ASSEMBLY_STEP))

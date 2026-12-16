@@ -1,8 +1,0 @@
-part = "purchased/samsung-cl21b"
-role = "product board: the 0805 X7R capacitors, 2.2 uF; the quantity is checked against the board by cad/boards.py"
-status = "design"
-quantity = 15
-systems = ["cycler"]
-
-[assembly]
-covered_by = "gpucycler-pcb"

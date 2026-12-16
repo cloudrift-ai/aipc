@@ -5,6 +5,6 @@
 [[provides]]
 type = "usb-host-port"
 value = "USB 2.0 full-speed host port, USB-A or a motherboard header with an adapter cable"
-count = 2
+count = 1
 evidence = "assumed"
-note = "the host the board is plugged into (in the GPU lab, the H12D-8D's rear USB ports or internal USB headers); outside this build. Each board takes one port"
+note = "the host the board is plugged into (in the GPU lab, the H12D-8D's rear USB ports or internal USB headers); outside this build. The prototype takes one port"

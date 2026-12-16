@@ -18,14 +18,11 @@ straight through) before soldering.
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/pcie-12v2x6-extension-cable.md) | 2 | design | product board: each channel's 12V-2x6 GPU output pigtail (cut extension, female end to the card) |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Not modelled: flexible cable.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

@@ -26,14 +26,11 @@ KiCad's D_SMC (pad 1 = cathode) has 2.5 x 3.3 pads 4.30 apart, 0.10 over Littelf
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/littelfuse-smdj12a.md) | 5 | design | product board: the input TVS diodes on the 12 V inputs |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

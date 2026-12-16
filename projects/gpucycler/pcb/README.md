@@ -65,7 +65,7 @@ A fresh-context reviewer read the generator, the pipeline, the board, its own DR
 
 ## Product board (draft): [product/](product/)
 
-Not built by `make pcb` for now: placed but not routed, on hold until the prototype has answered its questions ([docs/design.md](../docs/design.md#status) lists what will change: copper for 50 A and the stackup). Its generator, design checks and populations stay so the next revision starts from them; [make_pcb.py](product/make_pcb.py) is its PCB script. To build it, put its `[[pcb]]` entry back in [../build.toml](../build.toml).
+Not built by `make pcb` for now: placed but not routed, on hold until the prototype has answered its questions ([docs/design.md](../docs/design.md#status) lists what will change: copper for 50 A and the stackup). Its generator, design checks and populations stay so the next revision starts from them; [make_pcb.py](product/make_pcb.py) is its PCB script. It isn't in the build's assembly or parts list: its parts are read from the library. To build it, put its `[[pcb]]` entry back in [../build.toml](../build.toml) and its parts' references back in [../parts/](../parts/).
 
 The draft is fab-assembled, four layers ([docs/pcb.md, fab-assembled multilayer boards](../../../docs/pcb.md#fab-assembled-multilayer-boards); the exceptions are listed in [docs/design.md](../docs/design.md#docspcbmd-exceptions)): F.Cu signals and the eFuses' finger pours, In1.Cu ground, In2.Cu lane power and the logic 3.3 V, B.Cu lane power and ground; 195 × 82 mm with a notch for each 12V-2x6 header.
 

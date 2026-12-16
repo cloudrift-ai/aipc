@@ -27,14 +27,11 @@ the anodes, pad 3 the cathode).
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/vishay-v15p45-m3-86a.md) | 6 | design | product board: the Schottky clamps from the lane outputs to ground (the negative spike at turn-off) |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

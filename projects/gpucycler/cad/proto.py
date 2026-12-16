@@ -479,7 +479,9 @@ def model(b: Board, origin: tuple[float, float]) -> list:
         box(f"proto_F{n}_fuse_{fuse.id}", f.x - 2.55, f.y - fuse.dim("body_width") / 2, f.x + 2.55, f.y + fuse.dim("body_width") / 2,
             FUSEHOLDER.dim("installed_height"), (0.9, 0.8, 0.1) if "020" in fuse.id else (0.8, 0.2, 0.2))
         q = b.get(f"Q{n}")
-        box(f"proto_Q{n}_pfet", q.x - 5.08 - 2.7, q.y - 3.0 - FET.dim("body_length"), q.x + 2.7, q.y - 3.0, FET.dim("body_thickness"))
+        row = footprints.to220_flat(MIN_DRILL[FET.id])["row_to_body"]  # leads bent this far from the body
+        w = FET.dim("body_width") / 2
+        box(f"proto_Q{n}_pfet", q.x - 2.54 - w, q.y - row - FET.dim("body_length"), q.x - 2.54 + w, q.y - row, FET.dim("body_thickness"))
         u = b.get(f"U{n}")
         box(f"proto_U{n}_hall", u.x - 21.4 + 4.0, u.y - 5.0, u.x - 3.5, u.y + 5.0, HALL.dim("body_thickness"), (0.15, 0.15, 0.15))
     for c in b.comps:

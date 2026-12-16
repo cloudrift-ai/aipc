@@ -22,14 +22,11 @@ Package (p.4): 2.80-3.04 x 1.20-1.40 mm body, 2.10-2.64 over the leads, 0.89-1.1
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/onsemi-bat54slt1g.md) | 2 | design | product board: the dead-man charge pumps' diode pairs, one per channel |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

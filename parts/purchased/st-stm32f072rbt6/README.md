@@ -106,14 +106,11 @@ Recommended footprint (Fig. 45 p.110): pads 0.30 x 1.20, 11.5 mm between pad-row
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/st-stm32f072rbt6.md) | 1 | design | product board: the controller (USB to the host, ADC on every lane, the channels' dead-man pumps) |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

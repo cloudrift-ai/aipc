@@ -1,8 +1,0 @@
-part = "purchased/vishay-v15p45-m3-86a"
-role = "product board: the Schottky clamps from the lane outputs to ground (the negative spike at turn-off)"
-status = "design"
-quantity = 6
-systems = ["cycler"]
-
-[assembly]
-covered_by = "gpucycler-pcb"

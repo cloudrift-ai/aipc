@@ -27,19 +27,13 @@ Molex doesn't say how many pins are energized for its 9.5 A; PCIe CEM 5.1 rates 
 12 energized at a 30 C rise (Intel 336521 sec. 5). Not stocked at LCSC in quantity (DigiKey stocks it): consign it.
 molex.com refuses scripted downloads: the drawing was read in a browser at the URL below.
 
-![Part views](render.png)
-
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/molex-2191160161.md) | 2 | design | product board: each channel's 12V-2x6 input (the P lane, 12V-2x6 population) |
+- No build references this part.
 
 ## Model
 
-- [molex-2191160161.step](molex-2191160161.step)
 - Source: constructed. Dimensioned envelope: housing and a mated plug.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

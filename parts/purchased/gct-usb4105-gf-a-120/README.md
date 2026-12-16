@@ -31,14 +31,11 @@ resistance 40 mOhm max; -40 to +85 C; 20,000 mating cycles. LCP insulator UL 94V
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/gct-usb4105-gf-a-120.md) | 1 | design | product board: the USB-C port to the host |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

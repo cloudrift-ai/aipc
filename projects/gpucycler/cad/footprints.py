@@ -13,11 +13,17 @@ from __future__ import annotations
 from hwkit import spec
 
 
+def lib_part(part_id: str):
+    """A part's library spec, whether or not this build lists it: the product draft's parts aren't in parts/, since
+    only the prototype is being built."""
+    return spec.load_library()[part_id]
+
+
 def pcie_header(part: str = "molex-455860005") -> dict:
     """A Molex Mini-Fit PCIe right-angle header (45586 8-pin, 45558 6-pin) from its spec's [pcb] table: row 1 (the
     +12 V circuits) nearer the mating face. The pegs sit 6.3 mm either side of the centre line (8-pin) or at the
     outer circuits' x (6-pin), per the spec's peg positions."""
-    h = spec.get(part)
+    h = lib_part(part)
     xs = h.data["pcb"]["circuit_x"]
     n = len(xs)
     y1 = h.dim("tail_row_to_face")
@@ -42,7 +48,7 @@ def pcie8() -> dict:
 
 def pcie_pins(part: str = "molex-455860005") -> dict[str, str]:
     """Pad -> role: the +12 V pins and ground (the sense pins ride on the cable's ground)."""
-    h = spec.get(part)
+    h = lib_part(part)
     return {c: ("12V" if int(c) in h.data["pcb"]["pins_12v"] else "GND") for c in h.data["pcb"]["circuit_x"]}
 
 
@@ -92,7 +98,7 @@ def testpad(d: float = 1.5) -> dict:
 
 def hdr12v2x6() -> dict:
     """Molex 219116-0161 in its own frame: origin on the board edge at the centre line, +Y inward."""
-    h = spec.get("molex-2191160161")
+    h = lib_part("molex-2191160161")
     e = h.dim("edge_to_datum")
     xs, sb = h.data["pcb"]["power_x"], h.data["pcb"]["sideband_x"]
     yp1, yp2 = e + h.dim("power_row_y"), e + h.dim("power_row_y") + h.dim("row_pitch")
@@ -112,7 +118,7 @@ def hdr12v2x6_notch() -> list[tuple[float, float]]:
     dog-bone reliefs at the inner corners (2191160001-SD sheet 1)."""
     import math
 
-    h = spec.get("molex-2191160161")
+    h = lib_part("molex-2191160161")
     half = h.dim("notch_width") / 2
     depth = h.dim("edge_to_datum") + h.dim("notch_past_datum")
     r, xr, yr = h.dim("notch_relief_r"), h.dim("notch_relief_x"), h.dim("edge_to_datum")

@@ -26,14 +26,11 @@ Heat at 12 V in: (12 - 3.3) V x I_out; 0.44 W at 50 mA is about 30 C over ambien
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/microchip-mcp1792-3302h-db.md) | 1 | design | product board: the 3.3 V logic supply from the 12 V input |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

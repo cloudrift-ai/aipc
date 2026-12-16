@@ -31,19 +31,13 @@ molex.com refuses scripted downloads: the drawing and specs were read in a brows
 footprint with these 4.20 mm rows, so the board's generator draws it from the dims below, the same way as the
 45586-0005.
 
-![Part views](render.png)
-
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/molex-455580003.md) | 2 | design | product board: the 6-pin PCIe riser outputs, one per channel |
+- No build references this part.
 
 ## Model
 
-- [molex-455580003.step](molex-455580003.step)
 - Source: constructed. Dimensioned envelope: housing and a mated plug, from the dims below.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

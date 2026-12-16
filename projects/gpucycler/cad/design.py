@@ -10,6 +10,8 @@ import math
 
 from hwkit import spec
 
+from footprints import lib_part
+
 # Allowances until the prototype measures them (docs/bringup.md, questions 4 and 6).
 CARD_INPUT_C = 0.010  # F: the largest card input capacitance assumed on one lane
 V_IN_MAX = 12.6  # V: the PSU's 12 V at its +5 % limit (ATX 3.x)
@@ -129,7 +131,7 @@ HOLD_V = 2.4  # allowance: the dead-man pump's hold voltage from a 3.3 V GPIO th
 def check_product(b, info) -> dict:
     import product
 
-    e = spec.get("ti-tps259850rqpr")
+    e = lib_part("ti-tps259850rqpr")
     r = {}
     viref = (e.dim("iiref_min") * product.RIREF * (1 - TOL_R), e.dim("iiref") * product.RIREF, e.dim("iiref_max") * product.RIREF * (1 + TOL_R))
     assert e.dim("viref_min") <= viref[0] and viref[2] <= e.dim("viref_max"), ("VIREF outside the eFuse's range", viref)
@@ -181,7 +183,7 @@ def check_product(b, info) -> dict:
     hi = V3V3[1] * product.R_EN_OFF * (1 + TOL_R) / (product.R_EN_UP * (1 - TOL_R) + product.R_EN_OFF * (1 + TOL_R))
     assert e.dim("en_off_max") < lo and hi < e.dim("uvlo_fall_secondary_min"), ("EN off level outside the discharge window", lo, hi)
     assert V3V3[0] > e.dim("uvlo_rise_max"), "EN on level below the eFuse's turn-on threshold"
-    q = spec.get("aos-ao3400a")
+    q = lib_part("aos-ao3400a")
     assert HOLD_V > q.dim("vgs_th_max") + 0.5, "pump hold too low to turn the OFF switch on"
     # Dead-man release: the hold capacitor discharges through the bleed resistor to the NMOS threshold.
     t_rel = (product.R_BLEED * product.C_HOLD * math.log(HOLD_V / q.dim("vgs_th_max")),
@@ -200,13 +202,13 @@ def check_product(b, info) -> dict:
     r["dead_man_release_ms"] = [round(v * 1000, 1) for v in t_rel]
     # ADC ranges: every input under VDDA at its worst.
     imon_max = e.dim("scalable_fast_trip_max") * viref[2]  # IMON reads VIREF at IOCP
-    vout_max = spec.dim("littelfuse-smdj12a", "vc_max") * product.R_VLO / (product.R_VLO + product.R_VHI)
+    vout_max = lib_part("littelfuse-smdj12a").dim("vc_max") * product.R_VLO / (product.R_VLO + product.R_VHI)
     assert imon_max < V3V3[0] and vout_max < V3V3[0], ("ADC input over VDDA", imon_max, vout_max)
     r["adc_v"] = {"imon_at_iocp": round(viref[1], 3), "imon_at_fast_trip_max": round(imon_max, 2), "vout_at_12v6": round(V_IN_MAX / 11, 3),
                   "vout_at_tvs_clamp": round(vout_max, 2)}
     # Logic supply: the regulator's heat from the riser input.
-    ldo = spec.get("microchip-mcp1792-3302h-db")
-    mcu = spec.get("st-stm32f072rbt6")
+    ldo = lib_part("microchip-mcp1792-3302h-db")
+    mcu = lib_part("st-stm32f072rbt6")
     i_3v3 = mcu.dim("idd_run_48mhz_max") + 0.002 + 2 * 3.3 / (product.R_EN_UP + product.R_EN_OFF) + 6 * 3.3 / product.R_PULL
     p_ldo = (V_IN_MAX - 3.3) * i_3v3
     tj_ldo = AMBIENT_C + p_ldo * ldo.dim("theta_ja")

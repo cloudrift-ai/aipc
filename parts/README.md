@@ -17,7 +17,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [amd-rx-7900-xtx-reference](purchased/amd-rx-7900-xtx-reference/README.md) | AMD Radeon RX 7900 XTX (AMD reference) | [gpulab](../projects/gpulab/parts/amd-rx-7900-xtx-reference.md) |
 | [amd-ryzen-9-9950x3d](purchased/amd-ryzen-9-9950x3d/README.md) | AMD Ryzen 9 9950X3D | [aipc](../projects/aipc/parts/amd-ryzen-9-9950x3d.md) |
 | [analog-devices-ds18b20](purchased/analog-devices-ds18b20/README.md) | Analog Devices (Maxim) DS18B20+ 1-Wire digital thermometer, TO-92 | [fanctl](../projects/fanctl/parts/analog-devices-ds18b20.md) |
-| [aos-ao3400a](purchased/aos-ao3400a/README.md) | Alpha & Omega AO3400A 30 V N-channel MOSFET, logic level, SOT-23 | [gpucycler](../projects/gpucycler/parts/aos-ao3400a.md) |
+| [aos-ao3400a](purchased/aos-ao3400a/README.md) | Alpha & Omega AO3400A 30 V N-channel MOSFET, logic level, SOT-23 | none |
 | [aquacomputer-quadro](purchased/aquacomputer-quadro/README.md) | Aquacomputer QUADRO fan controller (53256) | [airack](../projects/airack/parts/aquacomputer-quadro.md) |
 | [aquacomputer-temperature-sensor-70cm](purchased/aquacomputer-temperature-sensor-70cm/README.md) | Aqua Computer temperature sensor 70 cm (art. 53026) | [airack](../projects/airack/parts/aquacomputer-temperature-sensor-70cm.md) |
 | [aquacomputer-usb-cable-53213](purchased/aquacomputer-usb-cable-53213/README.md) | Aqua Computer USB cable, A-plug to 5-pin miniature connector, 200 cm (art. 53213) | [airack](../projects/airack/parts/aquacomputer-usb-cable-53213.md) |
@@ -34,16 +34,16 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [cpayne-cp0120-mcio-host-adapter](purchased/cpayne-cp0120-mcio-host-adapter/README.md) | C-Payne CP-0120 MCIO PCIe gen5 Host Adapter x16 (passive) | [gpulab](../projects/gpulab/parts/cpayne-cp0120-mcio-host-adapter.md) |
 | [cpayne-cp0231-mcio-device-adapter](purchased/cpayne-cp0231-mcio-device-adapter/README.md) | C-Payne CP-0231 MCIO PCIe gen5 Device Adapter x8/x16 (BOTTOM) | [gpulab](../projects/gpulab/parts/cpayne-cp0231-mcio-device-adapter.md) |
 | [cpayne-mcio-8i-cable-0p75m](purchased/cpayne-mcio-8i-cable-0p75m/README.md) | C-Payne MCIO 8i to MCIO 8i cable, 0.75 m, 85 ohm (305-CAB-MCIO/MCIO-8i-P0.75M-11-85) | [gpulab](../projects/gpulab/parts/cpayne-mcio-8i-cable-0p75m.md) |
-| [cts-219-2mstr](purchased/cts-219-2mstr/README.md) | CTS 219-2MSTR 2-position SMD DIP switch, SPST, gull wing, sealed, tape and reel | [gpucycler](../projects/gpucycler/parts/cts-219-2mstr.md) |
+| [cts-219-2mstr](purchased/cts-219-2mstr/README.md) | CTS 219-2MSTR 2-position SMD DIP switch, SPST, gull wing, sealed, tape and reel | none |
 | [delock-86275](purchased/delock-86275/README.md) | Delock 86275 keystone holder for a D-type cut-out | [aipc](../projects/aipc/parts/delock-86275.md) |
 | [eaton-5px3000irt2ug2](purchased/eaton-5px3000irt2ug2/README.md) | Eaton 5PX 3000i RT2U G2 UPS (5PX3000IRT2UG2), 3000 VA / 3000 W, 230 V | [aipc](../projects/aipc/parts/eaton-5px3000irt2ug2.md), [airack](../projects/airack/parts/eaton-5px3000irt2ug2.md) |
 | [eaton-9px3000grt](purchased/eaton-9px3000grt/README.md) | Eaton 9PX UPS 9PX3000GRT, 3000 VA / 3000 W, 208 V, 2U | [labrack](../projects/labrack/parts/eaton-9px3000grt.md) |
 | [espressif-esp32-c6-devkitc-1](purchased/espressif-esp32-c6-devkitc-1/README.md) | Espressif ESP32-C6-DevKitC-1 v1.2 development board | [fanctl](../projects/fanctl/parts/espressif-esp32-c6-devkitc-1.md) |
 | [espressif-esp32-s3-devkitc-1](purchased/espressif-esp32-s3-devkitc-1/README.md) | Espressif ESP32-S3-DevKitC-1 v1.1 development board | none |
-| [everlight-19-217-ghc-yr1s2-6t](purchased/everlight-19-217-ghc-yr1s2-6t/README.md) | Everlight 19-217/GHC-YR1S2/6T green LED, InGaN, 0603 | [gpucycler](../projects/gpucycler/parts/everlight-19-217-ghc-yr1s2-6t.md) |
+| [everlight-19-217-ghc-yr1s2-6t](purchased/everlight-19-217-ghc-yr1s2-6t/README.md) | Everlight 19-217/GHC-YR1S2/6T green LED, InGaN, 0603 | none |
 | [fasteners](purchased/fasteners/README.md) | Shelf and component fasteners (metric and UNC screws, washers, nuts) | [aipc](../projects/aipc/parts/fasteners.md), [airack](../projects/airack/parts/fasteners.md), [fanctl](../projects/fanctl/parts/fasteners.md), [gpulab](../projects/gpulab/parts/fasteners.md) |
 | [flex-duct-6in](purchased/flex-duct-6in/README.md) | 6 in wire-supported flexible duct, uninsulated | [aipc](../projects/aipc/parts/flex-duct-6in.md) |
-| [gct-usb4105-gf-a-120](purchased/gct-usb4105-gf-a-120/README.md) | GCT USB4105-GF-A-120 USB Type-C receptacle, USB 2.0, 16 contacts, SMT top mount, 1.20 mm shell stakes | [gpucycler](../projects/gpucycler/parts/gct-usb4105-gf-a-120.md) |
+| [gct-usb4105-gf-a-120](purchased/gct-usb4105-gf-a-120/README.md) | GCT USB4105-GF-A-120 USB Type-C receptacle, USB 2.0, 16 contacts, SMT top mount, 1.20 mm shell stakes | none |
 | [generic-cat6a-keystone-coupler](purchased/generic-cat6a-keystone-coupler/README.md) | Cat6A shielded keystone coupler, RJ45 female to female, straight | [aipc](../projects/aipc/parts/generic-cat6a-keystone-coupler.md) |
 | [generic-cat6a-patch-cords](purchased/generic-cat6a-patch-cords/README.md) | Cat6A slim patch cords: straight under the deck, down-angled at the front | [aipc](../projects/aipc/parts/generic-cat6a-patch-cords.md) |
 | [generic-mcio-8i-cable-1m](purchased/generic-mcio-8i-cable-1m/README.md) | MCIO 8i to MCIO 8i cable, 1 m, 85 ohm, straight (unbranded, Newegg item 9SIC8J6M934941) | [gpulab](../projects/gpulab/parts/generic-mcio-8i-cable-1m.md) |
@@ -65,26 +65,26 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [littelfuse-0287020](purchased/littelfuse-0287020/README.md) | Littelfuse 0287020.PXCN ATOF blade fuse, 20 A, 32 V DC | [gpucycler](../projects/gpucycler/parts/littelfuse-0287020.md) |
 | [littelfuse-37215000411](purchased/littelfuse-37215000411/README.md) | Littelfuse 37215000411 TR5 time-lag fuse, 5 A 250 V, 372 series, short leads | none |
 | [littelfuse-56000001009](purchased/littelfuse-56000001009/README.md) | Littelfuse 56000001009 PCB socket for TR5/TE5 fuses, 560 series, 5.08 mm, 4.3 mm high | none |
-| [littelfuse-smdj12a](purchased/littelfuse-smdj12a/README.md) | Littelfuse SMDJ12A 3000 W unidirectional TVS diode, 12 V stand-off, DO-214AB (SMC) | [gpucycler](../projects/gpucycler/parts/littelfuse-smdj12a.md) |
+| [littelfuse-smdj12a](purchased/littelfuse-smdj12a/README.md) | Littelfuse SMDJ12A 3000 W unidirectional TVS diode, 12 V stand-off, DO-214AB (SMC) | none |
 | [mains-power](purchased/mains-power/README.md) | Mains circuit, UPS and PDU (not specified) | [aipc](../projects/aipc/parts/mains-power.md), [airack](../projects/airack/parts/mains-power.md), [gpulab](../projects/gpulab/parts/mains-power.md), [labrack](../projects/labrack/parts/mains-power.md) |
 | [mcmaster-53185k52](purchased/mcmaster-53185k52/README.md) | McMaster-Carr 53185K52 lever-release hose clamp | [aipc](../projects/aipc/parts/mcmaster-53185k52.md) |
 | [meanwell-gst40a12-p1j](purchased/meanwell-gst40a12-p1j/README.md) | Mean Well GST40A12-P1J 12 V 3.34 A 40 W desktop adapter | [fanctl](../projects/fanctl/parts/meanwell-gst40a12-p1j.md) |
 | [meanwell-gst60a12-p1j](purchased/meanwell-gst60a12-p1j/README.md) | Mean Well GST60A12-P1J 12 V 5 A 60 W desktop adapter | none |
-| [microchip-mcp1792-3302h-db](purchased/microchip-mcp1792-3302h-db/README.md) | Microchip MCP1792-3302H/DB 55 V, 100 mA, 3.3 V LDO, SOT-223-3 | [gpucycler](../projects/gpucycler/parts/microchip-mcp1792-3302h-db.md) |
+| [microchip-mcp1792-3302h-db](purchased/microchip-mcp1792-3302h-db/README.md) | Microchip MCP1792-3302H/DB 55 V, 100 mA, 3.3 V LDO, SOT-223-3 | none |
 | [micron-3400-2tb](purchased/micron-3400-2tb/README.md) | Micron 3400 2 TB NVMe (MTFDKBA2T0TFH) | [aipc](../projects/aipc/parts/micron-3400-2tb.md) |
 | [micron-3500-2tb](purchased/micron-3500-2tb/README.md) | Micron 3500 2 TB NVMe (MTFDKBA2T0TGD) | [aipc](../projects/aipc/parts/micron-3500-2tb.md) |
 | [micron-mta36asf4g72pz-2g9](purchased/micron-mta36asf4g72pz-2g9/README.md) | Micron 32 GB DDR4-2933 ECC RDIMM (MTA36ASF4G72PZ-2G9E2UI) | [aipc](../projects/aipc/parts/micron-mta36asf4g72pz-2g9.md) |
 | [moddiy-eps-90-extension](purchased/moddiy-eps-90-extension/README.md) | Low-profile 90 degree CPU/EPS 8-pin extension | none |
-| [molex-2191160161](purchased/molex-2191160161/README.md) | Molex 219116-0161 Micro-Fit+ PCIe CEM 5 12V-2x6 right-angle header, 16 circuits (H++) | [gpucycler](../projects/gpucycler/parts/molex-2191160161.md) |
+| [molex-2191160161](purchased/molex-2191160161/README.md) | Molex 219116-0161 Micro-Fit+ PCIe CEM 5 12V-2x6 right-angle header, 16 circuits (H++) | none |
 | [molex-22-01-3037](purchased/molex-22-01-3037/README.md) | Molex 22-01-3037 KK 254 crimp housing, friction ramp with polarizing ribs, 3 circuits (2695-3RP) | [fanctl](../projects/fanctl/parts/molex-22-01-3037.md) |
 | [molex-22-01-3047](purchased/molex-22-01-3047/README.md) | Molex 22-01-3047 KK 254 crimp housing, friction ramp with polarizing ribs, 4 circuits (2695-4RP) | [fanctl](../projects/fanctl/parts/molex-22-01-3047.md) |
 | [molex-22-05-7038](purchased/molex-22-05-7038/README.md) | Molex 22-05-7038 KK 254 right-angle wafer with friction lock, 3 circuits, tin (AE-7395-3B) | [fanctl](../projects/fanctl/parts/molex-22-05-7038.md), [gpucycler](../projects/gpucycler/parts/molex-22-05-7038.md) |
 | [molex-22-05-7048](purchased/molex-22-05-7048/README.md) | Molex 22-05-7048 KK 254 right-angle wafer with friction lock, 4 circuits, tin (AE-7395-4B) | [fanctl](../projects/fanctl/parts/molex-22-05-7048.md) |
-| [molex-455580003](purchased/molex-455580003/README.md) | Molex 45558-0003 Mini-Fit Jr. PCI Express 6-circuit right-angle header (2 x 3, 4.20 mm) | [gpucycler](../projects/gpucycler/parts/molex-455580003.md) |
+| [molex-455580003](purchased/molex-455580003/README.md) | Molex 45558-0003 Mini-Fit Jr. PCI Express 6-circuit right-angle header (2 x 3, 4.20 mm) | none |
 | [molex-455860005](purchased/molex-455860005/README.md) | Molex 45586-0005 Mini-Fit Jr. PCI Express 8-circuit right-angle header (2 x 4, 4.20 mm) | [gpucycler](../projects/gpucycler/parts/molex-455860005.md) |
 | [molex-47053-1000](purchased/molex-47053-1000/README.md) | Molex 47053-1000 KK 254 vertical header with friction lock, 4 circuits, 3.50 mm tail (4-pin PC fan header) | none |
 | [molex-47054-1000](purchased/molex-47054-1000/README.md) | Molex 47054-1000 KK 254 crimp housing with polarization rib, 4 circuits (4-pin PC fan plug) | none |
-| [murata-ncu18xh103f60rb](purchased/murata-ncu18xh103f60rb/README.md) | Murata NCU18XH103F60RB NTC thermistor, 10 kOhm +-1 %, B25/50 3380 K +-1 %, 0603 | [gpucycler](../projects/gpucycler/parts/murata-ncu18xh103f60rb.md) |
+| [murata-ncu18xh103f60rb](purchased/murata-ncu18xh103f60rb/README.md) | Murata NCU18XH103F60RB NTC thermistor, 10 kOhm +-1 %, B25/50 3380 K +-1 %, 0603 | none |
 | [noctua-na-fg1-20](purchased/noctua-na-fg1-20/README.md) | Noctua NA-FG1-20 200 mm fan grill | [airack](../projects/airack/parts/noctua-na-fg1-20.md) |
 | [noctua-na-sec3](purchased/noctua-na-sec3/README.md) | Noctua NA-SEC3 extension cable set (3 x NA-EC3, 60 cm, 4-pin PWM) | [airack](../projects/airack/parts/noctua-na-sec3.md) |
 | [nvidia-mcx4131a-gcat](purchased/nvidia-mcx4131a-gcat/README.md) | NVIDIA (Mellanox) ConnectX-4 Lx EN MCX4131A-GCAT, 50GbE single-port QSFP28 | [aipc](../projects/aipc/parts/nvidia-mcx4131a-gcat.md) |
@@ -95,11 +95,11 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [onsemi-1n5817](purchased/onsemi-1n5817/README.md) | onsemi 1N5817G Schottky barrier rectifier, 20 V, 1 A, DO-41 axial (case 59-10) | [fanctl](../projects/fanctl/parts/onsemi-1n5817.md) |
 | [onsemi-2n3904](purchased/onsemi-2n3904/README.md) | onsemi 2N3904 NPN general-purpose transistor, TO-92 (2N3904BU / 2N3904TA) | [fanctl](../projects/fanctl/parts/onsemi-2n3904.md), [gpucycler](../projects/gpucycler/parts/onsemi-2n3904.md) |
 | [onsemi-2n3906](purchased/onsemi-2n3906/README.md) | onsemi 2N3906 PNP general-purpose transistor, TO-92 (2N3906TA, formed leads) | [gpucycler](../projects/gpucycler/parts/onsemi-2n3906.md) |
-| [onsemi-bat54slt1g](purchased/onsemi-bat54slt1g/README.md) | onsemi BAT54SLT1G dual series Schottky diode, 30 V, 200 mA, SOT-23 | [gpucycler](../projects/gpucycler/parts/onsemi-bat54slt1g.md) |
+| [onsemi-bat54slt1g](purchased/onsemi-bat54slt1g/README.md) | onsemi BAT54SLT1G dual series Schottky diode, 30 V, 200 mA, SOT-23 | none |
 | [orion-oa280ec-22-1tb24a](purchased/orion-oa280ec-22-1tb24a/README.md) | Orion Fans OA280EC-22-1TB24A 280 x 90 mm EC fan, 230 VAC, 0-10 V / PWM and tach, terminals | [labrack](../projects/labrack/parts/orion-oa280ec-22-1tb24a.md) |
 | [orion-od254ap-12lb10a](purchased/orion-od254ap-12lb10a/README.md) | Orion Fans OD254AP-12LB10A 254 x 89 mm DC fan, 12 V low speed, PWM and tach | none |
 | [panasonic-eeu-fr1e471](purchased/panasonic-eeu-fr1e471/README.md) | Panasonic EEU-FR1E471 aluminium electrolytic capacitor, 470 uF 25 V, 10 x 12.5 mm radial (FR-A series) | [fanctl](../projects/fanctl/parts/panasonic-eeu-fr1e471.md) |
-| [pcie-12v2x6-extension-cable](purchased/pcie-12v2x6-extension-cable/README.md) | 12V-2x6 extension cable, 16 AWG, cut to make the product board's GPU output pigtails | [gpucycler](../projects/gpucycler/parts/pcie-12v2x6-extension-cable.md) |
+| [pcie-12v2x6-extension-cable](purchased/pcie-12v2x6-extension-cable/README.md) | 12V-2x6 extension cable, 16 AWG, cut to make the product board's GPU output pigtails | none |
 | [pcie-6pin-extension-cable](purchased/pcie-6pin-extension-cable/README.md) | PCIe 6-pin extension cable, 16 AWG, cut to make the output pigtails | [gpucycler](../projects/gpucycler/parts/pcie-6pin-extension-cable.md) |
 | [pcie-8pin-90-adapter](purchased/pcie-8pin-90-adapter/README.md) | 90 degree PCIe 8-pin power adapter (low profile) | [aipc](../projects/aipc/parts/pcie-8pin-90-adapter.md) |
 | [pcie-8pin-extension-cable](purchased/pcie-8pin-extension-cable/README.md) | PCIe 8-pin extension cable, 16 AWG, cut to make the output pigtails | [gpucycler](../projects/gpucycler/parts/pcie-8pin-extension-cable.md) |
@@ -116,13 +116,13 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [same-sky-pj-005a](purchased/same-sky-pj-005a/README.md) | Same Sky (CUI Devices) PJ-005A panel-mount DC power jack, 2.0 mm pin, 5 A | none |
 | [same-sky-pj-102ah](purchased/same-sky-pj-102ah/README.md) | Same Sky (CUI Devices) PJ-102AH right-angle PCB DC power jack, 2.0 mm pin, 5 A | [fanctl](../projects/fanctl/parts/same-sky-pj-102ah.md) |
 | [samsung-990-pro-4tb](purchased/samsung-990-pro-4tb/README.md) | Samsung 990 PRO 4 TB NVMe | [aipc](../projects/aipc/parts/samsung-990-pro-4tb.md) |
-| [samsung-cl10b](purchased/samsung-cl10b/README.md) | Samsung CL10B series MLCC, 0603, X7R, +-10 % (68 nF and 100 nF 50 V, 1 uF 25 V) | [gpucycler](../projects/gpucycler/parts/samsung-cl10b.md) |
-| [samsung-cl21b](purchased/samsung-cl21b/README.md) | Samsung CL21B series MLCC, 0805, X7R, +-10 %, 25 V (2.2 uF and 4.7 uF) | [gpucycler](../projects/gpucycler/parts/samsung-cl21b.md) |
+| [samsung-cl10b](purchased/samsung-cl10b/README.md) | Samsung CL10B series MLCC, 0603, X7R, +-10 % (68 nF and 100 nF 50 V, 1 uF 25 V) | none |
+| [samsung-cl21b](purchased/samsung-cl21b/README.md) | Samsung CL21B series MLCC, 0805, X7R, +-10 %, 25 V (2.2 uF and 4.7 uF) | none |
 | [sanyo-denki-9gv1412p1g001](purchased/sanyo-denki-9gv1412p1g001/README.md) | Sanyo Denki San Ace 9GV1412P1G001 140 x 38 mm fan | [aipc](../projects/aipc/parts/sanyo-denki-9gv1412p1g001.md) |
 | [sff-8643-pcie-cable](purchased/sff-8643-pcie-cable/README.md) | 10Gtek CAB-8643/8643-P0.5M, SFF-8643 to SFF-8643 cable, 0.5 m, with sideband (2-pack) | [aipc](../projects/aipc/parts/sff-8643-pcie-cable.md) |
 | [silicone-gasket-2mm](purchased/silicone-gasket-2mm/README.md) | 2 mm silicone foam gasket sheet, 200 x 200 mm | [aipc](../projects/aipc/parts/silicone-gasket-2mm.md), [airack](../projects/airack/parts/silicone-gasket-2mm.md) |
-| [st-stm32f072rbt6](purchased/st-stm32f072rbt6/README.md) | ST STM32F072RBT6 Cortex-M0 MCU, 128 KB flash, crystal-less USB FS, LQFP64 10 x 10 mm | [gpucycler](../projects/gpucycler/parts/st-stm32f072rbt6.md) |
-| [st-usblc6-2sc6](purchased/st-usblc6-2sc6/README.md) | ST USBLC6-2SC6 two-line USB ESD protection with VBUS clamp, SOT23-6L | [gpucycler](../projects/gpucycler/parts/st-usblc6-2sc6.md) |
+| [st-stm32f072rbt6](purchased/st-stm32f072rbt6/README.md) | ST STM32F072RBT6 Cortex-M0 MCU, 128 KB flash, crystal-less USB FS, LQFP64 10 x 10 mm | none |
+| [st-usblc6-2sc6](purchased/st-usblc6-2sc6/README.md) | ST USBLC6-2SC6 two-line USB ESD protection with VBUS clamp, SOT23-6L | none |
 | [sullins-pptc161lfbn-rc](purchased/sullins-pptc161lfbn-rc/README.md) | Sullins PPTC161LFBN-RC 1 x 16 female socket header, 2.54 mm, through-hole | [fanctl](../projects/fanctl/parts/sullins-pptc161lfbn-rc.md) |
 | [sullins-pptc201lfbn-rc](purchased/sullins-pptc201lfbn-rc/README.md) | Sullins PPTC201LFBN-RC 1 x 20 female socket header, 2.54 mm, through-hole | [gpucycler](../projects/gpucycler/parts/sullins-pptc201lfbn-rc.md) |
 | [sullins-pptc221lfbn-rc](purchased/sullins-pptc221lfbn-rc/README.md) | Sullins PPTC221LFBN-RC 1 x 22 female socket header, 2.54 mm, through-hole | none |
@@ -133,7 +133,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [tdk-fg18x7r1e105k](purchased/tdk-fg18x7r1e105k/README.md) | TDK FG18X7R1E105KRT06 radial MLCC, X7R, 1 uF, 25 V, 2.5 mm lead pitch | [gpucycler](../projects/gpucycler/parts/tdk-fg18x7r1e105k.md) |
 | [tdk-fg18x7r1h104k](purchased/tdk-fg18x7r1h104k/README.md) | TDK FG18X7R1H104KNT06 radial MLCC, X7R, 100 nF, 50 V, 2.5 mm lead pitch | [gpucycler](../projects/gpucycler/parts/tdk-fg18x7r1h104k.md) |
 | [thermaltake-ct200-pwm](purchased/thermaltake-ct200-pwm/README.md) | Thermaltake CT200 PC Cooling Fan, 200 mm 4-pin PWM, black (CL-F177-PL20BL-A) | [airack](../projects/airack/parts/thermaltake-ct200-pwm.md) |
-| [ti-tps259850rqpr](purchased/ti-tps259850rqpr/README.md) | TI TPS259850RQPR 4.5-16 V, 0.59 mOhm, 60 A latch-off eFuse, VQFN-HR-26 (RQP0026A) | [gpucycler](../projects/gpucycler/parts/ti-tps259850rqpr.md) |
+| [ti-tps259850rqpr](purchased/ti-tps259850rqpr/README.md) | TI TPS259850RQPR 4.5-16 V, 0.59 mOhm, 60 A latch-off eFuse, VQFN-HR-26 (RQP0026A) | none |
 | [u-channel-edge-trim](purchased/u-channel-edge-trim/README.md) | U-channel push-on edge trim for sheet steel | [airack](../projects/airack/parts/u-channel-edge-trim.md) |
 | [ubiquiti-uacc-pro-max-16-rm](purchased/ubiquiti-uacc-pro-max-16-rm/README.md) | Ubiquiti UACC-Pro-Max-16-RM 1U rack mount kit | [airack](../projects/airack/parts/ubiquiti-uacc-pro-max-16-rm.md) |
 | [ubiquiti-usw-pro-max-16](purchased/ubiquiti-usw-pro-max-16/README.md) | Ubiquiti UniFi Pro Max 16 (USW-Pro-Max-16), 16-port managed switch | [airack](../projects/airack/parts/ubiquiti-usw-pro-max-16.md) |
@@ -143,7 +143,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [vishay-pr03-220r](purchased/vishay-pr03-220r/README.md) | Vishay PR03 power metal film resistor, 220 ohm, 3 W, 5 %, axial | [gpucycler](../projects/gpucycler/parts/vishay-pr03-220r.md) |
 | [vishay-sb540](purchased/vishay-sb540/README.md) | Vishay SB540-E3/54 Schottky barrier rectifier, 40 V, 5 A, DO-201AD axial | [fanctl](../projects/fanctl/parts/vishay-sb540.md) |
 | [vishay-sup60061el](purchased/vishay-sup60061el/README.md) | Vishay SUP60061EL-GE3 P-channel MOSFET, -80 V, 5.8 mOhm, TO-220AB | [gpucycler](../projects/gpucycler/parts/vishay-sup60061el.md) |
-| [vishay-v15p45-m3-86a](purchased/vishay-v15p45-m3-86a/README.md) | Vishay V15P45-M3/86A 45 V, 15 A TMBS Schottky rectifier, SMPC (TO-277A) | [gpucycler](../projects/gpucycler/parts/vishay-v15p45-m3-86a.md) |
+| [vishay-v15p45-m3-86a](purchased/vishay-v15p45-m3-86a/README.md) | Vishay V15P45-M3/86A 45 V, 15 A TMBS Schottky rectifier, SMPC (TO-277A) | none |
 | [weact-blackpill-f411](purchased/weact-blackpill-f411/README.md) | WeAct Studio BlackPill V3.1, STM32F411CEU6 module with USB-C | [gpucycler](../projects/gpucycler/parts/weact-blackpill-f411.md) |
 | [woanger-pvc-dust-mesh-sheet](purchased/woanger-pvc-dust-mesh-sheet/README.md) | Woanger DIY PC dust filter mesh sheet, PVC, 1000 x 300 mm, cut to size | [airack](../projects/airack/parts/woanger-pvc-dust-mesh-sheet.md) |
 | [wurth-970140324](purchased/wurth-970140324/README.md) | Wurth 970140324 M3 F/F standoff, 14 mm, SW5.5 | [aipc](../projects/aipc/parts/wurth-970140324.md), [gpulab](../projects/gpulab/parts/wurth-970140324.md) |
@@ -154,7 +154,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [yageo-cfr-25jb-52-1k](purchased/yageo-cfr-25jb-52-1k/README.md) | Yageo CFR-25JB-52-1K carbon film resistor, 1 kohm, 1/4 W, 5 % | [fanctl](../projects/fanctl/parts/yageo-cfr-25jb-52-1k.md), [gpucycler](../projects/gpucycler/parts/yageo-cfr-25jb-52-1k.md) |
 | [yageo-cfr-25jb-52-1m](purchased/yageo-cfr-25jb-52-1m/README.md) | Yageo CFR-25JB-52-1M carbon film resistor, 1 Mohm, 1/4 W, 5 % | [gpucycler](../projects/gpucycler/parts/yageo-cfr-25jb-52-1m.md) |
 | [yageo-cfr-25jb-52-4k7](purchased/yageo-cfr-25jb-52-4k7/README.md) | Yageo CFR-25JB-52-4K7 carbon film resistor, 4.7 kohm, 1/4 W, 5 % | [fanctl](../projects/fanctl/parts/yageo-cfr-25jb-52-4k7.md) |
-| [yageo-rc0603fr-07](purchased/yageo-rc0603fr-07/README.md) | Yageo RC0603FR-07 series thick-film chip resistors, 0603, 1 %, 1/10 W | [gpucycler](../projects/gpucycler/parts/yageo-rc0603fr-07.md) |
+| [yageo-rc0603fr-07](purchased/yageo-rc0603fr-07/README.md) | Yageo RC0603FR-07 series thick-film chip resistors, 0603, 1 %, 1/10 W | none |
 | [zotac-rtx-5090-solid](purchased/zotac-rtx-5090-solid/README.md) | Zotac Gaming GeForce RTX 5090 Solid 32 GB | [aipc](../projects/aipc/parts/zotac-rtx-5090-solid.md), [gpulab](../projects/gpulab/parts/zotac-rtx-5090-solid.md) |
 
 ## Printed
@@ -188,7 +188,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | --- | --- | --- |
 | [fan-power-harness](fabricated/fan-power-harness/README.md) | Fused PCIe-powered harness for the pressure fan | [aipc](../projects/aipc/parts/fan-power-harness.md) |
 | [fanctl-pcb](fabricated/fanctl-pcb/README.md) | Fan controller PCB, 2-layer through-hole, 100 x 82.72 mm | [fanctl](../projects/fanctl/parts/fanctl-pcb.md) |
-| [gpucycler-pcb](fabricated/gpucycler-pcb/README.md) | GPU power cycler product PCB, 4-layer 2 oz, 1.6 mm FR-4, ENIG, fab-assembled | [gpucycler](../projects/gpucycler/parts/gpucycler-pcb.md) |
+| [gpucycler-pcb](fabricated/gpucycler-pcb/README.md) | GPU power cycler product PCB, 4-layer 2 oz, 1.6 mm FR-4, ENIG, fab-assembled | none |
 | [gpucycler-proto-pcb](fabricated/gpucycler-proto-pcb/README.md) | GPU power cycler prototype PCB, 2-layer 2 oz, through-hole, 136 x 120 mm | [gpucycler](../projects/gpucycler/parts/gpucycler-proto-pcb.md) |
 | [labrack-fan-plate](fabricated/labrack-fan-plate/README.md) | Lab rack wall fan plate: mounting plate and sleeve for one Orion OA280EC in a 12 x 12 in wall opening | [labrack](../projects/labrack/parts/labrack-fan-plate.md) |
 | [labrack-rear-baffle](fabricated/labrack-rear-baffle/README.md) | Lab rack rear baffle: horizontal board at shelf height between the rear rails and the wall | [labrack](../projects/labrack/parts/labrack-rear-baffle.md) |

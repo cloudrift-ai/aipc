@@ -1,8 +1,0 @@
-part = "purchased/everlight-19-217-ghc-yr1s2-6t"
-role = "product board: the status LED"
-status = "design"
-quantity = 1
-systems = ["cycler"]
-
-[assembly]
-covered_by = "gpucycler-pcb"

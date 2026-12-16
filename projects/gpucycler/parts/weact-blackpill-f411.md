@@ -21,7 +21,7 @@ Library spec: [parts/purchased/weact-blackpill-f411](../../../parts/purchased/we
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| provisional | count | `usb-host-port` | need 2 x usb-host-port, have 2 |
+| provisional | count | `usb-host-port` | need 1 x usb-host-port, have 1 |
 | pass | value | `pin-socket-1x20` | weact-blackpill-f411 needs 1 x 20, 2.54 mm; provided by sullins-pptc201lfbn-rc, weact-blackpill-f411 |
 | pass | count | `pin-socket-1x20` | need 2 x pin-socket-1x20=1 x 20, 2.54 mm, have 4 |
 

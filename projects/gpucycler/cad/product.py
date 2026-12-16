@@ -27,18 +27,17 @@ is counter-clockwise in this frame.
 
 from __future__ import annotations
 
-from hwkit import spec
-
 import footprints
+from footprints import lib_part
 from netlist import Board, Comp, Zone, rect
 
 L, W = 195.0, 82.0
 OZ = {"F.Cu": 2.0, "In1.Cu": 2.0, "In2.Cu": 2.0, "B.Cu": 2.0}
 XC = L / 2
-EFUSE = spec.get("ti-tps259850rqpr")
-H8 = spec.get("molex-455860005")
-H6 = spec.get("molex-455580003")
-H12 = spec.get("molex-2191160161")
+EFUSE = lib_part("ti-tps259850rqpr")
+H8 = lib_part("molex-455860005")
+H6 = lib_part("molex-455580003")
+H12 = lib_part("molex-2191160161")
 
 FP_R = "Resistor_SMD:R_0603_1608Metric"
 FP_C = "Capacitor_SMD:C_0603_1608Metric"
@@ -100,7 +99,7 @@ def value_str(v: float, unit: str) -> str:
 
 
 def series_mpn(part: str, value: float) -> str:
-    for p in spec.get(part).data["series"]["parts"]:
+    for p in lib_part(part).data["series"]["parts"]:
         if abs(p["value"] - value) <= 1e-6 * value:
             return p["mpn"]
     raise KeyError((part, value, "not in the series table"))

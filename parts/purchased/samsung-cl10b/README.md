@@ -20,14 +20,11 @@ up. Size for all three: 1.60 +-0.10 x 0.80 +-0.10 x 0.80 +-0.10 mm. X7R loses ca
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/samsung-cl10b.md) | 31 | design | product board: the 0603 X7R capacitors, 68 nF to 1 uF; the quantity is checked against the board by cad/boards.py |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

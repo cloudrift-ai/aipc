@@ -20,14 +20,11 @@ DC-bias curve where the value matters.
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/samsung-cl21b.md) | 15 | design | product board: the 0805 X7R capacitors, 2.2 uF; the quantity is checked against the board by cad/boards.py |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

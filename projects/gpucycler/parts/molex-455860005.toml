@@ -1,8 +1,8 @@
 part = "purchased/molex-455860005"
-role = "8-pin PCIe headers: the prototype's GPU lead and riser feed; the product board's P-lane 8-pin alternative, S lane in and out per channel and the shared riser input"
+role = "8-pin PCIe inputs: the prototype's GPU lead and riser feed"
 status = "design"
-quantity = 9
+quantity = 2
 systems = ["cycler"]
 
 [assembly]
-match = ["^proto_J\\d+_pcie8_header$", "^prod_J\\d+_pcie8$"]
+match = ["^proto_J\\d+_pcie8_header$"]

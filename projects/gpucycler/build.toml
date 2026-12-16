@@ -1,7 +1,7 @@
 # Build settings read by the shared hwkit library (../../hwkit).
 
 name = "GPU power cycler"
-title = "USB-controlled 12 V power cycler for GPUs on cabled risers (prototype and product boards)"
+title = "USB-controlled 12 V power cycler for GPUs on cabled risers (prototype board; the product board is a draft)"
 assembly_step = "models/gpucycler-assembly.step"
 printer = "qidi-x-plus"
 

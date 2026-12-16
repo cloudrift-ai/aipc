@@ -1,8 +1,0 @@
-part = "purchased/microchip-mcp1792-3302h-db"
-role = "product board: the 3.3 V logic supply from the 12 V input"
-status = "design"
-quantity = 1
-systems = ["cycler"]
-
-[assembly]
-covered_by = "gpucycler-pcb"

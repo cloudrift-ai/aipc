@@ -24,14 +24,11 @@ KiCad's footprint below cites the CTS 219 data sheet: pads 1.12 x 2.44 at 8.61 r
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/cts-219-2mstr.md) | 1 | design | product board: the two channels' lock-on switches |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

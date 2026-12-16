@@ -1,8 +1,0 @@
-part = "purchased/cts-219-2mstr"
-role = "product board: the two channels' lock-on switches"
-status = "design"
-quantity = 1
-systems = ["cycler"]
-
-[assembly]
-covered_by = "gpucycler-pcb"

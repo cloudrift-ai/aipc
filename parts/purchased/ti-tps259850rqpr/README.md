@@ -77,14 +77,11 @@ library footprint is wrong here: draw the L pads.
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/ti-tps259850rqpr.md) | 10 | design | product board: each lane's latch-off eFuse (switch, breaker, soft start, current monitor, output discharge) |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

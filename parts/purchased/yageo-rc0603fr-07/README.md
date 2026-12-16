@@ -27,14 +27,11 @@ RC0603FR-07100KL. Availability (checked 2026-12-15) was looked up only for RC060
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/yageo-rc0603fr-07.md) | 66 | design | product board: the 0603 1 % resistors (values and part numbers in the spec; the quantity is checked against the board by cad/boards.py) |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

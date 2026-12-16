@@ -1,8 +1,0 @@
-part = "purchased/yageo-rc0603fr-07"
-role = "product board: the 0603 1 % resistors (values and part numbers in the spec; the quantity is checked against the board by cad/boards.py)"
-status = "design"
-quantity = 66
-systems = ["cycler"]
-
-[assembly]
-covered_by = "gpucycler-pcb"

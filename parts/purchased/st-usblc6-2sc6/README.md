@@ -21,14 +21,11 @@ contact (p.1). Package (Table 3 p.12): 2.8-3.05 x 1.5-1.75 mm body, 2.6-3.0 over
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/st-usblc6-2sc6.md) | 1 | design | product board: ESD protection on the USB data lines and VBUS |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 

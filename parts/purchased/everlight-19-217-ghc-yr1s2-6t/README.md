@@ -22,14 +22,11 @@ the bag (p.9).
 
 ## Used in
 
-| Build | Qty | Status | Role |
-| --- | ---: | --- | --- |
-| [gpucycler](../../../projects/gpucycler/parts/everlight-19-217-ghc-yr1s2-6t.md) | 1 | design | product board: the status LED |
+- No build references this part.
 
 ## Model
 
 - Source: constructed. Covered by the product board's envelope.
-- Written by the `gpucycler` build's generator
 
 ## Datasheets
 
