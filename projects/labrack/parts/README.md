@@ -9,12 +9,15 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | Part | Qty | Status | Systems | Worst check | Role |
 | --- | ---: | --- | --- | --- | --- |
 | [byson-gable-vent-16x16](byson-gable-vent-16x16.md) | 2 | selected | rack | provisional | exterior louver over each wall fan opening, set into the wall from outside: intake (low) and exhaust (high) |
-| [eaton-9px3000grt](eaton-9px3000grt.md) | 2 | selected | rack | provisional | one online UPS per circuit: UPS A (U10-U11) for the GPU lab and the intake fan, UPS B (U8-U9) for the future server and the exhaust fan |
+| [eaton-9px3000grt](eaton-9px3000grt.md) | 2 | selected | rack | provisional | one online UPS per circuit: UPS A (U10-U11) for the GPU lab, the switch and the intake fan, UPS B (U8-U9) for the future server and the exhaust fan |
 | [hammond-rsus1931bk1](hammond-rsus1931bk1.md) | 1 | selected | rack | provisional | the GPU lab's sliding shelf, moved into this cabinet with the node on it |
 | [leviton-2320](leviton-2320.md) | 2 | selected | rack | provisional | one L6-20R per circuit on the wall beside the cabinet, outside the foam seal: A (upper) feeds UPS A, B (lower) feeds UPS B |
 | [mains-power](mains-power.md) | 2 | unspecified | rack | provisional | two 20 A 240 V circuits, each to one NEMA L6-20R feeding one Eaton 9PX 3 kVA UPS |
 | [orion-oa280ec-22-1tb24a](orion-oa280ec-22-1tb24a.md) | 2 | selected | rack | provisional | wall fans embedded in the garage wall behind the cabinet: one intake below the shelf, one exhaust above it, each in a 12 x 12 in opening |
+| [rack-adapter-mains-cords](rack-adapter-mains-cords.md) | 1 | unspecified | rack | - | connect the switch's power adapter to a C13 outlet on UPS A |
 | [sysracks-srf-27-6-8](sysracks-srf-27-6-8.md) | 1 | selected | rack | provisional | 27U cabinet with its rear door off, pushed against the garage wall on a foam seal; the wall is its back |
+| [ubiquiti-uacc-pro-max-16-rm](ubiquiti-uacc-pro-max-16-rm.md) | 1 | selected | rack | provisional | 1U rack kit for the Pro Max 16 at U12, with the switch's power adapter in its storage box |
+| [ubiquiti-usw-pro-max-16](ubiquiti-usw-pro-max-16.md) | 1 | selected | rack | provisional | rack network switch at U12: GPU lab 2.5GbE and BMC, 10G SFP+ uplink to the home Dream Machine Pro |
 
 ## Fabricated
 

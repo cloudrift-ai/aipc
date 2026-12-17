@@ -48,6 +48,8 @@ BAFFLE = spec.get("labrack-rear-baffle")
 PLATE = spec.get("labrack-fan-plate")
 MAINS = spec.get("mains-power")
 UPS = spec.get("eaton-9px3000grt")
+SWITCH = spec.get("ubiquiti-usw-pro-max-16")
+SWITCH_KIT = spec.get("ubiquiti-uacc-pro-max-16-rm")
 RECEPTACLE = spec.get("leviton-2320")
 LOUVER = spec.get("byson-gable-vent-16x16")
 
@@ -86,7 +88,7 @@ RECEPTACLE_PITCH = 150.0  # centre to centre, one above the other
 GRIP_ROOM = 40.0  # free space on each side of a plug to grip it
 
 # --- Rack units under the GPU lab, top to bottom (owner's decision, 2026-12-12) ---------------------
-SWITCH_U = 1  # network switch, not chosen
+SWITCH_U = 1  # UniFi Pro Max 16 in its rack kit (owner, 2026-12-16)
 UPS_U = 2  # each Eaton 9PX3000GRT: UPS A for the GPU lab, UPS B under it for the future server
 # Everything below the UPSs is reserved for another server.
 PSU_EFFICIENCY_FULL = 0.92  # WS3000 at 3 kW out (its library load note); used for the capped wall draw
@@ -322,10 +324,26 @@ bays["ups_a"] = (bays["switch"][0] - UPS_U, UPS_U)
 bays["ups_b"] = (bays["ups_a"][0] - UPS_U, UPS_U)
 bays["future"] = (1, bays["ups_b"][0] - 1)
 assert bays["future"][1] >= 1, ("no rack units left under the UPSs", bays)
-for bay in ("switch", "future"):
+for name, bay in (("switch_cords", "switch"), ("future", "future")):
     z0, z1 = u_z(*bays[bay])
-    solids[f"reserve_{bay}"] = box(RAIL_OPEN, y_rear_rail - YF, z1 - z0, x_mid - RAIL_OPEN / 2, YF, z0)
-    colors[f"reserve_{bay}"] = cq.Color(0.55, 0.75, 0.95, 0.25)
+    solids[f"reserve_{name}"] = box(RAIL_OPEN, y_rear_rail - YF, z1 - z0, x_mid - RAIL_OPEN / 2, YF, z0)
+    colors[f"reserve_{name}"] = cq.Color(0.55, 0.75, 0.95, 0.25)
+# The switch in its rack kit, as the kit's installation guide draws it: ports to the front, flush with the
+# ears, and the adapter's storage box on its right. Held by the front rails only. The rest of the unit stays
+# reserved for its cords.
+sw_w, sw_d, sw_h = SWITCH.dim("length"), SWITCH.dim("width"), SWITCH.dim("height")
+kit_w, kit_d, kit_h = SWITCH_KIT.dim("box_width"), SWITCH_KIT.dim("box_depth"), SWITCH_KIT.dim("box_height")
+assert sw_w + kit_w <= RAIL_OPEN, ("switch and its kit's storage box wider than the rail opening", sw_w + kit_w)
+assert max(sw_h, kit_h) <= SWITCH_U * U, ("switch taller than its rack unit", sw_h, kit_h)
+switch_rear_room = y_rear_rail - (YF + max(sw_d, kit_d))  # storage box to the rear rails, for the mains cord
+assert switch_rear_room >= PLUG_ROOM, ("no room for the switch's cords behind it", switch_rear_room)
+x_sw = x_mid - (sw_w + kit_w) / 2
+z0, z1 = u_z(*bays["switch"])
+solids["switch"] = box(sw_w, sw_d, sw_h, x_sw, YF, (z0 + z1 - sw_h) / 2)
+colors["switch"] = cq.Color(0.82, 0.84, 0.86)
+solids["switch_kit_box"] = box(kit_w, kit_d, kit_h, x_sw + sw_w, YF, (z0 + z1 - kit_h) / 2)
+colors["switch_kit_box"] = cq.Color(0.28, 0.29, 0.31)
+solids["reserve_switch_cords"] = solids["reserve_switch_cords"].cut(solids["switch"]).cut(solids["switch_kit_box"])
 ups_w, ups_d, ups_h = UPS.dim("width"), UPS.dim("depth"), UPS.dim("height")
 assert ups_w <= RAIL_OPEN, ("UPS wider than the rail opening", ups_w)
 assert ups_h <= UPS_U * U, ("UPS taller than its rack units", ups_h)
@@ -399,11 +417,14 @@ assert not bom["errors"], bom["errors"]
 gpulab_psu = spec.load_library()["corsair-ws3000"]
 psu_w = next(r["load"] for r in gpulab_psu.requires if r["type"] == "ac-power")
 ups_heat = UPS.quantity * UPS.dim("heat_online")  # full-load figure for both: an upper bound
-heat_w = psu_w + ups_heat
+switch_w = SWITCH.dim("power_max")
+heat_w = psu_w + ups_heat + switch_w
 system = spec.system_spec()
 for typ, expect in (("ac-power", psu_w), ("cabinet-heat-removal", heat_w)):
     declared = next(r["load"] for r in system["requires"] if r["type"] == typ)
-    assert abs(declared - expect) < 0.5, f"system.toml {typ} load {declared} != {expect:.1f} (WS3000 + UPS heat); update system.toml"
+    assert abs(declared - expect) < 0.5, (
+        f"system.toml {typ} load {declared} != {expect:.1f} (WS3000, UPS heat and the switch); update system.toml"
+    )
 gpulab_psu_use = tomllib.loads((GPULAB / "parts" / "corsair-ws3000.toml").read_text())
 assert gpulab_psu_use["part"] == "purchased/corsair-ws3000", "gpulab changed its PSU; update system.toml"
 
@@ -425,20 +446,20 @@ path_ft2 = sum(path_mm2.values()) / FT2
 assert path_ft2 >= fan_hole_ft2, ("air path round the shelf smaller than the fan", round(path_ft2, 3), round(fan_hole_ft2, 3))
 load_cfm_15 = cfm_for(heat_w, 15)
 fans_w = FAN.quantity * FAN.dim("power")
-# UPS A: the GPU lab at its card power caps (gpulab's DC budget) and one wall fan. Uncapped it can't run on UPS A.
+# UPS A: the GPU lab at its card power caps (gpulab's DC budget), the switch and one wall fan. Uncapped it can't run on UPS A.
 gpulab_check = json.loads((GPULAB / "models" / "compatibility-report.json").read_text())
 dc = next(c for c in gpulab_check["checks"] if c["type"] == "dc-power" and "corsair-ws3000" in c["providers"])
 dc_load = float(re.match(r"load ([\d.]+) W", dc["detail"]).group(1))
 gpulab_capped_w = dc_load / PSU_EFFICIENCY_FULL
 ups_rating = UPS.dim("rated_power")
-ups_a_w = gpulab_capped_w + FAN.dim("power")
+ups_a_w = gpulab_capped_w + switch_w + FAN.dim("power")
 assert ups_a_w <= ups_rating, ("UPS A overloaded with the GPU lab at its caps", round(ups_a_w), ups_rating)
 assert psu_w > ups_rating, "the WS3000 at full load now fits UPS A: revisit the cap note"
 circuit_w = MAINS.dim("circuit_voltage") * MAINS.dim("circuit_current")
 circuit_cont_w = 0.8 * circuit_w  # NEC continuous load
 ups_input_max = ups_rating / UPS.dim("efficiency")  # full UPS load, before battery charging
 circuit_a_w = ups_a_w / UPS.dim("efficiency")
-circuit_a_bypass_w = psu_w + FAN.dim("power")  # caps off: the UPS overloads to bypass and the circuit feeds it all
+circuit_a_bypass_w = psu_w + switch_w + FAN.dim("power")  # caps off: the UPS overloads to bypass and the circuit feeds it all
 
 report = {
     "status": "preliminary design; nothing bought, cut or measured. Door, frame, rail, caster and wall values are allowances",
@@ -489,6 +510,16 @@ report = {
         "deck_top_above_floor_mm": round(z_deck, 1),
         "node_top_above_floor_mm": round(node_top, 1),
     },
+    "switch": {
+        "model": SWITCH.name,
+        "unit": f"U{bays['switch'][0]}",
+        "width_with_kit_box_mm": round(sw_w + kit_w, 1),
+        "rail_opening_mm": RAIL_OPEN,
+        "ports_to_glass_door_mm": PLUG_ROOM,
+        "kit_box_to_rear_rails_mm": round(switch_rear_room, 1),
+        "basis": "case and storage box from the tech specs, axes and arrangement from the rack kit's installation guide drawings; "
+        "front flush with the rail plane (assumed)",
+    },
     "seal": {
         "foam_mm": [FW, SEAL.dim("foam_free_thickness")],
         "compressed_to_mm": gap,
@@ -525,7 +556,7 @@ report = {
         "evidence": "allowance: free-air rating, intake and exhaust in series count once, derated for louvers, filter and the shelf",
         "heat_removal_w": {f"{dt}C_rise": round(est_cfm * dt * CFM_PER_W_C) for dt in (10, 15, 20)},
         "current_load_w": round(heat_w, 1),
-        "current_load_basis": "GPU lab WS3000 at full load plus both UPSs' full-load heat (upper bounds)",
+        "current_load_basis": "GPU lab WS3000 at full load, both UPSs' full-load heat and the switch (upper bounds)",
         "cfm_needed_current_load": {f"{dt}C_rise": round(cfm_for(heat_w, dt)) for dt in (10, 15, 20)},
         "cfm_needed_design_target": {f"{dt}C_rise": round(cfm_for(DESIGN_TARGET_W, dt)) for dt in (10, 15, 20)},
         "design_target_w": DESIGN_TARGET_W,
@@ -553,6 +584,7 @@ report = {
         "fans_w": fans_w,
         "fans_a_at_240v": round(fans_w / 240, 2),
         "gpulab_full_load_w": psu_w,
+        "switch_w": switch_w,
         "gpulab_capped_w": round(gpulab_capped_w),
         "gpulab_capped_basis": f"gpulab's capped DC budget {dc_load:.0f} W / {PSU_EFFICIENCY_FULL} WS3000 efficiency",
         "ups": {
@@ -560,7 +592,7 @@ report = {
             "rating_w": ups_rating,
             "ups_a_load_w": round(ups_a_w),
             "ups_a_fraction": round(ups_a_w / ups_rating, 3),
-            "ups_a_basis": "GPU lab at its card caps plus the intake fan; over the usual 80% margin, accepted by the owner",
+            "ups_a_basis": "GPU lab at its card caps, the switch and the intake fan; over the usual 80% margin, accepted by the owner",
             "ups_b_load_w": FAN.dim("power"),
             "ups_b_basis": "the exhaust fan until the future server is chosen",
             "rear_plug_room_mm": round(ups_rear_room, 1),
@@ -585,7 +617,10 @@ report = {
         "cabinet": CAB.dim("mass"),
         "gpulab_shelf_and_node": fit["shelf_mass_kg"],
         "ups": round(UPS.quantity * UPS.dim("mass"), 1),
-        "total": round(CAB.dim("mass") + fit["shelf_mass_kg"] + UPS.quantity * UPS.dim("mass"), 1),
+        "switch_and_kit": round(SWITCH.dim("mass") + SWITCH_KIT.dim("mass"), 1),
+        "total": round(
+            CAB.dim("mass") + fit["shelf_mass_kg"] + UPS.quantity * UPS.dim("mass") + SWITCH.dim("mass") + SWITCH_KIT.dim("mass"), 1
+        ),
         "cabinet_rating": CAB.dim("load_rating"),
     },
     "gpulab_instances": len(node),

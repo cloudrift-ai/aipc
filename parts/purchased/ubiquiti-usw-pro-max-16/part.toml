@@ -4,10 +4,12 @@ category = "purchased"
 evidence = "datasheet"
 notes = """
 Non-PoE model: 4 x 2.5GbE, 12 x 1GbE, 2 x 10G SFP+, Layer 3, UniFi Network 8.1.127
-or later. Half-width steel case; rack mounting needs the separate
+or later. Steel case, ports on the long face; rack mounting needs the separate
 UACC-Pro-Max-16-RM 1U kit (Ubiquiti store: "Requires add-on Rack Mount accessory").
 Powered by the included external AC/DC adapter through USB-C (5 V, 5 A); the
-adapter's mains plug type is not on the tech specs page.
+adapter's mains plug type and input voltage are not on the tech specs page. The
+rack kit's installation guide draws it as a small square brick with a fixed USB-C
+lead and shows no separate mains cord, so it may plug straight into an outlet.
 Cooling is not stated on Ubiquiti's tech specs; retailers (Adorama) list it as
 fanless. Confirm on the unit: the cabinet is an acoustic one.
 Max 25 W, 85.3 BTU/hr; ambient -5 to 40 C, which the cabinet air must stay under.
@@ -23,11 +25,12 @@ url = "https://techspecs.ui.com/unifi/switching/usw-pro-max-16"
 
 [model]
 source = "constructed"
-notes = "Case envelope only."
+build = "labrack"
+notes = "Case envelope only, written by the labrack layout (airack has not chosen its U position)."
 
 [dims]
-length = { value = 325.1, unit = "mm", evidence = "datasheet", source = "tech specs: 325.1 x 160 x 43.7 mm", note = "the page does not label the axes; taken as width x depth x height is not confirmed" }
-width = { value = 160.0, unit = "mm", evidence = "datasheet", source = "tech specs: 325.1 x 160 x 43.7 mm", note = "axis order not labelled on the page" }
+length = { value = 325.1, unit = "mm", evidence = "datasheet", source = "tech specs: 325.1 x 160 x 43.7 mm", note = "width across the port face: the page does not label the axes, but the rack kit installation guide (dl.ui.com/qig/uacc-pro-max-16-rm) draws the ports on the long face" }
+width = { value = 160.0, unit = "mm", evidence = "datasheet", source = "tech specs: 325.1 x 160 x 43.7 mm", note = "depth behind the port face, from the same rack kit installation guide (dl.ui.com/qig/uacc-pro-max-16-rm) drawing" }
 height = { value = 43.7, unit = "mm", evidence = "datasheet", source = "tech specs: 325.1 x 160 x 43.7 mm" }
 power_max = { value = 25.0, unit = "W", evidence = "datasheet", source = "tech specs: max power consumption 25 W" }
 heat_dissipation = { value = 85.3, unit = "BTU/h", evidence = "datasheet", source = "tech specs: 85.3 BTU/hr" }

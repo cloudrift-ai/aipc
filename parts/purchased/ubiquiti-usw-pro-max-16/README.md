@@ -10,24 +10,30 @@
 | Installation_guide | <https://dl.ui.com/qig/usw-pro-max-16> |
 
 Non-PoE model: 4 x 2.5GbE, 12 x 1GbE, 2 x 10G SFP+, Layer 3, UniFi Network 8.1.127
-or later. Half-width steel case; rack mounting needs the separate
+or later. Steel case, ports on the long face; rack mounting needs the separate
 UACC-Pro-Max-16-RM 1U kit (Ubiquiti store: "Requires add-on Rack Mount accessory").
 Powered by the included external AC/DC adapter through USB-C (5 V, 5 A); the
-adapter's mains plug type is not on the tech specs page.
+adapter's mains plug type and input voltage are not on the tech specs page. The
+rack kit's installation guide draws it as a small square brick with a fixed USB-C
+lead and shows no separate mains cord, so it may plug straight into an outlet.
 Cooling is not stated on Ubiquiti's tech specs; retailers (Adorama) list it as
 fanless. Confirm on the unit: the cabinet is an acoustic one.
 Max 25 W, 85.3 BTU/hr; ambient -5 to 40 C, which the cabinet air must stay under.
+
+![Part views](render.png)
 
 ## Used in
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
 | [airack](../../../projects/airack/parts/ubiquiti-usw-pro-max-16.md) | 1 | selected | rack network switch: AIPC onboard Ethernet and BMC, 10G SFP+ uplink to the home UniFi network |
+| [labrack](../../../projects/labrack/parts/ubiquiti-usw-pro-max-16.md) | 1 | selected | rack network switch at U12: GPU lab 2.5GbE and BMC, 10G SFP+ uplink to the home Dream Machine Pro |
 
 ## Model
 
-- Source: constructed. Case envelope only.
-- Written by the `airack` build's generator
+- [ubiquiti-usw-pro-max-16.step](ubiquiti-usw-pro-max-16.step)
+- Source: constructed. Case envelope only, written by the labrack layout (airack has not chosen its U position).
+- Written by the `labrack` build's generator
 
 ## Datasheets
 
@@ -38,8 +44,8 @@ Max 25 W, 85.3 BTU/hr; ambient -5 to 40 C, which the cabinet air must stay under
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| length | 325.1 mm | datasheet | tech specs: 325.1 x 160 x 43.7 mm; the page does not label the axes; taken as width x depth x height is not confirmed |
-| width | 160 mm | datasheet | tech specs: 325.1 x 160 x 43.7 mm; axis order not labelled on the page |
+| length | 325.1 mm | datasheet | tech specs: 325.1 x 160 x 43.7 mm; width across the port face: the page does not label the axes, but the rack kit installation guide (dl.ui.com/qig/uacc-pro-max-16-rm) draws the ports on the long face |
+| width | 160 mm | datasheet | tech specs: 325.1 x 160 x 43.7 mm; depth behind the port face, from the same rack kit installation guide (dl.ui.com/qig/uacc-pro-max-16-rm) drawing |
 | height | 43.7 mm | datasheet | tech specs: 325.1 x 160 x 43.7 mm |
 | power_max | 25 W | datasheet | tech specs: max power consumption 25 W |
 | heat_dissipation | 85.3 BTU/h | datasheet | tech specs: 85.3 BTU/hr |

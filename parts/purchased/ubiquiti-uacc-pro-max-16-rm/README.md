@@ -7,31 +7,46 @@
 | ID | `ubiquiti-uacc-pro-max-16-rm` |
 | Category | purchased |
 | Product | <https://store.ui.com/us/en/category/accessories-rack-mount/products/uacc-pro-max-16-rm> |
+| Installation_guide | <https://dl.ui.com/qig/uacc-pro-max-16-rm> |
 
-1U rack kit for the half-width Pro Max 16 and Pro Max 16 PoE (Ubiquiti store,
-Adorama). The store says it also holds the power adapter and cables. Depth,
-mass and mounting hardware are not published; measure on arrival.
+1U rack kit for one Pro Max 16 or Pro Max 16 PoE (Ubiquiti store). From Ubiquiti's
+installation guide, read in a browser 2026-12-16: a short ear on the switch's left
+side, a long L-shaped ear on its right, and behind the long ear a storage box with a
+lid for the power adapter and its leads, open at the rear for the mains cord. The
+switch's front face is flush with the ears. Six M4 screws hold the ears to the
+switch; four #10-32 screws and four rail clips hold it to the front rails only.
+The tech specs give one size, 280.9 x 115.1 x 42.8 mm, with no axis labels. It is
+taken as the storage box: the drawings show a box longer than the switch is deep, and
+325.1 mm of switch plus 115.1 mm fills a 19 in rack's 450 mm opening.
+
+![Part views](render.png)
 
 ## Used in
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
 | [airack](../../../projects/airack/parts/ubiquiti-uacc-pro-max-16-rm.md) | 1 | selected | 1U rack kit for the Pro Max 16 switch |
+| [labrack](../../../projects/labrack/parts/ubiquiti-uacc-pro-max-16-rm.md) | 1 | selected | 1U rack kit for the Pro Max 16 at U12, with the switch's power adapter in its storage box |
 
 ## Model
 
-- Source: constructed
-- Written by the `airack` build's generator
+- [ubiquiti-uacc-pro-max-16-rm.step](ubiquiti-uacc-pro-max-16-rm.step)
+- Source: constructed. Storage box envelope only, written by the labrack layout; ears and screws not modeled.
+- Written by the `labrack` build's generator
 
 ## Datasheets
 
-- None recorded. Ubiquiti publishes only a store listing for the kit; no drawing or tech specs page was found (2026-11-27).
+- [UniFi Pro Max 16 Rack Mount tech specs](https://techspecs.ui.com/unifi/accessories/uacc-pro-max-16-rm)
+- Local copies: `datasheets/` after `make datasheets` (not committed)
 
 ## Dimensions
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| mass | **unknown**  | unknown |  |
+| box_depth | 280.9 mm | datasheet | tech specs: 280.9 x 115.1 x 42.8 mm; axes not labelled; front to back from the installation guide's drawings; measure |
+| box_width | 115.1 mm | datasheet | tech specs: 280.9 x 115.1 x 42.8 mm; axes not labelled; beside the switch from the installation guide's drawings; measure |
+| box_height | 42.8 mm | datasheet | tech specs: 280.9 x 115.1 x 42.8 mm |
+| mass | 1.1 kg | datasheet | tech specs: 1.1 kg (2.4 lb) |
 
 ## Interfaces
 

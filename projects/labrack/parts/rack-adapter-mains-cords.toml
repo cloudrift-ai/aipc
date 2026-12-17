@@ -1,0 +1,15 @@
+part = "purchased/rack-adapter-mains-cords"
+role = "connect the switch's power adapter to a C13 outlet on UPS A"
+status = "unspecified"
+quantity = 1
+systems = ["rack"]
+notes = """
+Not chosen: the adapter's plug and input rating aren't published. UPS A puts out
+208-240 V, so the adapter's label must say 100-240 V. If the brick has its own wall
+blades, it needs a C14-to-NEMA 5-15R adapter cord rated 250 V; if it has a detachable
+cord, a C14 cord to its inlet.
+"""
+
+[assembly]
+not_modeled = "mains cord; plug type not known until the adapter is in hand"
+count_check = false

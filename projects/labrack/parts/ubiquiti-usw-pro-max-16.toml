@@ -1,0 +1,17 @@
+part = "purchased/ubiquiti-usw-pro-max-16"
+role = "rack network switch at U12: GPU lab 2.5GbE and BMC, 10G SFP+ uplink to the home Dream Machine Pro"
+status = "selected"
+quantity = 1
+systems = ["rack"]
+notes = """
+Chosen 2026-12-16 (owner). Ports: two 2.5GbE for the H12D-8D's two I226-V ports, one
+1GbE for its BMC, one SFP+ for the uplink to the Dream Machine Pro's SFP+ LAN port
+(port 11). Two 2.5GbE and eleven 1GbE ports stay free for the future server. One 10G
+uplink is enough: the node has 5 Gbit/s of network ports in all.
+In the intake zone, under the GPU lab, so it breathes outside air (40 C limit).
+Powered from a C13 outlet of UPS A through its own adapter: read the adapter's label
+for 240 V before plugging it in (rack-adapter-mains-cords).
+"""
+
+[assembly]
+match = ["^switch$"]

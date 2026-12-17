@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-16",
   "summary": {
-    "PROVISIONAL": 12,
+    "PROVISIONAL": 15,
     "PASS": 3,
-    "BLOCKED": 1
+    "BLOCKED": 2
   },
   "lint": [],
   "assembly_errors": [],
@@ -19,10 +19,11 @@
       ],
       "rule": "budget",
       "status": "PROVISIONAL",
-      "detail": "load 3500.0 W of 6000.0 W x derate 0.8 = 4800.0 W (58% of rating)",
+      "detail": "load 3525.0 W of 6000.0 W x derate 0.8 = 4800.0 W (59% of rating)",
       "contributors": [
         "orion-oa280ec-22-1tb24a",
-        "system"
+        "system",
+        "ubiquiti-usw-pro-max-16"
       ],
       "weak_evidence": [
         "system:ac-power(allowance)"
@@ -113,7 +114,7 @@
       ],
       "rule": "budget",
       "status": "PROVISIONAL",
-      "detail": "load 3560.6 W of 9673.2 W x derate 0.5 = 4836.6 W (37% of rating)",
+      "detail": "load 3585.6 W of 9673.2 W x derate 0.5 = 4836.6 W (37% of rating)",
       "contributors": [
         "system"
       ],
@@ -218,21 +219,79 @@
       ]
     },
     {
+      "type": "rack-standard",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "ubiquiti-uacc-pro-max-16-rm"
+      ],
+      "providers": [
+        "sysracks-srf-27-6-8"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "ubiquiti-uacc-pro-max-16-rm needs EIA-310 19 in; provided by sysracks-srf-27-6-8",
+      "note": "",
+      "weak_evidence": [
+        "ubiquiti-uacc-pro-max-16-rm:rack-standard(listing)"
+      ]
+    },
+    {
       "type": "rack-units",
       "systems": [
         "rack"
       ],
       "requirers": [
-        "eaton-9px3000grt"
+        "eaton-9px3000grt",
+        "ubiquiti-uacc-pro-max-16-rm"
       ],
       "providers": [
         "sysracks-srf-27-6-8"
       ],
       "rule": "count",
       "status": "PROVISIONAL",
-      "detail": "need 4 x rack-units, have 27",
+      "detail": "need 5 x rack-units, have 27",
       "weak_evidence": [
-        "sysracks-srf-27-6-8:rack-units(listing)"
+        "sysracks-srf-27-6-8:rack-units(listing)",
+        "ubiquiti-uacc-pro-max-16-rm:rack-units(listing)"
+      ]
+    },
+    {
+      "type": "switch-rack-kit",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "ubiquiti-usw-pro-max-16"
+      ],
+      "providers": [
+        "ubiquiti-uacc-pro-max-16-rm"
+      ],
+      "rule": "value",
+      "status": "PROVISIONAL",
+      "detail": "ubiquiti-usw-pro-max-16 needs UACC-Pro-Max-16-RM; provided by ubiquiti-uacc-pro-max-16-rm",
+      "note": "only when rack mounted; desktop and wall mounting need no kit",
+      "weak_evidence": [
+        "ubiquiti-uacc-pro-max-16-rm:switch-rack-kit(listing)"
+      ]
+    },
+    {
+      "type": "switch-rack-kit",
+      "systems": [
+        "rack"
+      ],
+      "requirers": [
+        "ubiquiti-usw-pro-max-16"
+      ],
+      "providers": [
+        "ubiquiti-uacc-pro-max-16-rm"
+      ],
+      "rule": "count",
+      "status": "PROVISIONAL",
+      "detail": "need 1 x switch-rack-kit=uacc-pro-max-16-rm, have 1",
+      "weak_evidence": [
+        "ubiquiti-uacc-pro-max-16-rm:switch-rack-kit(listing)"
       ]
     },
     {
@@ -291,6 +350,11 @@
       "part": "mains-power",
       "status": "BLOCKED",
       "detail": "not in the assembly: building wiring in the wall; its receptacles are leviton-2320"
+    },
+    {
+      "part": "rack-adapter-mains-cords",
+      "status": "BLOCKED",
+      "detail": "not in the assembly: mains cord; plug type not known until the adapter is in hand"
     }
   ],
   "renders": [],
@@ -304,26 +368,6 @@
       "part": "eaton-9px3000grt",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.eaton.com/us/en-us/skuPage.9PX3000GRT.html (run make datasheets)"
-    },
-    {
-      "part": "leviton-2320",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://leviton.com/products/2320 (run make datasheets)"
-    },
-    {
-      "part": "orion-oa280ec-22-1tb24a",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://orionfans.com/productFiles/datasheet/OA280EC.pdf (run make datasheets)"
-    },
-    {
-      "part": "sysracks-srf-27-6-8",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://sracks-api.sysracks.com/storage/files/files/2180/sysracks-srf-manual-5.pdf (run make datasheets)"
-    },
-    {
-      "part": "sysracks-srf-27-6-8",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://sracks-api.sysracks.com/storage/files/files/3223/design-drawing-37u-1-1-1024x725.png (run make datasheets)"
     }
   ],
   "weak_evidence_dims": {
@@ -372,7 +416,8 @@
     }
   },
   "unspecified_parts": [
-    "mains-power"
+    "mains-power",
+    "rack-adapter-mains-cords"
   ],
   "planned_parts": []
 }

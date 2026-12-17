@@ -6,7 +6,7 @@ Library spec: [parts/purchased/eaton-9px3000grt](../../../parts/purchased/eaton-
 
 | | |
 | --- | --- |
-| Role | one online UPS per circuit: UPS A (U10-U11) for the GPU lab and the intake fan, UPS B (U8-U9) for the future server and the exhaust fan |
+| Role | one online UPS per circuit: UPS A (U10-U11) for the GPU lab, the switch and the intake fan, UPS B (U8-U9) for the future server and the exhaust fan |
 | Status | selected |
 | Quantity | 2 |
 | Systems | rack |
@@ -16,8 +16,9 @@ one 6 kVA. Each takes its circuit's L6-20R through the supplied C19-to-L6-20P co
 out of a brush grommet in the right side panel. The GPU lab's WS3000 plugs into one
 of UPS A's two C19 outlets, the switch into a C13. One wall fan on each UPS, so
 either UPS keeps some airflow. UPS A carries the GPU lab only with its card power
-caps on (gpulab README, Power): about 2.5 kW, 84% of the 3,000 W rating, over the
-repo's usual 80% margin; the owner accepted this. Uncapped, the WS3000 at full load
+caps on (gpulab README, Power): about 2.6 kW with the switch and a fan, 87% of the
+3,000 W rating, over the repo's usual 80% margin; the owner accepted 84% before the
+eighth card. Uncapped, the WS3000 at full load
 (3,260 W) would overload it. Both sit in the intake zone, in outside air, inside the
 rails: 604.5 mm deep against 686 mm between the rails, so the rear plugs fit in front
 of the rear rails.
@@ -32,8 +33,8 @@ of the rear rails.
 
 | Status | Rule | Interface | Detail |
 | --- | --- | --- | --- |
-| provisional | budget | `ac-power` | load 3500.0 W of 6000.0 W x derate 0.8 = 4800.0 W (58% of rating) |
-| provisional | count | `rack-units` | need 4 x rack-units, have 27 |
+| provisional | budget | `ac-power` | load 3525.0 W of 6000.0 W x derate 0.8 = 4800.0 W (59% of rating) |
+| provisional | count | `rack-units` | need 5 x rack-units, have 27 |
 | pass | value | `mains-circuit` | eaton-9px3000grt needs NEMA L6-20R, 200-240 V, 20 A; provided by leviton-2320 |
 | pass | count | `mains-circuit` | need 2 x mains-circuit=nema l6-20r, 200-240 v, 20 a, have 2 |
 

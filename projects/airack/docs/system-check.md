@@ -71,7 +71,6 @@ Every assembly instance belongs to a part or a declared keepout. Parts not in th
 - **rack-adapter-mains-cords**: no datasheet recorded. not chosen; depends on the switch adapter's plug once in hand
 - **silicone-gasket-2mm**: no datasheet recorded. Generic sheet.
 - **u-channel-edge-trim**: no datasheet recorded. Generic push-on PVC or EPDM edge trim; the grip range is chosen once the panel steel is measured.
-- **ubiquiti-uacc-pro-max-16-rm**: no datasheet recorded. Ubiquiti publishes only a store listing for the kit; no drawing or tech specs page was found (2026-11-27).
 - **woanger-pvc-dust-mesh-sheet**: no datasheet recorded. generic mesh sold with retailer listings only
 
 Not fetched locally (run `make datasheets`): eaton-5px3000irt2ug2, noctua-na-fg1-20, noctua-na-sec3, thermaltake-ct200-pwm.
@@ -92,5 +91,4 @@ Dimensions not backed by a datasheet, standard or measurement, by part:
 - silicone-gasket-2mm: 2 allowance
 - thermaltake-ct200-pwm: 12 datasheet, 1 unknown
 - u-channel-edge-trim: 1 unknown
-- ubiquiti-uacc-pro-max-16-rm: 1 unknown
 - woanger-pvc-dust-mesh-sheet: 3 listing, 1 unknown

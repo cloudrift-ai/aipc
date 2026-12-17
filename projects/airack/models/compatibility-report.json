@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-16",
   "summary": {
     "BLOCKED": 15,
     "PROVISIONAL": 12,
@@ -521,11 +521,6 @@
       "detail": "Generic push-on PVC or EPDM edge trim; the grip range is chosen once the panel steel is measured."
     },
     {
-      "part": "ubiquiti-uacc-pro-max-16-rm",
-      "status": "BLOCKED",
-      "detail": "Ubiquiti publishes only a store listing for the kit; no drawing or tech specs page was found (2026-11-27)."
-    },
-    {
       "part": "woanger-pvc-dust-mesh-sheet",
       "status": "BLOCKED",
       "detail": "generic mesh sold with retailer listings only"
@@ -580,9 +575,6 @@
       "unknown": 1
     },
     "u-channel-edge-trim": {
-      "unknown": 1
-    },
-    "ubiquiti-uacc-pro-max-16-rm": {
       "unknown": 1
     },
     "woanger-pvc-dust-mesh-sheet": {

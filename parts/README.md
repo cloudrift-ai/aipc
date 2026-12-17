@@ -106,7 +106,7 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [pololu-d24v10f5](purchased/pololu-d24v10f5/README.md) | Pololu D24V10F5 5 V 1 A step-down voltage regulator (item 2831) | none |
 | [psu-modular-cables](purchased/psu-modular-cables/README.md) | Super Flower Leadex 2800W modular cable set (approximate routes) | [gpulab](../projects/gpulab/parts/psu-modular-cables.md) |
 | [qsfp28-passive-dac](purchased/qsfp28-passive-dac/README.md) | QSFP28 passive copper direct-attach cable, 1 m (not chosen) | [aipc](../projects/aipc/parts/qsfp28-passive-dac.md) |
-| [rack-adapter-mains-cords](purchased/rack-adapter-mains-cords/README.md) | Mains cord from the rack UPS to the switch adapter (not chosen) | [airack](../projects/airack/parts/rack-adapter-mains-cords.md) |
+| [rack-adapter-mains-cords](purchased/rack-adapter-mains-cords/README.md) | Mains cord from the rack UPS to the switch adapter (not chosen) | [airack](../projects/airack/parts/rack-adapter-mains-cords.md), [labrack](../projects/labrack/parts/rack-adapter-mains-cords.md) |
 | [rack-cabinet](purchased/rack-cabinet/README.md) | SysRacks SP 12.900 12U soundproof cabinet (600 x 900) | [aipc](../projects/aipc/parts/rack-cabinet.md), [airack](../projects/airack/parts/rack-cabinet.md), [gpulab](../projects/gpulab/parts/rack-cabinet.md) |
 | [recom-r-78e5-0-1-0](purchased/recom-r-78e5-0-1-0/README.md) | RECOM R-78E5.0-1.0 5 V 1 A switching regulator, SIP3 (R-78E-1.0 series) | [fanctl](../projects/fanctl/parts/recom-r-78e5-0-1-0.md) |
 | [rittal-vx-it-5326121](purchased/rittal-vx-it-5326121/README.md) | Rittal VX IT 5326.121 24U network/server rack, glazed door (600 x 1200 x 600) | none |
@@ -135,8 +135,8 @@ One folder per part, shared by every build: `part.toml` (identity, dimensions, i
 | [thermaltake-ct200-pwm](purchased/thermaltake-ct200-pwm/README.md) | Thermaltake CT200 PC Cooling Fan, 200 mm 4-pin PWM, black (CL-F177-PL20BL-A) | [airack](../projects/airack/parts/thermaltake-ct200-pwm.md) |
 | [ti-tps259850rqpr](purchased/ti-tps259850rqpr/README.md) | TI TPS259850RQPR 4.5-16 V, 0.59 mOhm, 60 A latch-off eFuse, VQFN-HR-26 (RQP0026A) | none |
 | [u-channel-edge-trim](purchased/u-channel-edge-trim/README.md) | U-channel push-on edge trim for sheet steel | [airack](../projects/airack/parts/u-channel-edge-trim.md) |
-| [ubiquiti-uacc-pro-max-16-rm](purchased/ubiquiti-uacc-pro-max-16-rm/README.md) | Ubiquiti UACC-Pro-Max-16-RM 1U rack mount kit | [airack](../projects/airack/parts/ubiquiti-uacc-pro-max-16-rm.md) |
-| [ubiquiti-usw-pro-max-16](purchased/ubiquiti-usw-pro-max-16/README.md) | Ubiquiti UniFi Pro Max 16 (USW-Pro-Max-16), 16-port managed switch | [airack](../projects/airack/parts/ubiquiti-usw-pro-max-16.md) |
+| [ubiquiti-uacc-pro-max-16-rm](purchased/ubiquiti-uacc-pro-max-16-rm/README.md) | Ubiquiti UACC-Pro-Max-16-RM 1U rack mount kit | [airack](../projects/airack/parts/ubiquiti-uacc-pro-max-16-rm.md), [labrack](../projects/labrack/parts/ubiquiti-uacc-pro-max-16-rm.md) |
+| [ubiquiti-usw-pro-max-16](purchased/ubiquiti-usw-pro-max-16/README.md) | Ubiquiti UniFi Pro Max 16 (USW-Pro-Max-16), 16-port managed switch | [airack](../projects/airack/parts/ubiquiti-usw-pro-max-16.md), [labrack](../projects/labrack/parts/ubiquiti-usw-pro-max-16.md) |
 | [v100-eps-power-adapter](purchased/v100-eps-power-adapter/README.md) | Dual PCIe 8-pin to CPU/EPS 8-pin GPU adapter (030-0571-000 compatible) | none |
 | [v100-tail-support](purchased/v100-tail-support/README.md) | M4 F/F 20 mm metal spacer with 4 mm silicone pad | [aipc](../projects/aipc/parts/v100-tail-support.md) |
 | [vishay-bat85s](purchased/vishay-bat85s/README.md) | Vishay BAT85S small-signal Schottky diode, 30 V, 200 mA, DO-35 | [gpucycler](../projects/gpucycler/parts/vishay-bat85s.md) |

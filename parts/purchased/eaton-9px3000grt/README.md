@@ -30,7 +30,7 @@ as failed).
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [labrack](../../../projects/labrack/parts/eaton-9px3000grt.md) | 2 | selected | one online UPS per circuit: UPS A (U10-U11) for the GPU lab and the intake fan, UPS B (U8-U9) for the future server and the exhaust fan |
+| [labrack](../../../projects/labrack/parts/eaton-9px3000grt.md) | 2 | selected | one online UPS per circuit: UPS A (U10-U11) for the GPU lab, the switch and the intake fan, UPS B (U8-U9) for the future server and the exhaust fan |
 
 ## Model
 

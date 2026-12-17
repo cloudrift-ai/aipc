@@ -18,6 +18,7 @@ cablesandkits-c2200072.)
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
 | [airack](../../../projects/airack/parts/rack-adapter-mains-cords.md) | 1 | planned | 240 V stage: connect the switch adapter to a UPS C13 outlet |
+| [labrack](../../../projects/labrack/parts/rack-adapter-mains-cords.md) | 1 | unspecified | connect the switch's power adapter to a C13 outlet on UPS A |
 
 ## Model
 

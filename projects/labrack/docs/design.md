@@ -89,7 +89,7 @@ Most of the air will take the side gaps, past the cards' brackets and tails rath
 | --- | --- |
 | U19–U27 | Free, 9U, in the exhaust zone, in front of the exhaust fan |
 | U13–U18 | GPU lab: shelf brackets in U13–U14; deck top 769 mm and node top 973 mm above the floor |
-| U12 | Network switch (not chosen) |
+| U12 | Network switch: [UniFi Pro Max 16](../parts/ubiquiti-usw-pro-max-16.md) in its [1U rack kit](../parts/ubiquiti-uacc-pro-max-16-rm.md) (see [Network](#network)) |
 | U10–U11 | UPS A: [Eaton 9PX3000GRT](../parts/eaton-9px3000grt.md), for the GPU lab and the intake fan |
 | U8–U9 | UPS B: Eaton 9PX3000GRT, for the future server and the exhaust fan |
 | U1–U7 | Reserved for another server |
@@ -107,16 +107,16 @@ The intake and exhaust fans run **in series**: the same air passes both, so thei
 | Temperature rise, intake to exhaust | 10 °C | 15 °C | 20 °C |
 | --- | --- | --- | --- |
 | Heat removed at about 570 CFM | 3.2 kW | 4.8 kW | 6.4 kW |
-| CFM the GPU lab and UPSs need (3.56 kW) | 627 | 418 | 313 |
+| CFM the GPU lab, UPSs and switch need (3.59 kW) | 631 | 421 | 316 |
 | CFM a 10 kW load needs | 1,760 | 1,173 | 880 |
 
-The heat in the cabinet is the GPU lab at full load (3.26 kW) plus both UPSs' full-load losses (2 × 150 W, an upper bound). It needs about three quarters of the fans' estimated airflow at a 15 °C rise, leaving about 1.3 kW. **This layout tops out near 5–6 kW.** Adding the AIPC workstations (about 2.8 kW) would take it to about 6 kW, at a 20 °C rise or more. The 10 kW goal needs two fans per side, which needs an 800 mm wide cabinet. These are estimates from the free-air rating; measure the rise once the rack runs.
+The heat in the cabinet is the GPU lab at full load (3.26 kW) plus both UPSs' full-load losses (2 × 150 W, an upper bound) and the switch (25 W). It needs about three quarters of the fans' estimated airflow at a 15 °C rise, leaving about 1.3 kW. **This layout tops out near 5–6 kW.** Adding the AIPC workstations (about 2.8 kW) would take it to about 6 kW, at a 20 °C rise or more. The 10 kW goal needs two fans per side, which needs an 800 mm wide cabinet. These are estimates from the free-air rating; measure the rise once the rack runs.
 
 **Louvers.** A plain 12 × 12 in louver with 50 % free area gives only 0.5 ft²: 836 fpm at the current load, over the 600 fpm limit where louvers whistle and pull in rain. Each opening gets a [Byson MaxShield 16 × 16 in aluminium gable vent](../parts/byson-gable-vent-16x16.md) (owner, 2026-12-12): neck 15.7 × 15.7 in, 1.4 in deep, steel mesh. Its net free area isn't published; the estimate is about **107 sq in** (neck area × 0.5 for the blades × 0.87 for the mesh), against **101 sq in** needed for the current load at a 15 °C rise:
 
 | Fan speed | Air through the louver | Limit |
 | --- | --- | --- |
-| Current load (418 CFM at a 15 °C rise) | 562 fpm | 600 fpm |
+| Current load (421 CFM at a 15 °C rise) | 566 fpm | 600 fpm |
 | Full speed (about 570 CFM) | 764 fpm | 600 fpm: some whistle |
 
 The layout asserts the current load stays under 600 fpm with the louver's free area. Full speed needs 137 sq in; the 18 × 18 in from the same line gives more margin. Ask the seller for the net free area, or measure the blade gaps, to firm up the estimate. Its steel mesh is probably coarse: fit a fine insect screen or the filter behind the intake louver.
@@ -147,10 +147,10 @@ The 9PX3000GRT is an online double-conversion UPS: 3,000 VA / 3,000 W, 2U, 604.5
 
 | Circuit | UPS | Loads | UPS load | Circuit, continuous |
 | --- | --- | --- | --- | --- |
-| A | A (U10–U11) | GPU lab at its card caps (2,280 W DC, about 2,480 W from the wall) and the intake fan (120 W) | 2,598 W, 87 % | about 2,790 W of 3,840 W |
+| A | A (U10–U11) | GPU lab at its card caps (2,280 W DC, about 2,480 W from the wall) , the switch (25 W) and the intake fan (120 W) | 2,623 W, 87 % | about 2,820 W of 3,840 W |
 | B | B (U8–U9) | The exhaust fan (120 W); the future server later | 120 W | — |
 
-- **UPS A carries the GPU lab only with its card power caps on** (see the [gpulab README](../../gpulab/README.md#power)). At 87 % it is over the repo's usual 80 % margin. The owner accepted 84 % for the seven-card GPU lab; the eighth card (2026-12-13) raised it to 87 %, which is open for the owner to accept or answer with lower caps. Uncapped, the WS3000's 3,260 W full load is over UPS A's 3,000 W: the UPS goes to bypass, and circuit A carries 3,380 W, still inside its 3,840 W. The layout asserts UPS A's capped load against its rating and circuit A's bypass load against the circuit.
+- **UPS A carries the GPU lab only with its card power caps on** (see the [gpulab README](../../gpulab/README.md#power)). At 87 % it is over the repo's usual 80 % margin. The owner accepted 84 % for the seven-card GPU lab; the eighth card (2026-12-13) raised it to 87 %, which is open for the owner to accept or answer with lower caps. Uncapped, the WS3000's 3,260 W full load is over UPS A's 3,000 W: the UPS goes to bypass, and circuit A carries 3,405 W, still inside its 3,840 W. The layout asserts UPS A's capped load against its rating and circuit A's bypass load against the circuit.
 - **One wall fan on each UPS,** so an outage or one UPS's failure leaves at least one fan running. Each fan is wired from a C13 outlet of its UPS.
 - **Runtime:** about 6 minutes at full load, longer at 87 %. Enough for a clean shutdown, not to ride out long outages; add battery modules for that.
 - **Inside the rails:** each UPS is 604.5 mm deep, leaving 83.5 mm to the rear rails for its rear plugs, so nothing reaches the strip in front of the fans.
@@ -160,13 +160,31 @@ Garage receptacles need GFCI protection (NEC 210.8(A)(2)): check the UPSs' leaka
 **Receptacles beside the cabinet.** Two [Leviton 2320](../parts/leviton-2320.md) L6-20R receptacles (Hubbell HBL2320 is the same device), each in a single-gang old-work box (at least 18 cu in) under a Leviton SL721 plate (1-gang, 1.6 in opening, stainless), go on the wall to the cabinet's right, one above the other, 150 mm apart, centred 99 mm right of the cabinet (777 mm, 30.6 in, from the alcove's left side: mid-bay, about 7 in from the second stud, so no stud to nail a new-work box to) and 502 (B) and 652 mm (A) above the floor, level with the two UPSs. Each UPS's L6-20P cord leaves through a brush grommet in the right side panel near the back. Not between the fans behind the cabinet:
 
 - the wall between the fans is the strip the intake air flows up behind the rails, and from the baffle up it is behind the shelf deck, which runs to 12.6 mm from the wall;
-- inside the foam ring a plug can only be reached by rolling the 164 kg cabinet out, and the plug is how the rack is cut off in an emergency.
+- inside the foam ring a plug can only be reached by rolling the 168 kg cabinet out, and the plug is how the rack is cut off in an emergency.
 
 The model has each plate and a 60 mm × 120 mm envelope for each plug (allowances), with at least 40 mm to grip a plug on each side.
 
+## Network
+
+A UniFi Pro Max 16 (chosen 2026-12-16, owner) sits at U12, right under the GPU lab, with its ports facing the front like the node's. It has 4 × 2.5GbE, 12 × 1GbE and 2 × 10G SFP+.
+
+| From | To | Link |
+| --- | --- | --- |
+| Dream Machine Pro, SFP+ LAN port (port 11) | Switch SFP+ 1 | 10G |
+| H12D-8D, two I226-V ports | Two 2.5GbE ports | 2.5G each |
+| H12D-8D BMC | One 1GbE port | 1G |
+| Future server | Two 2.5GbE, eleven 1GbE and SFP+ 2 free | |
+
+- **One uplink, not two.** The node's ports add up to 5 Gbit/s, and its four PCIe slots are all taken by riser adapters, so it can't fill one 10G link. The Dream Machine Pro's second SFP+ port is a WAN port by default, and Ubiquiti's specs don't say whether the two can be bonded.
+- **Uplink cable (not chosen).** Duplex LC multimode or single-mode fiber with a matching 10G SFP+ module at each end suits a run through the house, and keeps the two ends electrically apart; pull a spare pair while the wall is open. A DAC only works for a few metres.
+- **Front room.** The switch's ports stand 50 mm behind the glass door, like the node's. Use slim RJ45 cords, and short or angled LC boots on the fiber: an SFP+ module with a straight boot and its bend probably needs more than that.
+- **Rack kit.** The switch is 325.1 mm wide; the kit's storage box (115.1 mm wide, 280.9 mm deep) fills the rest of the 450 mm opening on its right and holds the power adapter. Both hang from the front rails. The box ends 407 mm in front of the rear rails, which leaves room for its cords. Ubiquiti's specs don't label the axes; this arrangement is from the drawings in the kit's [installation guide](https://dl.ui.com/qig/uacc-pro-max-16-rm).
+- **Power.** The 5 V, 25 W adapter plugs into a C13 outlet of UPS A, which puts out 208–240 V. Ubiquiti doesn't publish the adapter's input range or plug: **read its label before plugging it in.** If the brick has its own wall blades it needs a C14-to-NEMA 5-15R cord rated 250 V.
+- **Heat.** U12 is in the intake zone, so the switch breathes outside air. Its limit is 40 °C.
+
 ## Mass
 
-The cabinet (90 kg listed), the GPU lab (19.4 kg) and the two UPSs (2 × 27.4 kg) total about 164 kg, well under the 800 kg rating listed for the series. Lift the cabinet's levelling feet before rolling it out.
+The cabinet (90 kg listed), the GPU lab (20.1 kg), the two UPSs (2 × 27.4 kg) and the switch in its kit (3 kg) total about 168 kg, well under the 800 kg rating listed for the series. Lift the cabinet's levelling feet before rolling it out.
 
 ## Open items
 
@@ -174,7 +192,7 @@ The cabinet (90 kg listed), the GPU lab (19.4 kg) and the two UPSs (2 × 27.4 kg
 2. **Open the garage wall:** the stud size (2x6 inferred from the 6.5 in depth) and the stucco's thickness, blocking or wiring in the fan bay, and a curb, sill or baseboard at the seal's bottom edge.
 3. **Exterior louvers:** Byson MaxShield 16 × 16 in set into the wall, no dampers (chosen). Confirm the net free area (estimated 107 sq in, 101 needed), measure the flange, and choose the intake's fine screen or filter.
 4. **Circuits:** two 20 A 240 V circuits with L6-20R receptacles. `mains-power` is BLOCKED in the check until they're installed and recorded.
-5. **Right-angle C19 cord and slim Ethernet** for the 50 mm in front of the deck.
+5. **Right-angle C19 cord, slim Ethernet and the fiber uplink** for the 50 mm in front of the deck and the switch. The three node cords need slack for the sliding shelf, or must be unplugged before it slides.
 6. **fanctl for the OA280EC:** fanctl's garage site is redesigned for these fans (e617864). Still open: the fans' signal isolation (ask Orion, then the diode test), the stall alarm and the shutdown, and a test on the real fans.
 7. **Foam:** choose a closed-cell strip and check its compression data at 75 mm from 102 mm.
 8. **Measure the real airflow** from the intake-to-exhaust temperature rise at a known load. Then replace the 0.5 derate in the fan spec.
@@ -182,4 +200,6 @@ The cabinet (90 kg listed), the GPU lab (19.4 kg) and the two UPSs (2 × 27.4 kg
 10. **Condensation and dust:** cold, damp intake air in winter.
 11. **Alcove depth:** the cabinet stands 75 mm out of the 31.5 in alcove. Owner to solve later.
 12. **Receptacles:** two old-work boxes at 30.6 in from the alcove's left side (studs measured 2026-12-13), and the grommet hole in the right side panel.
-13. **Switch:** choose it (1U at U12, C13 from UPS A). Confirm the 9PX rail kit fits the rails' 686 mm spacing.
+13. **Switch:** read the adapter's label for 240 V and its plug, then choose its cord ([rack-adapter-mains-cords](../parts/rack-adapter-mains-cords.md)). Measure the rack kit's storage box, and how far the switch's front stands from the rails.
+14. **Uplink:** the distance to the Dream Machine Pro and the route into the cabinet, then the cable (see [Network](#network)). Check that the Dream Machine Pro's SFP+ LAN port is free: the [AI rack](../../airack/README.md)'s switch is planned on the same one.
+15. **UPS rails:** confirm the 9PX rail kit fits the rails' 686 mm spacing.

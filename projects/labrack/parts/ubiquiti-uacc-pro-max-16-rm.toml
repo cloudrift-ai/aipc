@@ -1,0 +1,8 @@
+part = "purchased/ubiquiti-uacc-pro-max-16-rm"
+role = "1U rack kit for the Pro Max 16 at U12, with the switch's power adapter in its storage box"
+status = "selected"
+quantity = 1
+systems = ["rack"]
+
+[assembly]
+match = ["^switch_kit_box$"]

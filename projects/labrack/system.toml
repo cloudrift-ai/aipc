@@ -8,10 +8,10 @@
 
 [[requires]]
 type = "cabinet-heat-removal"
-load = 3560.6
+load = 3585.6
 unit = "W"
 evidence = "allowance"
-note = "GPU lab node at full load (the WS3000's 3,260 W wall draw) plus the two Eaton 9PX3000GRT UPSs' full-load heat (2 x 150.3 W, datasheet 513 BTU/h): an upper bound, all of it heat in the cabinet. See docs/design.md"
+note = "GPU lab node at full load (the WS3000's 3,260 W wall draw) plus the two Eaton 9PX3000GRT UPSs' full-load heat (2 x 150.3 W, datasheet 513 BTU/h) and the network switch (25 W): an upper bound, all of it heat in the cabinet. See docs/design.md"
 
 [[requires]]
 type = "ac-power"
@@ -47,8 +47,8 @@ reason = "the garage's exterior wall with two 12 x 12 in fan openings, and its f
 
 [[keepouts]]
 id = "rack-reservations"
-match = ["^reserve_(switch|future)$"]
-reason = "rack units reserved between the rails, from the front to the rear rails: a 1U network switch under the GPU lab, and another server under the two UPSs. Neither chosen yet"
+match = ["^reserve_(switch_cords|future)$"]
+reason = "rack units reserved between the rails, from the front to the rear rails: the rest of U12 round the network switch, for its USB-C, mains and uplink cords, and room for another server under the two UPSs, not chosen yet"
 
 [[keepouts]]
 id = "ups-input-plugs"
