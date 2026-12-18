@@ -9,6 +9,13 @@ Quiet by design (owner, 2026-12-15): the fan always turns, at MIN_DUTY while the
 are cool, and never runs above MAX_DUTY. The duty follows CURVE on the hottest card's
 junction, or its HBM plus HBM_OFFSET (the HBM limit is 94 C, the junction's 100 C).
 
+A card bound to vfio-pci (passed to a VM) has no amdgpu hwmon. Its junction is then read
+straight from its register BAR: THM_STATUS is the one register amdgpu's own hotspot reading
+uses (vega20_thermal_get_temperature), and reading it does not touch the SMU, so it does not
+disturb a guest driver. The HBM reading is in the SMU's metrics table, which only a driver can
+fetch, so such a card counts as its junction plus JUNCTION_ONLY_OFFSET. vfio-pci leaves an idle
+card's memory decode off; the service turns it on only while no VM holds the card.
+
 Fail-safes, all at MAX_DUTY: fewer than GPU_COUNT cards readable (after GPU_WAIT_S at start),
 or the fan not turning.
 On exit the header is left in manual at MAX_DUTY, not handed to the BIOS, whose curve would
@@ -16,11 +23,12 @@ leave the fan stopped with a cool CPU and hot GPUs. The systemd unit does the sa
 ExecStopPost, and its watchdog restarts a hung process.
 
 Needs the out-of-tree frankcrawford/it87 driver. Run as root. --dry-run reads the sensors
-and prints the duty it would set; --failsafe sets MAX_DUTY and exits.
+and prints the duty it would set, leaving the fan alone; --failsafe sets MAX_DUTY and exits.
 """
 
 import argparse
 import glob
+import mmap
 import os
 import signal
 import socket
@@ -32,6 +40,9 @@ CURVE = [(55.0, 10.0), (65.0, 12.0), (75.0, 20.0), (85.0, 36.0), (90.0, 46.0), (
 MAX_DUTY = 60.0  # owner's noise limit, about 5,100 RPM
 MIN_DUTY = 10.0  # slowest duty that turns the fan, about 1,600 RPM; it stops at 5 %
 HBM_OFFSET = 6.0
+# Allowance for a card on vfio-pci, whose HBM can't be read: at 225 W (2026-12-15) the HBM plus
+# HBM_OFFSET ran 1-2 C above the junction. Not measured for memory-bound loads.
+JUNCTION_ONLY_OFFSET = 3.0
 SMOOTHING = 0.12  # share of each new sample in the temperature the curve sees, about 8 s
 HOT_C = 92.0  # at or above this the raw temperature is used
 DEAD_BAND = 3.0  # duty % the curve must move before the fan follows, so it does not hunt
@@ -45,7 +56,11 @@ STALL_AFTER_S = 15.0  # spin-up from a stop takes about 10 s
 
 FAN_CHIP = "it8613"
 PWM, FAN = "pwm3", "fan3_input"
-GPU_CHIP, GPU_DEVICE, GPU_COUNT = "amdgpu", "0x66a1", 4  # Vega 20, MI50 32 GB
+GPU_VENDOR, GPU_DEVICE, GPU_COUNT = "0x1002", "0x66a1", 4  # Vega 20, MI50 32 GB
+# Vega 20 THM CG_MULT_THERMAL_STATUS (THM base 0x16600 + 0x5f, in dwords); CTF_TEMP, bits 17:9,
+# is the junction in C (amdgpu: vega20_ip_offset.h, thm_11_0_2_offset.h and _sh_mask.h).
+REG_BAR, THM_STATUS = 5, (0x16600 + 0x5F) * 4
+PCI_COMMAND, PCI_COMMAND_MEMORY = 0x04, 0x0002
 
 
 def read(path):
@@ -87,20 +102,96 @@ def set_duty(fan_dir, duty):
     write(f"{fan_dir}/{PWM}", round(duty * 255 / 100))
 
 
-def read_gpus():
-    """(junction C, HBM C, busy %) of every MI50 that reads sensibly."""
-    cards = []
-    for d in hwmons(GPU_CHIP):
+def gpu_devices():
+    """PCI device folders of every MI50, whatever driver has it."""
+    devs = []
+    for dev in sorted(glob.glob("/sys/bus/pci/devices/*")):
         try:
-            if read(f"{d}/device/device") != GPU_DEVICE:
-                continue
-            temps = {read(p.replace("_input", "_label")): int(read(p)) / 1000 for p in glob.glob(f"{d}/temp*_input")}
-            card = (temps["junction"], temps["mem"], int(read(f"{d}/device/gpu_busy_percent")))
-        except (OSError, ValueError, KeyError):
+            if read(f"{dev}/vendor") == GPU_VENDOR and read(f"{dev}/device") == GPU_DEVICE:
+                devs.append(dev)
+        except OSError:
             continue
-        if all(TEMP_VALID_C[0] < t < TEMP_VALID_C[1] for t in card[:2]):
+    return devs
+
+
+def driver(dev):
+    try:
+        return os.path.basename(os.readlink(f"{dev}/driver"))
+    except OSError:
+        return None
+
+
+def read_amdgpu(dev):
+    """(junction C, HBM C, busy %) from amdgpu's hwmon."""
+    hwmon = glob.glob(f"{dev}/hwmon/hwmon*")[0]
+    temps = {read(p.replace("_input", "_label")): int(read(p)) / 1000 for p in glob.glob(f"{hwmon}/temp*_input")}
+    return temps["junction"], temps["mem"], int(read(f"{dev}/gpu_busy_percent"))
+
+
+def memory_decode(dev):
+    """Whether the card's memory decode is on, turning it on if vfio-pci holds the card idle.
+
+    vfio-pci leaves an idle card's decode off, so its BARs read all ones. While a VM has the card,
+    vfio-pci's enable count is above zero and the guest owns the command register: leave it alone.
+    """
+    fd = os.open(f"{dev}/config", os.O_RDWR)
+    try:
+        cmd = int.from_bytes(os.pread(fd, 2, PCI_COMMAND), "little")
+        if cmd & PCI_COMMAND_MEMORY:
+            return True
+        if read(f"{dev}/enable") != "0" or read(f"{dev}/power_state") != "D0":
+            return False
+        os.pwrite(fd, (cmd | PCI_COMMAND_MEMORY).to_bytes(2, "little"), PCI_COMMAND)
+    finally:
+        os.close(fd)
+    log(f"{os.path.basename(dev)}: memory decode on, to read its temperature register (vfio-pci, no VM)")
+    return True
+
+
+def read_register_junction(dev):
+    """Junction C from the card's THM register, or None if the card does not answer."""
+    page = THM_STATUS - THM_STATUS % mmap.PAGESIZE
+    fd = os.open(f"{dev}/resource{REG_BAR}", os.O_RDONLY | os.O_SYNC)
+    try:
+        with mmap.mmap(fd, mmap.PAGESIZE, mmap.MAP_SHARED, mmap.PROT_READ, offset=page) as m, memoryview(m) as mv, mv.cast("I") as words:
+            raw = words[(THM_STATUS - page) // 4]  # one 32-bit read
+    finally:
+        os.close(fd)
+    return None if raw == 0xFFFFFFFF else (raw >> 9) & 0x1FF
+
+
+def valid(temp_c):
+    return temp_c is not None and TEMP_VALID_C[0] < temp_c < TEMP_VALID_C[1]
+
+
+def read_gpus():
+    """(junction C, HBM C, busy %) of every MI50 that reads sensibly; HBM and busy are None on vfio-pci."""
+    cards = []
+    for dev in gpu_devices():
+        try:
+            drv = driver(dev)
+            if drv == "amdgpu":
+                card = read_amdgpu(dev)
+            elif drv == "vfio-pci" and memory_decode(dev):
+                card = (read_register_junction(dev), None, None)
+            else:
+                continue
+        except (OSError, ValueError, KeyError, IndexError):
+            continue
+        junction, hbm, _ = card
+        if valid(junction) and (hbm is None or valid(hbm)):
             cards.append(card)
     return cards
+
+
+def card_temp(junction, hbm):
+    """The temperature the curve sees for one card."""
+    return junction + JUNCTION_ONLY_OFFSET if hbm is None else max(junction, hbm + HBM_OFFSET)
+
+
+def describe(card):
+    junction, hbm, busy = card
+    return f"{junction:.0f}/- C vfio" if hbm is None else f"{junction:.0f}/{hbm:.0f} C {busy} %"
 
 
 def curve_duty(temp_c):
@@ -123,7 +214,7 @@ class Controller:
         if len(cards) < GPU_COUNT:
             self.duty = MAX_DUTY
             return self.duty, f"only {len(cards)} of {GPU_COUNT} GPUs readable"
-        raw = max(max(junction, hbm + HBM_OFFSET) for junction, hbm, _ in cards)
+        raw = max(card_temp(junction, hbm) for junction, hbm, _ in cards)
         self.temp = raw if self.temp is None or raw >= HOT_C else self.temp + SMOOTHING * (raw - self.temp)
         target = min(curve_duty(self.temp), MAX_DUTY)
         if target in (MIN_DUTY, MAX_DUTY) or abs(target - self.duty) >= DEAD_BAND:
@@ -133,7 +224,7 @@ class Controller:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--dry-run", action="store_true", help="print the duty, write nothing")
+    ap.add_argument("--dry-run", action="store_true", help="print the duty, leave the fan alone")
     ap.add_argument("--failsafe", action="store_true", help="set the fail-safe duty and exit")
     args = ap.parse_args()
 
@@ -176,7 +267,7 @@ def main():
                 set_duty(fan_dir, duty)
             notify("READY=1\nWATCHDOG=1")
             if args.dry_run or reason != "curve" or now - last_log >= LOG_EVERY_S:
-                temps = "  ".join(f"{j:.0f}/{m:.0f} C {b} %" for j, m, b in cards)
+                temps = "  ".join(describe(card) for card in cards)
                 log(f"GPU junction/HBM busy: {temps}  -> duty {duty:.0f} %  fan {rpm} RPM  ({reason})")
                 last_log = now
             time.sleep(INTERVAL_S)
