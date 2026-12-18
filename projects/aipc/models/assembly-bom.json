@@ -261,7 +261,7 @@
       "category": "purchased",
       "quantity": 1,
       "state": "modeled",
-      "instances": 59,
+      "instances": 63,
       "expected_instances": null,
       "covered_by": null,
       "not_modeled": null,
@@ -321,6 +321,10 @@
         "kenshin_mobo_adapter_left_drill_plan_shelf_bolt_163.166_615.78",
         "kenshin_mobo_adapter_right_drill_plan_shelf_bolt_147.156_507.78",
         "kenshin_mobo_adapter_right_drill_plan_shelf_bolt_147.156_428.78",
+        "berserk_nic_holder_shelf_bolt_89_511.5",
+        "berserk_nic_holder_shelf_bolt_89_586.5",
+        "berserk_nic_holder_shelf_bolt_104_430",
+        "berserk_nic_holder_shelf_bolt_104_545",
         "Side_AIO_M4_shelf_screw_39.328_447.9",
         "Side_AIO_M4_shelf_screw_39.328_525.9",
         "Side_AIO_M4_shelf_screw_39.328_687.9",
@@ -680,7 +684,7 @@
       "category": "purchased",
       "quantity": 1,
       "state": "modeled",
-      "instances": 10,
+      "instances": 9,
       "expected_instances": null,
       "covered_by": null,
       "not_modeled": null,
@@ -693,8 +697,7 @@
         "QSFP28_DAC_survey_segment_4",
         "QSFP28_DAC_survey_segment_5",
         "QSFP28_DAC_survey_segment_6",
-        "QSFP28_DAC_survey_segment_7",
-        "QSFP28_DAC_survey_segment_8"
+        "QSFP28_DAC_survey_segment_7"
       ]
     },
     "rack-cabinet": {
@@ -713,12 +716,18 @@
       "category": "purchased",
       "quantity": 1,
       "state": "modeled",
-      "instances": 1,
-      "expected_instances": 1,
+      "instances": 7,
+      "expected_instances": 7,
       "covered_by": null,
       "not_modeled": null,
       "instance_names": [
-        "Berserk_owned_Hercules_1600W_PSU"
+        "Berserk_owned_Hercules_1600W_PSU",
+        "Berserk_riser_SATA_power_survey_segment_1",
+        "Berserk_riser_SATA_power_survey_segment_2",
+        "Berserk_riser_SATA_power_survey_segment_3",
+        "Berserk_riser_SATA_power_survey_segment_4",
+        "Berserk_riser_SATA_power_survey_segment_5",
+        "Berserk_riser_SATA_power_survey_segment_6"
       ]
     },
     "samsung-990-pro-4tb": {

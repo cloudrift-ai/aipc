@@ -165,12 +165,12 @@
         "berserk_nic_holder": 1
       },
       "count": 1,
-      "highest_part_mm": 14.0,
+      "highest_part_mm": 50.7,
       "occupied_bounds_mm": [
-        113.48,
-        29.5,
-        156.52,
-        170.5
+        47.0,
+        17.656,
+        223.0,
+        182.344
       ]
     },
     "10_fan120_aio_center_spacer": {

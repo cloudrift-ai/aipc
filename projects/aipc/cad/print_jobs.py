@@ -34,7 +34,7 @@ LABELS = {"atx_mobo_adapter_front": "ATX front section",
           "fan140_aio_frame": "140 mm AIO frame",
           "fan140_aio_hose_brace": "140 mm hose brace",
           "fan120_aio_frame": "120 mm AIO frame",
-          "berserk_nic_holder": "Berserk NIC holder",
+          "berserk_nic_holder": "Berserk NIC hanger",
           "fan120_aio_center_spacer": "120 mm fan spacer",
           "gpu_rest": "GPU rest",
           "v100_gpu_shroud": "V100 GPU shroud",
@@ -52,6 +52,11 @@ def print_orientation(part, mesh):
         return mesh, "mirrored inward web on bed; hose-load plane within layers; broad original-foot clearance; no supports"
     if part == "psu_bracket":
         return mesh, psu_bracket.PRINT_NOTE
+    if part == "berserk_nic_holder":
+        # Installed under the deck, flange up: turn it 180 degrees about X so the flange and arm lie on the bed,
+        # then 90 degrees about Z so its short side runs across the bed depth.
+        turned = [(round(depth - y, 5), round(width - x, 5), round(height - z, 5)) for x, y, z in vertices]
+        return (turned, triangles, (depth, width, height)), "upside down from installed, rotated 90 degrees: flange and arm on the bed, wall and post up; upper riser bosses run to the bed, lower ones sit on 45-degree corbels from the wall; no supports"
     if part == "v100_gpu_shroud":
         return mesh, "integral fan face on bed, rotated 90 degrees; every outside face within 45 degrees of vertical; no removable supports"
     if part == "gpu_shroud_fit_gauge":

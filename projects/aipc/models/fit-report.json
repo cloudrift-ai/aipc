@@ -312,7 +312,7 @@
     },
     "slot_positions_basis": "H12D-8D manufacturer photograph plus nominal 40.64 mm dual-slot pitch; physical survey required",
     "GPU_body_dimension_source": "AMD MI50 (32GB) specifications: 267 mm length, full height (CEM 111.15 mm); thickness is a 40 mm survey envelope",
-    "NICs": "Kenshin's ConnectX-4 Lx in the chipset slot behind the RTX 5090 (bracket on the right shelf edge); Berserk's on the LRFC6911N riser in the printed holder beside Kenshin's side AIO",
+    "NICs": "Kenshin's ConnectX-4 Lx in the chipset slot behind the RTX 5090 (bracket on the right shelf edge); Berserk's on the LRFC6911N riser, hung under the deck below the strip beside Kenshin's side AIO",
     "link": "QSFP28 passive DAC between the two cards; see the network section",
     "software": "gfx906 is out of official support in current ROCm releases; validate the planned ROCm, llama.cpp or vLLM build on one card before buying four"
   },
@@ -339,85 +339,98 @@
     "physical_fit_verified": false
   },
   "shelf": "Hammond RSUS1931BK1 solid 422.656 x 787.4 mm deck with supplied slides; downward folds are dimensioned envelopes, slide cross-sections and bracket positions illustrative",
-  "NIC_lane": "Kenshin's ConnectX-4 Lx sits behind the RTX 5090 with its QSFP28 cage on the right shelf edge; Berserk's sits on its riser in the strip between Kenshin's side radiator and motherboard mount, cage facing the rack front.",
+  "NIC_lane": "Kenshin's ConnectX-4 Lx sits behind the RTX 5090 with its QSFP28 cage on the right shelf edge; Berserk's hangs under the deck below the strip between Kenshin's side radiator and motherboard mount: riser on edge, card flat with its heatsink down and its cage facing the rack rear.",
   "network": {
     "link": "Berserk ConnectX-4 Lx (LRFC6911N riser, H12D SFF-8643 x4) to Kenshin ConnectX-4 Lx (chipset slot behind the 5090) over one QSFP28 passive DAC",
     "Berserk_NIC_holder": {
       "part": "berserk_nic_holder",
       "quantity": 1,
-      "placement": "Kenshin side-AIO strip: radiator inner face X52.3 to Kenshin's motherboard mount, owner-measured about 75 mm; as far rearward (toward Kenshin) as the RTX 5090 allows",
-      "card_rear_to_kenshin_5090_target_mm": 5.0,
-      "holder_x_range_mm": [
-        82.29,
-        125.33
+      "placement": "under the deck, below the strip between Kenshin's side radiator (inner face X52.3) and its motherboard mount (owner-measured about 75 mm); the riser stands on edge and the card lies flat toward Kenshin's side (owner, 2026-12-17)",
+      "hanger_x_range_mm": [
+        82.0,
+        246.69
       ],
-      "holder_x_from_radiator_face_mm": 73.0,
-      "plate_edge_to_Kenshin_mount_mm": 2.0,
-      "riser_past_plate_over_Kenshin_rail_mm": 13.46,
-      "riser_edge_to_Kenshin_PCB_edge_mm": 3.0,
-      "Kenshin_PCB_edge_basis": "owner-measured mount at X127.3 plus the CAD rail-to-PCB offset 14.46 mm (not measured)",
-      "holder_y_range_mm": [
-        486.5,
-        627.5
+      "hanger_y_range_mm": [
+        420.0,
+        596.0
       ],
-      "plate_past_board_mm": {
-        "radiator_side": 13.5,
-        "socket_side": -13.46,
-        "front": 5.0,
-        "rear": 1.0,
-        "limit": 15.0
-      },
-      "riser_origin_xyz_mm": [
-        95.78800000000001,
-        491.5,
-        14.0
+      "flange_and_arm_z_mm": [
+        -7.52,
+        -1.52
       ],
-      "riser_orientation": "slot along +Y at the radiator side, SFF-8643 plug lying along the socket edge with its cable toward the rear, SATA socket under the rear end",
-      "riser_underside_above_plate_mm": 8.0,
+      "wall_x_mm": [
+        114.93,
+        120.93
+      ],
+      "wall_bottom_z_mm": -46.82,
+      "riser_face_x_mm": 130.53,
+      "riser_y_range_mm": [
+        420.0,
+        555.0
+      ],
+      "riser_z_range_mm": [
+        -45.52,
+        -2.52
+      ],
+      "riser_orientation": "on edge, slot edge down, component face toward Kenshin (+X), power/bracket end at the rear, SATA end at the front; the SATA socket hangs off the back face toward the wall",
+      "riser_back_face_to_wall_mm": 8.0,
       "sata_socket_clearance_mm": 3.0,
-      "card_plane_x_mm": 101.09,
-      "bracket_face_y_mm": 470.5,
-      "plate_front_to_bracket_mm": 16.0,
-      "card_heatsink_to_radiator_face_mm": 33.51,
-      "riser_fasteners": "two M3 self-tapping screws (board + 8-10 mm) into 2.6 mm pilots in 8 mm bosses, 8 mm tall, under the slot-side holes; the socket-side holes sit over Kenshin's rail and stay empty",
-      "deflection_stops": "four 6 x 10 mm lands 0.5 mm below the board: beside the slot at mid-length, and front, mid (beside the SFF-8643 socket) and rear at the plate's Kenshin edge under the overhanging socket side",
-      "bracket": "no bracket support (owner: the slot holds the card); the full-height bracket stands free in front of the plate",
+      "riser_fasteners": "four M3 x 12 self-tapping screws (not longer: the pilots are 13 mm deep) into 2.6 mm pilots in 8 mm bosses, one per hole of the owner-measured 35 x 114 mm pattern; drive them on the bench, before the card goes in, with a long thin driver (shank 7 mm or less, 125 mm or longer: the arm and post sit beside the two rear screws' axes)",
+      "boss_exception": "8 mm bosses leave 2.7 mm around the 2.6 mm pilots, under the 4 mm rule: the SATA-end pair clears the socket by only 1.3 mm, and the contact stays inside the board's mounting-hole keepout; the SATA-end lower boss may touch the end of the x16 slot's solder tails (photo-estimated slot end at u114): check on the board",
+      "card_plane_z_mm": -40.22,
+      "card_x_range_mm": [
+        137.4,
+        206.3
+      ],
+      "card_z_range_mm": [
+        -55.48,
+        -36.77
+      ],
+      "bracket_inner_face_y_mm": 576.0,
+      "bracket_z_range_mm": [
+        -56.22,
+        -37.8
+      ],
+      "heatsink": "faces down, into the air below the shelf (owner, 2026-12-17)",
+      "bracket_support": "the full-height bracket's screw tab lands on a post at the arm's far end: the post face stops 3 mm short of the modeled tab and M3 washers shim the gap; a 2.5 mm pilot is drilled 12 mm deep at assembly through the tab's notch, so its position follows the real bracket, and one M3 self-tapper (about 10 mm) holds the tab",
+      "bracket_support_role": "the post locates and retains the card and carries its far end; the push of the DAC plug goes into the slot key and the riser's four screws, which are far stiffer than the arm (print audit 2026-12-17: about 9 N/mm at the post, the arm twisting under a push 38.7 mm below it)",
+      "card_installation": "from below the shelf: raise the card with its connector 10 mm out of the slot and its tab beyond the post, push it home along -X, then screw the tab",
       "shelf_anchor_xy_mm": [
         [
-          89.04,
+          89.0,
           511.5
         ],
         [
-          89.04,
+          89.0,
           586.5
         ],
         [
-          118.58,
-          511.5
+          104.0,
+          430.0
         ],
         [
-          118.58,
-          586.5
+          104.0,
+          545.0
         ]
       ],
-      "shelf_fastener": "4 x M4 with OD12 washers and steel backing",
-      "print": "PETG, base on the bed as installed; vertical bosses and stops on a solid plate, no overhangs or supports",
-      "assembly_order": "bolt the bare holder to the shelf (the Kenshin-side anchors are under the riser, the radiator-side ones under the card), screw the riser on, seat the card, then plug SFF-8643 and the DAC; the SATA socket is under the RTX 5090, so plug SATA before the 5090 goes in or before the riser is screwed down",
-      "airflow": "the side AIO fans pull air from this strip through the radiator, across the card heatsink; the 300 LFM the card needs is not verified",
-      "to_measure": [
-        "gap from the riser's Kenshin-side edge to Kenshin's PCB edge (3 mm planned from the CAD rail-to-PCB offset)",
-        "riser board length and width, and the hole insets from its edges (photo-scaled)",
-        "SATA-end hole centre to the socket's inner face",
-        "bracket face to x16 slot start on the card",
-        "QSFP28 cage height on the card",
-        "actual radiator-to-mount gap"
+      "shelf_fastener": "4 x M4 x 16 from the top: head and OD12 washer on the deck, OD12 washer and nut under the flange; the two radiator-side anchors reuse the old riser plate's holes (X89, Y511.5 and Y586.5)",
+      "print": "PETG, flange and arm on the bed (installed upside down); wall and post rise from them; upper riser bosses run to the bed, lower ones sit on 45-degree corbels from the wall; no supports",
+      "assembly_order": "screw the riser to the hanger on the bench, bolt the hanger under the deck, plug the SATA lead, seat the card from below and screw its tab, then plug the SFF-8643 cable and the DAC",
+      "airflow": "the card hangs below the folds with its heatsink down, in the air below the shelf; the 300 LFM the card needs is not verified",
+      "to_measure_before_printing": [
+        "on the card: the riser's board face to the underside of the bracket's screw tab with the card seated (CAD: bracket height 120.02 mm from the riser face, post 1 mm short)",
+        "on the card: the bracket's inner face to the x16 slot's key end on the riser, along the slot (CAD: bracket_to_slot_start 45 mm less slot_start 24 mm)",
+        "on the riser: the hole insets from the board edges (photo-scaled) and the SATA-end hole to the SATA socket",
+        "the QSFP cage's position on the card (sets the DAC plug's height)",
+        "the riser's hole pitch across the board (owner: about 35 mm; the upper holes take screws for the first time)",
+        "how far the bracket's lower tang runs past the connector toward the riser (allowance 8 mm)"
       ],
       "physical_fit_verified": false
     },
     "QSFP28_DAC": {
-      "route_polyline_mm": 799.59,
+      "route_polyline_mm": 554.2,
       "plugs_outside_cages_mm": 96.0,
-      "minimum_length_mm": 896,
+      "minimum_length_mm": 650,
       "planned_length_mm": 1000.0,
       "Kenshin_plug_past_deck_edge_mm": 23.0,
       "Kenshin_plug_past_rack_opening_mm": 9.33,
@@ -426,8 +439,8 @@
       "status": "cable not chosen; plug and bend sizes are allowances"
     },
     "SFF_8643_cable": {
-      "route_polyline_mm": 689.19,
-      "minimum_length_mm": 765,
+      "route_polyline_mm": 543.82,
+      "minimum_length_mm": 620,
       "selected_length_mm": 500.0,
       "selected_length_sufficient": false,
       "H12D_port_xy_mm": [
@@ -435,7 +448,32 @@
         97.2
       ],
       "H12D_port_basis": "photo-estimated from the H12D-8D manual's layout figure: middle of three SFF-8643 ports on the front PCB edge",
-      "riser_plug": "lies along the riser's socket edge with its cable leaving toward the SATA end (owner, 2026-11-27); the cable turns up and forward over the plug, so nothing projects toward Kenshin's board"
+      "riser_plug": "lies along the riser's component face at its socket edge (the top, under the deck) with its cable leaving toward the SATA end (owner, 2026-11-27)",
+      "route": "under the deck from the riser to the feed hole beside the Hercules, up to the H12D port"
+    },
+    "riser_SATA_power": {
+      "route_polyline_mm": 522.97,
+      "lead_od_mm": 7.0,
+      "basis": "the Hercules' SATA lead and its socket position on the modular face are allowances; check that a lead reaches before routing it",
+      "route": "under the deck from the riser's front end to the feed hole, up and along the PSU's modular face"
+    },
+    "deck_holes": {
+      "NIC feed hole": {
+        "xy_mm": [
+          97.0,
+          66.0
+        ],
+        "diameter_mm": 28.57,
+        "carries": "SFF-8643 cable and the riser's SATA lead"
+      },
+      "DAC hole": {
+        "xy_mm": [
+          398.0,
+          752.0
+        ],
+        "diameter_mm": 28.57,
+        "carries": "QSFP DAC to Kenshin's cage"
+      }
     }
   },
   "direct_shelf_mount": {
@@ -1526,7 +1564,7 @@
       "z": 50.22151654498641,
       "w": 140.0,
       "d": 83.59113965545816,
-      "h": 144.5537323564026,
+      "h": 144.55373235640263,
       "note": "Sanyo 9GV1412P1G001, tilted upward exhaust (t_cool.ANGLE); bounding box only, shape is rotated"
     },
     {
@@ -1701,33 +1739,33 @@
     },
     {
       "name": "Berserk LRFC6911N riser board",
-      "x": 95.78800000000001,
-      "y": 491.5,
-      "z": 14.0,
-      "w": 43.0,
+      "x": 128.928,
+      "y": 420.0,
+      "z": -45.52,
+      "w": 1.6,
       "d": 135.0,
-      "h": 1.6,
-      "note": "flat on the printed holder; board width, holes, slot and socket positions are photo estimates"
+      "h": 43.0,
+      "note": "on edge under the deck, slot edge down, on the printed hanger; board width, holes, slot and socket positions are photo estimates"
     },
     {
       "name": "Berserk LRFC6911N riser x16 slot",
-      "x": 96.33800000000001,
-      "y": 515.5,
-      "z": 15.6,
-      "w": 9.5,
+      "x": 130.528,
+      "y": 441.0,
+      "z": -44.970000000000006,
+      "w": 11.25,
       "d": 90.0,
-      "h": 11.25,
-      "note": "x16 connector (x4 electrical); photo-estimated position, assumed height"
+      "h": 9.5,
+      "note": "x16 connector (x4 electrical) on the riser's component face; photo-estimated position, assumed height"
     },
     {
       "name": "Berserk ConnectX-4 Lx card",
-      "x": 85.83300000000001,
-      "y": 470.5,
-      "z": 22.475,
-      "w": 18.709999999999994,
+      "x": 137.403,
+      "y": 433.76,
+      "z": -55.475,
+      "w": 68.9,
       "d": 142.24,
-      "h": 68.9,
-      "note": "MCX4131A-GCAT low-profile card standing in the riser slot, bracket face at the front; heatsink side toward the radiator (CEM component limits)"
+      "h": 18.709999999999994,
+      "note": "MCX4131A-GCAT low-profile card lying flat under the deck in the riser slot, bracket at the rear; heatsink side down (owner, 2026-12-17; CEM component limits)"
     }
   ],
   "large_connector_keepouts_mm": [
@@ -1903,33 +1941,33 @@
     },
     {
       "name": "QSFP28 DAC Berserk plug",
-      "x": 91.138,
-      "y": 422.5,
-      "z": 53.3,
-      "w": 8.5,
+      "x": 168.22799999999998,
+      "y": 576.0,
+      "z": -50.17000000000001,
+      "w": 18.35,
       "d": 48.0,
-      "h": 18.35,
-      "note": "DAC plug through the holder gate; cage height on the card assumed"
+      "h": 8.5,
+      "note": "DAC plug in the card's cage, mating toward the front from behind the bracket; cage position on the card assumed"
     },
     {
       "name": "Berserk riser SATA power plug",
-      "x": 101.28800000000001,
-      "y": 614.0,
-      "z": 9.0,
-      "w": 32.0,
+      "x": 123.928,
+      "y": 400.0,
+      "z": -40.02,
+      "w": 5.0,
       "d": 32.5,
-      "h": 5.0,
-      "note": "SATA power socket under the riser's rear end (owner: about 5 mm deep) and the Hercules plug mating from behind; span is a photo estimate, projection an allowance"
+      "h": 32.0,
+      "note": "SATA power socket on the riser's back face at the front end (owner: about 5 mm deep) and the Hercules plug mating from the front; span is a photo estimate, projection an allowance"
     },
     {
       "name": "Berserk SFF-8643 riser plug",
-      "x": 121.28800000000001,
-      "y": 565.4,
-      "z": 15.6,
-      "w": 17.5,
+      "x": 130.528,
+      "y": 443.1,
+      "z": -20.02,
+      "w": 11.0,
       "d": 38.0,
-      "h": 11.0,
-      "note": "SFF-8643 plug lying along the top of the riser at its socket edge, cable leaving toward the SATA end (owner, 2026-11-27); socket position is a photo estimate"
+      "h": 17.5,
+      "note": "SFF-8643 plug lying along the riser's component face at its socket edge (top), cable leaving toward the SATA end (owner, 2026-11-27); socket position is a photo estimate"
     },
     {
       "name": "Berserk SFF-8643 H12D plug",
@@ -1939,7 +1977,7 @@
       "w": 17.5,
       "d": 38.0,
       "h": 11.0,
-      "note": "H12D-8D SFF-8643 port photo-estimated from the manual layout figure (middle of three, front edge, mating toward the front); under the V100 tails"
+      "note": "H12D-8D SFF-8643 port photo-estimated from the manual layout figure (middle of three, front edge, mating toward the front); under the GPU tails"
     }
   ],
   "printed_parts": [
@@ -2027,11 +2065,11 @@
       "part": "berserk_nic_holder",
       "quantity": 1,
       "bounding_box_mm": [
-        43.04,
-        141.0,
-        14.0
+        164.69,
+        176.0,
+        50.7
       ],
-      "purpose": "Berserk NIC riser holder: flat 6mm base plate, four slotted M4 anchors, four 8mm riser bosses and a slot deflection stop clearing the SATA socket; within 15mm of the board; base on bed"
+      "purpose": "Berserk NIC hanger under the deck: 6mm flange with four slotted M4 anchors, a 6mm wall carrying the riser on edge on four 8mm bosses, and an arm to a post for the card bracket's screw tab; prints flange-down"
     },
     {
       "part": "fan120_aio_center_spacer",
@@ -3312,38 +3350,33 @@
       "od_mm": 6.5,
       "points_mm": [
         [
-          95.388,
-          422.5,
-          62.474999999999994
+          177.403,
+          624.0,
+          -45.92000000000001
         ],
         [
-          103.388,
-          416.5,
-          62.474999999999994
+          177.403,
+          659.0,
+          -45.92000000000001
         ],
         [
-          103.388,
-          416.5,
-          140.0
+          177.403,
+          659.0,
+          -20.0
         ],
         [
-          95.388,
-          590.0,
-          140.0
+          398.0,
+          752.0,
+          -20.0
         ],
         [
-          418.0,
-          590.0,
-          140.0
-        ],
-        [
-          418.0,
-          619.78,
-          80.0
+          398.0,
+          752.0,
+          64.0
         ],
         [
           480.656,
-          664.78,
+          752.0,
           64.0
         ],
         [
@@ -3357,39 +3390,39 @@
           64.0
         ]
       ],
-      "note": "Berserk plug end, up beside the plug left of the V100 fan, rearward above the NIC card and the Kenshin AIO hoses, across Kenshin's board behind the fan, rearward in the right-edge lane above the I/O reserve, then out past the deck edge and back into Kenshin's cage. Corners stand for bends of at least the allowance radius; the loop at Kenshin's end is outside the rack opening.",
-      "polyline_length_mm": 799.59
+      "note": "Berserk plug end behind the hanging card, bending up into the tray, under the deck past Kenshin's board to the DAC hole behind it, up beside the right edge, then out past the deck edge and back into Kenshin's cage. Corners stand for bends of at least the allowance radius; the loop at Kenshin's end is outside the rack opening.",
+      "polyline_length_mm": 554.2
     },
     "Berserk SFF-8643 cable": {
       "od_mm": 6.5,
       "points_mm": [
         [
-          130.038,
-          603.4,
-          21.1
+          136.028,
+          443.1,
+          -11.27
         ],
         [
-          130.038,
-          611.4,
-          21.1
+          136.028,
+          388.0,
+          -11.27
         ],
         [
-          130.038,
-          611.4,
-          34.0
+          102.0,
+          388.0,
+          -11.27
         ],
         [
-          130.038,
-          521.5,
-          34.0
+          102.0,
+          66.0,
+          -11.27
         ],
         [
-          86.0,
-          405.0,
-          30.0
+          102.0,
+          66.0,
+          22.725
         ],
         [
-          86.0,
+          102.0,
           53.19999999999999,
           22.725
         ],
@@ -3404,8 +3437,50 @@
           22.725
         ]
       ],
-      "note": "Riser plug end, up over Kenshin's motherboard mount beside the PCB edge, forward to the left of the V100 hood, across the deck front under the V100 tails' front ends to the H12D port. Provisional; the port position is photo-estimated.",
-      "polyline_length_mm": 689.19
+      "note": "Riser plug end, forward under the deck past the riser's SATA plug, left to the feed lane, forward under Berserk's board and GPUs to the feed hole beside the Hercules, up, then right along the gap between the H115i frames and the H12D plug to the port. Provisional; the port position is photo-estimated.",
+      "polyline_length_mm": 543.82
+    },
+    "Berserk riser SATA power": {
+      "od_mm": 7.0,
+      "points_mm": [
+        [
+          126.428,
+          400.0,
+          -24.020000000000003
+        ],
+        [
+          126.428,
+          368.0,
+          -24.020000000000003
+        ],
+        [
+          92.0,
+          368.0,
+          -24.020000000000003
+        ],
+        [
+          92.0,
+          66.0,
+          -24.020000000000003
+        ],
+        [
+          92.0,
+          66.0,
+          10.0
+        ],
+        [
+          92.0,
+          -8.0,
+          10.0
+        ],
+        [
+          50.0,
+          -8.0,
+          30.0
+        ]
+      ],
+      "note": "Riser SATA plug end, forward under the SFF-8643 cable, left to its lane, forward under the deck to the feed hole, up, forward past the deck front and along the Hercules' modular face. The lead's size and the PSU socket position are allowances; check that a Hercules SATA lead reaches.",
+      "polyline_length_mm": 522.97
     }
   },
   "Berserk_orientation": {

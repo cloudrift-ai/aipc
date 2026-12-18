@@ -6,7 +6,7 @@ Library spec: [parts/printed/berserk_nic_holder](../../../parts/printed/berserk_
 
 | | |
 | --- | --- |
-| Role | holds Berserk's LRFC6911N riser and ConnectX-4 Lx beside Kenshin's side AIO |
+| Role | hangs Berserk's LRFC6911N riser and ConnectX-4 Lx under the deck, below Kenshin's side-AIO strip |
 | Status | design |
 | Quantity | 1 |
 | Systems | berserk |

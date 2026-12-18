@@ -20,7 +20,7 @@ Library spec: [parts/purchased/rosewill-hercules-1600](../../../parts/purchased/
 
 ## Assembly
 
-- 1 instances in the assembly
+- 7 instances in the assembly
 
 ## Compatibility checks
 

@@ -8,18 +8,18 @@
 | Category | printed |
 | Print | PETG; plates are in each build's print/ |
 
-PETG plate for the LRFC6911N riser: 6 mm base with four slotted M4 shelf
-anchors and two 8 mm bosses under the slot-side holes of the owner-measured
-35 x 114 mm pattern, which lift the board clear of its 5 mm-deep SATA
-socket. The plate stops 2 mm short of Kenshin's mount rail and the riser
-hangs 13.5 mm past it over the rail (owner, 2026-11-27: the side AIO's hoses
-blocked the radiator-side position), so the socket-side holes stay empty;
-four lands 0.5 mm under the board (beside the slot, and front, mid and rear
-at the Kenshin edge) stop it flexing. Two anchors sit under the riser, so
-the plate is bolted first. No bracket support (owner, 2026-11-19: the slot
-holds the card). The first print (with a bracket gate) did not fit:
-the riser's SATA socket sits under the board and the card has a full-height
-bracket.
+PETG hanger for the LRFC6911N riser and the ConnectX-4 Lx card under the
+AIPC deck (owner, 2026-12-17: move them under the shelf). A 6 mm flange under
+the strip beside Kenshin's side radiator takes four slotted M4 anchors (two
+reuse the old riser plate's holes). A 6 mm wall hangs from it and holds the
+riser on edge, slot edge down, on four 8 mm bosses, one per hole of the
+owner-measured 35 x 114 mm pattern, 8 mm off the wall so the riser's 5 mm
+SATA socket clears it. An arm under the deck runs to a post that takes the
+card's full-height bracket tab and one M3 self-tapper, so the DAC's plug
+force goes into the hanger (owner, 2026-12-17). The card lies flat with its
+heatsink down. Replaces the flat riser plate that sat on top of the deck
+(2026-11-19 to 2026-12-17). The post position and the bracket's place along
+the riser rest on PCIe CEM estimates: measure them before printing.
 
 ![Part views](render.png)
 
@@ -27,12 +27,12 @@ bracket.
 
 | Build | Qty | Status | Role |
 | --- | ---: | --- | --- |
-| [aipc](../../../projects/aipc/parts/berserk_nic_holder.md) | 1 | design | holds Berserk's LRFC6911N riser and ConnectX-4 Lx beside Kenshin's side AIO |
+| [aipc](../../../projects/aipc/parts/berserk_nic_holder.md) | 1 | design | hangs Berserk's LRFC6911N riser and ConnectX-4 Lx under the deck, below Kenshin's side-AIO strip |
 
 ## Model
 
 - [berserk_nic_holder.step](berserk_nic_holder.step) and [berserk_nic_holder.stl](berserk_nic_holder.stl)
-- Source: generated. Exported by cad/shelf_layout.py in shelf coordinates; prints as installed, base on the bed.
+- Source: generated. Exported by cad/shelf_layout.py in shelf coordinates (installed, under the deck); print_jobs turns it upside down, flange on the bed.
 - Written by the `aipc` build's generator
 
 ## Datasheets
@@ -43,5 +43,5 @@ bracket.
 
 | Key | Value | Evidence | Source / note |
 | --- | --- | --- | --- |
-| mass | 0.0311 kg | allowance | OrcaSlicer filament estimate, plate 09, 2026-11-27 |
+| mass | 0.1005 kg | allowance | OrcaSlicer filament estimate, plate 09, 2026-12-17 (100.48 g, 15h 38m) |
 

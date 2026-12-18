@@ -1020,44 +1020,44 @@
     },
     {
       "component": "Berserk LRFC6911N riser board",
-      "interface": "riser-to-holder (photo-estimated)",
+      "interface": "riser-to-hanger (photo-estimated)",
       "center_mm": [
-        99.78800000000001,
-        494.7,
-        14.0
+        128.928,
+        551.8,
+        -41.52
       ],
       "diameter_mm": 3.2,
       "verified": false
     },
     {
       "component": "Berserk LRFC6911N riser board",
-      "interface": "unused: over Kenshin's mount rail",
+      "interface": "riser-to-hanger (photo-estimated)",
       "center_mm": [
-        134.788,
-        494.7,
-        14.0
+        128.928,
+        551.8,
+        -6.52
       ],
       "diameter_mm": 3.2,
       "verified": false
     },
     {
       "component": "Berserk LRFC6911N riser board",
-      "interface": "riser-to-holder (photo-estimated)",
+      "interface": "riser-to-hanger (photo-estimated)",
       "center_mm": [
-        99.78800000000001,
-        608.7,
-        14.0
+        128.928,
+        437.8,
+        -41.52
       ],
       "diameter_mm": 3.2,
       "verified": false
     },
     {
       "component": "Berserk LRFC6911N riser board",
-      "interface": "unused: over Kenshin's mount rail",
+      "interface": "riser-to-hanger (photo-estimated)",
       "center_mm": [
-        134.788,
-        608.7,
-        14.0
+        128.928,
+        437.8,
+        -6.52
       ],
       "diameter_mm": 3.2,
       "verified": false
@@ -1696,7 +1696,7 @@
     {
       "part": "berserk_nic_holder",
       "center_xy_mm": [
-        89.038,
+        89.0,
         511.5
       ],
       "diameter_mm": 5.0,
@@ -1713,7 +1713,7 @@
     {
       "part": "berserk_nic_holder",
       "center_xy_mm": [
-        89.038,
+        89.0,
         586.5
       ],
       "diameter_mm": 5.0,
@@ -1730,8 +1730,8 @@
     {
       "part": "berserk_nic_holder",
       "center_xy_mm": [
-        118.578,
-        511.5
+        104.0,
+        430.0
       ],
       "diameter_mm": 5.0,
       "fastener": "M4 with steel backing",
@@ -1747,8 +1747,8 @@
     {
       "part": "berserk_nic_holder",
       "center_xy_mm": [
-        118.578,
-        586.5
+        104.0,
+        545.0
       ],
       "diameter_mm": 5.0,
       "fastener": "M4 with steel backing",

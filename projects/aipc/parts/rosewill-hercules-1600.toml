@@ -15,4 +15,6 @@ load_limited = 1436.0
 note = "Berserk DC budget with the MI50s at 225 W, 1292 W / ~0.9 efficiency; the rack UPS budget relies on that limit (at AMD's 300 W TDP: 1769 W)"
 
 [assembly]
-match = ["^Berserk_owned_Hercules_1600W_PSU$"]
+# The riser's SATA power lead is one of the Hercules' modular cables: the PSU plus the lead's six route segments.
+match = ["^Berserk_owned_Hercules_1600W_PSU$", "^Berserk_riser_SATA_power_survey_segment_\\d+$"]
+instances_per_unit = 7

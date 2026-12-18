@@ -298,6 +298,50 @@
       "plug_fed_through_mm": null,
       "tool": "7/8 in step drill",
       "verified": false
+    },
+    {
+      "name": "NIC feed hole beside Berserk's PSU",
+      "face": "deck",
+      "centre_mm": [
+        97.0,
+        66.0
+      ],
+      "size_mm": [
+        28.57,
+        28.57
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 2,
+      "fill": 0.14,
+      "plug_fed_through_mm": [
+        21.0,
+        6.0
+      ],
+      "tool": "1-1/8 in step drill",
+      "verified": false
+    },
+    {
+      "name": "DAC hole behind Kenshin's board",
+      "face": "deck",
+      "centre_mm": [
+        398.0,
+        752.0
+      ],
+      "size_mm": [
+        28.57,
+        28.57
+      ],
+      "slot_axis": null,
+      "notch_to_bottom_edge": false,
+      "cables": 1,
+      "fill": 0.065,
+      "plug_fed_through_mm": [
+        18.35,
+        8.5
+      ],
+      "tool": "1-1/8 in step drill",
+      "verified": false
     }
   ],
   "usb": {
@@ -316,13 +360,36 @@
     "Berserk Ethernet BMC": 482.1,
     "Kenshin Ethernet": 448.4,
     "Kenshin USB 1": 629.6,
-    "Kenshin USB 2": 691.6
+    "Kenshin USB 2": 691.6,
+    "QSFP28 DAC": 554.2,
+    "Berserk SFF-8643 cable": 543.8,
+    "Berserk riser SATA power": 523.0
   },
   "on_top": {
     "Berserk PSU leads (MI50, 24-pin, EPS)": "the Hercules' modular face is at the deck front under the H115i",
     "Kenshin PSU leads": "short runs from the HX1200i beside its own board",
-    "Kenshin AC": "already leaves straight out of the rack rear",
-    "QSFP28 DAC, SFF-8643": "board to board over the top; under the deck they would need two more holes and longer cables"
+    "Kenshin AC": "already leaves straight out of the rack rear"
+  },
+  "Berserk_NIC": {
+    "hangs_under_deck": "owner, 2026-12-17: the riser and card hang under the strip beside Kenshin's side AIO, below the folds but above the shelf's envelope bottom",
+    "lowest_point_z_mm": -56.22,
+    "fold_bottom_z_mm": -38.1,
+    "below_folds_mm": 18.12,
+    "shelf_envelope_bottom_z_mm": -58.0,
+    "lowest_point_by_part_z_mm": {
+      "NIC hanger": -52.22,
+      "NIC card bracket": -56.22,
+      "berserk_nic_holder_shelf_bolt_89_511.5": -13.72,
+      "berserk_nic_holder_shelf_bolt_89_586.5": -13.72,
+      "berserk_nic_holder_shelf_bolt_104_430": -13.72,
+      "berserk_nic_holder_shelf_bolt_104_545": -13.72,
+      "Berserk LRFC6911N riser board": -45.52,
+      "Berserk LRFC6911N riser x16 slot": -44.97,
+      "Berserk ConnectX-4 Lx card": -55.48,
+      "QSFP28 DAC Berserk plug": -50.17,
+      "Berserk riser SATA power plug": -40.02,
+      "Berserk SFF-8643 riser plug": -20.02
+    }
   },
   "front_patch_plug_projection_mm": 26.0,
   "edge_protection": "edge trim or grommet in every opening; not chosen (EDGE_TRIM allowance)",

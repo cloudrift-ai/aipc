@@ -23,7 +23,7 @@ M3/M4 hardware; lengths from the measured stacks in docs/assembly.md.
 
 ## Assembly
 
-- 59 instances in the assembly
+- 63 instances in the assembly
 
 ## Compatibility checks
 

@@ -1,5 +1,5 @@
 part = "printed/berserk_nic_holder"
-role = "holds Berserk's LRFC6911N riser and ConnectX-4 Lx beside Kenshin's side AIO"
+role = "hangs Berserk's LRFC6911N riser and ConnectX-4 Lx under the deck, below Kenshin's side-AIO strip"
 status = "design"
 quantity = 1
 systems = ["berserk"]

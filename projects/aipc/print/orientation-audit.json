@@ -45,9 +45,9 @@
       "print_downward_overhang_projected_mm2": 46.2
     },
     "berserk_nic_holder": {
-      "orientation": "shelf orientation",
-      "original_downward_overhang_projected_mm2": 0.0,
-      "print_downward_overhang_projected_mm2": 0.0
+      "orientation": "upside down from installed, rotated 90 degrees: flange and arm on the bed, wall and post up; upper riser bosses run to the bed, lower ones sit on 45-degree corbels from the wall; no supports",
+      "original_downward_overhang_projected_mm2": 10902.08,
+      "print_downward_overhang_projected_mm2": 105.87
     },
     "fan120_aio_center_spacer": {
       "orientation": "shelf orientation",

@@ -21,7 +21,7 @@ before sliding the shelf.
 
 ## Assembly
 
-- 10 instances in the assembly
+- 9 instances in the assembly
 
 ## Compatibility checks
 

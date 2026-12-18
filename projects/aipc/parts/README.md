@@ -54,7 +54,7 @@ The parts this build uses. Each `<id>.toml` here references a spec in the shared
 | --- | ---: | --- | --- | --- | --- |
 | [atx_mobo_adapter_front](atx_mobo_adapter_front.md) | 2 | design | berserk, kenshin | provisional | shelf-front motherboard section, common to both boards |
 | [atx_mobo_adapter_rail](atx_mobo_adapter_rail.md) | 1 | design | kenshin | provisional | Kenshin rear rail with GPU post holes at standard ATX positions |
-| [berserk_nic_holder](berserk_nic_holder.md) | 1 | design | berserk | - | holds Berserk's LRFC6911N riser and ConnectX-4 Lx beside Kenshin's side AIO |
+| [berserk_nic_holder](berserk_nic_holder.md) | 1 | design | berserk | - | hangs Berserk's LRFC6911N riser and ConnectX-4 Lx under the deck, below Kenshin's side-AIO strip |
 | [fan120_aio_center_spacer](fan120_aio_center_spacer.md) | 1 | design | kenshin | - | keeps the middle 120 mm fan coplanar |
 | [fan120_aio_frame](fan120_aio_frame.md) | 2 | design | kenshin | provisional | 120 mm fan/radiator frame with 33 mm feet inside the AIO footprint, bearing on the deck |
 | [fan140_aio_frame](fan140_aio_frame.md) | 2 | design | berserk | provisional | 140 mm fan/radiator frame with bearing ledge (H115i) |

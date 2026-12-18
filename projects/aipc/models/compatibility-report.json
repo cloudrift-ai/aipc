@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-17",
   "summary": {
     "BLOCKED": 21,
     "PROVISIONAL": 60,
@@ -1803,16 +1803,6 @@
       "detail": "not fetched locally: https://www.delock.com/produkt/86275/pdf.html?sprache=en (run make datasheets)"
     },
     {
-      "part": "eaton-5px3000irt2ug2",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/d7994f4a55864a9d9bbd06a5abd5a3fb/eaton-5px-3000-rt2u-g2-ups-230v-data-sheet-1 (run make datasheets)"
-    },
-    {
-      "part": "eaton-5px3000irt2ug2",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.eaton.com/content/dam/eaton/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/eaton-5px-g2-ups/5px-g2-resources--na/eaton-5px-g2-guide-specification.pdf (run make datasheets)"
-    },
-    {
       "part": "fasteners",
       "status": "BLOCKED",
       "detail": "Generic ISO metric and UNC hardware; each build chooses lengths from its own stacks."
@@ -1833,49 +1823,9 @@
       "detail": "Not chosen yet: any USB 5 Gbps A-female to A-male extension whose round M22 port fits a 22 mm hole will do. Measure the one bought before drilling."
     },
     {
-      "part": "gigabyte-x870e-aorus-pro",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.gigabyte.com/Motherboard/X870E-AORUS-PRO-rev-10/sp (run make datasheets)"
-    },
-    {
-      "part": "gigabyte-x870e-aorus-pro",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://download.gigabyte.com/FileList/Manual/mb_manual_x870e-aorus-pro-ice_1004_e.pdf (run make datasheets)"
-    },
-    {
-      "part": "gigabyte-x870e-aorus-pro",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://download.gigabyte.com/FileList/Manual/mb_manual_amd800-bios_e_20260512.pdf (run make datasheets)"
-    },
-    {
-      "part": "hammond-rsus1931bk1",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.hammfg.com/dci/products/accessories/rsus (run make datasheets)"
-    },
-    {
-      "part": "hammond-rsus1931bk1",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.hammfg.com/files/parts/pdf/RSUS1931BK1.pdf (run make datasheets)"
-    },
-    {
-      "part": "hammond-rsus1931bk1",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.hammfg.com/files/parts/bulletins/BUL87361.pdf (run make datasheets)"
-    },
-    {
       "part": "heat-set-insert-m4x8-1",
       "status": "BLOCKED",
       "detail": "Both makers publish the dimension table only on shop pages (3DJake); no manufacturer drawing found. The two tables agree."
-    },
-    {
-      "part": "huananzhi-h12d-8d",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.huananzhi.com/en/list_6/177.html (run make datasheets)"
-    },
-    {
-      "part": "huananzhi-h12d-8d",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.huananzhi.com/uploads/file/20260212/1770877734213650.pdf (run make datasheets)"
     },
     {
       "part": "keystone-1451b",
@@ -1883,34 +1833,9 @@
       "detail": "Keystone's 1451 drawing was not reachable; the values come from Keystone's data as listed on GlobalSpec and DigiKey."
     },
     {
-      "part": "lian-li-ga2-lite-360",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://lian-li.com/product/ga-ii-lite/ (run make datasheets)"
-    },
-    {
-      "part": "linkreal-lrfc6911n",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://lr-link.com/products/lrfc6911.html (run make datasheets)"
-    },
-    {
-      "part": "micron-3400-2tb",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.mouser.com/datasheet/2/671/Micron_Technology_micron_3400_ssd_product_brief-2499062.pdf (run make datasheets)"
-    },
-    {
       "part": "micron-3500-2tb",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://static6.arrow.com/aropdfconversion/2547cff09287eb6bd4dacd83d5c50d725f96917/3500-nvme-ssd-product-brief.pdf (run make datasheets)"
-    },
-    {
-      "part": "micron-mta36asf4g72pz-2g9",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.micron.com/products/memory/dram-modules/rdimm (run make datasheets)"
-    },
-    {
-      "part": "nvidia-mcx4131a-gcat",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://networking-docs.nvidia.com/connectx4lxhw/specifications (run make datasheets)"
     },
     {
       "part": "obt-pcie-support",
@@ -1926,36 +1851,6 @@
       "part": "qsfp28-passive-dac",
       "status": "BLOCKED",
       "detail": "No cable chosen yet. The plug and cable dimensions are generic QSFP28 allowances; replace them with the chosen cable's drawing (for example an NVIDIA MCP1600 100GbE passive DAC, which the ConnectX-4 Lx runs at 50GbE)."
-    },
-    {
-      "part": "rack-cabinet",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://sysracks.com/product/12u-35-depth-foor-standing-sound-proof-server-cabinet-sp-12-900/ (run make datasheets)"
-    },
-    {
-      "part": "rack-cabinet",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://office.sysracks.com/storage/files/files/2234/sysracks-soundproof-servrer-cabinet-manual.pdf (run make datasheets)"
-    },
-    {
-      "part": "rack-cabinet",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://office.sysracks.com/storage/files/files/2918/12u600x900-soundproof-1-1024x726.png (run make datasheets)"
-    },
-    {
-      "part": "rosewill-hercules-1600",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.techpowerup.com/review/rosewill-hercules-1600/ (run make datasheets)"
-    },
-    {
-      "part": "samsung-990-pro-4tb",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://semiconductor.samsung.com/consumer-storage/internal-ssd/990-pro/ (run make datasheets)"
-    },
-    {
-      "part": "sanyo-denki-9gv1412p1g001",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://publish.sanyodenki.com/San_Ace_E/book/data/San_Ace_E.pdf (run make datasheets)"
     },
     {
       "part": "sff-8643-pcie-cable",
@@ -1976,11 +1871,6 @@
       "part": "wurth-970140324",
       "status": "PROVISIONAL",
       "detail": "not fetched locally: https://www.we-online.com/components/products/datasheet/970140324.pdf (run make datasheets)"
-    },
-    {
-      "part": "xspc-wire-sensor-10k",
-      "status": "PROVISIONAL",
-      "detail": "not fetched locally: https://www.xs-pc.com/temperature-sensors/flat-sensor-10k (run make datasheets)"
     },
     {
       "part": "zotac-rtx-5090-solid",

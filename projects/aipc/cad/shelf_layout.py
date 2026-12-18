@@ -326,8 +326,9 @@ parts.append(Box("RAM keepout Kenshin measured", KENSHIN_RAM_X0, 412.4 + 25.0, B
                  "owner measurement 2026-12-04: front ~25 mm behind the 45-degree hood, top ~28 mm below its fan edge; +5 mm margin"))
 # Kenshin's card is a real part (the owned ConnectX), placed by the mock-up.
 parts.append(connectors.pop(next(i for i,b in enumerate(connectors) if b.name == "Kenshin ConnectX-4 Lx card")))
-# Berserk's ConnectX on the LRFC6911N riser in the strip beside Kenshin's
-# side AIO, its plugs, and the H12D end of the SFF-8643 cable. The H12D
+# Berserk's ConnectX on the LRFC6911N riser, hung under the deck below the
+# strip beside Kenshin's side AIO, its plugs, and the H12D end of the
+# SFF-8643 cable. The H12D
 # ports are photo-estimated from the manual's layout figure: three ports on
 # the board's front edge, the middle one at 22.6% of the PCB width from the
 # shelf-left (GPU PCIE4) side.
@@ -335,6 +336,8 @@ H12D_SFF_PORT_X = BERSERK_X + (440-365)/(440-108)*bp.WIDTH
 outboard_connectors = []
 for kind, *fields in [*nic.boxes(), nic.h12d_sff_plug(H12D_SFF_PORT_X, BERSERK_BOARD_Y, BOARD_Z+BOARD_T)]:
     {"parts": parts, "connectors": connectors}[kind].append(Box(*fields))
+# They hang under the deck (owner, 2026-12-17); every other component stands on it.
+NIC_BOX_NAMES = {name for _, name, *_ in nic.boxes()}
 _k_nic = next(b for b in parts if b.name == "Kenshin ConnectX-4 Lx card")
 outboard_connectors.append(Box(*nic.kenshin_qsfp_plug(_k_nic)[1:]))
 # Items allowed past the deck side edges, up to the rack opening.
@@ -378,7 +381,9 @@ for box in parts + connectors:
     depth_limit = SHELF_D + REAR_OVERHANG_LIMIT if box.name in {"Kenshin owned HX1200i PSU", "Kenshin low-profile C13 plug + bend"} or box.name in K_AIO_PARTS else SHELF_D
     front_limit = -BUILD_FORWARD_SHIFT if box.name in {"Berserk H115i radiator", "H115i intake fans", "Berserk owned Hercules 1600W PSU"} else 0
     assert box.y >= front_limit and box.y1 <= depth_limit, box.name
-    assert box.z >= 0 and box.z1 <= COMPONENT_Z_LIMIT, box.name
+    assert (box.z >= 0 or box.name in NIC_BOX_NAMES) and box.z1 <= COMPONENT_Z_LIMIT, box.name
+    if box.name in NIC_BOX_NAMES:
+        assert box.z1 <= -SHELF_T, (box.name, "NIC part above the deck's underside")
 # Preserve real fitted AIO placement and expose the unresolved planned upgrade.
 # These are conflicts, never allowed physical contacts or a fit approval.
 planned_upgrade_conflicts = []
@@ -584,22 +589,25 @@ assert 25 - (GPU_REST_ANCHOR_Y + 17 / 2) >= 4  # land to contact recess
 assert GPU_REST_ANCHOR_Y-17/2 >=4  # screw recess to block end
 assert 10 - 12 / 2 >= 4  # counterbore to side edge
 
-# Berserk NIC holder: printed as installed, in shelf coordinates.
+# Berserk NIC hanger under the deck, in shelf coordinates (installed; it prints flange-down).
 nic_holder = nic.holder()
 for box in parts + connectors + outboard_connectors:
     body = box.shape().cut(nic.riser_holes()) if box.name == "Berserk LRFC6911N riser board" else box.shape()
     assert nic_holder.val().intersect(body.val()).Volume() < .01, ("NIC holder", box.name)
-# The card's full-height bracket stands free in front of the holder.
+# The card's full-height bracket and its screw tab, on the hanger's post.
 nic_bracket = nic.bracket_envelope()
 assert nic_holder.val().intersect(nic_bracket.val()).Volume() < .01, "NIC holder / card bracket"
 for box in parts + connectors + outboard_connectors:
     if box.name not in ("Berserk ConnectX-4 Lx card", "QSFP28 DAC Berserk plug"):
         assert nic_bracket.val().intersect(box.shape().val()).Volume() < .01, ("NIC bracket", box.name)
-# The holder sits as far toward Kenshin as the RTX 5090 allows (owner, 2026-11-26).
-_rtx = next(b for b in parts if b.name == "Kenshin RTX 5090")
-_bnic = next(b for b in parts if b.name == "Berserk ConnectX-4 Lx card")
-NIC_TO_RTX_GAP = _rtx.y - _bnic.y1
-assert nic.CARD_TO_KENSHIN_GPU <= NIC_TO_RTX_GAP <= nic.CARD_TO_KENSHIN_GPU + 1.0, ("NIC card to 5090", NIC_TO_RTX_GAP)
+# The card goes in from below and slides home: its path clears the hanger and every other part.
+nic_lift, nic_slide = nic.installation_sweep()
+for label, sweep in (("lift", nic_lift), ("slide", nic_slide)):
+    assert nic_holder.val().intersect(sweep.val()).Volume() < .01, ("NIC card installation", label, "hanger")
+    for box in parts + connectors:
+        if box.name in NIC_BOX_NAMES:
+            continue
+        assert sweep.val().intersect(box.shape().val()).Volume() < .01, ("NIC card installation", label, box.name)
 
 
 def nominal_board_mounts():
@@ -675,10 +683,9 @@ def _mounted_component_shape(box: Box):
     elif box.name == "Berserk LRFC6911N riser board":
         shape = shape.cut(nic.riser_holes())
         for u, v in nic.HOLES_UV:
-            mount_holes.append({"component": box.name, "interface": "riser-to-holder (photo-estimated)" if (u, v) in nic.SCREW_HOLES_UV
-                                else "unused: over Kenshin's mount rail",
-                                "center_mm": [*nic.riser_xy(u, v), nic.RISER_Z], "diameter_mm": spec.dim(nic.RISER, "hole_diameter"),
-                                "verified": False})
+            mount_holes.append({"component": box.name, "interface": "riser-to-hanger (photo-estimated)",
+                                "center_mm": [round(c, 3) for c in nic.riser_point(u, v)],
+                                "diameter_mm": spec.dim(nic.RISER, "hole_diameter"), "verified": False})
     elif box.name == "Kenshin GA II Lite radiator":
         for cx in (91,211,331):
             for x in (cx-52.5,cx+52.5):
@@ -1052,8 +1059,10 @@ print_manifest = [
                  "secondary GPU rest; recessed M4 heads and 9 mm washers; shim after card measurement"),
     export_print("fan120_aio_frame", k_aio_frame, 2,
                  f"120mm fan-flush radiator frame; 105mm pitch, 7x4.5mm slots, {k_aio.REACH:g}mm foot inside the radiator footprint, bearing ledge and two slotted anchors; rear face down"),
-    export_print(nic.PART, nic_holder.translate((-nic.BASE[0], -nic.BASE[2], 0)), 1,
-                 "Berserk NIC riser holder: flat 6mm base plate, four slotted M4 anchors, four 8mm riser bosses and a slot deflection stop clearing the SATA socket; within 15mm of the board; base on bed"),
+    export_print(nic.PART, nic_holder.translate(tuple(-c for c in (nic_holder.val().BoundingBox().xmin,
+                                                                   nic_holder.val().BoundingBox().ymin,
+                                                                   nic_holder.val().BoundingBox().zmin))), 1,
+                 "Berserk NIC hanger under the deck: 6mm flange with four slotted M4 anchors, a 6mm wall carrying the riser on edge on four 8mm bosses, and an arm to a post for the card bracket's screw tab; prints flange-down"),
     export_print("fan120_aio_center_spacer", k_aio_spacer, 1,
                  "plain 119x119x6 middle fan spacer for a 360mm radiator; keeps three fans coplanar; four clearance holes, no captive nuts"),
     export_print("v100_gpu_shroud", well_print, 1,
@@ -1182,7 +1191,20 @@ assert math.hypot(USB.dim("plug_width"), USB.dim("plug_thickness")) <= KEY_HOLE_
 for i, x in enumerate(USB_X, 1):
     cable_openings.append(deck_openings.Opening(
         f"USB port hole {i} in the front lip", "front_fold", x, KEY_Z, KEY_HOLE_D, KEY_HOLE_D, tool="7/8 in step drill"))
-UNDER_DECK_ROUTES = ("Berserk AC", "Berserk Ethernet", "Berserk Ethernet BMC", "Kenshin Ethernet", "Kenshin USB 1", "Kenshin USB 2")
+# Berserk's NIC hangs under the deck (owner, 2026-12-17): its SFF-8643 cable and SATA lead come down through
+# one feed hole beside the Hercules' front corner, and the DAC goes up through a hole behind Kenshin's board.
+_sff_plug = (spec.dim(nic.SFF, "plug_width"), spec.dim(nic.SFF, "plug_height"))
+cable_openings += [
+    deck_openings.Opening("NIC feed hole beside Berserk's PSU", "deck", *nic.FEED_HOLE_XY, nic.FEED_HOLE_D, nic.FEED_HOLE_D,
+                          cables=(spec.dim(nic.SFF, "cable_od"), nic.SATA_LEAD_OD),
+                          plug=max(_sff_plug, nic.SATA_PLUG, key=lambda p: math.hypot(*p)), tool="1-1/8 in step drill"),
+    deck_openings.Opening("DAC hole behind Kenshin's board", "deck", *nic.DAC_HOLE_XY, nic.FEED_HOLE_D, nic.FEED_HOLE_D,
+                          cables=(spec.dim(nic.DAC, "cable_od"),),
+                          plug=(spec.dim(nic.DAC, "plug_width"), spec.dim(nic.DAC, "plug_height")), tool="1-1/8 in step drill"),
+]
+NIC_ROUTES = ("QSFP28 DAC", "Berserk SFF-8643 cable", "Berserk riser SATA power")
+UNDER_DECK_ROUTES = ("Berserk AC", "Berserk Ethernet", "Berserk Ethernet BMC", "Kenshin Ethernet", "Kenshin USB 1", "Kenshin USB 2",
+                     *NIC_ROUTES)
 
 
 def ethernet_route(start, rise_y, rise_z, n):
@@ -1235,11 +1257,14 @@ cable_routes = {
        for index,(slot,x) in enumerate(GPU_SLOTS.items())},
     "QSFP28 DAC": {"od_mm": spec.dim(nic.DAC, "cable_od"),
         "points_mm": nic.dac_route(next(b for b in connectors if b.name == "QSFP28 DAC Berserk plug"), outboard_connectors[0]),
-        "note": "Berserk plug end, up beside the plug left of the V100 fan, rearward above the NIC card and the Kenshin AIO hoses, across Kenshin's board behind the fan, rearward in the right-edge lane above the I/O reserve, then out past the deck edge and back into Kenshin's cage. Corners stand for bends of at least the allowance radius; the loop at Kenshin's end is outside the rack opening."},
+        "note": "Berserk plug end behind the hanging card, bending up into the tray, under the deck past Kenshin's board to the DAC hole behind it, up beside the right edge, then out past the deck edge and back into Kenshin's cage. Corners stand for bends of at least the allowance radius; the loop at Kenshin's end is outside the rack opening."},
     "Berserk SFF-8643 cable": {"od_mm": spec.dim(nic.SFF, "cable_od"),
         "points_mm": nic.sff_route(next(b for b in connectors if b.name == "Berserk SFF-8643 riser plug"),
                                    next(b for b in connectors if b.name == "Berserk SFF-8643 H12D plug")),
-        "note": "Riser plug end, up over Kenshin's motherboard mount beside the PCB edge, forward to the left of the V100 hood, across the deck front under the V100 tails' front ends to the H12D port. Provisional; the port position is photo-estimated."},
+        "note": "Riser plug end, forward under the deck past the riser's SATA plug, left to the feed lane, forward under Berserk's board and GPUs to the feed hole beside the Hercules, up, then right along the gap between the H115i frames and the H12D plug to the port. Provisional; the port position is photo-estimated."},
+    "Berserk riser SATA power": {"od_mm": nic.SATA_LEAD_OD,
+        "points_mm": nic.sata_route(next(b for b in connectors if b.name == "Berserk riser SATA power plug")),
+        "note": "Riser SATA plug end, forward under the SFF-8643 cable, left to its lane, forward under the deck to the feed hole, up, forward past the deck front and along the Hercules' modular face. The lead's size and the PSU socket position are allowances; check that a Hercules SATA lead reaches."},
 }
 cable_clearance_checks = []
 planned_upgrade_cable_conflicts = []
@@ -1264,6 +1289,7 @@ for label, route in cable_routes.items():
             "Kenshin USB 2": {"Kenshin USB 2 angled plug"},
             "QSFP28 DAC": {"QSFP28 DAC Berserk plug"},
             "Berserk SFF-8643 cable": {"Berserk SFF-8643 riser plug", "Berserk SFF-8643 H12D plug"},
+            "Berserk riser SATA power": {"Berserk riser SATA power plug", "Berserk owned Hercules 1600W PSU"},
         }.get(label, set())
         if label.startswith("MI50 "):
             slot = label.split()[1]
@@ -1289,15 +1315,15 @@ for label, route in cable_routes.items():
         assert segment.intersect(aio_brace_installed.val()).Volume() < .01, (label, i, "H115i hose brace")
         for x0 in K_AIO_FRAME_X:
             assert segment.intersect(k_aio_frame_installed(x0).val()).Volume() < .01, (label,i,"side AIO frame")
-        if label in ("QSFP28 DAC", "Berserk SFF-8643 cable"):
-            # The NIC cables also clear the printed holder, the GPU support
+        if label in NIC_ROUTES:
+            # The NIC cables also clear the printed hanger, the GPU support
             # rods, the outboard Kenshin plug and the other cable routes.
             assert segment.intersect(nic_holder.val()).Volume() < .01, (label, i, "NIC holder")
             assert segment.intersect(nic_bracket.val()).Volume() < .01, (label, i, "NIC card bracket")
             for post in post_locations:
                 rod = cq.Workplane("XY").center(post["x_mm"],post["y_mm"]).circle(3).extrude(post["top_z_survey_mm"])
                 assert segment.intersect(rod.val()).Volume() < .01, (label, i, post["card"], post["post"])
-            if label == "Berserk SFF-8643 cable":
+            if label != "QSFP28 DAC":
                 assert segment.intersect(outboard_connectors[0].shape().val()).Volume() < .01, (label, i)
             for other, other_route in cable_routes.items():
                 if other == label:
@@ -1337,7 +1363,13 @@ network_report = {
         "selected_length_sufficient": _sff_needed <= spec.dim(nic.SFF, "length"),
         "H12D_port_xy_mm": [round(H12D_SFF_PORT_X, 2), round(BERSERK_BOARD_Y, 2)],
         "H12D_port_basis": "photo-estimated from the H12D-8D manual's layout figure: middle of three SFF-8643 ports on the front PCB edge",
-        "riser_plug": "lies along the riser's socket edge with its cable leaving toward the SATA end (owner, 2026-11-27); the cable turns up and forward over the plug, so nothing projects toward Kenshin's board"},
+        "riser_plug": "lies along the riser's component face at its socket edge (the top, under the deck) with its cable leaving toward the SATA end (owner, 2026-11-27)",
+        "route": "under the deck from the riser to the feed hole beside the Hercules, up to the H12D port"},
+    "riser_SATA_power": {"route_polyline_mm": cable_routes["Berserk riser SATA power"]["polyline_length_mm"],
+        "lead_od_mm": nic.SATA_LEAD_OD, "basis": "the Hercules' SATA lead and its socket position on the modular face are allowances; check that a lead reaches before routing it",
+        "route": "under the deck from the riser's front end to the feed hole, up and along the PSU's modular face"},
+    "deck_holes": {"NIC feed hole": {"xy_mm": list(nic.FEED_HOLE_XY), "diameter_mm": round(nic.FEED_HOLE_D, 2), "carries": "SFF-8643 cable and the riser's SATA lead"},
+                   "DAC hole": {"xy_mm": list(nic.DAC_HOLE_XY), "diameter_mm": round(nic.FEED_HOLE_D, 2), "carries": "QSFP DAC to Kenshin's cage"}},
 }
 k_aio_foot_keepout_conflicts = []
 for foot in k_aio_foot_boxes:
@@ -1476,9 +1508,14 @@ for site in shelf_attachment_holes:
         offsets = (-t_cool.SLOT_TRAVEL,0,t_cool.SLOT_TRAVEL)
     for y_offset in offsets:
         wdx, wdy = slot_offset(site, y_offset)
-        witness = (cq.Workplane("XY").center(x + wdx, y + wdy)
-                   .circle(.5).extrude(6)
-                   .translate((0, 0, 0)))
+        if site["part"] == nic.PART:
+            # The NIC hanger is under the deck: the M4 shank passes its flange's slot below the steel.
+            witness = (cq.Workplane("XY").center(x + wdx, y + wdy).circle(2).extrude(nic.FLANGE_T)
+                       .translate((0, 0, nic.FLANGE_BOTTOM)))
+        else:
+            witness = (cq.Workplane("XY").center(x + wdx, y + wdy)
+                       .circle(.5).extrude(6)
+                       .translate((0, 0, 0)))
         assert candidates[0].val().intersect(witness.val()).Volume() < .01, (site, y_offset)
 
     # Check a real washer/head envelope, not just the center of the shaft.
@@ -1489,6 +1526,8 @@ for site in shelf_attachment_holes:
     seat, washer_radius = (18.0, 4.5) if rest else (6.0, 6.0)
     if site["part"] == aio_brace.PART:
         seat = aio_brace.FOOT_T
+    if site["part"] == nic.PART:
+        seat = 0.0  # head and washer on the deck itself; the hanger is below it
     if riser or "_mobo_adapter_" in site["part"]: washer_radius=4.5
     if small_mobo: washer_radius=3.5
     washer_t,head_h=(.5,3) if riser or small_mobo else (1,4)
@@ -1706,7 +1745,10 @@ usb_needed = [cable_routes[f"Kenshin USB {n}"]["polyline_length_mm"] + USB.dim("
 assert max(usb_needed) * 1.1 <= USB.dim("cable_length"), ("USB cable length", usb_needed)
 for label, bundle in under_routes.items():
     assert bundle.val().intersect(shelf_deck.val()).Volume() < .01, (label, "cable through the steel deck")
-    deck_openings.check_under_deck(label, bundle.val(), SHELF_W, SHELF_D, FOLD_H)
+    # The DAC's first bend belongs to the hanging card; from there it runs in the tray like the others.
+    pan = (deck_openings.tube(cable_routes[label]["points_mm"][nic.DAC_HANG_POINTS:], cable_routes[label]["od_mm"])
+           if label == "QSFP28 DAC" else bundle)
+    deck_openings.check_under_deck(label, pan.val(), SHELF_W, SHELF_D, FOLD_H)
 # Everything under the deck clears the hardware already there (screws, nuts, washers, backers).
 _below = []
 for name, child in assembly.traverse():
@@ -1725,6 +1767,44 @@ for name, shape in under_parts.items():
             continue
         assert shape.val().intersect(bundle.val()).Volume() < .01, (name, other)
     assembly.add(shape, name=name, color=cq.Color(.12, .12, .12) if "holder" in name else cq.Color(.85, .85, .8))
+# Berserk's NIC hangs under the deck. Its hanger's anchor hardware under the flange: OD12 washer, M4 nut
+# and the bolt's tip (the head and top washer are checked with the other shelf fasteners).
+nic_hardware = {}
+for x, y in nic.ANCHORS:
+    nic_hardware[f"{nic.PART}_shelf_bolt_{x:g}_{y:g}"] = (
+        cq.Workplane("XY").center(x, y).circle(6).extrude(1).translate((0, 0, nic.FLANGE_BOTTOM - 1))
+        .union(cq.Workplane("XY").center(x, y).polygon(6, 8.08).extrude(3.2).translate((0, 0, nic.FLANGE_BOTTOM - 4.2)))
+        .union(cq.Workplane("XY").center(x, y).circle(2).extrude(2).translate((0, 0, nic.FLANGE_BOTTOM - 6.2))))
+nic_solids = {"NIC hanger": nic_holder, "NIC card bracket": nic_bracket, **nic_hardware,
+              **{b.name: b.shape() for b in parts + connectors if b.name in NIC_BOX_NAMES}}
+_nic_assembly_names = {n.replace(" ", "_") for n in NIC_BOX_NAMES} | {"printed_Berserk_NIC_riser_holder"}
+_shelf_envelope = rail_assembly.envelope_parts(SHELF_W, SHELF_D, SHELF_T, fold_cuts=lip_cuts)
+_shelf_envelope_bottom = min(s.val().BoundingBox().zmin for s in _shelf_envelope.values())
+NIC_HANG = {}
+for name, shape in nic_solids.items():
+    body = shape.cut(nic.riser_holes()) if name == "Berserk LRFC6911N riser board" else shape
+    assert body.val().intersect(shelf_deck.val()).Volume() < .01, (name, "NIC part in the steel deck")
+    for fold_name, fold in _shelf_envelope.items():
+        assert body.val().intersect(fold.val()).Volume() < .01, (name, "NIC part in the shelf's folds or slides", fold_name)
+    for other, v in _below:
+        if other in _nic_assembly_names:
+            continue
+        assert body.val().intersect(v).Volume() < .01, (name, "under-deck clash", other)
+    # Owner, 2026-12-17: it may hang below the folds, but stays inside the shelf's own envelope.
+    zmin = body.val().BoundingBox().zmin
+    assert zmin >= _shelf_envelope_bottom + 1.0, (name, "NIC part below the shelf's envelope", round(zmin, 2))
+    NIC_HANG[name] = round(zmin, 2)
+# A straight driver reaches the bracket tab's screw from beyond the tab, under the deck.
+_tab_driver = nic.tab_driver()
+for name, shape in [*nic_solids.items(), *under_routes.items(), *((n, cq.Workplane("XY").add(v)) for n, v in _below)]:
+    assert _tab_driver.val().intersect(shape.val()).Volume() < .01, ("NIC bracket tab driver", name)
+for label in UNDER_DECK_ROUTES:
+    for name, shape in nic_solids.items():
+        if label in NIC_ROUTES and name not in nic_hardware:
+            continue  # their own plugs are their ends; the hanger and boxes are in _below already
+        assert shape.val().intersect(under_routes[label].val()).Volume() < .01, (label, "crosses the NIC", name)
+for name, shape in nic_hardware.items():
+    assembly.add(shape, name=name, color=cq.Color(.65, .67, .7))
 under_deck_report = {
     "openings": opening_report,
     "usb": {"ports": len(USB_X), "system": "kenshin", "cable_needed_mm": [round(v) for v in usb_needed],
@@ -1732,8 +1812,11 @@ under_deck_report = {
     "routes": {label: round(deck_openings.path_length(cable_routes[label]["points_mm"]), 1) for label in UNDER_DECK_ROUTES},
     "on_top": {"Berserk PSU leads (MI50, 24-pin, EPS)": "the Hercules' modular face is at the deck front under the H115i",
                "Kenshin PSU leads": "short runs from the HX1200i beside its own board",
-               "Kenshin AC": "already leaves straight out of the rack rear",
-               "QSFP28 DAC, SFF-8643": "board to board over the top; under the deck they would need two more holes and longer cables"},
+               "Kenshin AC": "already leaves straight out of the rack rear"},
+    "Berserk_NIC": {"hangs_under_deck": "owner, 2026-12-17: the riser and card hang under the strip beside Kenshin's side AIO, below the folds but above the shelf's envelope bottom",
+                    "lowest_point_z_mm": min(NIC_HANG.values()), "fold_bottom_z_mm": -FOLD_H,
+                    "below_folds_mm": round(-FOLD_H - min(NIC_HANG.values()), 2),
+                    "shelf_envelope_bottom_z_mm": round(_shelf_envelope_bottom, 2), "lowest_point_by_part_z_mm": NIC_HANG},
     "front_patch_plug_projection_mm": CORDS.dim("down_angle_projection"),
     "edge_protection": "edge trim or grommet in every opening; not chosen (EDGE_TRIM allowance)",
     "basis": "BMC, Kenshin LAN and Kenshin USB port positions, holder side, coupler, USB port, plug and cord sizes are allowances; survey before cutting",
@@ -2194,7 +2277,7 @@ assert hole_alignment["PSU_rear_thread_marks"] == 4
                          "slot_lane_widths": {k:16 for k in GPU_SLOTS},
                          "slot_positions_basis": "H12D-8D manufacturer photograph plus nominal 40.64 mm dual-slot pitch; physical survey required",
                          "GPU_body_dimension_source": "AMD MI50 (32GB) specifications: 267 mm length, full height (CEM 111.15 mm); thickness is a 40 mm survey envelope",
-                         "NICs": "Kenshin's ConnectX-4 Lx in the chipset slot behind the RTX 5090 (bracket on the right shelf edge); Berserk's on the LRFC6911N riser in the printed holder beside Kenshin's side AIO",
+                         "NICs": "Kenshin's ConnectX-4 Lx in the chipset slot behind the RTX 5090 (bracket on the right shelf edge); Berserk's on the LRFC6911N riser, hung under the deck below the strip beside Kenshin's side AIO",
                          "link": "QSFP28 passive DAC between the two cards; see the network section",
                          "software": "gfx906 is out of official support in current ROCm releases; validate the planned ROCm, llama.cpp or vLLM build on one card before buying four"},
     "Hammond_layout_revision": {
@@ -2212,7 +2295,7 @@ assert hole_alignment["PSU_rear_thread_marks"] == 4
         "rack_space":"Shelf alone: 2U mounting, 3U required clearance per Hammond. Component band222.25mm is not total rack height. Overall allocation needs rack measurements.",
         "physical_fit_verified":False},
     "shelf": "Hammond RSUS1931BK1 solid 422.656 x 787.4 mm deck with supplied slides; downward folds are dimensioned envelopes, slide cross-sections and bracket positions illustrative",
-    "NIC_lane":"Kenshin's ConnectX-4 Lx sits behind the RTX 5090 with its QSFP28 cage on the right shelf edge; Berserk's sits on its riser in the strip between Kenshin's side radiator and motherboard mount, cage facing the rack front.",
+    "NIC_lane":"Kenshin's ConnectX-4 Lx sits behind the RTX 5090 with its QSFP28 cage on the right shelf edge; Berserk's hangs under the deck below the strip between Kenshin's side radiator and motherboard mount: riser on edge, card flat with its heatsink down and its cage facing the rack rear.",
     "network": network_report,
     "direct_shelf_mount": {"body_width_mm": SHELF_W, "depth_mm": SHELF_D,
                            "steel_thickness_mm": SHELF_T,
