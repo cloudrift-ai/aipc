@@ -106,6 +106,7 @@ Lay the board out for the person holding the iron. A board that passes DRC can s
   - Keep every part's courtyard at least **1.0 mm** from every other's. KiCad's courtyards already stand 0.25 mm off the body and pads, so bodies end up about 1.5 mm apart. That leaves room for tweezers and fingers while fitting, for bending leads, and for a solder sucker or wick during rework.
   - Keep **2.0 mm** around any part standing more than 8 mm above the board: electrolytics, upright regulators, fuse sockets, module sockets. A tall neighbour blocks the iron, the tweezers and your view of the joint.
   - Spread out when there's room. Board area is cheap; a clear layout is quicker to build and to check.
+- **Keep it symmetric.** Lay out repeated channels as mirror images about the board's centre line, repeated cells (lanes, switch cells, connector rows) at one pitch and aligned, and connectors evenly along their edges. A symmetric layout is easier to route, check, build and debug, since one channel's measurements and fixes apply to the other. Break symmetry only where a part or connector forces it, and say so in the generator.
 - **Fit order is lowest first.** Plan placement so that order works:
   - axial parts lying flat, then TO-92s, sockets and headers, then the tall parts;
   - no low part in a pocket that the tall parts close in on (the 2 mm rule covers this);
