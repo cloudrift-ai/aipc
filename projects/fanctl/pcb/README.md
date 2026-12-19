@@ -29,6 +29,14 @@ The board follows the house rules in [docs/pcb.md](../../../docs/pcb.md), which 
 
 Choose to remove or place the fab's order number if it offers that, so it doesn't land on a label.
 
+### Orders
+
+| Date | Fab | Board | Commit | Order settings | State |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | JLCPCB | v1 | `0a19143` (the zip last changed in `272fcce`) | 5 boards; FR-4 TG135, 2 layers, 1.6 mm, 1 oz outer copper; HASL lead-free; green mask, white silkscreen; vias tented; 0.3 mm minimum via option; ±0.2 mm outline; Remove Mark; flying-probe test; production file confirmed before fab | ordered |
+
+The board stays provisional until it passes bring-up ([docs/pcb.md, Process for this repo](../../../docs/pcb.md#process-for-this-repo), step 6): measure its thickness and the critical holes, and fit it in the printed tray, before soldering.
+
 ## How it's made
 
 [build.sh](build.sh) rebuilds everything from the generator's output by running the shared pipeline, `hwkit pcb fanctl` ([hwkit/pcb](../../../hwkit/pcb), the same as `make pcb BUILD=fanctl`), with this board's script and settings from [build.toml](../build.toml). Run `make cad BUILD=fanctl` first, then:

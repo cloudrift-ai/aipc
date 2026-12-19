@@ -11,7 +11,7 @@ It is built to run either rack:
 
 The draw includes the controller. The generator checks both racks against the board from the fans' specs: current per header, total current against the 3.34 A supply and the 5 A jack, PWM frequency, and tach pulses ([models/controller-report.json](models/controller-report.json)).
 
-**Status: design.** Nothing is bought, built or printed. The firmware compiles for both racks. airack still has the Aqua Computer QUADRO selected; switching it to this board is a separate decision.
+**Status: design.** The v1 PCB is ordered from JLCPCB (2026-12-18, [pcb/README.md](pcb/README.md#orders)); nothing else is bought, built or printed. The firmware compiles for both racks. airack still has the Aqua Computer QUADRO selected; switching it to this board is a separate decision.
 
 ![Assembly renders](models/renders/assembly.png)
 

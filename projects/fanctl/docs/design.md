@@ -1,6 +1,6 @@
 # Fan controller design
 
-**Status: design, 2026-12-12.** Nothing is bought or built. The firmware compiles; the board and enclosure are checked in CAD only, and the PCB passes DRC.
+**Status: design, 2026-12-18.** The v1 PCB is ordered from JLCPCB ([pcb/README.md](../pcb/README.md#orders)); nothing else is bought or built. The firmware compiles; the board and enclosure are checked in CAD only, and the PCB passes DRC.
 
 ## Why this board
 
@@ -214,7 +214,7 @@ Both stay more than 5 °C under the ESP32-C6-WROOM-1-N8's 85 °C rating, which t
 - **KK housing fit.** The KK 2695 housings (22-01-3047 for fans, 22-01-3037 for probes) are documented as mates for this header family, not these exact headers, and neither header's lock-wall length is drawn. Fit one of each before buying more. If the end ribs catch the wall, use 22-01-2047 or 22-01-2037 (no ribs) or trim the housing's ribs, never the header's wall.
 - **Genuine probes.** Buy DS18B20 probes from an authorised distributor: marketplace ones often carry cloned chips.
 - **Wi-Fi range with the lid on.** The antenna points into the box over a copper-free patch of the board, about 2 mm under the lid, closer than Espressif recommends. At setup, read "Wi-Fi signal" on the status page with the box closed and mounted where it will live; if it is weaker than about −75 dBm, move the box or the access point ([firmware/README.md](../firmware/README.md#setup)).
-- **Jack blades.** Their 0.5 mm thickness is a photo estimate; check one fits a 1.6 mm hole before ordering, if a jack is at hand.
+- **Jack blades.** Their 0.5 mm thickness is a photo estimate; the v1 board is ordered with 1.6 mm holes for them, so check one fits before soldering.
 - **Garage control cables.** The KK 2759 terminals take 22–30 AWG; use 22–24 AWG three-core cable from the box to each fan's terminal box.
 - **Contact resistance.** The 20 mΩ per KK contact in the heat estimate is an allowance; the jack's 30 mΩ is its datasheet maximum.
 - **Review decisions, left as they are:**
